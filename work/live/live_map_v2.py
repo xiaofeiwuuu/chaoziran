@@ -509,7 +509,7 @@ TIGHT_PAD = 8.0                       # 画幅只按房间算时的外扩（米�
 CANVAS_MAX_PX = 250e6                 # 兜底：没配 canvas=rooms 的地图，老算法的共用画幅超过这么多像素（浏览器基本解不动）也改成只按房间算。
                                       # 不能设低：精绝 84MP、昆仑 138MP 的画幅同样被地面标记撑大了，但它们的底图要保持逐像素不变（回归）
 BASE_MAX_PX = 3800                    # 按楼层包围盒裁的底图：长边最多这么多像素（超了就降这一层的像素/米）
-FLOOR_VER = 'fl3'                     # 多层底图的规则版本（改了就让多层缓存失效；不影响单层关卡的缓存键）
+FLOOR_VER = 'fl4'                     # 多层底图的规则版本（改了就让多层缓存失效；不影响单层关卡的缓存键）
 
 def build_base(rooms, b, blockers=(), tag='v2', s=None):
     X0, X1, Z0, Z1 = b
@@ -1152,9 +1152,11 @@ def feed(path, replay, pace, from_hms, loop, until_hms=None):
                 if from_hms:
                     hh, mm, ss = [int(x) for x in from_hms.split(':')]
                     from_ts = datetime.datetime.combine(day, datetime.time(hh, mm, ss)).timestamp()
+                    if from_ts < ts: from_ts += 86400      # 抓包跨了午夜：比第一个包还早的钟点指第二天
                 if until_hms:
                     hh, mm, ss = [int(x) for x in until_hms.split(':')]
                     until_ts = datetime.datetime.combine(day, datetime.time(hh, mm, ss)).timestamp()
+                    if until_ts < ts: until_ts += 86400
             r = parse_ip(link, pkt)
             if not r: continue
             proto, key, seq, pay = r

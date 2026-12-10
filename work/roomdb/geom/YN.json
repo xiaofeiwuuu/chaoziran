@@ -16,45 +16,270 @@
  "pitch": 14.0,
  "layer_h": 13.0,
  "outside": {
-  "anchor": 810316, "ppm": 1.74, "off": [6.5, 12.5],
-  "layers": [{"tex": "ui_img_YunNan_OutSide02", "label": "虫谷峡谷"}],
+  "anchor": 810316,
+  "ppm": 1.74,
+  "off": [
+   6.5,
+   12.5
+  ],
+  "layers": [
+   {
+    "tex": "ui_img_YunNan_OutSide02",
+    "label": "虫谷峡谷"
+   }
+  ],
   "note": "外景小地图：1.74 像素/米、正北朝上、贴图中心 = 外景锚点 810316 + (6.5, 12.5)。按地标定的：入口 810312 落在墓门门廊上（朝向 244.5° 与建筑朝向一致）、负重桥 810311 在桥西端（桥身方向与实体朝向一致）、载具出生点 / 无人机降落点 / 4 个创生点 / 轿子落点都落在亮色空地或小路上、轿子落点到入口那 40m 步行轨迹沿着门前小路。误差约 10m。地表其余轨迹是坐轿子直线飞过去的，不能用来核对"
  },
  "zones": {
-  "云南虫谷天宫场景": {"label": "天宫", "note": "天宫（奖励房）：独立场景，在 (-1000, 1500)，靠传送进出"},
-  "YN_LongStairMapPre_Map": {"label": "悬魂梯", "yr": [-10, 115], "note": "悬魂梯：在主体正下方（标高 -400 ~ -300），从 B2 的悬魂梯传送门进"}
+  "云南虫谷天宫场景": {
+   "label": "天宫",
+   "note": "天宫（奖励房）：独立场景，在 (-1000, 1500)，靠传送进出"
+  },
+  "YN_LongStairMapPre_Map": {
+   "label": "悬魂梯",
+   "yr": [
+    -10,
+    115
+   ],
+   "note": "悬魂梯：在主体正下方（标高 -400 ~ -300），从 B2 的悬魂梯传送门进"
+  }
  },
  "prefabs": {
-  "YN_CaveXRoom_Map":     {"size": [14, 14], "ok": "trail"},
-  "YN_CaveXRoom02_Map":   {"size": [14, 14], "ok": "trail"},
-  "YN_ARoom_Map":         {"size": [14, 14], "ok": "trail"},
-  "YN_LRoom_Map":         {"size": [14, 14], "ok": "trail"},
-  "YN_AuguryRoom_Map":    {"size": [28, 28], "ok": "trail"},
-  "YN_BaGuaRoom_Map":     {"size": [28, 42], "ok": "trail"},
-  "YN_InterfaceRoom_Map": {"size": [42, 28], "ok": "trail"},
-  "YN_Startroom_Map":     {"size": [126, 56], "ok": "trail", "note": "贴图 1024x455 是 2520x1120 压缩过的；唯一的门 (63,0)"},
-  "YN_DresserRoom_Map":   {"size": [14, 28], "ok": "door"},
-  "YN_Cave_Altar_Map":    {"size": [28, 28], "ok": "door"},
+  "YN_CaveXRoom_Map": {
+   "size": [
+    14,
+    14
+   ],
+   "ok": "trail"
+  },
+  "YN_CaveXRoom02_Map": {
+   "size": [
+    14,
+    14
+   ],
+   "ok": "trail"
+  },
+  "YN_ARoom_Map": {
+   "size": [
+    14,
+    14
+   ],
+   "ok": "trail"
+  },
+  "YN_LRoom_Map": {
+   "size": [
+    14,
+    14
+   ],
+   "ok": "trail"
+  },
+  "YN_AuguryRoom_Map": {
+   "size": [
+    28,
+    28
+   ],
+   "ok": "trail"
+  },
+  "YN_BaGuaRoom_Map": {
+   "size": [
+    28,
+    42
+   ],
+   "ok": "trail"
+  },
+  "YN_InterfaceRoom_Map": {
+   "size": [
+    42,
+    28
+   ],
+   "ok": "trail"
+  },
+  "YN_Startroom_Map": {
+   "size": [
+    126,
+    56
+   ],
+   "ok": "trail",
+   "note": "贴图 1024x455 是 2520x1120 压缩过的；唯一的门 (63,0)"
+  },
+  "YN_DresserRoom_Map": {
+   "size": [
+    14,
+    28
+   ],
+   "ok": "door"
+  },
+  "YN_Cave_Altar_Map": {
+   "size": [
+    28,
+    28
+   ],
+   "ok": "door"
+  },
   "YN_CaveForkStairTile_Map": {
-   "size": [28, 28], "levels": [[0, "YN_CaveForkStairTile01"], [13, "YN_CaveForkStairTile02"]], "ok": "trail",
+   "size": [
+    28,
+    28
+   ],
+   "levels": [
+    [
+     0,
+     "YN_CaveForkStairTile01"
+    ],
+    [
+     13,
+     "YN_CaveForkStairTile02"
+    ]
+   ],
+   "ok": "trail",
    "note": "门：dy=0 在 (7,28) (21,28)，dy=13 在 (0,7) (21,0)。通道口取本局两次换层（上、下各一次）离开 / 到达楼面位置的平均，两次相差约 6m",
-   "links": [{"lo": [0, 17.7, 17.1], "hi": [13, 13.6, 14.1], "kn": "坡道（CaveForkStair）", "exact": false}]
+   "links": [
+    {
+     "lo": [
+      0,
+      17.7,
+      17.1
+     ],
+     "hi": [
+      13,
+      13.6,
+      14.1
+     ],
+     "kn": "坡道（CaveForkStair）",
+     "exact": false
+    }
+   ]
   },
   "YN_SealRoom_Map": {
-   "size": [42, 56], "levels": [[0, "YN_SealRoom01"], [13, "YN_SealRoom02"]], "ok": "door",
+   "size": [
+    42,
+    56
+   ],
+   "levels": [
+    [
+     0,
+     "YN_SealRoom01"
+    ],
+    [
+     13,
+     "YN_SealRoom02"
+    ]
+   ],
+   "ok": "door",
    "note": "贴图 768x1024 是 840x1120 压缩过的。门：dy=0 在 (0,7) (21,0) (21,56)，dy=13 在 (35,0) (35,56)。没人走过"
   },
   "YN_AncestralRoom_Map": {
-   "size": [28, 28], "levels": [[0, "YN_AncestralRoom01"], [13, "YN_AncestralRoom02"]], "ok": "door",
+   "size": [
+    28,
+    28
+   ],
+   "levels": [
+    [
+     0,
+     "YN_AncestralRoom01"
+    ],
+    [
+     13,
+     "YN_AncestralRoom02"
+    ]
+   ],
+   "ok": "door",
    "note": "门只在 dy=0：(0,7) (28,21)；上层那张（02）没有门位佐证，按家族默认放在 +13"
   },
   "云南虫谷天宫场景": {
-   "size": [91.2, 161.0], "off": [-45.6, -96.6], "ok": "guess",
+   "size": [
+    91.2,
+    161.0
+   ],
+   "off": [
+    -45.6,
+    -96.6
+   ],
+   "ok": "guess",
    "note": "贴图 580x1024 是压缩过的（约 6.36 px/m）。用 3 个实体定的：天宫传回祭坛 810307 (z+58.1) = 贴图顶部的祭台、点灯触发区 810334 (z-75.6) = 底部小室、开门触发区 810328 (z+14.6) = 上段与大厅之间的门；x 方向以轴心为中线（10 个奖励房宝箱生成点左右对称 ±6.5m）。没有轨迹"
   },
   "YN_LongStairMapPre_Map": {
-   "tiles": ["YN_LongStairMapPre_Map01"], "size": [84, 84], "rot": 1, "levels": [[0, "YN_LongStairMapPre_Map01"]], "ok": "guess",
+   "tiles": [
+    "YN_LongStairMapPre_Map01"
+   ],
+   "size": [
+    84,
+    84
+   ],
+   "rot": 1,
+   "levels": [
+    [
+     0,
+     "YN_LongStairMapPre_Map01"
+    ]
+   ],
+   "ok": "guess",
    "note": "配置表没填贴图（f27 为空），贴图 ui_img_Room_YN_LongStairMapPre_Map01 / 02 在 icon_minimap6.ab 里；02 是另一个状态（一段楼梯被遮住），什么时候换不知道，只画 01。占地 / 朝向是推测：悬魂梯入口 810354、出口 810355 和两块堵门片都在 x≈79~83（东侧），贴图唯一的开口在下边 -> 逆时针转 90°；占地按 6x6 格 = 84m（7 盏机关灯到环心的距离 18~31m，贴图上环形楼梯在 20.5~30.8m）。没有门连接、没有轨迹"
+  },
+  "YN_LakeRoom_Map": {
+   "size": [
+    140,
+    196
+   ],
+   "ok": "trail",
+   "note": "湖泊 / 丛林大房。贴图 731x1024 是 2800x3920 压缩过的（20 px/m）。门 (63,0) (77,0) 关于 x=70 对称 -> 宽 140；虫谷水体 810361 在本地 (69,94) ≈ 房间正中；2026-12-11 两局轨迹最远走到本地 (113,101)。湖底比楼面低 7~14m（轨迹 y 到 -214），仍画在本层",
+   "pit": 16
+  },
+  "YN_OperaHouse_Map": {
+   "size": [
+    70,
+    70
+   ],
+   "levels": [
+    [
+     0,
+     "YN_OperaHouse01"
+    ],
+    [
+     13,
+     "YN_OperaHouse02"
+    ],
+    [
+     26,
+     "YN_OperaHouse03"
+    ]
+   ],
+   "ok": "door",
+   "note": "贴图 1024x1024 是 1400x1400 压缩过的。门：dy=0 (35,0)，dy=13 (0,35) (70,35)，dy=26 (35,70)。三张贴图的上下顺序按家族默认（第 1 张最低），没有轨迹"
+  },
+  "YN_BoneRoom_Map": {
+   "size": [
+    56,
+    56
+   ],
+   "ok": "door",
+   "note": "贴图 1024x1024 是 1120x1120 压缩过的。门 (21,56) (35,0) (0,35) (56,21)"
+  },
+  "YN_DollRoom02_Map": {
+   "size": [
+    42,
+    70
+   ],
+   "ok": "door",
+   "note": "贴图 614x1024 是 840x1400 压缩过的。门 (35,0) (42,21)"
+  },
+  "YN_TreeHouseRoom_Map": {
+   "size": [
+    42,
+    42
+   ],
+   "levels": [
+    [
+     0,
+     "YN_TreeHouseRoom01"
+    ],
+    [
+     13,
+     "YN_TreeHouseRoom02"
+    ]
+   ],
+   "ok": "door",
+   "note": "门只在 dy=0：(35,0) (42,7) (42,35)；上层那张（02）没有门位佐证，按家族默认放在 +13"
   }
  }
 }

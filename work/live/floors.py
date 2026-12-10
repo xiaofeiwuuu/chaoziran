@@ -87,7 +87,7 @@ def extract(msg, prefabs, names, cells, v3, is_placeholder, root, cell_m, off=No
     # 层高：房间实体标高聚类后的相邻差（取最小）；只有一层时用实测值
     ry = cluster([y for _, _, _, y, _ in raw])
     layer_h = min([a - b for a, b in zip(ry, ry[1:])] or [LAYER_H])
-    rooms = []; multi = []; anchor = {}
+    rooms = []; multi = []; anchor = {}; pits = []
     for e, pid, x, y, z in raw:
         pf = prefabs[pid]; yaw = v3(e.get('IKDJIBBHJEA'))[1]; eid = _first(e, 'GBKPIAPPCME')
         gl = RD.geom_levels(pf['name'], pf.get('family'), pf['tiles'])
@@ -97,6 +97,9 @@ def extract(msg, prefabs, names, cells, v3, is_placeholder, root, cell_m, off=No
                 c = cells_of(t, cells, root)
                 if c and c[2]: guessed.add(t)
                 rooms.append({'id': eid, 'name': t, 'x': x, 'z': z, 'yaw': yaw, 'y': round(y + dy, 2), 'pf': pf['name']})
+            g = ((RD.GEOM.get(pf.get('family')) or {}).get('prefabs') or {}).get(pf['name']) or {}
+            if g.get('pit') and g.get('size'):     # 凹地（虫谷湖泊房的湖底）：占地范围内比楼面低 pit 米以内仍算本层，不按标高判成下一层
+                pits.append((eid, footprint(x, z, yaw, g['size'][0], g['size'][1], tuple(g.get('off', (0.0, 0.0)))), y, float(g['pit'])))
             continue
         tiles = [t for t in pf['tiles'] if RD.has(t)]
         if not tiles:                              # 一张贴图都没有：用第 1 张的名字画占位块（至少能看到房间在哪），并记进 skipped
@@ -154,6 +157,9 @@ def extract(msg, prefabs, names, cells, v3, is_placeholder, root, cell_m, off=No
         for r in rs: r['f'] = len(floors)
         floors.append({'y': round(float(np.median([r['y'] for r in rs])), 2), 'rooms': len(rs), 'ground': False, 'zone': True,
                        'label': zn['label'], 'box': [round(v, 2) for v in zn['box']], 'yr': zn.get('yr'), 'note': zn.get('note', '')})
+    fof = {r['id']: r['f'] for r in rooms if 'f' in r}
+    for eid, (x0, x1, z0, z1), y, dep in pits:
+        if eid in fof: floors[fof[eid]].setdefault('pits', []).append([round(v, 2) for v in (x0, x1, z0, z1, y - dep, y + 1.0)])
     b = 0
     for i, f in enumerate(floors):
         f['i'] = i
@@ -188,5 +194,8 @@ def floor_at(floors, x, y, z, cur=None):
         if not f.get('zone'): continue
         x0, x1, z0, z1 = f['box']; yr = f.get('yr')
         if x0 <= x <= x1 and z0 <= z <= z1 and (not yr or yr[0] <= y <= yr[1]): return f['i']
+    for f in floors:
+        for x0, x1, z0, z1, y0, y1 in f.get('pits', ()):
+            if x0 <= x <= x1 and z0 <= z <= z1 and y0 <= y <= y1: return f['i']
     if cur is not None and 0 <= cur < len(floors) and floors[cur].get('zone'): cur = None
     return floor_of(floors, y, cur)
