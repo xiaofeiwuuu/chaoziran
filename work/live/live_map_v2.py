@@ -45,6 +45,7 @@ schema = Schema(); dec = Decoder(schema); zdec = NC.zdec
 
 # 属性 id（枚举 LOCNFMJMODF，元数据里未混淆）
 A_POS, A_MOVE, A_PICKUP, A_OBJVALUE, A_INCABINET, A_BOXSTATE, A_DIG, A_BOXOPEN = 1, 16, 34, 41, 59, 73, 174, 177
+A_BOXLIKE = 23                        # 语义没查：7 局里所有宝箱 / 宝椁 / 巨椁实体都带它，物品都不带
 A_LIFE, A_TELEPORT, A_LIGHT, A_BROADCAST, A_BAG, A_FACE, A_GHOSTLOOP = 6, 23, 55, 88, 164, 274, 335   # TASK23：傩面 / 隐藏门 / 悬魂梯灯
 K_ITEM, K_MOVEITEM, K_ACTOR, K_GAME = 1, 2, 4, 13
 A_MAPEVENTS = 154
@@ -104,6 +105,7 @@ class Game:
         self.my_floor = None          # 自己所在楼层下标（多层关卡；带迟滞）
         self.my_comp = None           # 自己所在的连通分区号（多层关卡；离开楼面时保持上一次的）
         self.mv = {}                  # 运行期实体 id -> {lid,x,y,z,val,holder,cab}
+        self.real = set()             # 服务器确实发来过宝箱实体的生成点（布局 id）；不在这里的只是“生成点”，本局不一定有箱子
         self.opened = set()           # 协议判定已开的宝箱（布局实体 id）
         self.manual = {}              # 手动覆盖 id -> bool
         self.dug = set()
@@ -882,6 +884,13 @@ def _apply_item(g, rid, lid, attrs, ts):
             if v and v[0] >= 2 and m['lid'] not in g.dug:
                 g.dug.add(m['lid']); g.chest_dirty = True
     if g.ent.get(m['lid']) in NUO_PID: _nuo_seen(g, rid, m, ts)
+    # 宝箱实体（经验：只有箱 / 椁带属性 23）出现了 -> 它对应的布局宝箱 / 生成点记为“确认有箱”
+    if 'ck' not in m and any(first(a, F_AID) == A_BOXLIKE for a in attrs): m['ck'] = 1
+    if m.get('ck') and '_real' not in m and 'x' in m and g.layout:
+        cid = m['lid'] if any(c['id'] == m['lid'] for c in g.layout['marks'].get('chest', [])) else _spawn_chest(g, m)
+        if cid is not None:
+            m['_real'] = cid
+            if cid not in g.real: g.real.add(cid); g.chest_dirty = True
 
 BOX_DONE, BOX_NOSPAWN = 4, 6          # BoxState 阶段：1 开始 2 进行 4 完成 5 结束；6 且没有开箱者 = 生成点本局没刷 / 被隐藏
 def _box_state(g, rid, m, v, ts):
@@ -1055,7 +1064,7 @@ def chest_snapshot(g):
     # park：布局里有这口棺材，但它的运行期实体位置被停在场外（Position = (10000,0,0)，虫谷巨椁）——还没现身，疑似要先激活机关
     park = sorted({m['lid'] for m in g.mv.values() if m.get('lid') in cids and abs(m.get('x', 0)) >= 5000} - op)
     return {'opened': sorted(op), 'auto': sorted(c for c in g.opened if c is not None), 'dug': sorted(d for d in g.dug if d is not None),
-            'hid': sorted(h for h in g.hidden if h not in op), 'park': park}
+            'hid': sorted(h for h in g.hidden if h not in op), 'park': park, 'real': sorted(g.real | op)}
 
 def stat_snapshot(g):
     now = time.time(); now_ms = now * 1000
