@@ -75,6 +75,7 @@ tcpdump pcap ──► live_map_v2.py ──SSE(JSON)──► live_map_v2.html�
 |---|---|
 | `live_map_v2.py` | 布局 → 前端 JSON / 底图、`apply_852`（按实体种类分给 `_apply_game/_apply_actor/_apply_item`）更新 `Game` 状态、`Hub` SSE 推送、HTTP 服务。再导出 `netcap` / `cfgdb` 的名字：23 个脚本 `import live_map_v2 as V` 并直接改 `V.CACHE`、`V.set_layout`、`V.GAME`，这些名字不能挪走 |
 | `netcap.py` | 抓包层，不碰对局状态：pcap 增量读取、`TcpWatch`（TCP 重组找布局 ZIP，流表 LRU）、`Down`（JeUdp 分片按 seq 重组、去重）、`UdpFlows`、丢弃计数 `NET`（经 stat 事件显示在页面顶栏） |
+| `itemicons.py` | 物品图标：配置表图标名 → 从本地 icon 包导出 `maps/item_icons/*.png`（直接运行 = 导出缺的；`--report` 看覆盖率）。服务端经 `/itemicon/<名>.png` 提供，items 里的 `ic` 字段是图标名 |
 | `cfgdb.py` | 配置表读取 `cfg_records` / `ItemDB`、`version_check()`（cfg 快照 vs 手机镜像的 `assetsversion.json`） |
 | `roomdb.py` | 自动房间表：全部从 `UGC2PrefabConfig` + 贴图尺寸推 prefab → 贴图/占地格数/家族格距。**不要再加手写 prefab 表** |
 | `basemap.py` | 底图合成：房间贴图 warp + 门洞封堵规则。改渲染规则必须改 `RENDER_VER`（多层另有 `FLOOR_VER`），否则 `live/cache/` 旧底图不失效 |
@@ -87,7 +88,7 @@ tcpdump pcap ──► live_map_v2.py ──SSE(JSON)──► live_map_v2.html�
 
 几何语义：房间轴心在**角点**不是中心；x 向右、z 向上（俯视），底图 `S = 248/12.35` px/m；1 格 = 12.35m 只对 DG 家族成立，其他家族（UN/QS/YN/LY/TS）的单位像素与格距由 `roomdb` 推，校准结果落在 `roomdb/geom/<家族>.json`。
 
-前端 `live_map_v2.html` 每次请求都从磁盘重读，**改完刷新即可，不用重启服务**；`LIVE_MAP_HTML` 环境变量可指向另一份前端。`?demo=1`、`?floor=B3`、`?flt=` 等 URL 参数用于自测。
+前端有两份：`live_map_v3.html`（默认，`/`：图标卡片 + 小地图 + “宝箱 → 金 → 紫 → 撤”指路）和 `live_map_v2.html`（老页面，`/v2`）。v3 是从 v2 复制出来改的，**两份不共享代码，改功能要想清楚改哪份**。每次请求都从磁盘重读，**改完刷新即可，不用重启服务**；`LIVE_MAP_HTML` 环境变量可指向另一份前端。`?demo=1`、`?floor=B3`、`?flt=` 等 URL 参数用于自测。
 
 ### 其余目录
 

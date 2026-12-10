@@ -31,11 +31,15 @@ import floors as FL                  # 多层关卡（没有门连接表的布�
 import fog as FG                     # 战争迷雾（已探索区域，多层关卡用）
 import stairs as ST                  # 楼梯 / 跨层通道配对 + 各层连通分区（多层关卡用）
 import roomdb as RD                  # 自动房间表（UGC2PrefabConfig -> 房间 prefab / 贴图 / 占地 / 地图名猜测）
+import itemicons as IC               # 物品图标（配置表图标名 -> maps/item_icons/*.png）
 import netcap as NC                  # 抓包层：pcap 读取 / TCP 重组找布局 ZIP / JeUdp 下行帧重组
 from netcap import pcap_records, parse_ip, Down, NET
 
 CACHE = HERE + '/cache'
-HTML_PATH = os.environ.get('LIVE_MAP_HTML') or HERE + '/live_map_v2.html'   # 开发时可指到另一份前端，不影响正在用的页面
+# 前端：默认 v3（图标卡片 + 小地图 + 按“宝箱 → 金 → 紫”指路）；老页面留在 /v2。LIVE_MAP_HTML 可指到另一份前端（开发时不影响正在用的页面）
+HTML_V2 = HERE + '/live_map_v2.html'
+HTML_V3 = HERE + '/live_map_v3.html'
+HTML_PATH = os.environ.get('LIVE_MAP_HTML') or (HTML_V3 if os.path.exists(HTML_V3) else HTML_V2)
 S = 248 / CELL_M                      # 底图像素/米（与 v1 一致）
 schema = Schema(); dec = Decoder(schema); zdec = NC.zdec
 
@@ -1018,6 +1022,12 @@ def _own_pos(g, x, y, z, ts, now_ms):
     if len(g.trail) > 6000: del g.trail[:1000]
     g.pos_times.append(now_ms); g.n_pos += 1
 
+_IC_CACHE = {}
+def item_icon(pid):
+    """prefab -> 已导出的图标名（没有 -> None）。查一次文件系统后缓存"""
+    if pid not in _IC_CACHE: _IC_CACHE[pid] = IC.icon_of(pid)
+    return _IC_CACHE[pid]
+
 def items_snapshot(g):
     out = []
     for rid, m in g.mv.items():
@@ -1031,6 +1041,8 @@ def items_snapshot(g):
         out.append({'id': rid, 'pid': pid, 'n': DB.name.get(pid) or ('#%s' % pid), 'v': v,
                     'x': round(m['x'], 2), 'y': round(m['y'], 1), 'z': round(m['z'], 2),
                     'st': st, 'mine': bool(holder and holder == g.my_rid), 'src': src})
+        ic = item_icon(pid)
+        if ic: out[-1]['ic'] = ic                      # 图标：/itemicon/<ic>.png（v3 前端用；没有就画色块）
         if g.floors: out[-1]['f'] = FL.floor_at(g.floors, m['x'], m['y'], m['z'])
     out.sort(key=lambda i: -i['v'])
     return out
@@ -1224,6 +1236,12 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, 'image/png', open(f, 'rb').read(), 'max-age=86400')
             elif path.startswith('/icon/'):
                 f = ROOT + '/maps/prop_icons/' + os.path.basename(path)
+                if not f.endswith('.png') or not os.path.exists(f): return self._send(404, 'text/plain', b'')
+                self._send(200, 'image/png', open(f, 'rb').read(), 'max-age=86400')
+            elif path == '/v2':
+                self._send(200, 'text/html; charset=utf-8', open(HTML_V2, 'rb').read())
+            elif path.startswith('/itemicon/'):          # 物品图标（work/live/itemicons.py 从游戏 icon 包导出）
+                f = IC.OUT + '/' + os.path.basename(path)
                 if not f.endswith('.png') or not os.path.exists(f): return self._send(404, 'text/plain', b'')
                 self._send(200, 'image/png', open(f, 'rb').read(), 'max-age=86400')
             elif path.startswith('/outside/'):           # 外景底图（原始贴图，前端按世界坐标摆）
