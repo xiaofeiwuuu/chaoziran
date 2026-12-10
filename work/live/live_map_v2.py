@@ -31,11 +31,13 @@ import floors as FL                  # 多层关卡（没有门连接表的布�
 import fog as FG                     # 战争迷雾（已探索区域，多层关卡用）
 import stairs as ST                  # 楼梯 / 跨层通道配对 + 各层连通分区（多层关卡用）
 import roomdb as RD                  # 自动房间表（UGC2PrefabConfig -> 房间 prefab / 贴图 / 占地 / 地图名猜测）
+import netcap as NC                  # 抓包层：pcap 读取 / TCP 重组找布局 ZIP / JeUdp 下行帧重组
+from netcap import pcap_records, parse_ip, Down, NET
 
 CACHE = HERE + '/cache'
 HTML_PATH = os.environ.get('LIVE_MAP_HTML') or HERE + '/live_map_v2.html'   # 开发时可指到另一份前端，不影响正在用的页面
 S = 248 / CELL_M                      # 底图像素/米（与 v1 一致）
-schema = Schema(); dec = Decoder(schema); zdec = zstd.ZstdDecompressor()
+schema = Schema(); dec = Decoder(schema); zdec = NC.zdec
 
 # 属性 id（枚举 LOCNFMJMODF，元数据里未混淆）
 A_POS, A_MOVE, A_PICKUP, A_OBJVALUE, A_INCABINET, A_BOXSTATE, A_DIG, A_BOXOPEN = 1, 16, 34, 41, 59, 73, 174, 177
@@ -43,59 +45,31 @@ A_LIFE, A_TELEPORT, A_LIGHT, A_BROADCAST, A_BAG, A_FACE, A_GHOSTLOOP = 6, 23, 55
 K_ITEM, K_MOVEITEM, K_ACTOR, K_GAME = 1, 2, 4, 13
 A_MAPEVENTS = 154
 
-# ---------------------------------------------------------------- 配置表：prefab -> 名称 / 价值
-def _rv(b, i):
-    r = 0; s = 0
-    while True:
-        x = b[i]; i += 1; r |= (x & 0x7f) << s; s += 7
-        if not x & 0x80: return r, i
+# ---------------------------------------------------------------- 配置表：prefab -> 名称 / 价值（实现在 cfgdb.py）
+from cfgdb import _rv, _pb, cfg_records, ItemDB, first
+import cfgdb as CF
 
-def _pb(b):
-    """宽容的 protobuf 解析：field -> [值...]；遇到解析不了的 wire type 就停"""
-    out = {}; i = 0; n = len(b)
-    try:
-        while i < n:
-            key, i = _rv(b, i); f, w = key >> 3, key & 7
-            if w == 0: v, i = _rv(b, i)
-            elif w == 5: v = struct.unpack('<f', b[i:i+4])[0]; i += 4
-            elif w == 1: v = b[i:i+8]; i += 8
-            elif w == 2:
-                ln, i = _rv(b, i); v = b[i:i+ln]; i += ln
-                try: v = v.decode('utf8')
-                except Exception: pass
-            else: break
-            out.setdefault(f, []).append(v)
-    except (IndexError, struct.error):
-        pass
-    return out
+# ---------------------------------------------------------------- 协议字段（混淆名集中在这里）
+# schema.json 的类型名 / 字段名是热更 DLL 里的混淆名。游戏更新后要是混淆名变了，只改这一处 + schema.json。
+F_ENTS, F_DOORS, F_SPACE = 'KMMNMELFDOI', 'CPHMHCPHKIN', 'NCJFJOMJNMB'        # 布局 GJIPJDLMBIB：实体列表 / 门连接表 / spaceId
+F_EID, F_PID, F_EPOS, F_EROT, F_ETYPE = 'GBKPIAPPCME', 'PBNJGHJGPLN', 'HOCJJPLIFDP', 'IKDJIBBHJEA', 'EHDOEHGAENH'   # 布局实体：id / prefab / 位置 / 旋转 / 类型(40 房间, 100 封堵)
+F_RECS, F_GONE = 'IPHHIBLGEOL', 'KGHDONLJCDP'                                 # 852 帧 JNEHOJNBJPA：实体记录 / 移除列表
+F_RID, F_LID, F_KIND, F_ATTRS = 'MGANIJPOKGJ', F_EID, 'HNBAFLEAHAE', 'CEHIKADCFOG'   # 852 记录：运行期 id / 布局实体 id(玩家是 uid) / 实体种类 / 属性列表
+F_AID, F_AVALS, F_ASCALE, F_ABLOB = 'HHNFGDKELPA', 'JHBODKBIJPF', 'LDIPJIKLJFH', 'MAFBGJDPKPH'   # 属性：id / 值 / scale / 内嵌 protobuf
 
-def cfg_records(name):
-    """cfg/config__<name>.bin = [3 字节大端长度][protobuf 记录] 重复"""
-    path = ROOT + '/cfg/config__%s.bin' % name
-    if not os.path.exists(path): return []
-    b = open(path, 'rb').read(); i = 0; out = []
-    while i + 3 <= len(b):
-        ln = int.from_bytes(b[i:i+3], 'big'); i += 3
-        out.append(_pb(b[i:i+ln])); i += ln
-    return out
-
-class ItemDB:
-    """prefab id --UGC2ItemConfig.f24--> 物件 id --GameObjDataConfig.f3--> 价值"""
-    def __init__(self):
-        self.name, self.value = {}, {}
-        obj_val = {}
-        for r in cfg_records('GameObjDataConfig'):
-            i = (r.get(1) or [None])[0]; v = (r.get(3) or [0])[0]
-            if isinstance(i, int) and isinstance(v, int): obj_val[i] = v
-        for r in cfg_records('UGC2PrefabConfig'):
-            i = (r.get(1) or [None])[0]; n = (r.get(2) or [None])[0]
-            if isinstance(i, int) and isinstance(n, str): self.name[i] = n
-        for r in cfg_records('UGC2ItemConfig'):
-            i = (r.get(1) or [None])[0]; o = (r.get(24) or [None])[0]
-            n = (r.get(2) or [None])[0]
-            if isinstance(i, int) and isinstance(n, str): self.name.setdefault(i, n)
-            if isinstance(i, int) and isinstance(o, int) and obj_val.get(o):
-                self.value[i] = obj_val[o]
+def ents_of(msg): return msg.get(F_ENTS, [])
+def ent_id(e): return first(e, F_EID)
+def ent_pid(e): return first(e, F_PID, 0)
+def ent_type(e): return first(e, F_ETYPE, 0)
+def ent_pos(e): return LP._v3(e.get(F_EPOS))
+def ent_yaw(e): return LP._v3(e.get(F_EROT))[1]
+def placed_pids(msg):
+    """布局里真正摆出来的实体的 prefab（坐标 (100,100,100) 的模板实体不算）"""
+    return [ent_pid(e) for e in ents_of(msg) if not LP.is_placeholder(*ent_pos(e)[::2])]
+def room_fp(r):
+    """房间记录 -> 占地 (x0, x1, z0, z1)，世界坐标"""
+    cw, ch = CELLS[r['name']]
+    return FL.footprint(r['x'], r['z'], r['yaw'], cw * CELL_M, ch * CELL_M, BM.OFF.get(r['name'], (0.0, 0.0)))
 
 DB = ItemDB()
 BLOCK_KINDS = BM.blocker_kinds(cfg_records)   # 封堵 prefab -> 画法（按配置表的小地图贴图名）
@@ -357,18 +331,18 @@ def extract_layout(msg):
         print('[layout] 警告：门连接表里的实体 prefab %s(%s) ×%d 不在自动房间表里（配置没填小地图贴图），没画' % (DB.name.get(pid, '?'), pid, n), flush=True)
     marks = {k: [] for k in MARK_KEYS}
     ent = {}; pool = {}; epos = {}
-    for e in msg.get('KMMNMELFDOI', []):
-        eid = (e.get('GBKPIAPPCME') or [None])[0]
-        pid = (e.get('PBNJGHJGPLN') or [0])[0]
+    for e in ents_of(msg):
+        eid = ent_id(e)
+        pid = ent_pid(e)
         ent[eid] = pid
-        x, y, z = LP._v3(e.get('HOCJJPLIFDP'))
+        x, y, z = ent_pos(e)
         epos[eid] = (pid, x, y, z)
         if LP.is_placeholder(x, z):
             # 坐标 (100,100,100) 的是“模板实体”：本图可能刷出的物品（运行期 MoveItem 的 tag2 指向它）
             if DB.value.get(pid): pool[pid] = {'pid': pid, 'n': DB.name.get(pid, str(pid)), 'v': DB.value[pid]}
             continue
         if pid in MARK_PID or pid in MARK_EXTRA:
-            yaw = LP._v3(e.get('IKDJIBBHJEA'))[1]
+            yaw = ent_yaw(e)
             add_marks(marks, pid, {'id': eid, 'x': round(x, 2), 'z': round(z, 2), 'yaw': round(yaw, 1)}, y)
     link_marks(marks, epos, lambda x, y, z: None)
     blockers = BM.extract_blockers(msg, BLOCK_KINDS, LP._v3)
@@ -379,8 +353,7 @@ ZONE_PAD = 10.0                       # 独立区域的归属范围 = 占地外�
 
 def family_cfg(msg):
     """这份布局所属家族的几何配置（work/roomdb/geom/<家族>.json）；没有返回 {}"""
-    pids = [(e.get('PBNJGHJGPLN') or [0])[0] for e in msg.get('KMMNMELFDOI', [])
-            if not LP.is_placeholder(*LP._v3(e.get('HOCJJPLIFDP'))[::2])]
+    pids = placed_pids(msg)
     return RD.load_geom().get(RD.guess_map(pids, True)['family']) or {}
 
 def make_zoner(msg):
@@ -389,15 +362,14 @@ def make_zoner(msg):
     老地图（蜀道 / 古蜀 / 精绝 / 昆仑）的房间都连成一片，也没有配置 zones -> 返回 []，行为不变。"""
     zc = family_cfg(msg).get('zones') or {}
     pn = {}; ey = {}
-    for e in msg.get('KMMNMELFDOI', []):
-        eid = (e.get('GBKPIAPPCME') or [None])[0]
-        pn[eid] = (RD.PREFAB.get((e.get('PBNJGHJGPLN') or [0])[0]) or {}).get('name', ''); ey[eid] = LP._v3(e.get('HOCJJPLIFDP'))[1]
+    for e in ents_of(msg):
+        eid = ent_id(e)
+        pn[eid] = (RD.PREFAB.get(ent_pid(e)) or {}).get('name', ''); ey[eid] = ent_pos(e)[1]
     def zoner(rooms):
         fp = {}
         for r in rooms:
             if r['name'] not in CELLS: continue
-            cw, ch = CELLS[r['name']]
-            q = FL.footprint(r['x'], r['z'], r['yaw'], cw * CELL_M, ch * CELL_M, BM.OFF.get(r['name'], (0.0, 0.0)))
+            q = room_fp(r)
             o = fp.get(r['id']); fp[r['id']] = q if o is None else (min(o[0], q[0]), max(o[1], q[1]), min(o[2], q[2]), max(o[3], q[3]))
         named = [i for i in fp if pn.get(i) in zc]
         ids = [i for i in fp if i not in named]; root = {i: i for i in ids}
@@ -430,15 +402,15 @@ def extract_layout_floors(msg):
     rooms, floors, info = FL.extract(msg, ROOM_PREFABS, DB.name, CELLS, LP._v3, LP.is_placeholder, ROOT, CELL_M, BM.OFF, zoner=make_zoner(msg))
     marks = {k: [] for k in MARK_KEYS}
     ent = {}; epos = {}
-    for e in msg.get('KMMNMELFDOI', []):
-        eid = (e.get('GBKPIAPPCME') or [None])[0]
-        pid = (e.get('PBNJGHJGPLN') or [0])[0]
+    for e in ents_of(msg):
+        eid = ent_id(e)
+        pid = ent_pid(e)
         ent[eid] = pid
-        x, y, z = LP._v3(e.get('HOCJJPLIFDP'))
+        x, y, z = ent_pos(e)
         epos[eid] = (pid, x, y, z)
         if LP.is_placeholder(x, z): continue
         if (pid in MARK_PID or pid in MARK_EXTRA) and floors:
-            yaw = LP._v3(e.get('IKDJIBBHJEA'))[1]
+            yaw = ent_yaw(e)
             add_marks(marks, pid, {'id': eid, 'x': round(x, 2), 'z': round(z, 2), 'yaw': round(yaw, 1),
                                    'y': round(y, 1), 'f': FL.floor_at(floors, x, y, z)}, y)
     if floors: link_marks(marks, epos, lambda x, y, z: FL.floor_at(floors, x, y, z))
@@ -447,8 +419,7 @@ def extract_layout_floors(msg):
     def _in(f, x, z):
         for r in rooms:
             if r['f'] != f or r['name'] not in CELLS: continue
-            cw, ch = CELLS[r['name']]
-            x0, x1, z0, z1 = FL.footprint(r['x'], r['z'], r['yaw'], cw * CELL_M, ch * CELL_M, BM.OFF.get(r['name'], (0.0, 0.0)))
+            x0, x1, z0, z1 = room_fp(r)
             if x0 - 1 <= x <= x1 + 1 and z0 - 1 <= z <= z1 + 1: return True
         return False
     for m in marks['gate']:
@@ -459,7 +430,7 @@ def extract_layout_floors(msg):
     blockers = BM.extract_blockers(msg, BLOCK_KINDS, LP._v3, with_y=True)
     for b in blockers: b['f'] = FL.floor_at(floors, b['x'], b['y'], b['z']) if floors else None
     mark_hidden_doors(marks, blockers, floors)
-    return rooms, floors, marks, ent, (msg.get('NCJFJOMJNMB') or [None])[0], blockers, info
+    return rooms, floors, marks, ent, first(msg, F_SPACE), blockers, info
 
 def outside_info(msg, floors):
     """地面层的外景底图（游戏小地图在地面显示的那张大图，挂在“X外景锚点”实体上）。
@@ -467,7 +438,7 @@ def outside_info(msg, floors):
     -> {'f','bb':[x0,x1,z0,z1],'fit':[…],'layers':[{'url','n','ymax'}],'note'} 或 None"""
     g = next((f for f in floors if f.get('ground')), None)
     if g is None: return None
-    ents = [((e.get('PBNJGHJGPLN') or [0])[0],) + tuple(LP._v3(e.get('HOCJJPLIFDP'))) for e in msg.get('KMMNMELFDOI', [])]
+    ents = [(ent_pid(e),) + tuple(ent_pos(e)) for e in ents_of(msg)]
     ents = [e for e in ents if not LP.is_placeholder(e[1], e[3])]
     cfg = (RD.load_geom().get(RD.guess_map([e[0] for e in ents], True)['family']) or {}).get('outside')
     if not cfg: return None
@@ -504,8 +475,7 @@ def bounds_floors(rooms, marks):
     """所有楼层共用一个画幅（切层时视图不跳）：全部房间占地 ∪ 全部标记（含地面层的入口）"""
     xs, zs = [], []
     for r in rooms:
-        cw, ch = CELLS[r['name']]
-        x0, x1, z0, z1 = FL.footprint(r['x'], r['z'], r['yaw'], cw * CELL_M, ch * CELL_M, BM.OFF.get(r['name'], (0.0, 0.0)))
+        x0, x1, z0, z1 = room_fp(r)
         xs += [x0, x1]; zs += [z0, z1]
     for k, ms in marks.items():
         if k in NEW_KEYS: continue            # 新加的标记类不撑画幅：画幅变了底图就得重画（老地图 md5 回归）
@@ -524,8 +494,7 @@ def bounds_rooms(rooms, pad):
     """只按房间占地算的画幅（+ pad 米）"""
     xs, zs = [], []
     for r in rooms:
-        cw, ch = CELLS[r['name']]
-        x0, x1, z0, z1 = FL.footprint(r['x'], r['z'], r['yaw'], cw * CELL_M, ch * CELL_M, BM.OFF.get(r['name'], (0.0, 0.0)))
+        x0, x1, z0, z1 = room_fp(r)
         xs += [x0, x1]; zs += [z0, z1]
     return round(min(xs) - pad, 2), round(max(xs) + pad, 2), round(min(zs) - pad, 2), round(max(zs) + pad, 2)
 
@@ -554,8 +523,7 @@ def build_base(rooms, b, blockers=(), tag='v2', s=None):
 
 def layout_meta(msg, rooms, multi, src, raw):
     """布局 JSON 里与渲染无关的附加字段：猜的地图名 / 来源（live=抓包, file=--layout, cache=磁盘缓存）/ 警告"""
-    pids = [(e.get('PBNJGHJGPLN') or [0])[0] for e in msg.get('KMMNMELFDOI', [])
-            if not LP.is_placeholder(*LP._v3(e.get('HOCJJPLIFDP'))[::2])]
+    pids = placed_pids(msg)
     g = RD.guess_map(pids, multi)
     warn = []
     ph = sorted({r['name'] for r in rooms} & RD.PLACEHOLDER)
@@ -591,7 +559,7 @@ def load_cached_layout(why):
     for p in cands:
         try:
             raw = open(p, 'rb').read(); msg = LP.decode_bytes(raw)
-            if not msg.get('KMMNMELFDOI'): continue
+            if not msg.get(F_ENTS): continue
             print('[cache] %s：改用最近一次的缓存布局 %s（%s 保存）——可能不是当前这一局' % (
                 why, os.path.basename(p), time.strftime('%m-%d %H:%M:%S', time.localtime(os.path.getmtime(p)))), flush=True)
             set_layout(msg, raw, 'cache'); return GAME.layout is not None
@@ -625,8 +593,7 @@ def set_layout_floors(msg, raw=None, src='live'):
         o = bbs.get(f)
         bbs[f] = [x0, x1, z0, z1] if o is None else [min(o[0], x0), max(o[1], x1), min(o[2], z0), max(o[3], z1)]
     for r in rooms:
-        cw, ch = CELLS[r['name']]
-        _bb(r['f'], *FL.footprint(r['x'], r['z'], r['yaw'], cw * CELL_M, ch * CELL_M, BM.OFF.get(r['name'], (0.0, 0.0))))
+        _bb(r['f'], *room_fp(r))
     for ms in marks.values():
         for m in ms:
             if m.get('f') in bbs and not tight and m['f'] not in zf: _bb(m['f'], m['x'], m['x'], m['z'], m['z'])   # tight / 独立区域：只按房间占地
@@ -639,8 +606,7 @@ def set_layout_floors(msg, raw=None, src='live'):
         masks = {f['i']: FG.floor_mask(BM.compose, *floor_layers(rooms, blockers, f['i']), b) for f in floors if f['rooms'] and f['i'] not in zf}
         fps = {}
         for r in main:
-            cw, ch = CELLS[r['name']]
-            fps.setdefault(r['f'], []).append(FL.footprint(r['x'], r['z'], r['yaw'], cw * CELL_M, ch * CELL_M, BM.OFF.get(r['name'], (0.0, 0.0))))
+            fps.setdefault(r['f'], []).append(room_fp(r))
         fog = FG.Fog(b, masks, fps, r=FOG_OPT['r'], room=FOG_OPT['room'])
     except Exception as e:
         print('[fog] 地面掩膜生成失败，本局不带迷雾: %r' % (e,), flush=True); masks = fps = None
@@ -708,19 +674,19 @@ def set_layout_floors(msg, raw=None, src='live'):
     threading.Thread(target=work, daemon=True).start()
 
 def template_ids(msg):
-    return {(e.get('GBKPIAPPCME') or [None])[0] for e in msg.get('KMMNMELFDOI', []) if LP.is_placeholder(*LP._v3(e.get('HOCJJPLIFDP'))[::2])}
+    return {ent_id(e) for e in ents_of(msg) if LP.is_placeholder(*ent_pos(e)[::2])}
 
 def needs_floors(msg):
     """布局判定（按数据，不看是哪张图）：
       没有门连接表 CPHMHCPHKIN                         -> 多层那套（EHDOEHGAENH==40 + 自动房间表，按 y 聚类分层）
       有门连接表，但房间里有跨层房型（多张贴图）或标高不止一层 -> 也走多层那套（蜀道式只会画一层、每个房间一张贴图）
       有门连接表、单层、每个房间一张贴图               -> 蜀道式（原逻辑）"""
-    if not msg.get('CPHMHCPHKIN'): return '没有门连接表'
+    if not msg.get(F_DOORS): return '没有门连接表'
     ys = []; multi = set()
-    for e in msg.get('KMMNMELFDOI', []):
-        pid = (e.get('PBNJGHJGPLN') or [0])[0]
-        if (e.get('EHDOEHGAENH') or [0])[0] != FL.K_ROOM or pid not in ROOM_PREFABS: continue
-        x, y, z = LP._v3(e.get('HOCJJPLIFDP'))
+    for e in ents_of(msg):
+        pid = ent_pid(e)
+        if ent_type(e) != FL.K_ROOM or pid not in ROOM_PREFABS: continue
+        x, y, z = ent_pos(e)
         if LP.is_placeholder(x, z): continue
         ys.append(y)
         if len(ROOM_PREFABS[pid]['tiles']) > 1: multi.add(ROOM_PREFABS[pid]['name'])
@@ -730,13 +696,13 @@ def needs_floors(msg):
 
 INJECT = []                           # --inject：测试用，往每份布局里塞几个假实体 [(pid, x, y, z)]；塞了就不写布局缓存
 def inject_entities(msg):
-    ents = msg.setdefault('KMMNMELFDOI', [])
-    nid = max([(e.get('GBKPIAPPCME') or [0])[0] or 0 for e in ents] + [0])
+    ents = msg.setdefault(F_ENTS, [])
+    nid = max([(e.get(F_EID) or [0])[0] or 0 for e in ents] + [0])
     for pid, x, y, z in INJECT:
         nid += 1
-        ents.append({'GBKPIAPPCME': [nid], 'PBNJGHJGPLN': [pid], 'IKDJIBBHJEA': [{}],
-                     'HOCJJPLIFDP': [{'KJJAIIOLENN': [x], 'OAODCIEKHAH': [y], 'CFHCKMCEDLN': [z]}],
-                     'EHDOEHGAENH': [(RD.PREFAB.get(pid) or {}).get('kind', 0)]})
+        ents.append({F_EID: [nid], F_PID: [pid], F_EROT: [{}],
+                     F_EPOS: [{'KJJAIIOLENN': [x], 'OAODCIEKHAH': [y], 'CFHCKMCEDLN': [z]}],
+                     F_ETYPE: [(RD.PREFAB.get(pid) or {}).get('kind', 0)]})
         print('[inject] 测试实体 id=%s prefab=%s(%s) @ (%.1f, %.1f, %.1f)' % (nid, pid, DB.name.get(pid, '?'), x, y, z), flush=True)
 
 def set_layout(msg, raw=None, src='live'):
@@ -744,7 +710,7 @@ def set_layout(msg, raw=None, src='live'):
     if INJECT: inject_entities(msg); raw = None        # raw=None -> save_layout_cache 不落盘，假实体不会污染缓存
     why = needs_floors(msg)
     if why:
-        if msg.get('CPHMHCPHKIN'): print('[layout] %s -> 按多层关卡处理' % why, flush=True)
+        if msg.get(F_DOORS): print('[layout] %s -> 按多层关卡处理' % why, flush=True)
         return set_layout_floors(msg, raw, src)
     rooms, marks, ent, pool, space, blockers = extract_layout(msg)
     if not rooms:
@@ -778,57 +744,34 @@ def set_layout(msg, raw=None, src='live'):
         HUB.publish('base', {'ver': ver, 'url': '/base.jpg?v=%d&s=%s' % (ver, GAME.layout.get('spaceId'))})
     threading.Thread(target=work, daemon=True).start()
 
-# ---------------------------------------------------------------- JeUdp 下行重组
-class Down:
-    """下行数据包: [0]=校验 [1]=类型/flags [2:4]=seq(LE) ...
-       flags: 低 4 位=4 数据；0x10=ACK；0x80=zstd；0x40=后面还有分片；0x20=续片(头 8 字节，否则 10 字节)"""
-    def __init__(self):
-        self.seen = set(); self.order = collections.deque(); self.frag = None
-    def feed(self, p):
-        t = p[1]; seq = p[2] | p[3] << 8
-        if seq in self.seen: return None          # 可靠 UDP 的重传
-        self.seen.add(seq); self.order.append(seq)
-        if len(self.order) > 8192: self.seen.discard(self.order.popleft())
-        if t & 0x20:
-            if self.frag is None: return None
-            self.frag[1] += p[8:]
-            if t & 0x40: return None
-            z, body = self.frag[0], bytes(self.frag[1]); self.frag = None
-        else:
-            body = p[10:]; z = t & 0x80
-            if t & 0x40:
-                self.frag = [z, bytearray(body)]; return None
-        if z:
-            try: body = zdec.decompress(body, max_output_size=32_000_000)
-            except Exception: return None
-        return body
-
-FLOWS = {}
+# ---------------------------------------------------------------- JeUdp 下行重组（实现在 netcap.py）
+FLOWS = NC.UdpFlows()
 def udp_payload(key, pay):
     """任意 UDP 包 -> 完整的 cmd 852 消息体（不是则 None）。不按端口过滤：对局服端口每局都变。"""
-    if len(pay) < 12: return None
-    t = pay[1]
-    if t & 0x0f != 4 or t & 0x10: return None
-    d = FLOWS.get(key)
-    if d is None:
-        # 只有看起来像下行数据帧的才建流：channel=3 明文头 / zstd 魔数
-        head = pay[10:14]
-        if not (head[:2] == b'\x00\x03' or head == b'\x28\xb5\x2f\xfd'): return None
-        if len(FLOWS) > 64: FLOWS.clear()
-        d = FLOWS[key] = Down()
-    body = d.feed(pay)
+    body = FLOWS.payload(key, pay)
     if not body or body[:4] != b'\x00\x03\x03\x54': return None
     return body
 
 # ---------------------------------------------------------------- cmd 852 -> 状态
 def _vals(a):
     out = []
-    for v in (a.get('JHBODKBIJPF') or []): out.extend(v if isinstance(v, list) else [v])
+    for v in (a.get(F_AVALS) or []): out.extend(v if isinstance(v, list) else [v])
     return out
 
+def _xyz(a, default_scale):
+    """属性里的三个整数 / scale -> (x, y, z)；不够 3 个值返回 None"""
+    v = _vals(a); sc = first(a, F_ASCALE, 0) or default_scale
+    return (v[0] / sc, v[1] / sc, v[2] / sc) if len(v) >= 3 else None
+
+DECODE_WARN_AT = (1, 20, 200, 2000)   # 第几次解码失败时打日志（其余只计数，页面状态栏能看到）
 def apply_852(body, ts, key):
+    """一条 cmd 852 消息体 -> 更新 GAME。按实体类型分给 _apply_game / _apply_actor / _apply_item，最后处理移除列表"""
     try: msg = dec.decode('JNEHOJNBJPA', body[4:])
-    except Exception: return
+    except Exception as e:                # schema 对不上（游戏更新后最先坏在这里）：以前是悄悄丢掉，现在计数 + 提示
+        NET['decode_fail'] += 1
+        if NET['decode_fail'] in DECODE_WARN_AT:
+            print('[852] 第 %d 条解不了的消息（%d 字节）: %r —— 一直涨的话多半是游戏更新、协议 schema 变了' % (NET['decode_fail'], len(body), e), flush=True)
+        return
     now_ms = time.time() * 1000.0
     with LOCK:
         g = GAME
@@ -838,114 +781,135 @@ def apply_852(body, ts, key):
                 g.reset_dynamic(); HUB.publish('reset', {})
             STAT['session'] = key
         STAT['msgs'] += 1
-        for r in msg.get('IPHHIBLGEOL', []):
-            rid = (r.get('MGANIJPOKGJ') or [None])[0]
-            lid = (r.get('GBKPIAPPCME') or [None])[0]
-            kind = (r.get('HNBAFLEAHAE') or [None])[0]
-            attrs = r.get('CEHIKADCFOG', [])
-            if kind == K_GAME:                     # 对局实体：广播 / 地图事件只记原始值（“{0}获得了傩面”“隐域显现”走的应该是这里，格式待实测）
-                for a in attrs:
-                    k = (a.get('HHNFGDKELPA') or [None])[0]
-                    if k == A_BROADCAST:
-                        v = _vals(a); g.bcast.append(v); del g.bcast[:-20]
-                        print('[event] BroadcastEvent %s' % v, flush=True)
-                    elif k == A_MAPEVENTS:
-                        v = _vals(a)
-                        if v != g.mapev: g.mapev = v; g.nuo_dirty = True; print('[event] MapEvents %s' % v, flush=True)
-                continue
-            if kind == K_ACTOR:
-                for a in attrs:                    # 背包：所有玩家都记（傩面在谁包里）
-                    if (a.get('HHNFGDKELPA') or [None])[0] == A_BAG:
-                        b = _bag_rids(a)
-                        if b != g.bags.get(rid): g.bags[rid] = b; g.nuo_dirty = True
-                if lid != UID: continue            # 其余只处理自己，不做其他玩家
-                g.my_rid = rid
-                for a in attrs:
-                    k = (a.get('HHNFGDKELPA') or [None])[0]
-                    if k == A_POS:
-                        v = _vals(a); sc = (a.get('LDIPJIKLJFH') or [0])[0] or 1000
-                        if len(v) >= 3: _own_pos(g, v[0] / sc, v[1] / sc, v[2] / sc, ts, now_ms)
-                    elif k == A_MOVE:
-                        v = _vals(a)               # [移动方向 xyz, 视线方向 xyz] ×10000
-                        if len(v) >= 6 and (v[3] or v[5]) and g.pos:
-                            g.pos['hd'] = round(math.atan2(v[3], v[5]), 3)
-            elif kind in (K_MOVEITEM, K_ITEM):
-                m = g.mv.get(rid)
-                if m is None: m = g.mv[rid] = {'lid': lid}
-                if lid: m['lid'] = lid
-                if m['lid'] in g.hidden: g.hidden.discard(m['lid']); g.chest_dirty = True; print('[hidden] 布局实体 id=%s 又出现了（隐藏门 / 隐藏宝箱现身）' % m['lid'], flush=True)
-                is_nuo = g.ent.get(m['lid']) in NUO_PID
-                for a in attrs:
-                    k = (a.get('HHNFGDKELPA') or [None])[0]
-                    if k == A_POS:
-                        v = _vals(a); sc = (a.get('LDIPJIKLJFH') or [0])[0] or 1000
-                        if len(v) >= 3:
-                            m['x'], m['y'], m['z'] = v[0] / sc, v[1] / sc, v[2] / sc
-                            if 'val' in m: g.items_dirty = True
-                    elif k == A_TELEPORT:
-                        v = _vals(a); sc = (a.get('LDIPJIKLJFH') or [0])[0] or 100     # 运行期才摆到位的东西（虫谷宝椁：Position 是占位的 (10000,0,0)，真位置走 Teleport）
-                        if len(v) >= 3:
-                            m['x'], m['y'], m['z'] = v[0] / sc, v[1] / sc, v[2] / sc; g.chest_dirty = True
-                            if 'val' in m: g.items_dirty = True
-                    elif k == A_LIFE:
-                        v = _vals(a)
-                        if v and v[0] == 4: m['dead'] = 1
-                    elif k == A_LIGHT:
-                        v = _vals(a)
-                        if v and m['lid'] is not None and m['lid'] not in g.tpl and g.lamps.get(m['lid']) != v[0]: g.lamps[m['lid']] = v[0]; g.nuo_dirty = True
-                    elif k == A_GHOSTLOOP:
-                        g.loop = _vals(a); g.nuo_dirty = True
-                    elif k == A_FACE:
-                        v = _vals(a)
-                        if v != g.face: g.face = v; g.nuo_dirty = True; print('[nuo] 面具台属性 FaceInstallation = %s（lid=%s，格式待核对）' % (v, m['lid']), flush=True)
-                    elif k == A_OBJVALUE:
-                        v = _vals(a)
-                        if v: m['val'] = v[0]; g.items_dirty = True
-                    elif k == A_PICKUP:
-                        v = _vals(a); m['holder'] = v[0] if v else 0; g.items_dirty = True
-                    elif k == A_INCABINET:
-                        v = _vals(a); m['cab'] = v[0] if v else 0; g.items_dirty = True
-                    elif k == A_BOXSTATE:
-                        v = _vals(a)               # [开箱者, 阶段(1开始 2进行 4完成 5结束), 进度%, ...]
-                        if len(v) >= 2 and v[1] >= 6 and not v[0]: m['nospawn'] = 1      # [0, 6, …]：没人开、阶段 6，随后实体被移除 = 这个生成点本局没刷 / 被隐藏（以前被误记成“已开”）
-                        elif len(v) >= 2 and v[1] >= 4:
-                            cid = m['lid']; how = ''
-                            if cid is None or cid in g.tpl:    # 运行期才刷出来的宝椁（昆仑 / 虫谷：布局里只有“宝箱生成点”，lid 是空的或指向模板实体）：按位置认最近的生成点
-                                c2 = _spawn_chest(g, m)
-                                if c2 is not None: cid = c2; how = '，按位置对到生成点'
-                            if cid is not None and 'x' in m and abs(m['x']) < 5000 and not any(o[0] == cid for o in g.open_log):
-                                g.open_log.append((cid, ts, m['x'], m['y'], m['z'])); del g.open_log[:-40]
-                            if cid is None:            # 认不出是哪个：不记（以前会把 None 塞进 opened，chest_snapshot 排序时崩掉，推送线程就死了）
-                                if not m.get('_warned'): m['_warned'] = 1; print('[chest] 有个宝箱开了，但它不是布局实体、附近也没有宝箱生成点（rid=%s），没法标' % rid, flush=True)
-                            elif cid not in g.opened:
-                                g.opened.add(cid); g.chest_dirty = True
-                                print('[chest] id=%s 已开（协议 BoxState%s）' % (cid, how), flush=True)
-                    elif k == A_BOXOPEN:
-                        v = _vals(a)
-                        if v and v[0] == 3 and m['lid'] not in g.opened:
-                            g.opened.add(m['lid']); g.chest_dirty = True
-                    elif k == A_DIG:
-                        v = _vals(a)
-                        if v and v[0] >= 2 and m['lid'] not in g.dug:
-                            g.dug.add(m['lid']); g.chest_dirty = True
-                if is_nuo: _nuo_seen(g, rid, m, ts)
+        for r in msg.get(F_RECS, []):
+            rid = first(r, F_RID); lid = first(r, F_LID); kind = first(r, F_KIND)
+            attrs = r.get(F_ATTRS, [])
+            if kind == K_GAME: _apply_game(g, attrs)
+            elif kind == K_ACTOR: _apply_actor(g, rid, lid, attrs, ts, now_ms)
+            elif kind in (K_MOVEITEM, K_ITEM): _apply_item(g, rid, lid, attrs, ts)
         gone = []
-        for v in msg.get('KGHDONLJCDP', []): gone.extend(v if isinstance(v, list) else [v])
-        for rid in gone:
-            m = g.mv.pop(rid, None)
-            if m is None: continue
-            g.items_dirty = True
-            if rid in g.nuo: _nuo_gone(g, rid, m, ts)
-            if m.get('dead') or m.get('nospawn'):      # 被服务器移除的布局实体 / 生成点（不是被人开掉的）：记成“隐藏 / 未刷出”
-                hid = m['lid'] if (m.get('lid') is not None and m['lid'] not in g.tpl) else _spawn_chest(g, m)
-                if hid is not None and hid not in g.opened and hid not in g.hidden:
-                    g.hidden.add(hid); g.chest_dirty = True
-                    print('[hidden] 布局实体 id=%s %s 被服务器移除（LifeState=4 / BoxState 阶段 6）：本局开场没刷出，或等机关触发' % (hid, DB.name.get(g.ent.get(hid), '')), flush=True)
+        for v in msg.get(F_GONE, []): gone.extend(v if isinstance(v, list) else [v])
+        for rid in gone: _apply_gone(g, rid, ts)
+
+def _apply_game(g, attrs):
+    """对局实体：广播 / 地图事件只记原始值（“{0}获得了傩面”“隐域显现”走的应该是这里，格式待实测）"""
+    for a in attrs:
+        k = first(a, F_AID)
+        if k == A_BROADCAST:
+            v = _vals(a); g.bcast.append(v); del g.bcast[:-20]
+            print('[event] BroadcastEvent %s' % v, flush=True)
+        elif k == A_MAPEVENTS:
+            v = _vals(a)
+            if v != g.mapev: g.mapev = v; g.nuo_dirty = True; print('[event] MapEvents %s' % v, flush=True)
+
+def _apply_actor(g, rid, lid, attrs, ts, now_ms):
+    """玩家实体。背包所有玩家都记（傩面在谁包里）；坐标 / 朝向只处理 --uid 对应的自己，不做其他玩家"""
+    for a in attrs:
+        if first(a, F_AID) == A_BAG:
+            b = _bag_rids(a)
+            if b != g.bags.get(rid): g.bags[rid] = b; g.nuo_dirty = True
+    if lid != UID: return
+    g.my_rid = rid
+    for a in attrs:
+        k = first(a, F_AID)
+        if k == A_POS:
+            p = _xyz(a, 1000)
+            if p: _own_pos(g, p[0], p[1], p[2], ts, now_ms)
+        elif k == A_MOVE:
+            v = _vals(a)               # [移动方向 xyz, 视线方向 xyz] ×10000
+            if len(v) >= 6 and (v[3] or v[5]) and g.pos:
+                g.pos['hd'] = round(math.atan2(v[3], v[5]), 3)
+
+def _apply_item(g, rid, lid, attrs, ts):
+    """运行期物件（MoveItem / Item）：位置、价值、拾取 / 入柜、宝箱开启、土堆挖掘、灯、面具台 …"""
+    m = g.mv.get(rid)
+    if m is None: m = g.mv[rid] = {'lid': lid}
+    if lid: m['lid'] = lid
+    if m['lid'] in g.hidden:
+        g.hidden.discard(m['lid']); g.chest_dirty = True
+        print('[hidden] 布局实体 id=%s 又出现了（隐藏门 / 隐藏宝箱现身）' % m['lid'], flush=True)
+    for a in attrs:
+        k = first(a, F_AID)
+        if k == A_POS:
+            p = _xyz(a, 1000)
+            if p:
+                m['x'], m['y'], m['z'] = p
+                if 'val' in m: g.items_dirty = True
+        elif k == A_TELEPORT:
+            p = _xyz(a, 100)           # 运行期才摆到位的东西（虫谷宝椁：Position 是占位的 (10000,0,0)，真位置走 Teleport）
+            if p:
+                m['x'], m['y'], m['z'] = p; g.chest_dirty = True
+                if 'val' in m: g.items_dirty = True
+        elif k == A_LIFE:
+            v = _vals(a)
+            if v and v[0] == 4: m['dead'] = 1
+        elif k == A_LIGHT:
+            v = _vals(a)
+            if v and m['lid'] is not None and m['lid'] not in g.tpl and g.lamps.get(m['lid']) != v[0]:
+                g.lamps[m['lid']] = v[0]; g.nuo_dirty = True
+        elif k == A_GHOSTLOOP:
+            g.loop = _vals(a); g.nuo_dirty = True
+        elif k == A_FACE:
+            v = _vals(a)
+            if v != g.face:
+                g.face = v; g.nuo_dirty = True
+                print('[nuo] 面具台属性 FaceInstallation = %s（lid=%s，格式待核对）' % (v, m['lid']), flush=True)
+        elif k == A_OBJVALUE:
+            v = _vals(a)
+            if v: m['val'] = v[0]; g.items_dirty = True
+        elif k == A_PICKUP:
+            v = _vals(a); m['holder'] = v[0] if v else 0; g.items_dirty = True
+        elif k == A_INCABINET:
+            v = _vals(a); m['cab'] = v[0] if v else 0; g.items_dirty = True
+        elif k == A_BOXSTATE:
+            _box_state(g, rid, m, _vals(a), ts)
+        elif k == A_BOXOPEN:
+            v = _vals(a)
+            if v and v[0] == 3 and m['lid'] not in g.opened:
+                g.opened.add(m['lid']); g.chest_dirty = True
+        elif k == A_DIG:
+            v = _vals(a)
+            if v and v[0] >= 2 and m['lid'] not in g.dug:
+                g.dug.add(m['lid']); g.chest_dirty = True
+    if g.ent.get(m['lid']) in NUO_PID: _nuo_seen(g, rid, m, ts)
+
+BOX_DONE, BOX_NOSPAWN = 4, 6          # BoxState 阶段：1 开始 2 进行 4 完成 5 结束；6 且没有开箱者 = 生成点本局没刷 / 被隐藏
+def _box_state(g, rid, m, v, ts):
+    """BoxState = [开箱者, 阶段, 进度%, ...]"""
+    if len(v) < 2: return
+    if v[1] >= BOX_NOSPAWN and not v[0]:   # [0, 6, …]：没人开、阶段 6，随后实体被移除（以前被误记成“已开”）
+        m['nospawn'] = 1; return
+    if v[1] < BOX_DONE: return
+    cid = m['lid']; how = ''
+    if cid is None or cid in g.tpl:        # 运行期才刷出来的宝椁（昆仑 / 虫谷：布局里只有“宝箱生成点”，lid 是空的或指向模板实体）：按位置认最近的生成点
+        c2 = _spawn_chest(g, m)
+        if c2 is not None: cid = c2; how = '，按位置对到生成点'
+    if cid is not None and 'x' in m and abs(m['x']) < 5000 and not any(o[0] == cid for o in g.open_log):
+        g.open_log.append((cid, ts, m['x'], m['y'], m['z'])); del g.open_log[:-40]
+    if cid is None:                        # 认不出是哪个：不记（以前会把 None 塞进 opened，chest_snapshot 排序时崩掉，推送线程就死了）
+        if not m.get('_warned'):
+            m['_warned'] = 1
+            print('[chest] 有个宝箱开了，但它不是布局实体、附近也没有宝箱生成点（rid=%s），没法标' % rid, flush=True)
+    elif cid not in g.opened:
+        g.opened.add(cid); g.chest_dirty = True
+        print('[chest] id=%s 已开（协议 BoxState%s）' % (cid, how), flush=True)
+
+def _apply_gone(g, rid, ts):
+    """服务器把一个运行期实体移除了"""
+    m = g.mv.pop(rid, None)
+    if m is None: return
+    g.items_dirty = True
+    if rid in g.nuo: _nuo_gone(g, rid, m, ts)
+    if m.get('dead') or m.get('nospawn'):      # 被服务器移除的布局实体 / 生成点（不是被人开掉的）：记成“隐藏 / 未刷出”
+        hid = m['lid'] if (m.get('lid') is not None and m['lid'] not in g.tpl) else _spawn_chest(g, m)
+        if hid is not None and hid not in g.opened and hid not in g.hidden:
+            g.hidden.add(hid); g.chest_dirty = True
+            print('[hidden] 布局实体 id=%s %s 被服务器移除（LifeState=4 / BoxState 阶段 6）：本局开场没刷出，或等机关触发' % (hid, DB.name.get(g.ent.get(hid), '')), flush=True)
 
 def _bag_rids(a):
     """ActorBag 属性（MAFBGJDPKPH = 内嵌 protobuf：repeated 2 = 一格 {1: 格号, 2: 运行期实体 id, …}）-> 背包里的实体 id 列表"""
     out = []
-    for blob in a.get('MAFBGJDPKPH') or []:
+    for blob in a.get(F_ABLOB) or []:
         try: raw = bytes.fromhex(blob) if isinstance(blob, str) else bytes(blob)
         except ValueError: continue
         for slot in _pb(raw).get(2, []):
@@ -1111,63 +1075,15 @@ def pump():
                 last_stat = now; evs.append(('stat', stat_snapshot(g)))
         for e, d in evs: HUB.publish(e, d)
 
-# ---------------------------------------------------------------- TCP：布局 ZIP
-class TcpWatch:
-    """重组 TCP 流，找携带布局的 ZIP（PK\\x03\\x04 … PK\\x05\\x06）。没出现 ZIP 头的流不留缓存。"""
+# ---------------------------------------------------------------- TCP：布局 ZIP（重组实现在 netcap.py）
+def _on_layout(msg, data):
+    """实时地图的默认处理：追赶阶段只记最新一份，否则立刻画。set_layout 在调用时才取（回归脚本会临时换掉 V.set_layout）"""
+    if CATCHUP['on']: CATCHUP['msg'] = (msg, data); CATCHUP['n'] += 1
+    else: set_layout(msg, data)
+
+class TcpWatch(NC.TcpWatch):
     def __init__(self, on_layout=None):
-        self.flows = {}; self.seen = set()
-        self.on_layout = on_layout        # (msg, raw) -> None；不给 = 实时地图的默认处理（追赶阶段只记最新一份，否则立刻画）
-    def feed(self, key, seq, pay):
-        if not pay: return
-        f = self.flows.get(key)
-        if f is None:
-            if len(self.flows) > 256: self.flows.clear()
-            f = self.flows[key] = {'next': seq, 'segs': {}, 'buf': bytearray(), 'scan': 0}
-        if seq == f['next']:
-            f['buf'] += pay; f['next'] = (f['next'] + len(pay)) & 0xffffffff
-            while f['next'] in f['segs']:
-                seg = f['segs'].pop(f['next']); f['buf'] += seg; f['next'] = (f['next'] + len(seg)) & 0xffffffff
-        elif (seq - f['next']) & 0xffffffff < 0x40000000:
-            f['segs'][seq] = pay
-            if len(f['segs']) > 3000: del self.flows[key]
-            return
-        else:
-            return                                   # 重传的旧段
-        self.scan(f)
-    def scan(self, f):
-        buf = f['buf']
-        while True:
-            off = buf.find(b'PK\x03\x04')
-            if off < 0:
-                if len(buf) > 3: del buf[:-3]
-                f['scan'] = 0; return
-            if off > 0: del buf[:off]; f['scan'] = 0
-            eocd = buf.find(b'PK\x05\x06', f['scan'])
-            if eocd < 0 or len(buf) < eocd + 22:
-                if eocd < 0: f['scan'] = max(0, len(buf) - 3)
-                if len(buf) > 8_000_000: del buf[:4]; f['scan'] = 0   # 误命中的假 ZIP 头
-                return
-            clen = struct.unpack('<H', buf[eocd+20:eocd+22])[0]
-            blob = bytes(buf[:eocd + 22 + clen])
-            if self.try_zip(blob):
-                del buf[:eocd + 22]; f['scan'] = 0
-            else:
-                f['scan'] = eocd + 4
-    def try_zip(self, blob):
-        try:
-            z = zipfile.ZipFile(io.BytesIO(blob)); data = z.read(z.namelist()[0])
-        except Exception:
-            return False
-        h = hashlib.md5(data).hexdigest()
-        if h in self.seen: return True
-        try: msg = LP.decode_bytes(data)
-        except Exception: return True
-        if msg.get('KMMNMELFDOI'):
-            self.seen.add(h)
-            if self.on_layout: self.on_layout(msg, data)
-            elif CATCHUP['on']: CATCHUP['msg'] = (msg, data); CATCHUP['n'] += 1     # 启动追赶：只记最新的布局，追上后再画
-            else: set_layout(msg, data)
-        return True
+        super().__init__(on_layout or _on_layout, LP.decode_bytes)
 
 TCPW = TcpWatch()
 # --follow 启动时文件里往往已经有好几局（实测 255MB / 7 局）。以前把每一局的布局都画一遍、每一局的 852 消息都解一遍（5.7s，
@@ -1176,80 +1092,6 @@ TCPW = TcpWatch()
 CATCHUP = {'on': False, 'msg': None, 'n': 0}
 KEEP_BEFORE = 60.0            # 布局包之前保留多少秒的 UDP（对局连接都是在布局下发之后才建的，留 60s 余量）
 CATCHUP_MAX = 96 << 20        # 攒的 UDP 超过这么多字节（一直没见到布局）就放弃快速启动，按老办法全量处理
-
-# ---------------------------------------------------------------- pcap 读取（增量 tail）
-def pcap_records(path, follow, stop):
-    """增量读取：只读新追加的字节（v1 每 0.3s 把整个文件重读一遍）"""
-    while not os.path.exists(path):
-        if stop.is_set(): return
-        time.sleep(0.2)
-    f = open(path, 'rb'); buf = bytearray(); endian = None; nano = False; link = 1; idle = 0.0; caught = False
-    try: ino = os.stat(path).st_ino
-    except OSError: ino = None
-    while not stop.is_set():
-        # 抓包文件被重建（新开一局重启 tcpdump）时必须立刻从头读，
-        # 否则会从旧偏移继续读，把新文件开头的布局包漏掉（用上一局的布局画图）。
-        try:
-            st = os.stat(path)
-            if st.st_ino != ino or st.st_size < f.tell():
-                f.close(); f = open(path, 'rb'); buf = bytearray(); endian = None; ino = st.st_ino
-                print('[pcap] 文件被重写，从头读取', flush=True)
-        except OSError:
-            pass
-        chunk = f.read(1 << 20)
-        if chunk:
-            buf += chunk; idle = 0.0
-        else:
-            if not follow: return
-            if not caught: caught = True; yield None     # 哨兵：已读到文件末尾（启动追赶结束），只给一次
-            time.sleep(0.01); idle += 0.01
-            if idle > 1.0:                           # 文件被截断/重新开始抓
-                idle = 0.0
-                try:
-                    if os.path.getsize(path) < f.tell():
-                        f.close(); f = open(path, 'rb'); buf = bytearray(); endian = None
-                        print('[pcap] 文件被重写，从头读取', flush=True)
-                except OSError: pass
-            continue
-        off = 0
-        if endian is None:
-            if len(buf) < 24: continue
-            magic = bytes(buf[:4])
-            if magic in (b'\xd4\xc3\xb2\xa1', b'\x4d\x3c\xb2\xa1'): endian = '<'
-            elif magic in (b'\xa1\xb2\xc3\xd4', b'\xa1\xb2\x3c\x4d'): endian = '>'
-            else: raise SystemExit('不是 pcap 文件（pcapng 请用 tcpdump -w 或 editcap -F pcap 转换）: %r' % magic)
-            nano = magic in (b'\x4d\x3c\xb2\xa1', b'\xa1\xb2\x3c\x4d')
-            link = struct.unpack(endian + 'I', buf[20:24])[0]; off = 24
-        n = len(buf)
-        while off + 16 <= n:
-            ts, tu, incl, _ = struct.unpack_from(endian + 'IIII', buf, off)
-            if off + 16 + incl > n: break
-            pkt = bytes(buf[off + 16: off + 16 + incl]); off += 16 + incl
-            yield ts + tu / (1e9 if nano else 1e6), link, pkt
-        del buf[:off]
-
-def parse_ip(link, pkt):
-    if link == 1:
-        if len(pkt) < 14: return None
-        eth = struct.unpack('>H', pkt[12:14])[0]; o = 14
-        if eth == 0x8100: o += 4; eth = struct.unpack('>H', pkt[o-2:o])[0]
-        if eth != 0x0800: return None
-    elif link == 0: o = 4
-    elif link in (12, 101): o = 0
-    elif link == 113: o = 16
-    else: return None
-    if len(pkt) < o + 20 or pkt[o] >> 4 != 4: return None
-    ihl = (pkt[o] & 0xf) * 4; proto = pkt[o + 9]; t = o + ihl
-    src, dst = pkt[o+12:o+16], pkt[o+16:o+20]
-    if proto == 17:
-        if len(pkt) < t + 8: return None
-        sp, dp = struct.unpack('>HH', pkt[t:t+4])
-        return 'udp', (src, sp, dst, dp), 0, pkt[t+8:]
-    if proto == 6:
-        if len(pkt) < t + 20: return None
-        sp, dp, seq = struct.unpack('>HHI', pkt[t:t+8])
-        return 'tcp', (src, sp, dst, dp), seq, pkt[t + (pkt[t+12] >> 4) * 4:]
-    return None
 
 RESTART = threading.Event()
 FAST_START = True             # --full-scan 关掉
