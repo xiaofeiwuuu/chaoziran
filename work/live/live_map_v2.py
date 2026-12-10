@@ -122,6 +122,8 @@ GAME = Game()
 STAT = {'last_pkt_wall': 0.0, 'last_pkt_ts': 0.0, 'pkts': 0, 'msgs': 0, 'mode': '', 'src': '', 'done': False,
         'session': None}
 UID = 27042035
+NET_KEYS = ('decode_fail', 'frag_lost', 'zstd_fail', 'tcp_evict_busy')   # 发给页面的丢弃计数（非 0 才发）：解不了的 852 / 丢片 / 解压失败 / 被挤掉的在收 ZIP 的 TCP 流
+CFG_VER = CF.version_check()          # cfg/ 快照与手机镜像的资源版本是否一致（不一致 = 配置表过期）
 FOG_OPT = {'r': FG.R_DEFAULT, 'room': False}   # --fog-r / --fog-room
 
 # ---------------------------------------------------------------- SSE
@@ -534,6 +536,10 @@ def layout_meta(msg, rooms, multi, src, raw):
     if gs:                                # 有家族几何配置（昆仑秘境）：逐房型说清楚哪些还没核实
         if gs['guess']: warn.append('几何靠推测（没有轨迹 / 门位佐证）: ' + ', '.join(gs['guess']))
         if gs['none']: warn.append('几何配置里还没有的房型（按贴图尺寸 + 家族默认摆，跑 work/roomdb/calib_geom.py 核对）: ' + ', '.join(gs['none']))
+    unk = sorted({p for p in pids if p and p not in DB.name})
+    if unk: warn.append('布局里有 %d 种 prefab 配置表不认识（%s%s）——游戏可能更新过，cfg/ 需要重新拆' % (
+        len(unk), ', '.join(str(p) for p in unk[:6]), ' …' if len(unk) > 6 else ''))
+    if CFG_VER['warn']: warn.append(CFG_VER['warn'])
     if g['family'] and g['family'] not in RD.VERIFIED: warn.append('%s 家族的格距 / 轴心还没用真实对局核对过（抓到一局后跑 work/roomdb/calib.py）' % g['family'])
     return {'map': g['name'], 'family': g['family'], 'src': src, 'cached': src == 'cache', 'warn': warn}
 
@@ -1045,7 +1051,8 @@ def stat_snapshot(g):
     return {'now': round(now_ms, 1), 'pkt_age': round(now - STAT['last_pkt_wall'], 2) if STAT['last_pkt_wall'] else -1,
             'cap': datetime.datetime.fromtimestamp(STAT['last_pkt_ts']).strftime('%H:%M:%S') if STAT['last_pkt_ts'] else '',
             'hz': round(hz, 1), 'n_pos': g.n_pos, 'pkts': STAT['pkts'], 'msgs': STAT['msgs'],
-            'mode': STAT['mode'], 'done': STAT['done'], 'uid': UID}
+            'mode': STAT['mode'], 'done': STAT['done'], 'uid': UID,
+            'net': {k: NET[k] for k in NET_KEYS if NET[k]}, 'cfgwarn': CFG_VER['warn']}
 
 def hello_snapshot():
     with LOCK:
@@ -1165,6 +1172,7 @@ def feed(path, replay, pace, from_hms, loop, until_hms=None):
         if RESTART.is_set(): continue
         STAT['done'] = True
         print('[replay] 回放结束：位置推送 %d 次，852 消息 %d 条（页面上点 ↻ 可重播）' % (GAME.n_pos, STAT['msgs']), flush=True)
+        if any(NET.values()): print('[net] 丢弃 / 淘汰计数: %s' % dict(NET), flush=True)
         if loop: time.sleep(3.0)
         else: RESTART.wait()
 
@@ -1175,6 +1183,7 @@ class QuietServer(ThreadingHTTPServer):
         if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, TimeoutError)): return
         super().handle_error(request, client_address)
 
+GUARDED = ('/toggle', '/restart', '/state', '/events')
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def _send(self, code, ctype, body, cache='no-store'):
@@ -1182,8 +1191,19 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body))); self.send_header('Cache-Control', cache)
         self.end_headers(); self.wfile.write(body)
     def _json(self, obj): self._send(200, 'application/json', json.dumps(obj, ensure_ascii=False).encode())
+    def _allowed(self, path):
+        """只给本机页面用。Host 不是 127.0.0.1 / localhost -> 拒绝（DNS 重绑定）；
+        会改状态 / 读状态的接口，浏览器声明是跨站请求（别的网页里的 <img> / fetch）-> 拒绝。curl / CDP 脚本不带这些头，照常放行。"""
+        host = (self.headers.get('Host') or '').rsplit(':', 1)[0]
+        if host not in ('127.0.0.1', 'localhost'): return False
+        if path in GUARDED:
+            if (self.headers.get('Sec-Fetch-Site') or 'none') not in ('same-origin', 'none'): return False
+            o = self.headers.get('Origin')
+            if o and urlparse(o).netloc != self.headers.get('Host'): return False
+        return True
     def do_GET(self):
         u = urlparse(self.path); path = u.path; q = parse_qs(u.query)
+        if not self._allowed(path): return self._send(403, 'text/plain', b'forbidden')
         try:
             if path == '/':
                 self._send(200, 'text/html; charset=utf-8', open(HTML_PATH, 'rb').read())
@@ -1275,6 +1295,7 @@ def main():
     FOG_OPT['r'] = max(1.0, a.fog_r); FOG_OPT['room'] = a.fog_room
     STAT['mode'] = 'replay' if a.replay else 'follow'; STAT['src'] = src
     print('[cfg] 物品名 %d 条，带价值的 prefab %d 个' % (len(DB.name), len(DB.value)), flush=True)
+    if CFG_VER['warn']: print('[cfg] 警告：%s' % CFG_VER['warn'], flush=True)
     if a.layout and os.path.exists(a.layout):
         try: _raw = open(a.layout, 'rb').read(); set_layout(LP.decode_bytes(_raw), _raw, 'file')
         except Exception as e: print('初始布局失败:', e)

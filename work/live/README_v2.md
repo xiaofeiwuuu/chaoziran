@@ -1400,3 +1400,57 @@ B2 剩下的 37 个未命中点都在 BodyRoom 入口台阶的最上面一段（
 - **机关“其它”也是紫色菱形**（`#b48cff`，10px），和紫色物品几乎撞色撞形。虫谷这局只有橙色的孢子陷阱所以没撞上；别的图有“其它”机关时会混。没改（不在这次范围），要改的话建议把机关换成别的形状（方块 / 三角）。
 - 右侧列表分组标题还是 `金 >15k / 紫 3k–15k / 白 <3k`，没动。
 - 改动前的备份：`work/live/t24/live_map_v2.html.bak`；补丁 `work/live/t24/patch_html.py`（一次性的，已应用，之后又手改了 3 处小的：筛选标签配色、图例独占一行、演示间距）。
+
+---
+
+## 健壮性 / 结构整理（2026-12-10，不改功能）
+
+起因是一次代码审查。目标：把几处“悄悄丢数据”的地方改成不丢 / 可见，把主文件里能独立的部分拆出去，补上协议状态的回归。
+**对现有 5 局存档对局和 8 份布局，改动前后输出逐字段 / 逐像素一致**（见“验证”）。
+
+### 改了什么
+
+| 问题 | 以前 | 现在 |
+|---|---|---|
+| TCP 流表满 | 超过 256 条整表清空，正在重组的布局 ZIP 一起丢 | LRU：先淘汰空闲流；正在收 ZIP 的流只有全表都忙时才淘汰（计数 `tcp_evict_busy`） |
+| UDP 流表满 | 超过 64 条整表清空（对局流的去重表 / 分片缓冲一起丢） | 淘汰最久没动的一条 |
+| JeUdp 分片 | 续片按到达顺序接在当前缓冲后面 | 按 seq 拼（一条消息各片 seq 连续）；续片先到会暂存；丢片的旧链作废并计数 `frag_lost` |
+| 852 解码失败 | `except Exception: return`，没有任何痕迹 | 计数 `decode_fail`，第 1 / 20 / 200 / 2000 次打日志；页面顶栏出现黄 / 红色“丢弃 N”药丸（悬停看明细） |
+| 配置表过期 | 无校验 | 启动时比对 `assetsversion.json`（拆 cfg 时那份）和 `game-data/files/bundles/assetsversion.json`（手机镜像）；布局里出现配置表不认识的 prefab 也会进 `warn` |
+| 本地 HTTP | 任何来源都能调 `/toggle` `/restart` | Host 必须是 127.0.0.1 / localhost；`/toggle` `/restart` `/state` `/events` 拒绝浏览器声明的跨站请求（curl / CDP 不受影响） |
+
+- 分片 seq 连续这条假设的依据：两份存档抓包里 13 个首片 / 14 个续片，续片 seq 全部 = 上一片 + 1，没有例外。样本不多，所以丢片 / 乱序都只计数不崩。
+- 实测 `/tmp/live_chonggu.pcap` 整份回放，TCP 流表淘汰了 4608 条流（`tcp_evict`）——以前的写法在这份抓包里整表清空过很多次，“偶发收不到布局包”有现实基础；新写法下 `tcp_evict_busy = 0`。
+
+### 结构
+
+- `netcap.py`（新）：`pcap_records` / `parse_ip` / `TcpWatch` / `Down` / `UdpFlows` / 计数器 `NET`。不碰对局状态。
+- `cfgdb.py`（新）：`_pb` / `cfg_records` / `ItemDB` / `first()` / `version_check()`。
+- `live_map_v2.py` 把上面的名字原样再导出，`V.pcap_records`、`V.TcpWatch()`、`V.Down()`、`V.udp_payload`、`V.cfg_records` 的老脚本都不用改（23 个脚本 import 它）。
+  `V.FLOWS` 从 dict 变成了 `UdpFlows` 对象（仍有 `.clear()` / `len()`）。
+- `apply_852` 拆成 `_apply_game` / `_apply_actor` / `_apply_item` / `_box_state` / `_apply_gone`；阶段常量 `BOX_DONE=4` / `BOX_NOSPAWN=6`。
+- 混淆字段名集中到文件顶部的 `F_*` 常量和 `ent_id / ent_pid / ent_pos / ent_yaw / ents_of / placed_pids`；6 处重复的占地表达式收成 `room_fp(r)`。
+- 布局 / 状态 / HTTP 仍在 `live_map_v2.py`（1300 行左右）：这三块共用 `GAME` / `LOCK` / `CACHE`，而且一堆脚本直接改 `V.CACHE`、`V.set_layout`、`V.GAME`，再拆要连那些脚本一起改，这次没动。
+
+### 前端
+
+- 空闲降帧：2.5s 内没有服务端事件也没有操作 → 每秒 8 帧（实测 3s 画 24 帧，以前 180 帧）。`?fps=full` 关掉。
+- 标签避让：must 标签多一圈候选位置（四个斜角 + 上下错一行）；实在放不下时选“压得最少”的位置而不是一律压在正下方。主箭头的文字在沿线 7 个位置都压东西时，往箭头两侧平移一两行再找。
+- 宝箱列表：没有路线（独立区域里）的同名同层未开普通宝箱合并成一行“奖励房宝箱 ×10”，点击依次定位。
+- 语音播报（底栏“语音：关”，快捷键 `v`，默认关）：用浏览器自带的 speechSynthesis 念最近的未开宝箱——相对朝向的方位 + 距离，要换层先报楼梯。
+  目标换了 / 走到 5m 内 / 同一目标隔 20s 且走动了 3m 以上才报。由定时器驱动，标签页在后台也报。依赖“指路箭头”是开着的（路线来自同一套 `buildRoutes`）。
+
+### 验证
+
+- `work/roomdb/state_regress.py`（新）：整份回放存档 pcap，每局结束时对 `hello_snapshot()` 拍摘要（轨迹 / 物品 / 宝箱 / 傩面 / 迷雾 / 标记）。改动前后：5 局 0 差异。
+- `work/roomdb/regress.py`：8 份布局，底图 md5 与布局 JSON 0 差异。
+- `work/live/netcap_selftest.py`（新）：19/19（乱序、续片先到、seq 回绕、丢片不污染下一条、zstd 分片、流表挤 2000 条时收到一半的布局不丢 …）。
+- `decode.py --self-test` 8/8；`t23/selftest_nuo.py` ALL OK。
+- 页面：8891 回放 `/tmp/live_chonggu.pcap --until 22:53:57`，CDP 截总览 / 单层，无 JS 异常；语音文本实测“先去楼梯，右后方，39米，上到地下1层。全程约52米”，与箭头文字（39m / 全程≈52m）一致。
+
+### 没做 / 要知道的
+
+- **语音只在无头浏览器里验证了念什么，没有真的听过**；Chrome 刷新页面后要先点一下页面才允许发声。
+- 标签避让只是“更不容易叠”，很挤的地方（一个房间里 4 个点位）仍可能压一点。
+- 版本校验目前两份 `assetsversion.json` 相同（resid 901 / ver 1111），“过期”分支只做了代码路径检查，没有真实的过期样本。
+- 图例默认展开没改（本来就能折叠并记住）。`--uid` 的默认值、根目录一次性脚本里的绝对路径没动。

@@ -13,7 +13,7 @@ Unity 手游《超自然行动组》（`com.pi.czrxdfirst`，Unity 2022.3.46f1�
 
 改 `work/` 下任何东西之前先读 `work/CLAUDE.md`（命令、数据链路、模块分工、回归方法都在那里，本文件不重复）。
 
-没有构建系统、没有 lint、没有测试框架、没有 git。文档、注释、日志都是中文。
+没有构建系统、没有 lint、没有测试框架（`work/` 下有回归 / 自测脚本）。有 git：`game-data/`、`logs/`、`apk_extract/`、缓存和大索引文件在 `.gitignore` 里，不要 `git add -f` 它们。文档、注释、日志都是中文。
 
 ## 环境与命令
 
@@ -37,17 +37,19 @@ python3 pull2.py && python3 fill_missing.py      # 按 manifest_files.txt 分块
 ```bash
 .venv/bin/python work/live/live_map_v2.py --replay /tmp/live.pcap --uid 27042035 --port 8879 --pace 0
 .venv/bin/python work/proto/decode.py --self-test
-.venv/bin/python work/roomdb/regress.py /tmp/reg_after.json --diff /tmp/reg_before.json
+.venv/bin/python work/roomdb/regress.py /tmp/reg_after.json --diff /tmp/reg_before.json          # 底图像素回归
+.venv/bin/python work/roomdb/state_regress.py /tmp/st_after.json --diff /tmp/st_before.json     # 协议状态回归
+.venv/bin/python work/live/netcap_selftest.py                                                   # 抓包层自测
 ```
 
 ## 根目录的数据是 `work/` 的输入
 
 `work/` 里的脚本通过 `ROOT = <脚本>/../..` 回到这里读取：
 
-- `cfg/config__<Name>.bin`（1100+ 张配置表，从 `config.ab` 拆出）：格式是 `[3 字节大端长度][protobuf]` 重复。根目录的 `cfgparse.py` + `pbdump.py` 是无 schema 的通用解析/打印；`work/live/live_map_v2.cfg_records()` 是活代码用的读法。`UGC2PrefabConfig` 是 prefab → 名称/类型/小地图贴图的总表。
+- `cfg/config__<Name>.bin`（1100+ 张配置表，从 `config.ab` 拆出）：格式是 `[3 字节大端长度][protobuf]` 重复。根目录的 `cfgparse.py` + `pbdump.py` 是无 schema 的通用解析/打印；`work/live/cfgdb.py` 的 `cfg_records()` 是活代码用的读法，同文件的 `version_check()` 在启动时核对 cfg 快照是否过期（重新拆 `config.ab` 后要把新的 `assetsversion.json` 一起拷到根目录）。`UGC2PrefabConfig` 是 prefab → 名称/类型/小地图贴图的总表。
 - `maps/room_tiles/` + `maps/room_tiles_index.json`、`maps/tex_index.json`：小地图房间切片，实时地图底图的贴图来源。
 - `game-data/`（7.4 GB）：`apk/base.apk`、`files/`（手机 files 目录完整镜像，`bundles/data/` 下是明文 UnityFS）、`apk_assets/`（APK 内置 bundle）。`apk_extract/` 是解包出的 lib/dll。
-- `logs/`（1.8 GB）：截图（`shots/`、各任务的验证截图）、logcat、pcap。
+- `logs/`（约 2.7 GB）：截图（`shots/`、各任务的验证截图）、logcat、`pcap/`（归档的对局抓包，状态回归的输入）。
 
 ## 容易误判的结论（旧文档有过时内容）
 

@@ -1,6 +1,6 @@
 """Decode a GJIPJDLMBIB protobuf (raw) into rooms + prop marks."""
-import sys
-sys.path.insert(0, '/Users/xiaofeiwu/Documents/my-test/game/work/proto')
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'proto'))
 from decode import Schema, Decoder
 
 import os

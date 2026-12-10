@@ -82,7 +82,7 @@ h4.fold.off+.fbody{display:none}
 #chest-list .it.gone{opacity:.55}#chest-list .it.gone .n{color:#aab2bf;font-weight:400}
 #chest-list .it .r{flex:none;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
 #chest-list .it .fl{border:1px solid var(--line2);border-radius:4px;padding:0 4px;line-height:16px;color:#c3cad6}
-#chest-list .it .d{min-width:34px;text-align:right}#chest-list .it.gone .d{display:none}
+#chest-list .it .d{min-width:34px;text-align:right}#chest-list .it.grp .d{display:none}#chest-list .it.gone .d{display:none}
 .duo{flex:none;color:#fff;background:#e5484d;border-radius:3px;padding:0 4px;font-size:11px;font-weight:700;line-height:16px}
 .it.gone .duo{background:#5a6270}
 .duo.hd{background:none;border:1px dashed #8d96a5;color:#aab2bf;font-weight:600}
@@ -197,6 +197,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
     <span class="stat xs2" title="我的世界坐标"><i>我</i><span id="h-pos">—</span></span>
     <span class="stat xs" title="位置推送频率（最近 3 秒）"><i>推送</i><span id="h-hz">—</span></span>
     <span class="pill" id="p-pkt" title="抓包新鲜度：绿 = 持续有新包；红 = 超过 5 秒没有新包"><s class="dot"></s><i>抓包</i><span id="h-pkt">—</span></span>
+    <span class="pill warn" id="p-net" style="display:none"><s class="dot"></s><span id="h-net"></span></span>
     <span class="pill" id="p-fresh" title="坐标新鲜度：绿 &lt;1.5s · 黄 &lt;5s · 红 ≥5s"><s class="dot"></s><span id="fresh">等待坐标…</span></span>
     <button id="b-keys" title="快捷键一览（也可以按 ?）">?</button>
     <button id="b-left" title="显示 / 隐藏左侧栏（图例 · 楼层）。快捷键 h = 两侧一起">◧</button>
@@ -301,7 +302,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 <div id="keys" class="panel">
   <span><kbd>o</kbd>单层 / 全层总览</span><span><kbd>[</kbd><kbd>]</kbd>上 / 下一层</span>
   <span><kbd>x</kbd>出口指路</span><span><kbd>t</kbd>天宫 / 祭坛指路</span><span><kbd>c</kbd>宝箱指路箭头</span>
-  <span><kbd>m</kbd>迷雾</span><span><kbd>f</kbd>跟随</span>
+  <span><kbd>m</kbd>迷雾</span><span><kbd>f</kbd>跟随</span><span><kbd>v</kbd>语音播报</span>
   <span><kbd>空格</kbd>回到我</span><span><kbd>0</kbd>适应窗口</span>
   <span><kbd>h</kbd>收起 / 展开两侧栏</span><span><kbd>?</kbd>这张表</span>
 </div>
@@ -315,6 +316,8 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
   <button id="b-fog" class="txt" title="迷雾：只点亮走过的地方（和游戏内地图一致）；关掉 = 全貌图。快捷键 m" style="display:none">迷雾：开</button>
   <span id="h-view" style="display:none" title="单层：一次看一层（左侧楼层卡切层）
 全层总览：所有楼层排在一屏，楼梯之间连线并编号（B3-1 ↔ B2-2）；双击某层回到该层的单层视图。快捷键 o"></span>
+  <button id="b-voice" class="txt" title="语音播报最近的未开宝箱（快捷键 v）：方位（相对我面朝的方向）+ 距离；要换层时先报去哪个楼梯。
+目标换了、走到跟前、或者每隔 20 秒报一次。眼睛不用离开手机。默认关">语音：关</button>
   <button id="b-follow" class="txt" title="镜头跟随自己（快捷键 f）">跟随</button>
   <button id="b-me" title="回到自己（全层总览里：聚焦我所在的那一层）。快捷键 空格">⌖</button>
   <button id="b-in" title="放大">+</button><button id="b-out" title="缩小">−</button>
@@ -861,6 +864,8 @@ function panels() {            // 各面板的屏幕矩形（箭头文字避开�
   return panelRects;
 }
 const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+// b 和一组矩形的重叠面积之和（0 = 不压任何东西）。放不下的标签用它挑“压得最少”的候选位置
+const overlapArea = (list, b) => { let s = 0; for (const a of list) { const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (w > 0 && h > 0) s += w * h; } return s; };
 function drawArrows(me) {
   buildRoutes(me); buildExit(me); buildPalace(me);
   if ((!routes.length && !exRoute && !pgRoute) || !me) return [];
@@ -930,12 +935,17 @@ function drawArrows(me) {
   for (const t of texts.reverse()) {
     const fs = t.prim ? 13 : 11; ctx.font = `${t.prim ? 700 : 500} ${fs}px -apple-system,"PingFang SC",sans-serif`;
     const w = ctx.measureText(t.txt).width + 12, h = fs + 8; let box = null;
-    for (const k of [0.5, 0.36, 0.64, 0.24, 0.76, 0.12, 0.88]) {
-      const cx = Math.max(MA.x + w / 2 + 4, Math.min(MA.x + MA.w - w / 2 - 4, t.x0 + (t.x1 - t.x0) * k)), cy = Math.max(MA.y + h / 2 + 4, Math.min(MA.y + MA.h - h / 2 - 4, t.y0 + (t.y1 - t.y0) * k));
-      const b = {x: cx - w / 2, y: cy - h / 2, w, h};
-      if (!placed.some(p => hit(p, b))) { box = b; break; }
+    const tl = Math.hypot(t.x1 - t.x0, t.y1 - t.y0) || 1, nx = -(t.y1 - t.y0) / tl, ny = (t.x1 - t.x0) / tl;   // 箭头的法线方向
+    let least = null;
+    scan: for (const off of t.prim ? [0, h + 5, -(h + 5), 2 * (h + 5), -2 * (h + 5)] : [0]) {       // 先沿箭头找；主箭头都压东西时往两侧平移一两行再找
+      for (const k of [0.5, 0.36, 0.64, 0.24, 0.76, 0.12, 0.88]) {
+        const cx = Math.max(MA.x + w / 2 + 4, Math.min(MA.x + MA.w - w / 2 - 4, t.x0 + (t.x1 - t.x0) * k + nx * off)), cy = Math.max(MA.y + h / 2 + 4, Math.min(MA.y + MA.h - h / 2 - 4, t.y0 + (t.y1 - t.y0) * k + ny * off));
+        const b = {x: cx - w / 2, y: cy - h / 2, w, h}, ov = overlapArea(placed, b);
+        if (!ov) { box = b; break scan; }
+        if (!least || ov < least.ov) least = {ov, b};
+      }
     }
-    if (!box) { if (!t.prim) continue; const cx = (t.x0 + t.x1) / 2, cy = (t.y0 + t.y1) / 2; box = {x: cx - w / 2, y: cy - h / 2, w, h}; }
+    if (!box) { if (!t.prim) continue; box = least.b; }
     placed.push(box); boxes.push(box);
     ctx.globalAlpha = t.alpha; ctx.fillStyle = 'rgba(8,10,14,.82)'; ctx.strokeStyle = t.col; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(box.x, box.y, w, h, 5) : ctx.rect(box.x, box.y, w, h); ctx.fill(); if (t.prim) ctx.stroke();
@@ -1246,7 +1256,7 @@ function reset() { trail = []; samples = []; pos = null; heading = null; items =
 
 function connect() {
   const es = new EventSource('/events');
-  const on = (name, fn) => es.addEventListener(name, e => fn(JSON.parse(e.data)));
+  const on = (name, fn) => es.addEventListener(name, e => { if (name !== 'stat') touch(); fn(JSON.parse(e.data)); });
   on('hello', d => {
     connected = true; $('conn').style.display = 'none';
     reset(); if (d.pos && d.pos.f != null) myFloor = d.pos.f;
@@ -1279,6 +1289,19 @@ function setStat(s) {
   const off = performance.now() - s.now;
   if (clockOff == null || off < clockOff) clockOff = off;
   $('b-replay').style.display = s.mode === 'replay' ? '' : 'none';
+  // 协议 / 配置异常（老版本的服务不发 net / cfgwarn：不显示）。解不了的 852 一直涨 = 游戏更新后 schema 变了
+  const n = s.net || {}, tips = [];
+  if (n.decode_fail) tips.push(`解不了的 852 消息 ${n.decode_fail} 条（一直涨 = 游戏更新、协议 schema 变了）`);
+  if (n.frag_lost) tips.push(`丢片作废的分片消息 ${n.frag_lost} 条（抓包丢包）`);
+  if (n.zstd_fail) tips.push(`解压失败的帧 ${n.zstd_fail} 个`);
+  if (n.tcp_evict_busy) tips.push(`被挤掉的在收 ZIP 的 TCP 流 ${n.tcp_evict_busy} 条（可能丢了布局包）`);
+  if (s.cfgwarn) tips.push(s.cfgwarn);
+  const pn = $('p-net'); pn.style.display = tips.length ? '' : 'none';
+  if (tips.length) {
+    const cnt = (n.decode_fail || 0) + (n.frag_lost || 0) + (n.zstd_fail || 0) + (n.tcp_evict_busy || 0);
+    $('h-net').textContent = (s.cfgwarn ? '配置过期' : '') + (s.cfgwarn && cnt ? ' · ' : '') + (cnt ? `丢弃 ${cnt}` : '');
+    pn.className = 'pill ' + ((n.decode_fail || 0) > 20 || s.cfgwarn ? 'bad' : 'warn'); pn.title = tips.join('\n');
+  }
 }
 
 // 插值：在 srvNow-INTERP_DELAY 这个时刻，取前后两个真实坐标线性过渡
@@ -1323,8 +1346,16 @@ function label(txt, sx, sy, color, size, bold) {
 }
 const visItem = it => it.st === 0 && passFlt(it);
 
+// 空闲降帧：IDLE_AFTER 毫秒内既没有服务端事件、也没有鼠标 / 键盘操作 -> 每秒只画 IDLE_FPS 帧（呼吸光圈之类的动画慢一点而已）。
+// 以前不管有没有变化都按屏幕刷新率整屏重画，人站着不动时也是满帧。?fps=full 关掉这个行为（截图 / 录屏对比时用）
+const IDLE_AFTER = 2500, IDLE_FPS = 8, IDLE_OFF = new URLSearchParams(location.search).get('fps') === 'full';
+let lastAct = performance.now(), lastFrame = -1e9;
+const touch = () => { lastAct = performance.now(); };
+for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'resize', 'focus']) addEventListener(ev, touch, {capture: true, passive: true});
 function draw(ts) {
   requestAnimationFrame(draw);
+  if (!IDLE_OFF && ts - lastAct > IDLE_AFTER && ts - lastFrame < 1000 / IDLE_FPS) return;
+  lastFrame = ts;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.fillStyle = '#0b0d12'; ctx.fillRect(0, 0, VW, VH);
   updateHud();
@@ -1531,10 +1562,19 @@ function drawLayer(ts, me) {
   for (const l of LB.sort((a, b) => b.pr - a.pr)) {
     ctx.font = `${l.bold === true ? 700 : l.bold || 400} ${l.size}px ${FONT}`;
     const w = ctx.measureText(l.txt).width + 4, h = l.size + 3, d = l.r + l.gap; let box = null;
-    const cands = [[l.sx, l.sy + d], [l.sx, l.sy - d - h], [l.sx + d + w / 2 + 2, l.sy - h / 2], [l.sx - d - w / 2 - 2, l.sy - h / 2]];
+    const rx = l.sx + d + w / 2 + 2, lx = l.sx - d - w / 2 - 2;
+    const cands = [[l.sx, l.sy + d], [l.sx, l.sy - d - h], [rx, l.sy - h / 2], [lx, l.sy - h / 2]];
+    // 第二圈（只有 must 标签用）：四个斜角，再往下 / 往上错开一行。两个机关点位挨在一起时（祭坛 + 面具台、八卦阵阴阳）以前只能叠着写
+    if (l.must) cands.push([rx, l.sy + d - 2], [lx, l.sy + d - 2], [rx, l.sy - d - h + 2], [lx, l.sy - d - h + 2], [l.sx, l.sy + d + h + 1], [l.sx, l.sy - d - 2 * h - 1]);
     const inA = l.sx > MA.x && l.sx < MA.x + MA.w;        // 图标在地图区域里：字也不许伸到侧栏底下
-    for (const [cx, top] of cands) { const b = {x: cx - w / 2, y: top, w, h, cx}; if (inA && (b.x < MA.x || b.x + w > MA.x + MA.w)) continue; if (!obs.some(p => hit(p, b))) { box = b; break; } }
-    if (!box) { if (!l.must) continue; box = {x: l.sx - w / 2, y: l.sy + d, w, h, cx: l.sx}; }
+    let least = null;
+    for (const [cx, top] of cands) {
+      const b = {x: cx - w / 2, y: top, w, h, cx}; if (inA && (b.x < MA.x || b.x + w > MA.x + MA.w)) continue;
+      const ov = overlapArea(obs, b);
+      if (!ov) { box = b; break; }
+      if (!least || ov < least.ov) least = {ov, b};
+    }
+    if (!box) { if (!l.must) continue; box = least ? least.b : {x: l.sx - w / 2, y: l.sy + d, w, h, cx: l.sx}; }
     obs.push(box); label(l.txt, box.cx, box.y, l.col, l.size, l.bold);
   }
   // 自己（总览里只画在我所在的那一层）
@@ -1562,11 +1602,54 @@ function drawLayer(ts, me) {
   }
 }
 
+// ---------------------------------------------------------------- 语音播报（浏览器自带的 speechSynthesis，不联网）
+// 玩的时候眼睛在手机上，看不了这张图：把“最近的未开宝箱在哪”念出来。由 updateHud 的定时器驱动，标签页在后台也照常报。
+let voiceOn = false; try { voiceOn = localStorage.getItem('lm_voice') === '1'; } catch (e) {}
+const VOICE = {key: null, at: -1e9, d: null, arrived: null, tick: -1e9};
+const VOICE_EVERY = 20000, VOICE_NEAR = 5;                     // 同一个目标最短多久重报一次（毫秒）；多近算“到了”（米）
+function renderVoiceBtn() { const b = $('b-voice'); b.textContent = '语音：' + (voiceOn ? '开' : '关'); b.classList.toggle('on', voiceOn); b.style.display = 'speechSynthesis' in window ? '' : 'none'; }
+function say(txt) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(txt); u.lang = 'zh-CN'; u.rate = 1.15;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);         // 新的一句顶掉还没念完的旧句：念出来的永远是最新的
+}
+function setVoice(on) {
+  voiceOn = on; try { localStorage.setItem('lm_voice', on ? '1' : '0'); } catch (e) {}
+  renderVoiceBtn(); VOICE.key = null; VOICE.arrived = null;
+  if (on) say('语音播报已打开'); else if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+// 目标相对我的方位：知道朝向时报“左前方”这类相对方位，不知道时报东南西北（地图上方 = 北）
+function bearingCn(me, x, z) {
+  const b = Math.atan2(x - me.x, z - me.z);
+  if (heading == null) return ['北', '东北', '东', '东南', '南', '西南', '西', '西北'][((Math.round(b / (Math.PI / 4)) % 8) + 8) % 8] + '方向';
+  let r = b - heading; r = Math.atan2(Math.sin(r), Math.cos(r));
+  return ['正前方', '右前方', '右边', '右后方', '正后方', '左后方', '左边', '左前方'][((Math.round(r / (Math.PI / 4)) % 8) + 8) % 8];
+}
+const floorCn = f => { const s = flLabel(f); return /^B\d+$/.test(s) ? '地下' + s.slice(1) + '层' : s; };
+function voiceTick() {
+  const t = performance.now(); if (!voiceOn || t - VOICE.tick < 1000) return; VOICE.tick = t;
+  const me = renderPos(); if (!L || !me) return;
+  buildRoutes(me);                                            // 画面不刷新（后台标签页）时路线也要是新的
+  const r = routes[0] && !routes[0].op ? routes[0] : null;
+  if (!r) { if (VOICE.key !== 'none' && L.marks.chest.length && nearTxt) { VOICE.key = 'none'; say(nearTxt.replace(/[（(].*?[）)]/g, '')); } return; }
+  const id = r.dst.chest.id, nx = r.path[1], leg = Math.hypot(nx.x - me.x, nx.z - me.z), stair = r.path.length > 2;
+  const key = id + '>' + (stair ? nx.key : '');               // 目标换了，或者同一个目标但换了下一段（上 / 下了一层）
+  if (!stair && leg <= VOICE_NEAR) { if (VOICE.arrived !== id) { VOICE.arrived = id; VOICE.key = key; VOICE.at = t; say('宝箱就在跟前' + (r.dst.chest.duo ? `，双人棺，需要${r.dst.chest.duo}个人` : '')); } return; }
+  if (key === VOICE.key && (t - VOICE.at < VOICE_EVERY || Math.abs(leg - VOICE.d) < 3)) return;      // 没换目标：隔 20 秒、且确实走动了才重报
+  VOICE.key = key; VOICE.at = t; VOICE.d = leg;
+  const dir = bearingCn(me, nx.x, nx.z), m = Math.round(leg);
+  say(stair ? `先去楼梯，${dir}，${m}米，${nx.o.f < nx.f ? '上' : '下'}到${floorCn(nx.o.f)}。全程约${Math.round(r.d)}米` + (r.unsure ? '，连通未知' : '')
+            : `最近宝箱，${dir}，${m}米` + (r.dst.chest.duo ? '，双人棺' : ''));
+}
+$('b-voice').onclick = () => setVoice(!voiceOn);
+addEventListener('keydown', e => { if (e.key === 'v' && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) setVoice(!voiceOn); });
+renderVoiceBtn();
+
 // HUD 由 rAF 和定时器双重驱动（标签页在后台时 rAF 会停，新鲜度数字仍要走），100ms 节流
 let lastHud = -1e9, lastMA = -1e9;
 function updateHud() {
   const t = performance.now(); if (t - lastHud < 95) return; lastHud = t;
-  tickChests(); tickLoot();
+  tickChests(); tickLoot(); voiceTick();
   const now = srvNow(), f = $('fresh');
   if (pos && now != null) {
     const age = Math.max(0, (now - pos.w) / 1000);
@@ -1611,19 +1694,33 @@ function chestRows() {
   return ((L && L.marks.chest) || []).map((m, i) => ({m, i, hd: hid.has(m.id) && !opened.has(m.id), op: opened.has(m.id) || hid.has(m.id), q: chestDist(m, me)}))
     .sort((a, b) => (a.op - b.op) || (b.hd - a.hd) || ((a.q ? a.q.d : 1e9) - (b.q ? b.q.d : 1e9)) || (a.i - b.i));
 }
+// 合并同类：连续的、同名同层、未开、算不出路程（在天宫之类的独立区域里）的普通宝箱并成一行“奖励房宝箱 ×10”，点击依次定位。
+// 有路程的不并（每口的距离不一样，要靠它挑最近的）；双人棺 / 未现身的也不并。
+function chestGroups(rows) {
+  const out = [];
+  for (const r of rows) {
+    const plain = !r.q && !r.op && !r.m.duo && !parked.has(r.m.id), g = out[out.length - 1];
+    if (g && g.plain && plain && g.rows[0].m.n === r.m.n && g.rows[0].m.f === r.m.f) g.rows.push(r);
+    else out.push({rows: [r], plain});
+  }
+  return out;
+}
+const chestKey = groups => groups.map(g => g.rows.map(r => r.m.id).join('+')).join();
 function renderChests() {
   const rows = chestRows(), box = $('chest-list'); renderNuo();
   $('chest-box').style.display = rows.length ? '' : 'none'; if (!rows.length) { chestOrder = ''; return; }
   const nOpen = rows.filter(r => r.op).length, nDuo = rows.filter(r => r.m.duo).length;
   const nHid = rows.filter(r => r.hd).length;
   $('chest-sum').innerHTML = `未开 <b>${rows.length - nOpen}</b> / 共 ${rows.length}` + (nHid ? ` · 隐藏 ${nHid}` : '') + (nDuo ? ` · 双人棺 ${nDuo}` : '') + (NUO && NUO.src ? ` · <span style="color:#ff8fd8">傩面 ${NUO.have}/${NUO.need}</span>` : '');
-  box.textContent = ''; chestOrder = rows.map(r => r.m.id).join();
+  const groups = chestGroups(rows);
+  box.textContent = ''; chestOrder = chestKey(groups);
   // 每行：状态点（金 = 未开 / 空心灰 = 已开）· 名字 · 需2人红标 ……  楼层 · 距离
-  for (const {m, op, hd, q} of rows) {
-    const d = document.createElement('div'); d.className = 'it' + (op ? ' gone' : ''); d.dataset.id = m.id;
-    d.title = `${m.n || '宝箱'} · ${chestState(m, op, hd)}` + (hd ? '（开场被服务器移除：等机关触发才出现，或本局不刷）' : parked.has(m.id) ? '（实体位置被停在场外：疑似要先激活机关才现身）' : '') + (multi() && m.f != null ? ` · ${flLabel(m.f)}` : '') + ' · 点击定位';
+  for (const grp of groups) {
+    const {m, op, hd, q} = grp.rows[0], many = grp.rows.length;
+    const d = document.createElement('div'); d.className = 'it' + (op ? ' gone' : '') + (many > 1 ? ' grp' : ''); d.dataset.id = m.id;   // 合并行没有路程（都是“—”）：不占那一格
+    d.title = `${m.n || '宝箱'} · ${chestState(m, op, hd)}` + (hd ? '（开场被服务器移除：等机关触发才出现，或本局不刷）' : parked.has(m.id) ? '（实体位置被停在场外：疑似要先激活机关才现身）' : '') + (multi() && m.f != null ? ` · ${flLabel(m.f)}` : '') + (many > 1 ? ` · 同类 ${many} 个（没有走过去的路线，合并显示）· 点击依次定位` : ' · 点击定位');
     const st = document.createElement('span'); st.className = 'st';
-    const n = document.createElement('span'); n.className = 'n'; n.textContent = m.n || '宝箱';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = (m.n || '宝箱') + (many > 1 ? ` ×${many}` : '');
     d.append(st, n);
     if (m.duo) { const t = document.createElement('span'); t.className = 'duo'; t.textContent = `需${m.duo}人`; t.title = '双人棺：需要两个人同时才能打开'; d.append(t); }
     const r = document.createElement('span'); r.className = 'r';
@@ -1636,7 +1733,9 @@ function renderChests() {
     const ds = document.createElement('span'); ds.className = 'd'; ds.textContent = distTxt(q); ds.title = '距我的路程（跨层按走楼梯算）';
     r.append(ds);
     d.append(r); if (x2.childNodes.length) { d.classList.add('two'); d.append(x2); }
+    let turn = -1;
     d.onclick = () => {
+      turn = (turn + 1) % many; const m = grp.rows[turn].m;      // 合并行：每点一次定位到下一个
       follow = false; $('b-follow').classList.remove('on');
       if (!OV && multi() && m.f != null && m.f !== viewFloor) pickFloor(m.f);
       centerOn(m.x, m.z, 0.6, m.f); flash = {f: m.f, x: m.x, z: m.z, until: performance.now() + 2400};
@@ -1648,10 +1747,10 @@ function renderChests() {
 let lastChestTick = -1e9;
 function tickChests() {
   const t = performance.now(); if (t - lastChestTick < 500 || !chestOrder) return; lastChestTick = t;
-  const rows = chestRows();
-  if (rows.map(r => r.m.id).join() !== chestOrder) { if (!$('chest-list').matches(':hover')) renderChests(); return; }
+  const groups = chestGroups(chestRows());
+  if (chestKey(groups) !== chestOrder) { if (!$('chest-list').matches(':hover')) renderChests(); return; }
   const els = $('chest-list').children;
-  rows.forEach((r, i) => { const e = els[i] && els[i].querySelector('.d'), s = distTxt(r.q); if (e && e.textContent !== s) e.textContent = s; });
+  groups.forEach((g, i) => { const e = els[i] && els[i].querySelector('.d'), s = distTxt(g.rows[0].q); if (e && e.textContent !== s) e.textContent = s; });
 }
 // 宝箱 / 金 / 紫 / 白 四个列表各自可折叠（记在 localStorage：lm_fold_chest / lm_fold_lv2 / lm_fold_lv1 / lm_fold_lv0）
 // 楼层 / 宝箱 / 图例 三张卡同理（lm_fold_floors / lm_fold_legend）；图例默认展开（放不下时卡片内部滚动）。折叠 / 展开后马上重算地图可用区域
