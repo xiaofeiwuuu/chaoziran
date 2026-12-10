@@ -1,0 +1,305 @@
+{
+ "extraresbundle": [
+  "DungeonShadowRendererFeature"
+ ],
+ "cutscenes/noviceguide/csn_noviceguide_a1": [
+  "DunGenObjectInfo"
+ ],
+ "cutscenes/noviceguide/csn_noviceguide_a2": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_computerroomdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_computerroomdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_holeroomdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_holeroomdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_holeroomdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_holeroomdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_holeroomdoor05_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_holeroomdoor06_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebbigdoor05_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebbigdoor08_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebbigdoor09_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebdoor06_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_largeforktilebdoor07_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_nuclearbigdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_nuclearbigdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_nuclearbigdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_nucleardoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_nucleardoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_nucleardoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageabigdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageabigdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageabigdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageabigdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagebbigdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagebdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagebdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagebdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagecbigdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagecbigdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagedbigdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagedbigdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagedbigdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageddoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageebigdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageebigdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageebigdoor05_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageebigdoor06_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageebigdoor07_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageedoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageedoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageewall02a_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passageewall02b_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagefdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagefdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagefdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_passagefdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platecroomdooreast01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platecroomdooreast02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platecroomdoornorth_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platecroomdoorsouth_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platecroomdoorwest01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platecroomdoorwest02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platformroomdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platformroomdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platformroomdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_platformroomdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_stashdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_stashdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_stashdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_stashdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_stashdoor05_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_stashdoor06_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroombdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroombdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroombdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroombdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroombdoor05_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_crossbow01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_door02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_door_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_doorframe02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_doorout_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_doubledoors01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_doubledoors02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_floorthorns01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_stonepots04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_treasurechests01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/items/dg_treasurechests02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroomcdoor01_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroomcdoor02_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroomcdoor03_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random door/dg_storeroomcdoor04_md": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_computerroom": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_holeroom": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_largeforktileb": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_mainroom": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_nuclear": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_passagea": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_platecroom": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_stash": [
+  "DunGenObjectInfo"
+ ],
+ "scene/inside/dungen random/dungen random room/dg_storeroomb": [
+  "DunGenObjectInfo"
+ ],
+ "scene/outside/lv_inside_noviceguide_map": [
+  "DunGenObjectInfo"
+ ],
+ "uiprefab13": [
+  "ColumnFlowLayout"
+ ],
+ "uiprefab6": [
+  "ColumnFlowLayout"
+ ]
+}

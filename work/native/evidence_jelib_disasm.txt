@@ -1,0 +1,620 @@
+##############################################################################################################
+# client -> server data frame builder
+==============================================================================================================
+_ZN11JeUdpClient9AsyncSendER9outstreamttPhjh  VA=0x5a854 size=1428
+  0x05a854  sub      sp, sp, #0x90                                               
+  0x05a858  stp      x28, x27, [sp, #0x30]                                       
+  0x05a85c  stp      x26, x25, [sp, #0x40]                                       
+  0x05a860  stp      x24, x23, [sp, #0x50]                                       
+  0x05a864  stp      x22, x21, [sp, #0x60]                                       
+  0x05a868  stp      x20, x19, [sp, #0x70]                                       
+  0x05a86c  stp      x29, x30, [sp, #0x80]                                       
+  0x05a870  add      x29, sp, #0x80                                              
+  0x05a874  mrs      x22, tpidr_el0                                              
+  0x05a878  ldr      x8, [x22, #0x28]                                            
+  0x05a87c  str      x8, [sp, #0x28]                                             
+  0x05a880  add      x8, x0, #0x10                                               
+  0x05a884  ldarb    w8, [x8]                                                    
+  0x05a888  tbnz     w8, #0, #0x5a934                                            
+  0x05a88c  mov      w21, w6                                                     
+  0x05a890  mov      w23, w5                                                     
+  0x05a894  mov      x27, x4                                                     
+  0x05a898  mov      w24, w3                                                     
+  0x05a89c  mov      w25, w2                                                     
+  0x05a8a0  mov      x19, x0                                                     
+  0x05a8a4  mov      x20, x1                                                     
+  0x05a8a8  add      x8, x0, #0x9c                                               
+  0x05a8ac  ldaxr    w9, [x8]                                                    
+  0x05a8b0  add      w9, w9, #1                                                  
+  0x05a8b4  stlxr    w10, w9, [x8]                                               
+  0x05a8b8  cbnz     w10, #0x5a8ac                                               
+  0x05a8bc  bl       #0x49850                                                       ; _ZNSt6__ndk16chrono12steady_clock3nowEv
+  0x05a8c0  ldr      x8, [x20]                                                   
+  0x05a8c4  mov      x26, x0                                                     
+  0x05a8c8  mov      w1, #1                                                      
+  0x05a8cc  mov      x0, x20                                                     
+  0x05a8d0  str      x8, [x20, #8]                                               
+  0x05a8d4  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05a8d8  ldp      x8, x9, [x20]                                               
+  0x05a8dc  cmp      x9, x8                                                      
+  0x05a8e0  b.eq     #0x5ade4                                                    
+  0x05a8e4  tst      w21, #0xff                                                  
+  0x05a8e8  stp      x27, x22, [sp]                                              
+  0x05a8ec  strb     wzr, [x8]                                                   
+  0x05a8f0  b.eq     #0x5a968                                                    
+  0x05a8f4  add      x8, x19, #0x94                                              
+  0x05a8f8  ldaxrh   w9, [x8]                                                    
+  0x05a8fc  add      w28, w9, #1                                                 
+  0x05a900  stlxrh   w9, w28, [x8]                                               
+  0x05a904  cbnz     w9, #0x5a8f8                                                
+  0x05a908  ldp      x8, x9, [x20]                                               
+  0x05a90c  mov      x0, x20                                                     
+  0x05a910  sub      x22, x9, x8                                                 
+  0x05a914  add      x1, x22, #1                                                 
+  0x05a918  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05a91c  ldp      x8, x9, [x20]                                               
+  0x05a920  sub      x9, x9, x8                                                  
+  0x05a924  cmp      x9, x22                                                     
+  0x05a928  b.ls     #0x5ade4                                                    
+  0x05a92c  mov      w9, #4                                                      
+  0x05a930  b        #0x5a9a4                                                    
+  0x05a934  mov      w0, #-5                                                     
+  0x05a938  ldr      x8, [x22, #0x28]                                            
+  0x05a93c  ldr      x9, [sp, #0x28]                                             
+  0x05a940  cmp      x8, x9                                                      
+  0x05a944  b.ne     #0x5ade0                                                    
+  0x05a948  ldp      x29, x30, [sp, #0x80]                                       
+  0x05a94c  ldp      x20, x19, [sp, #0x70]                                       
+  0x05a950  ldp      x22, x21, [sp, #0x60]                                       
+  0x05a954  ldp      x24, x23, [sp, #0x50]                                       
+  0x05a958  ldp      x26, x25, [sp, #0x40]                                       
+  0x05a95c  ldp      x28, x27, [sp, #0x30]                                       
+  0x05a960  add      sp, sp, #0x90                                               
+  0x05a964  ret                                                                  
+  0x05a968  add      x8, x19, #0x96                                              
+  0x05a96c  ldaxrh   w9, [x8]                                                    
+  0x05a970  add      w28, w9, #1                                                 
+  0x05a974  stlxrh   w9, w28, [x8]                                               
+  0x05a978  cbnz     w9, #0x5a96c                                                
+  0x05a97c  ldp      x8, x9, [x20]                                               
+  0x05a980  mov      x0, x20                                                     
+  0x05a984  sub      x22, x9, x8                                                 
+  0x05a988  add      x1, x22, #1                                                 
+  0x05a98c  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05a990  ldp      x8, x9, [x20]                                               
+  0x05a994  sub      x9, x9, x8                                                  
+  0x05a998  cmp      x9, x22                                                     
+  0x05a99c  b.ls     #0x5ade4                                                    
+  0x05a9a0  mov      w9, #5                                                      
+  0x05a9a4  strb     w9, [x8, x22]                                               
+  0x05a9a8  ldp      x8, x9, [x20]                                               
+  0x05a9ac  mov      x0, x20                                                     
+  0x05a9b0  sub      x22, x9, x8                                                 
+  0x05a9b4  add      x1, x22, #4                                                 
+  0x05a9b8  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05a9bc  ldp      x8, x9, [x20]                                               
+  0x05a9c0  sub      x9, x9, x8                                                  
+  0x05a9c4  cmp      x9, x22                                                     
+  0x05a9c8  b.ls     #0x5ade4                                                    
+  0x05a9cc  ldr      w9, [x19, #0x90]                                            
+  0x05a9d0  mov      x0, x20                                                     
+  0x05a9d4  str      w9, [x8, x22]                                               
+  0x05a9d8  ldp      x8, x9, [x20]                                               
+  0x05a9dc  sub      x22, x9, x8                                                 
+  0x05a9e0  add      x1, x22, #2                                                 
+  0x05a9e4  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05a9e8  ldp      x8, x9, [x20]                                               
+  0x05a9ec  sub      x9, x9, x8                                                  
+  0x05a9f0  cmp      x9, x22                                                     
+  0x05a9f4  b.ls     #0x5ade4                                                    
+  0x05a9f8  strh     w28, [x8, x22]                                              
+  0x05a9fc  ldp      x8, x9, [x20]                                               
+  0x05aa00  mov      x0, x20                                                     
+  0x05aa04  sub      x22, x9, x8                                                 
+  0x05aa08  add      x1, x22, #4                                                 
+  0x05aa0c  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05aa10  ldp      x8, x9, [x20]                                               
+  0x05aa14  sub      x9, x9, x8                                                  
+  0x05aa18  cmp      x9, x22                                                     
+  0x05aa1c  b.ls     #0x5ade4                                                    
+  0x05aa20  adrp     x9, #0xd5000                                                
+  0x05aa24  ldr      d0, [x9, #0xe40]                                            
+  0x05aa28  scvtf    d1, x26                                                     
+  0x05aa2c  mov      x9, #0xf7cf                                                 
+  0x05aa30  movk     x9, #0xe353, lsl #16                                        
+  0x05aa34  fmul     d0, d1, d0                                                  
+  0x05aa38  movk     x9, #0x9ba5, lsl #32                                        
+  0x05aa3c  fcvtzu   x10, d0                                                     
+  0x05aa40  movk     x9, #0x20c4, lsl #48                                        
+  0x05aa44  lsr      x10, x10, #3                                                
+  0x05aa48  umulh    x9, x10, x9                                                 
+  0x05aa4c  lsr      x26, x9, #4                                                 
+  0x05aa50  str      w26, [x8, x22]                                              
+  0x05aa54  add      x8, x19, #0x98                                              
+  0x05aa58  ldaxrh   w22, [x8]                                                   
+  0x05aa5c  add      w9, w22, #1                                                 
+  0x05aa60  stlxrh   w10, w9, [x8]                                               
+  0x05aa64  cbnz     w10, #0x5aa58                                               
+  0x05aa68  ldp      x8, x9, [x20]                                               
+  0x05aa6c  mov      x0, x20                                                     
+  0x05aa70  sub      x27, x9, x8                                                 
+  0x05aa74  add      x1, x27, #2                                                 
+  0x05aa78  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05aa7c  ldp      x8, x9, [x20]                                               
+  0x05aa80  sub      x9, x9, x8                                                  
+  0x05aa84  cmp      x9, x27                                                     
+  0x05aa88  b.ls     #0x5ade4                                                    
+  0x05aa8c  add      w9, w22, #1                                                 
+  0x05aa90  strh     w9, [x8, x27]                                               
+  0x05aa94  ldp      x8, x9, [x20]                                               
+  0x05aa98  mov      x0, x20                                                     
+  0x05aa9c  sub      x22, x9, x8                                                 
+  0x05aaa0  add      x1, x22, #1                                                 
+  0x05aaa4  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05aaa8  ldp      x8, x9, [x20]                                               
+##############################################################################################################
+# server -> client UDP parser
+==============================================================================================================
+_ZN11JeUdpClient8udpParseEP11JeUdpSocketR9usockaddrRtS4_S4_R9outstreamS6_RNSt6__ndk13mapItNS7_6vectorIhNS7_9allocatorIhEEEENS7_4lessItEENSA_INS7_4pairIKtSC_EEEEEEPhi  VA=0x5b9e8 size=1944
+  0x05b9e8  sub      sp, sp, #0x70                                               
+  0x05b9ec  stp      x28, x27, [sp, #0x10]                                       
+  0x05b9f0  stp      x26, x25, [sp, #0x20]                                       
+  0x05b9f4  stp      x24, x23, [sp, #0x30]                                       
+  0x05b9f8  stp      x22, x21, [sp, #0x40]                                       
+  0x05b9fc  stp      x20, x19, [sp, #0x50]                                       
+  0x05ba00  stp      x29, x30, [sp, #0x60]                                       
+  0x05ba04  add      x29, sp, #0x60                                              
+  0x05ba08  ldr      x23, [x29, #0x18]                                           
+  0x05ba0c  ldrb     w8, [x23, #1]                                               
+  0x05ba10  and      w8, w8, #0xf                                                
+  0x05ba14  sub      w8, w8, #1                                                  
+  0x05ba18  cmp      w8, #8                                                      
+  0x05ba1c  b.hi     #0x5c15c                                                    
+  0x05ba20  adrp     x9, #0xd5000                                                
+  0x05ba24  add      x9, x9, #0xe50                                              
+  0x05ba28  ldrsw    x8, [x9, x8, lsl #2]                                        
+  0x05ba2c  ldr      w25, [x29, #0x20]                                           
+  0x05ba30  mov      x24, x3                                                     
+  0x05ba34  mov      x19, x0                                                     
+  0x05ba38  add      x8, x8, x9                                                  
+  0x05ba3c  br       x8                                                          
+  0x05ba40  cmp      w25, #0x12                                                  
+  0x05ba44  b.ne     #0x5c15c                                                    
+  0x05ba48  ldrsw    x8, [x19, #0x24]                                            
+  0x05ba4c  ldrb     w9, [x23, #0xa]                                             
+  0x05ba50  cbz      w8, #0x5ba60                                                
+  0x05ba54  ldrb     w10, [x19, #0x28]                                           
+  0x05ba58  cmp      w9, w10                                                     
+  0x05ba5c  b.ls     #0x5ba80                                                    
+  0x05ba60  strb     w9, [x19, #0x28]                                            
+  0x05ba64  ldur     w9, [x23, #0xe]                                             
+  0x05ba68  ldur     x10, [x23, #6]                                              
+  0x05ba6c  stur     w9, [x19, #0x31]                                            
+  0x05ba70  stur     x10, [x19, #0x29]                                           
+  0x05ba74  ldp      q1, q0, [x2]                                                
+  0x05ba78  stur     q0, [x19, #0x5c]                                            
+  0x05ba7c  stur     q1, [x19, #0x4c]                                            
+  0x05ba80  ldp      x9, x10, [x19, #0x70]                                       
+  0x05ba84  add      x8, x8, #1                                                  
+  0x05ba88  str      w8, [x19, #0x24]                                            
+  0x05ba8c  sub      x9, x10, x9                                                 
+  0x05ba90  asr      x9, x9, #5                                                  
+  0x05ba94  cmp      x9, x8                                                      
+  0x05ba98  b.hi     #0x5c15c                                                    
+  0x05ba9c  ldr      w8, [x19, #0xb0]                                            
+  0x05baa0  str      w8, [x19, #0x20]                                            
+  0x05baa4  b        #0x5c15c                                                    
+  0x05baa8  ldrh     w3, [x23, #2]                                               
+  0x05baac  ldr      x22, [x29, #0x10]                                           
+  0x05bab0  strh     w3, [x24]                                                   
+  0x05bab4  ldrb     w8, [x23, #1]                                               
+  0x05bab8  tbnz     w8, #4, #0x5bbc8                                            
+  0x05babc  mov      x20, x7                                                     
+  0x05bac0  mov      x21, x4                                                     
+  0x05bac4  tbnz     w8, #5, #0x5bbf4                                            
+  0x05bac8  ldur     w4, [x23, #6]                                               
+  0x05bacc  b        #0x5bbf8                                                    
+  0x05bad0  cmp      w25, #6                                                     
+  0x05bad4  b.ne     #0x5bae8                                                    
+  0x05bad8  ldur     w8, [x23, #2]                                               
+  0x05badc  ldr      w9, [x19, #0x90]                                            
+  0x05bae0  cmp      w8, w9                                                      
+  0x05bae4  b.ne     #0x5c15c                                                    
+  0x05bae8  add      x8, x19, #0x14                                              
+  0x05baec  mov      w9, #4                                                      
+  0x05baf0  stlr     w9, [x8]                                                    
+  0x05baf4  b        #0x5c15c                                                    
+  0x05baf8  cmp      w25, #0x12                                                  
+  0x05bafc  b.ne     #0x5c15c                                                    
+  0x05bb00  add      x8, x19, #0x14                                              
+  0x05bb04  mov      w9, #2                                                      
+  0x05bb08  stlr     w9, [x8]                                                    
+  0x05bb0c  ldur     x8, [x23, #6]                                               
+  0x05bb10  str      x8, [x19, #0x88]                                            
+  0x05bb14  ldur     w8, [x23, #0xe]                                             
+  0x05bb18  str      w8, [x19, #0x90]                                            
+  0x05bb1c  b        #0x5bb90                                                    
+  0x05bb20  add      x8, x19, #0x14                                              
+  0x05bb24  ldar     w8, [x8]                                                    
+  0x05bb28  cmp      w8, #2                                                      
+  0x05bb2c  b.ne     #0x5c15c                                                    
+  0x05bb30  ldrh     w8, [x23, #2]                                               
+  0x05bb34  subs     w2, w25, #0xa                                               
+  0x05bb38  strh     w8, [x24]                                                   
+  0x05bb3c  b.lt     #0x5c15c                                                    
+  0x05bb40  ldrh     w9, [x5]                                                    
+  0x05bb44  and      w10, w8, #0xffff                                            
+  0x05bb48  cmp      w10, w9                                                     
+  0x05bb4c  b.lo     #0x5c15c                                                    
+  0x05bb50  add      w8, w8, #1                                                  
+  0x05bb54  strh     w8, [x5]                                                    
+  0x05bb58  ldrsb    w8, [x23, #1]                                               
+  0x05bb5c  tbnz     w8, #0x1f, #0x5bd28                                         
+  0x05bb60  add      x1, x23, #0xa                                               
+  0x05bb64  add      x0, x19, #0x130                                             
+  0x05bb68  ldp      x29, x30, [sp, #0x60]                                       
+  0x05bb6c  ldp      x20, x19, [sp, #0x50]                                       
+  0x05bb70  ldp      x22, x21, [sp, #0x40]                                       
+  0x05bb74  ldp      x24, x23, [sp, #0x30]                                       
+  0x05bb78  ldp      x26, x25, [sp, #0x20]                                       
+  0x05bb7c  ldp      x28, x27, [sp, #0x10]                                       
+  0x05bb80  add      sp, sp, #0x70                                               
+  0x05bb84  b        #0x498f0                                                       ; _ZN10JeMsgQueue7PushMsgEPKhm
+  0x05bb88  strb     wzr, [x1, #0x10]                                            
+  0x05bb8c  str      wzr, [x1, #0x14]                                            
+  0x05bb90  ldr      w8, [x19, #0xb0]                                            
+  0x05bb94  ldur     w9, [x23, #2]                                               
+  0x05bb98  mov      x0, x1                                                      
+  0x05bb9c  sub      w8, w8, w9                                                  
+  0x05bba0  str      w8, [x19, #0xac]                                            
+  0x05bba4  ldp      x29, x30, [sp, #0x60]                                       
+  0x05bba8  ldp      x20, x19, [sp, #0x50]                                       
+  0x05bbac  ldp      x22, x21, [sp, #0x40]                                       
+  0x05bbb0  ldp      x24, x23, [sp, #0x30]                                       
+  0x05bbb4  ldp      x26, x25, [sp, #0x20]                                       
+  0x05bbb8  ldp      x28, x27, [sp, #0x10]                                       
+  0x05bbbc  mov      w1, w8                                                      
+  0x05bbc0  add      sp, sp, #0x70                                               
+  0x05bbc4  b        #0x49340                                                       ; _ZN11JeUdpSocket9updatertoEi
+  0x05bbc8  ldr      w2, [x19, #0xb0]                                            
+  0x05bbcc  mov      x0, x19                                                     
+  0x05bbd0  ldp      x29, x30, [sp, #0x60]                                       
+  0x05bbd4  ldp      x20, x19, [sp, #0x50]                                       
+  0x05bbd8  ldp      x22, x21, [sp, #0x40]                                       
+  0x05bbdc  ldp      x24, x23, [sp, #0x30]                                       
+  0x05bbe0  ldp      x26, x25, [sp, #0x20]                                       
+  0x05bbe4  ldp      x28, x27, [sp, #0x10]                                       
+  0x05bbe8  mov      w1, w3                                                      
+  0x05bbec  add      sp, sp, #0x70                                               
+  0x05bbf0  b        #0x49460                                                       ; _ZN11JeUdpClient12HandleAckMsgEtj
+  0x05bbf4  ldr      w4, [x23, #4]                                               
+  0x05bbf8  ldrh     w5, [x21]                                                   
+  0x05bbfc  mov      x0, x19                                                     
+  0x05bc00  mov      x1, x6                                                      
+  0x05bc04  mov      x2, x22                                                     
+  0x05bc08  bl       #0x49410                                                       ; _ZN11JeUdpClient10SendAckMsgER9outstreamRNSt6__ndk13mapItNS2_6vectorIhNS2_9allocatorIhEEEENS2_4lessItEENS5_INS2_4pairIKtS7_EEEEEEtjt
+  0x05bc0c  ldrh     w24, [x24]                                                  
+  0x05bc10  ldrh     w8, [x21]                                                   
+  0x05bc14  cmp      w24, w8                                                     
+##############################################################################################################
+# ACK frame builder
+==============================================================================================================
+_ZN11JeUdpClient10SendAckMsgER9outstreamRNSt6__ndk13mapItNS2_6vectorIhNS2_9allocatorIhEEEENS2_4lessItEENS5_INS2_4pairIKtS7_EEEEEEtjt  VA=0x5b280 size=508
+  0x05b280  str      x25, [sp, #-0x50]!                                          
+  0x05b284  stp      x24, x23, [sp, #0x10]                                       
+  0x05b288  stp      x22, x21, [sp, #0x20]                                       
+  0x05b28c  stp      x20, x19, [sp, #0x30]                                       
+  0x05b290  stp      x29, x30, [sp, #0x40]                                       
+  0x05b294  add      x29, sp, #0x40                                              
+  0x05b298  ldr      x8, [x1]                                                    
+  0x05b29c  mov      x19, x1                                                     
+  0x05b2a0  mov      x20, x0                                                     
+  0x05b2a4  mov      x0, x19                                                     
+  0x05b2a8  str      x8, [x1, #8]                                                
+  0x05b2ac  mov      w1, #1                                                      
+  0x05b2b0  mov      w21, w5                                                     
+  0x05b2b4  mov      w24, w4                                                     
+  0x05b2b8  mov      w22, w3                                                     
+  0x05b2bc  mov      x23, x2                                                     
+  0x05b2c0  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05b2c4  ldp      x8, x9, [x19]                                               
+  0x05b2c8  cmp      x9, x8                                                      
+  0x05b2cc  b.eq     #0x5b478                                                    
+  0x05b2d0  strb     wzr, [x8]                                                   
+  0x05b2d4  ldp      x8, x9, [x19]                                               
+  0x05b2d8  mov      x0, x19                                                     
+  0x05b2dc  sub      x25, x9, x8                                                 
+  0x05b2e0  add      x1, x25, #1                                                 
+  0x05b2e4  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05b2e8  ldp      x8, x9, [x19]                                               
+  0x05b2ec  sub      x9, x9, x8                                                  
+  0x05b2f0  cmp      x9, x25                                                     
+  0x05b2f4  b.ls     #0x5b478                                                    
+  0x05b2f8  mov      w9, #0x14                                                   
+  0x05b2fc  strb     w9, [x8, x25]                                               
+  0x05b300  ldp      x8, x9, [x19]                                               
+  0x05b304  mov      x0, x19                                                     
+  0x05b308  sub      x25, x9, x8                                                 
+  0x05b30c  add      x1, x25, #4                                                 
+  0x05b310  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05b314  ldp      x8, x9, [x19]                                               
+  0x05b318  sub      x9, x9, x8                                                  
+  0x05b31c  cmp      x9, x25                                                     
+  0x05b320  b.ls     #0x5b478                                                    
+  0x05b324  ldr      w9, [x20, #0x90]                                            
+  0x05b328  mov      x0, x19                                                     
+  0x05b32c  str      w9, [x8, x25]                                               
+  0x05b330  ldp      x8, x9, [x19]                                               
+  0x05b334  sub      x25, x9, x8                                                 
+  0x05b338  add      x1, x25, #2                                                 
+  0x05b33c  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05b340  ldp      x8, x9, [x19]                                               
+  0x05b344  sub      x9, x9, x8                                                  
+  0x05b348  cmp      x9, x25                                                     
+  0x05b34c  b.ls     #0x5b478                                                    
+  0x05b350  strh     w22, [x8, x25]                                              
+  0x05b354  ldp      x8, x9, [x19]                                               
+  0x05b358  mov      x0, x19                                                     
+  0x05b35c  sub      x25, x9, x8                                                 
+  0x05b360  add      x1, x25, #4                                                 
+  0x05b364  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05b368  ldp      x8, x9, [x19]                                               
+  0x05b36c  sub      x9, x9, x8                                                  
+  0x05b370  cmp      x9, x25                                                     
+  0x05b374  b.ls     #0x5b478                                                    
+  0x05b378  and      w9, w21, #0xffff                                            
+  0x05b37c  cmp      w9, w22, uxth                                               
+  0x05b380  str      w24, [x8, x25]                                              
+  0x05b384  b.hs     #0x5b408                                                    
+  0x05b388  add      x23, x23, #8                                                
+  0x05b38c  ldp      x8, x9, [x19]                                               
+  0x05b390  sub      x24, x9, x8                                                 
+  0x05b394  cmp      x24, #0x20                                                  
+  0x05b398  b.hs     #0x5b408                                                    
+  0x05b39c  ldr      x9, [x23]                                                   
+  0x05b3a0  cbz      x9, #0x5b3d8                                                
+  0x05b3a4  mov      x8, x23                                                     
+  0x05b3a8  ldrh     w10, [x9, #0x20]                                            
+  0x05b3ac  cmp      w10, w21, uxth                                              
+  0x05b3b0  cset     w10, lo                                                     
+  0x05b3b4  csel     x8, x8, x9, lo                                              
+  0x05b3b8  ldr      x9, [x9, w10, uxtw #3]                                      
+  0x05b3bc  cbnz     x9, #0x5b3a8                                                
+  0x05b3c0  cmp      x8, x23                                                     
+  0x05b3c4  b.eq     #0x5b3d8                                                    
+  0x05b3c8  ldrh     w8, [x8, #0x20]                                             
+  0x05b3cc  and      w9, w21, #0xffff                                            
+  0x05b3d0  cmp      w9, w8                                                      
+  0x05b3d4  b.hs     #0x5b3f8                                                    
+  0x05b3d8  add      x1, x24, #2                                                 
+  0x05b3dc  mov      x0, x19                                                     
+  0x05b3e0  bl       #0x498d0                                                       ; _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
+  0x05b3e4  ldp      x8, x9, [x19]                                               
+##############################################################################################################
+# protobuf Unmarshal (decodeVarUint64 tag; field1 varint)
+==============================================================================================================
+_ZN6cmdmsg11RetLeftTime9UnmarshalEPhi  VA=0x4e00c size=364
+  0x04e00c  sub      sp, sp, #0x60                                               
+  0x04e010  stp      x24, x23, [sp, #0x20]                                       
+  0x04e014  stp      x22, x21, [sp, #0x30]                                       
+  0x04e018  stp      x20, x19, [sp, #0x40]                                       
+  0x04e01c  stp      x29, x30, [sp, #0x50]                                       
+  0x04e020  add      x29, sp, #0x50                                              
+  0x04e024  mrs      x23, tpidr_el0                                              
+  0x04e028  ldr      x8, [x23, #0x28]                                            
+  0x04e02c  mov      w20, w2                                                     
+  0x04e030  cmp      w2, #1                                                      
+  0x04e034  str      x8, [sp, #0x18]                                             
+  0x04e038  str      wzr, [sp, #0x14]                                            
+  0x04e03c  b.lt     #0x4e0f4                                                    
+  0x04e040  mov      x21, x1                                                     
+  0x04e044  mov      w24, wzr                                                    
+  0x04e048  add      x22, x0, #8                                                 
+  0x04e04c  add      x1, sp, #0x14                                               
+  0x04e050  add      x3, sp, #8                                                  
+  0x04e054  mov      x0, x21                                                     
+  0x04e058  mov      w2, w20                                                     
+  0x04e05c  str      xzr, [sp, #8]                                               
+  0x04e060  bl       #0x49190                                                       ; _Z15decodeVarUint64PhPiiPm
+  0x04e064  tbnz     w0, #0x1f, #0x4e148                                         
+  0x04e068  ldr      x9, [sp, #8]                                                
+  0x04e06c  and      w8, w9, #7                                                  
+  0x04e070  cmp      w8, #4                                                      
+  0x04e074  b.eq     #0x4e160                                                    
+  0x04e078  lsr      x9, x9, #3                                                  
+  0x04e07c  cmp      w9, #1                                                      
+  0x04e080  b.lt     #0x4e130                                                    
+  0x04e084  b.ne     #0x4e0c0                                                    
+  0x04e088  cbnz     w8, #0x4e130                                                
+  0x04e08c  add      x1, sp, #0x14                                               
+  0x04e090  mov      x0, x21                                                     
+  0x04e094  mov      w2, w20                                                     
+  0x04e098  mov      x3, x22                                                     
+  0x04e09c  str      xzr, [x22]                                                  
+  0x04e0a0  bl       #0x49a40                                                       ; _Z14decodeVarInt64PhPiiPl
+  0x04e0a4  cmp      w0, #0                                                      
+  0x04e0a8  csel     w19, w0, w19, lt                                            
+  0x04e0ac  tbnz     w0, #0x1f, #0x4e104                                         
+  0x04e0b0  ldr      w24, [sp, #0x14]                                            
+  0x04e0b4  cmp      w24, w20                                                    
+  0x04e0b8  b.lt     #0x4e04c                                                    
+  0x04e0bc  b        #0x4e0f8                                                    
+  0x04e0c0  add      x0, x21, w24, sxtw                                          
+  0x04e0c4  sub      w1, w20, w24                                                
+  0x04e0c8  str      w24, [sp, #0x14]                                            
+  0x04e0cc  bl       #0x48440                                                       ; _Z16skipDefaultFieldPhi
+  0x04e0d0  tbnz     w0, #0x1f, #0x4e148                                         
+  0x04e0d4  ldr      w8, [sp, #0x14]                                             
+  0x04e0d8  add      w24, w8, w0                                                 
+  0x04e0dc  cmp      w24, w20                                                    
+  0x04e0e0  b.gt     #0x4e130                                                    
+  0x04e0e4  str      w24, [sp, #0x14]                                            
+  0x04e0e8  cmp      w24, w20                                                    
+  0x04e0ec  b.lt     #0x4e04c                                                    
+  0x04e0f0  b        #0x4e0f8                                                    
+  0x04e0f4  mov      w24, wzr                                                    
+  0x04e0f8  cmp      w24, w20                                                    
+  0x04e0fc  mov      w8, #-2                                                     
+  0x04e100  csel     w19, w8, wzr, gt                                            
+  0x04e104  ldr      x8, [x23, #0x28]                                            
+  0x04e108  ldr      x9, [sp, #0x18]                                             
+  0x04e10c  cmp      x8, x9                                                      
+  0x04e110  b.ne     #0x4e15c                                                    
+  0x04e114  mov      w0, w19                                                     
+  0x04e118  ldp      x29, x30, [sp, #0x50]                                       
+  0x04e11c  ldp      x20, x19, [sp, #0x40]                                       
+  0x04e120  ldp      x22, x21, [sp, #0x30]                                       
+##############################################################################################################
+# msgParse: header 0xa, bit7 -> Zstd::Decompress
+==============================================================================================================
+_ZN11JeUdpClient8msgParseEPhj  VA=0x5b5a4 size=104
+  0x05b5a4  str      x19, [sp, #-0x20]!                                          
+  0x05b5a8  stp      x29, x30, [sp, #0x10]                                       
+  0x05b5ac  add      x29, sp, #0x10                                              
+  0x05b5b0  ldrsb    w8, [x1, #1]                                                
+  0x05b5b4  mov      x19, x0                                                     
+  0x05b5b8  tbnz     w8, #0x1f, #0x5b5d4                                         
+  0x05b5bc  add      x1, x1, #0xa                                                
+  0x05b5c0  sub      w2, w2, #0xa                                                
+  0x05b5c4  ldp      x29, x30, [sp, #0x10]                                       
+  0x05b5c8  add      x0, x19, #0x130                                             
+  0x05b5cc  ldr      x19, [sp], #0x20                                            
+  0x05b5d0  b        #0x498f0                                                       ; _ZN10JeMsgQueue7PushMsgEPKhm
+  0x05b5d4  add      x0, x19, #0x118                                             
+  0x05b5d8  add      x1, x1, #0xa                                                
+  0x05b5dc  sub      w2, w2, #0xa                                                
+  0x05b5e0  bl       #0x48a90                                                       ; _ZN4Zstd10DecompressERNSt6__ndk16vectorIhNS0_9allocatorIhEEEEPKhj
+  0x05b5e4  cbz      w0, #0x5b5f4                                                
+  0x05b5e8  ldp      x29, x30, [sp, #0x10]                                       
+  0x05b5ec  ldr      x19, [sp], #0x20                                            
+  0x05b5f0  ret                                                                  
+  0x05b5f4  ldp      x1, x8, [x19, #0x118]                                       
+  0x05b5f8  sub      x2, x8, x1                                                  
+  0x05b5fc  ldp      x29, x30, [sp, #0x10]                                       
+  0x05b600  add      x0, x19, #0x130                                             
+  0x05b604  ldr      x19, [sp], #0x20                                            
+  0x05b608  b        #0x498f0                                                       ; _ZN10JeMsgQueue7PushMsgEPKhm
+##############################################################################################################
+# handshake INIT flag
+==============================================================================================================
+_ZN11JeUdpClient12SendInitFlagEj  VA=0x5af24 size=272
+  0x05af24  str      x23, [sp, #-0x40]!                                          
+  0x05af28  stp      x22, x21, [sp, #0x10]                                       
+  0x05af2c  stp      x20, x19, [sp, #0x20]                                       
+  0x05af30  stp      x29, x30, [sp, #0x30]                                       
+  0x05af34  add      x29, sp, #0x30                                              
+  0x05af38  mov      x19, x0                                                     
+  0x05af3c  mov      w0, #2                                                      
+  0x05af40  mov      w20, w1                                                     
+  0x05af44  bl       #0x499c0                                                       ; _Znwm
+  0x05af48  mov      w8, #0x100                                                  
+  0x05af4c  mov      x21, x0                                                     
+  0x05af50  strh     w8, [x0]                                                    
+  0x05af54  mov      w0, #6                                                      
+  0x05af58  bl       #0x499c0                                                       ; _Znwm
+  0x05af5c  ldrh     w8, [x21]                                                   
+  0x05af60  mov      x22, x0                                                     
+  0x05af64  stur     wzr, [x0, #2]                                               
+  0x05af68  strh     w8, [x0]                                                    
+  0x05af6c  mov      x0, x21                                                     
+  0x05af70  bl       #0x48330                                                       ; _ZdlPv
+  0x05af74  mov      w0, #0xc                                                    
+  0x05af78  stur     w20, [x22, #2]                                              
+  0x05af7c  bl       #0x499c0                                                       ; _Znwm
+  0x05af80  ldrh     w8, [x22, #4]                                               
+  0x05af84  ldr      w9, [x22]                                                   
+  0x05af88  mov      x21, x0                                                     
+  0x05af8c  strb     wzr, [x0, #6]                                               
+  0x05af90  strh     w8, [x0, #4]                                                
+  0x05af94  str      w9, [x0]                                                    
+  0x05af98  mov      x0, x22                                                     
+  0x05af9c  bl       #0x48330                                                       ; _ZdlPv
+  0x05afa0  ldrb     w10, [x21, #1]                                              
+  0x05afa4  ldrb     w11, [x21, #2]                                              
+  0x05afa8  ldrb     w12, [x21, #3]                                              
+  0x05afac  mov      w8, #0x53                                                   
+  0x05afb0  strh     w8, [x21, #6]                                               
+  0x05afb4  add      w8, w10, w11                                                
+  0x05afb8  add      w8, w8, w12                                                 
+  0x05afbc  mov      w9, #0x4c                                                   
+  0x05afc0  add      w8, w8, #8                                                  
+  0x05afc4  strb     w9, [x21, #7]                                               
+  0x05afc8  strb     w8, [x21]                                                   
+  0x05afcc  ldp      x22, x23, [x19, #0x70]                                      
+  0x05afd0  cmp      x22, x23                                                    
+  0x05afd4  b.eq     #0x5aff8                                                    
+  0x05afd8  ldr      x0, [x19]                                                   
+  0x05afdc  mov      w3, #8                                                      
+  0x05afe0  mov      x1, x22                                                     
+  0x05afe4  mov      x2, x21                                                     
+  0x05afe8  bl       #0x48bb0                                                       ; _ZN11JeUdpSocket6sendtoERK9usockaddrPKcm
+  0x05afec  add      x22, x22, #0x20                                             
+  0x05aff0  cmp      x23, x22                                                    
+  0x05aff4  b.ne     #0x5afd8                                                    
+  0x05aff8  adrp     x9, #0xd5000                                                
+  0x05affc  ldr      d0, [x9, #0xe48]                                            
+  0x05b000  dup      v1.2s, w20                                                  
+  0x05b004  add      x8, x19, #0x14                                              
+  0x05b008  mov      w9, #1                                                      
+  0x05b00c  add      v0.2s, v1.2s, v0.2s                                         
+  0x05b010  stlr     w9, [x8]                                                    
+##############################################################################################################
+# handshake COOKIE flag (12-byte cookie)
+==============================================================================================================
+_ZN11JeUdpClient14SendCookieFlagER9usockaddrjPh  VA=0x5b034 size=224
+  0x05b034  stp      x24, x23, [sp, #-0x40]!                                     
+  0x05b038  stp      x22, x21, [sp, #0x10]                                       
+  0x05b03c  stp      x20, x19, [sp, #0x20]                                       
+  0x05b040  stp      x29, x30, [sp, #0x30]                                       
+  0x05b044  add      x29, sp, #0x30                                              
+  0x05b048  mov      x22, x0                                                     
+  0x05b04c  mov      w0, #2                                                      
+  0x05b050  mov      x19, x3                                                     
+  0x05b054  mov      w20, w2                                                     
+  0x05b058  mov      x21, x1                                                     
+  0x05b05c  bl       #0x499c0                                                       ; _Znwm
+  0x05b060  mov      w8, #0x8200                                                 
+  0x05b064  mov      x23, x0                                                     
+  0x05b068  strh     w8, [x0]                                                    
+  0x05b06c  mov      w0, #6                                                      
+  0x05b070  bl       #0x499c0                                                       ; _Znwm
+  0x05b074  ldrh     w8, [x23]                                                   
+  0x05b078  mov      x24, x0                                                     
+  0x05b07c  stur     wzr, [x0, #2]                                               
+  0x05b080  strh     w8, [x0]                                                    
+  0x05b084  mov      x0, x23                                                     
+  0x05b088  bl       #0x48330                                                       ; _ZdlPv
+  0x05b08c  mov      w0, #0x12                                                   
+  0x05b090  stur     w20, [x24, #2]                                              
+  0x05b094  bl       #0x499c0                                                       ; _Znwm
+  0x05b098  ldrh     w8, [x24, #4]                                               
+  0x05b09c  ldr      w9, [x24]                                                   
+  0x05b0a0  mov      x20, x0                                                     
+  0x05b0a4  stur     wzr, [x0, #0xe]                                             
+  0x05b0a8  stur     xzr, [x0, #6]                                               
+  0x05b0ac  strh     w8, [x0, #4]                                                
+  0x05b0b0  str      w9, [x0]                                                    
+  0x05b0b4  mov      x0, x24                                                     
+  0x05b0b8  bl       #0x48330                                                       ; _ZdlPv
+  0x05b0bc  ldr      x8, [x19]                                                   
+  0x05b0c0  ldrb     w10, [x20, #1]                                              
+  0x05b0c4  ldrb     w11, [x20, #2]                                              
+  0x05b0c8  ldrb     w12, [x20, #3]                                              
+  0x05b0cc  ldr      w9, [x19, #8]                                               
+  0x05b0d0  stur     x8, [x20, #6]                                               
+  0x05b0d4  add      w8, w10, w11                                                
+  0x05b0d8  add      w8, w8, w12                                                 
+  0x05b0dc  add      w8, w8, #0x12                                               
+  0x05b0e0  stur     w9, [x20, #0xe]                                             
+  0x05b0e4  strb     w8, [x20]                                                   
+  0x05b0e8  ldr      x0, [x22]                                                   
+  0x05b0ec  mov      w3, #0x12                                                   
+  0x05b0f0  mov      x1, x21                                                     
+  0x05b0f4  mov      x2, x20                                                     
+  0x05b0f8  bl       #0x48bb0                                                       ; _ZN11JeUdpSocket6sendtoERK9usockaddrPKcm
+  0x05b0fc  mov      x0, x20                                                     
+  0x05b100  ldp      x29, x30, [sp, #0x30]                                       
+  0x05b104  ldp      x20, x19, [sp, #0x20]                                       
+  0x05b108  ldp      x22, x21, [sp, #0x10]                                       
+  0x05b10c  ldp      x24, x23, [sp], #0x40                                       
+  0x05b110  b        #0x48330                                                       ; _ZdlPv

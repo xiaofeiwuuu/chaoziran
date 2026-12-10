@@ -1,0 +1,669 @@
+"""实时地图 v2：客户端渲染 + SSE 推送 + 物品价值分级。
+
+服务端只做三件事：
+  1. 解包（JeUdp 下行帧：未压缩小帧 + zstd 大帧 + 分片重组 → cmd 852 实体属性同步）
+  2. 静态底图（房间拼图，按布局缓存到 work/live/cache/，只生成一次）
+  3. SSE 推送 JSON 状态（自己坐标 / 物品 / 宝箱开启 / 土堆挖掘），浏览器 canvas 叠加绘制
+
+实时:  sudo tcpdump -i <iface> -U -w /tmp/live.pcap 'udp or tcp'
+       .venv/bin/python work/live/live_map_v2.py --follow /tmp/live.pcap --uid 27042035
+回放:  .venv/bin/python work/live/live_map_v2.py --replay /tmp/live.pcap --uid 27042035
+       （默认按真实时间回放；--pace 4 四倍速；--pace 0 一口气放完；--loop 循环）
+浏览器: http://127.0.0.1:8878
+
+说明文档: work/live/README_v2.md
+"""
+import sys, os, io, time, json, struct, threading, argparse, datetime, hashlib, zipfile, queue, math, collections
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in (ROOT + '/work/proto', ROOT + '/work/claude_map2', HERE):
+    sys.path.insert(0, p)
+import numpy as np, cv2, zstandard as zstd
+from PIL import Image
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+from decode import Schema, Decoder
+from core import CELLS, G as CELL_M, tile_to_world
+import layout_parse as LP
+
+CACHE = HERE + '/cache'
+S = 248 / CELL_M                      # 底图像素/米（与 v1 一致）
+schema = Schema(); dec = Decoder(schema); zdec = zstd.ZstdDecompressor()
+
+# 属性 id（枚举 LOCNFMJMODF，元数据里未混淆）
+A_POS, A_MOVE, A_PICKUP, A_OBJVALUE, A_INCABINET, A_BOXSTATE, A_DIG, A_BOXOPEN = 1, 16, 34, 41, 59, 73, 174, 177
+K_ITEM, K_MOVEITEM, K_ACTOR = 1, 2, 4
+
+# ---------------------------------------------------------------- 配置表：prefab -> 名称 / 价值
+def _rv(b, i):
+    r = 0; s = 0
+    while True:
+        x = b[i]; i += 1; r |= (x & 0x7f) << s; s += 7
+        if not x & 0x80: return r, i
+
+def _pb(b):
+    """宽容的 protobuf 解析：field -> [值...]；遇到解析不了的 wire type 就停"""
+    out = {}; i = 0; n = len(b)
+    try:
+        while i < n:
+            key, i = _rv(b, i); f, w = key >> 3, key & 7
+            if w == 0: v, i = _rv(b, i)
+            elif w == 5: v = struct.unpack('<f', b[i:i+4])[0]; i += 4
+            elif w == 1: v = b[i:i+8]; i += 8
+            elif w == 2:
+                ln, i = _rv(b, i); v = b[i:i+ln]; i += ln
+                try: v = v.decode('utf8')
+                except Exception: pass
+            else: break
+            out.setdefault(f, []).append(v)
+    except (IndexError, struct.error):
+        pass
+    return out
+
+def cfg_records(name):
+    """cfg/config__<name>.bin = [3 字节大端长度][protobuf 记录] 重复"""
+    path = ROOT + '/cfg/config__%s.bin' % name
+    if not os.path.exists(path): return []
+    b = open(path, 'rb').read(); i = 0; out = []
+    while i + 3 <= len(b):
+        ln = int.from_bytes(b[i:i+3], 'big'); i += 3
+        out.append(_pb(b[i:i+ln])); i += ln
+    return out
+
+class ItemDB:
+    """prefab id --UGC2ItemConfig.f24--> 物件 id --GameObjDataConfig.f3--> 价值"""
+    def __init__(self):
+        self.name, self.value = {}, {}
+        obj_val = {}
+        for r in cfg_records('GameObjDataConfig'):
+            i = (r.get(1) or [None])[0]; v = (r.get(3) or [0])[0]
+            if isinstance(i, int) and isinstance(v, int): obj_val[i] = v
+        for r in cfg_records('UGC2PrefabConfig'):
+            i = (r.get(1) or [None])[0]; n = (r.get(2) or [None])[0]
+            if isinstance(i, int) and isinstance(n, str): self.name[i] = n
+        for r in cfg_records('UGC2ItemConfig'):
+            i = (r.get(1) or [None])[0]; o = (r.get(24) or [None])[0]
+            n = (r.get(2) or [None])[0]
+            if isinstance(i, int) and isinstance(n, str): self.name.setdefault(i, n)
+            if isinstance(i, int) and isinstance(o, int) and obj_val.get(o):
+                self.value[i] = obj_val[o]
+
+DB = ItemDB()
+
+# ---------------------------------------------------------------- 状态
+LOCK = threading.RLock()
+
+class Game:
+    def __init__(self):
+        self.layout_ver = 0
+        self.layout = None            # 发给前端的布局 JSON
+        self.rooms = []
+        self.ent = {}                 # 布局实体 id -> prefab id
+        self.base = None              # (ver, jpeg bytes)
+        self.reset_dynamic()
+    def reset_dynamic(self):
+        self.pos = None               # dict x,y,z,hd,w(服务器墙钟 ms),ts(抓包时间)
+        self.trail = []               # [[x,z,w], ...]，None = 断开（传送/换层）
+        self.pending = []             # 尚未推送的轨迹点
+        self.my_rid = None
+        self.mv = {}                  # 运行期实体 id -> {lid,x,y,z,val,holder,cab}
+        self.opened = set()           # 协议判定已开的宝箱（布局实体 id）
+        self.manual = {}              # 手动覆盖 id -> bool
+        self.dug = set()
+        self.items_dirty = self.chest_dirty = True
+        self.pos_times = collections.deque(maxlen=400)
+        self.n_pos = 0
+
+GAME = Game()
+STAT = {'last_pkt_wall': 0.0, 'last_pkt_ts': 0.0, 'pkts': 0, 'msgs': 0, 'mode': '', 'src': '', 'done': False,
+        'session': None}
+UID = 27042035
+
+# ---------------------------------------------------------------- SSE
+class Hub:
+    def __init__(self): self.clients = []; self.lock = threading.Lock()
+    def add(self):
+        q = queue.Queue(maxsize=4000)
+        with self.lock: self.clients.append(q)
+        return q
+    def remove(self, q):
+        with self.lock:
+            if q in self.clients: self.clients.remove(q)
+    def publish(self, event, data):
+        msg = 'event: %s\ndata: %s\n\n' % (event, json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+        with self.lock:
+            for q in self.clients:
+                try: q.put_nowait(msg)
+                except queue.Full: pass
+
+HUB = Hub()
+
+# ---------------------------------------------------------------- 布局 / 底图
+SPRITE_PID = {'chest': 10145, 'trap': 10170, 'mound': 800141, 'dragon': 100025, 'shop': 10175, 'jar': 10166}
+SPRITE_SCALE = {'dragon': 3.0, 'jar': 1.5, 'shop': 1.2, 'chest': 1.25, 'trap': 1.15, 'mound': 1.1}
+MARK_PID = {10145: 'chest', 10170: 'trap', 10018: 'entrance', 10100: 'entrance', 800141: 'mound',
+            100025: 'dragon', 10175: 'shop', 10166: 'jar'}
+_meta_path = ROOT + '/maps/prop_render/meta.json'
+META = json.load(open(_meta_path)) if os.path.exists(_meta_path) else {}
+
+def sprite_info():
+    out = {}
+    for kind, pid in SPRITE_PID.items():
+        m = META.get(str(pid))
+        if not m or not m.get('ok'): continue
+        if not os.path.exists(ROOT + '/maps/prop_render/%s.png' % m['file']): continue
+        out[kind] = {'url': '/sprite/%d.png' % pid, 'ppm': m['ppm'], 'piv': m['pivot'], 'k': SPRITE_SCALE.get(kind, 1.0)}
+    return out
+
+def extract_layout(msg):
+    """LP.extract 给房间/门；这里另外带上每个标记的布局实体 id，并建 id->prefab 表和物品池"""
+    lay = LP.extract(msg)
+    rooms = [r for r in lay['rooms'] if r['name'] in CELLS and
+             os.path.exists(ROOT + '/maps/room_tiles/ui_img_Room_%s.png' % r['name'])]
+    marks = {k: [] for k in ('chest', 'trap', 'entrance', 'mound', 'dragon', 'shop', 'jar')}
+    ent = {}; pool = {}
+    for e in msg.get('KMMNMELFDOI', []):
+        eid = (e.get('GBKPIAPPCME') or [None])[0]
+        pid = (e.get('PBNJGHJGPLN') or [0])[0]
+        ent[eid] = pid
+        x, y, z = LP._v3(e.get('HOCJJPLIFDP'))
+        if LP.is_placeholder(x, z):
+            # 坐标 (100,100,100) 的是“模板实体”：本图可能刷出的物品（运行期 MoveItem 的 tag2 指向它）
+            if DB.value.get(pid): pool[pid] = {'pid': pid, 'n': DB.name.get(pid, str(pid)), 'v': DB.value[pid]}
+            continue
+        kind = MARK_PID.get(pid)
+        if kind:
+            yaw = LP._v3(e.get('IKDJIBBHJEA'))[1]
+            marks[kind].append({'id': eid, 'x': round(x, 2), 'z': round(z, 2), 'yaw': round(yaw, 1)})
+    return rooms, marks, ent, sorted(pool.values(), key=lambda p: -p['v']), lay.get('spaceId')
+
+def bounds_of(rooms):
+    xs, zs = [], []
+    for r in rooms:
+        cw, ch = CELLS[r['name']]; w, d = cw * CELL_M, ch * CELL_M
+        xs += [r['x'], r['x'] + w, r['x'] - w]; zs += [r['z'], r['z'] + d, r['z'] - d]
+    if not xs: return -78.0, 72.0, -50.0, 130.0
+    return min(xs) - 14, max(xs) + 14, min(zs) - 14, max(zs) + 34   # 北侧多留：出生点/车
+
+def build_base(rooms, b):
+    X0, X1, Z0, Z1 = b
+    W, H = int((X1 - X0) * S), int((Z1 - Z0) * S)
+    key = hashlib.md5(json.dumps([rooms, b, 'v2'], sort_keys=True).encode()).hexdigest()[:16]
+    path = '%s/base_%s.jpg' % (CACHE, key)
+    if os.path.exists(path): return open(path, 'rb').read()
+    T = np.array([[S, 0, -X0 * S], [0, -S, Z1 * S], [0, 0, 1.]])
+    img = Image.new('RGB', (W, H), (14, 16, 20))
+    for r in rooms:
+        off = (5.97, 3.12) if r['name'] == 'StoreroomB' else (0.0, 0.0)
+        M = T @ tile_to_world(r, 0, *off)
+        im = Image.open(ROOT + '/maps/room_tiles/ui_img_Room_%s.png' % r['name']).convert('RGBA')
+        src = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+        out = cv2.warpAffine(src, M[:2], (W, H), flags=cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
+        ov = Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGRA2RGBA))
+        img.paste(ov, (0, 0), ov)
+    buf = io.BytesIO(); img.save(buf, 'JPEG', quality=88); data = buf.getvalue()
+    os.makedirs(CACHE, exist_ok=True)
+    with open(path, 'wb') as f: f.write(data)
+    return data
+
+def set_layout(msg):
+    rooms, marks, ent, pool, space = extract_layout(msg)
+    if not rooms: return
+    b = bounds_of(rooms)
+    with LOCK:
+        GAME.layout_ver += 1; ver = GAME.layout_ver
+        GAME.rooms, GAME.ent, GAME.base = rooms, ent, None
+        GAME.layout = {'ver': ver, 'X0': b[0], 'X1': b[1], 'Z0': b[2], 'Z1': b[3], 'S': S,
+                       'W': int((b[1] - b[0]) * S), 'H': int((b[3] - b[2]) * S),
+                       'marks': marks, 'sprites': sprite_info(), 'spaceId': space,
+                       'rooms': len(rooms), 'base': None}
+        GAME.items_dirty = GAME.chest_dirty = True
+        lay = dict(GAME.layout)
+    print('[layout] v%d rooms=%d %s spaceId=%s' % (ver, len(rooms), {k: len(v) for k, v in marks.items()}, space), flush=True)
+    HUB.publish('layout', lay)
+    def work():
+        t = time.time()
+        try: data = build_base(rooms, b)
+        except Exception as e:
+            print('[base] 生成失败:', e, flush=True); return
+        with LOCK:
+            if GAME.layout_ver != ver: return
+            GAME.base = (ver, data); GAME.layout['base'] = '/base.jpg?v=%d' % ver
+        print('[base] v%d %.0f KB, %.2fs' % (ver, len(data) / 1024, time.time() - t), flush=True)
+        HUB.publish('base', {'ver': ver, 'url': '/base.jpg?v=%d' % ver})
+    threading.Thread(target=work, daemon=True).start()
+
+# ---------------------------------------------------------------- JeUdp 下行重组
+class Down:
+    """下行数据包: [0]=校验 [1]=类型/flags [2:4]=seq(LE) ...
+       flags: 低 4 位=4 数据；0x10=ACK；0x80=zstd；0x40=后面还有分片；0x20=续片(头 8 字节，否则 10 字节)"""
+    def __init__(self):
+        self.seen = set(); self.order = collections.deque(); self.frag = None
+    def feed(self, p):
+        t = p[1]; seq = p[2] | p[3] << 8
+        if seq in self.seen: return None          # 可靠 UDP 的重传
+        self.seen.add(seq); self.order.append(seq)
+        if len(self.order) > 8192: self.seen.discard(self.order.popleft())
+        if t & 0x20:
+            if self.frag is None: return None
+            self.frag[1] += p[8:]
+            if t & 0x40: return None
+            z, body = self.frag[0], bytes(self.frag[1]); self.frag = None
+        else:
+            body = p[10:]; z = t & 0x80
+            if t & 0x40:
+                self.frag = [z, bytearray(body)]; return None
+        if z:
+            try: body = zdec.decompress(body, max_output_size=32_000_000)
+            except Exception: return None
+        return body
+
+FLOWS = {}
+def udp_payload(key, pay):
+    """任意 UDP 包 -> 完整的 cmd 852 消息体（不是则 None）。不按端口过滤：对局服端口每局都变。"""
+    if len(pay) < 12: return None
+    t = pay[1]
+    if t & 0x0f != 4 or t & 0x10: return None
+    d = FLOWS.get(key)
+    if d is None:
+        # 只有看起来像下行数据帧的才建流：channel=3 明文头 / zstd 魔数
+        head = pay[10:14]
+        if not (head[:2] == b'\x00\x03' or head == b'\x28\xb5\x2f\xfd'): return None
+        if len(FLOWS) > 64: FLOWS.clear()
+        d = FLOWS[key] = Down()
+    body = d.feed(pay)
+    if not body or body[:4] != b'\x00\x03\x03\x54': return None
+    return body
+
+# ---------------------------------------------------------------- cmd 852 -> 状态
+def _vals(a):
+    out = []
+    for v in (a.get('JHBODKBIJPF') or []): out.extend(v if isinstance(v, list) else [v])
+    return out
+
+def apply_852(body, ts, key):
+    try: msg = dec.decode('JNEHOJNBJPA', body[4:])
+    except Exception: return
+    now_ms = time.time() * 1000.0
+    with LOCK:
+        g = GAME
+        if STAT['session'] != key:
+            if STAT['session'] is not None:
+                print('[session] 新对局连接 %s，清空动态状态' % (key,), flush=True)
+                g.reset_dynamic(); HUB.publish('reset', {})
+            STAT['session'] = key
+        STAT['msgs'] += 1
+        for r in msg.get('IPHHIBLGEOL', []):
+            rid = (r.get('MGANIJPOKGJ') or [None])[0]
+            lid = (r.get('GBKPIAPPCME') or [None])[0]
+            kind = (r.get('HNBAFLEAHAE') or [None])[0]
+            attrs = r.get('CEHIKADCFOG', [])
+            if kind == K_ACTOR:
+                if lid != UID: continue            # 只处理自己，不做其他玩家
+                g.my_rid = rid
+                for a in attrs:
+                    k = (a.get('HHNFGDKELPA') or [None])[0]
+                    if k == A_POS:
+                        v = _vals(a); sc = (a.get('LDIPJIKLJFH') or [0])[0] or 1000
+                        if len(v) >= 3: _own_pos(g, v[0] / sc, v[1] / sc, v[2] / sc, ts, now_ms)
+                    elif k == A_MOVE:
+                        v = _vals(a)               # [移动方向 xyz, 视线方向 xyz] ×10000
+                        if len(v) >= 6 and (v[3] or v[5]) and g.pos:
+                            g.pos['hd'] = round(math.atan2(v[3], v[5]), 3)
+            elif kind in (K_MOVEITEM, K_ITEM):
+                m = g.mv.get(rid)
+                if m is None: m = g.mv[rid] = {'lid': lid}
+                if lid: m['lid'] = lid
+                for a in attrs:
+                    k = (a.get('HHNFGDKELPA') or [None])[0]
+                    if k == A_POS:
+                        v = _vals(a); sc = (a.get('LDIPJIKLJFH') or [0])[0] or 1000
+                        if len(v) >= 3:
+                            m['x'], m['y'], m['z'] = v[0] / sc, v[1] / sc, v[2] / sc
+                            if 'val' in m: g.items_dirty = True
+                    elif k == A_OBJVALUE:
+                        v = _vals(a)
+                        if v: m['val'] = v[0]; g.items_dirty = True
+                    elif k == A_PICKUP:
+                        v = _vals(a); m['holder'] = v[0] if v else 0; g.items_dirty = True
+                    elif k == A_INCABINET:
+                        v = _vals(a); m['cab'] = v[0] if v else 0; g.items_dirty = True
+                    elif k == A_BOXSTATE:
+                        v = _vals(a)               # [开箱者, 阶段(1开始 2进行 4完成 5结束), 进度%, ...]
+                        if len(v) >= 2 and v[1] >= 4 and m['lid'] not in g.opened:
+                            g.opened.add(m['lid']); g.chest_dirty = True
+                            print('[chest] id=%s 已开（协议 BoxState）' % m['lid'], flush=True)
+                    elif k == A_BOXOPEN:
+                        v = _vals(a)
+                        if v and v[0] == 3 and m['lid'] not in g.opened:
+                            g.opened.add(m['lid']); g.chest_dirty = True
+                    elif k == A_DIG:
+                        v = _vals(a)
+                        if v and v[0] >= 2 and m['lid'] not in g.dug:
+                            g.dug.add(m['lid']); g.chest_dirty = True
+        gone = []
+        for v in msg.get('KGHDONLJCDP', []): gone.extend(v if isinstance(v, list) else [v])
+        for rid in gone:
+            if g.mv.pop(rid, None) is not None: g.items_dirty = True
+
+def _own_pos(g, x, y, z, ts, now_ms):
+    brk = False
+    if g.pos is not None:
+        dx, dz, dy = x - g.pos['x'], z - g.pos['z'], y - g.pos['y']
+        brk = dx * dx + dz * dz > 40 * 40 or abs(dy) > 60       # 传送 / 上下层切换
+    hd = g.pos.get('hd') if g.pos else None
+    g.pos = {'x': round(x, 3), 'y': round(y, 2), 'z': round(z, 3), 'w': round(now_ms, 1), 'ts': ts, 'hd': hd}
+    pt = [g.pos['x'], g.pos['z'], g.pos['w']]
+    if brk: g.trail.append(None); g.pending.append(None)
+    g.trail.append(pt); g.pending.append(pt)
+    if len(g.trail) > 6000: del g.trail[:1000]
+    g.pos_times.append(now_ms); g.n_pos += 1
+
+def items_snapshot(g):
+    out = []
+    for rid, m in g.mv.items():
+        if 'x' not in m: continue
+        pid = g.ent.get(m.get('lid'))
+        # 只认服务器下发的 ObjValue：随身装备（琵琶/铲子等）没有该属性，配置表里的数是商店价，不算战利品
+        v = m.get('val'); src = 'pkt'
+        if not v or v <= 0: continue
+        holder = m.get('holder') or 0
+        st = 2 if m.get('cab') else (1 if holder else 0)   # 0 地上  1 被拿着  2 已入柜
+        out.append({'id': rid, 'pid': pid, 'n': DB.name.get(pid) or ('#%s' % pid), 'v': v,
+                    'x': round(m['x'], 2), 'y': round(m['y'], 1), 'z': round(m['z'], 2),
+                    'st': st, 'mine': bool(holder and holder == g.my_rid), 'src': src})
+    out.sort(key=lambda i: -i['v'])
+    return out
+
+def chest_snapshot(g):
+    op = set(g.opened)
+    for cid, val in g.manual.items():
+        (op.add if val else op.discard)(cid)
+    return {'opened': sorted(op), 'auto': sorted(g.opened), 'dug': sorted(g.dug)}
+
+def stat_snapshot(g):
+    now = time.time(); now_ms = now * 1000
+    hz = sum(1 for t in g.pos_times if now_ms - t <= 3000) / 3.0
+    return {'now': round(now_ms, 1), 'pkt_age': round(now - STAT['last_pkt_wall'], 2) if STAT['last_pkt_wall'] else -1,
+            'cap': datetime.datetime.fromtimestamp(STAT['last_pkt_ts']).strftime('%H:%M:%S') if STAT['last_pkt_ts'] else '',
+            'hz': round(hz, 1), 'n_pos': g.n_pos, 'pkts': STAT['pkts'], 'msgs': STAT['msgs'],
+            'mode': STAT['mode'], 'done': STAT['done'], 'uid': UID}
+
+def hello_snapshot():
+    with LOCK:
+        g = GAME
+        return {'layout': g.layout, 'pos': g.pos, 'trail': g.trail[-3000:], 'items': items_snapshot(g),
+                'chest': chest_snapshot(g), 'stat': stat_snapshot(g)}
+
+def pump():
+    """30Hz 合并推送：坐标立即发（最多延迟 33ms），物品/宝箱变化限 5Hz，状态 1Hz"""
+    last_items = last_stat = 0.0
+    while True:
+        time.sleep(1 / 30)
+        now = time.time(); evs = []
+        with LOCK:
+            g = GAME
+            if g.pending:
+                evs.append(('pos', {'p': g.pos, 'pts': g.pending})); g.pending = []
+            if g.items_dirty and now - last_items > 0.2:
+                g.items_dirty = False; last_items = now; evs.append(('items', items_snapshot(g)))
+            if g.chest_dirty:
+                g.chest_dirty = False; evs.append(('chest', chest_snapshot(g)))
+            if now - last_stat > 1.0:
+                last_stat = now; evs.append(('stat', stat_snapshot(g)))
+        for e, d in evs: HUB.publish(e, d)
+
+# ---------------------------------------------------------------- TCP：布局 ZIP
+class TcpWatch:
+    """重组 TCP 流，找携带布局的 ZIP（PK\\x03\\x04 … PK\\x05\\x06）。没出现 ZIP 头的流不留缓存。"""
+    def __init__(self): self.flows = {}; self.seen = set()
+    def feed(self, key, seq, pay):
+        if not pay: return
+        f = self.flows.get(key)
+        if f is None:
+            if len(self.flows) > 256: self.flows.clear()
+            f = self.flows[key] = {'next': seq, 'segs': {}, 'buf': bytearray(), 'scan': 0}
+        if seq == f['next']:
+            f['buf'] += pay; f['next'] = (f['next'] + len(pay)) & 0xffffffff
+            while f['next'] in f['segs']:
+                seg = f['segs'].pop(f['next']); f['buf'] += seg; f['next'] = (f['next'] + len(seg)) & 0xffffffff
+        elif (seq - f['next']) & 0xffffffff < 0x40000000:
+            f['segs'][seq] = pay
+            if len(f['segs']) > 3000: del self.flows[key]
+            return
+        else:
+            return                                   # 重传的旧段
+        self.scan(f)
+    def scan(self, f):
+        buf = f['buf']
+        while True:
+            off = buf.find(b'PK\x03\x04')
+            if off < 0:
+                if len(buf) > 3: del buf[:-3]
+                f['scan'] = 0; return
+            if off > 0: del buf[:off]; f['scan'] = 0
+            eocd = buf.find(b'PK\x05\x06', f['scan'])
+            if eocd < 0 or len(buf) < eocd + 22:
+                if eocd < 0: f['scan'] = max(0, len(buf) - 3)
+                if len(buf) > 8_000_000: del buf[:4]; f['scan'] = 0   # 误命中的假 ZIP 头
+                return
+            clen = struct.unpack('<H', buf[eocd+20:eocd+22])[0]
+            blob = bytes(buf[:eocd + 22 + clen])
+            if self.try_zip(blob):
+                del buf[:eocd + 22]; f['scan'] = 0
+            else:
+                f['scan'] = eocd + 4
+    def try_zip(self, blob):
+        try:
+            z = zipfile.ZipFile(io.BytesIO(blob)); data = z.read(z.namelist()[0])
+        except Exception:
+            return False
+        h = hashlib.md5(data).hexdigest()
+        if h in self.seen: return True
+        try: msg = LP.decode_bytes(data)
+        except Exception: return True
+        if msg.get('KMMNMELFDOI'):
+            self.seen.add(h); set_layout(msg)
+        return True
+
+TCPW = TcpWatch()
+
+# ---------------------------------------------------------------- pcap 读取（增量 tail）
+def pcap_records(path, follow, stop):
+    """增量读取：只读新追加的字节（v1 每 0.3s 把整个文件重读一遍）"""
+    while not os.path.exists(path):
+        if stop.is_set(): return
+        time.sleep(0.2)
+    f = open(path, 'rb'); buf = bytearray(); endian = None; nano = False; link = 1; idle = 0.0
+    while not stop.is_set():
+        chunk = f.read(1 << 20)
+        if chunk:
+            buf += chunk; idle = 0.0
+        else:
+            if not follow: return
+            time.sleep(0.01); idle += 0.01
+            if idle > 1.0:                           # 文件被截断/重新开始抓
+                idle = 0.0
+                try:
+                    if os.path.getsize(path) < f.tell():
+                        f.close(); f = open(path, 'rb'); buf = bytearray(); endian = None
+                        print('[pcap] 文件被重写，从头读取', flush=True)
+                except OSError: pass
+            continue
+        off = 0
+        if endian is None:
+            if len(buf) < 24: continue
+            magic = bytes(buf[:4])
+            if magic in (b'\xd4\xc3\xb2\xa1', b'\x4d\x3c\xb2\xa1'): endian = '<'
+            elif magic in (b'\xa1\xb2\xc3\xd4', b'\xa1\xb2\x3c\x4d'): endian = '>'
+            else: raise SystemExit('不是 pcap 文件（pcapng 请用 tcpdump -w 或 editcap -F pcap 转换）: %r' % magic)
+            nano = magic in (b'\x4d\x3c\xb2\xa1', b'\xa1\xb2\x3c\x4d')
+            link = struct.unpack(endian + 'I', buf[20:24])[0]; off = 24
+        n = len(buf)
+        while off + 16 <= n:
+            ts, tu, incl, _ = struct.unpack_from(endian + 'IIII', buf, off)
+            if off + 16 + incl > n: break
+            pkt = bytes(buf[off + 16: off + 16 + incl]); off += 16 + incl
+            yield ts + tu / (1e9 if nano else 1e6), link, pkt
+        del buf[:off]
+
+def parse_ip(link, pkt):
+    if link == 1:
+        if len(pkt) < 14: return None
+        eth = struct.unpack('>H', pkt[12:14])[0]; o = 14
+        if eth == 0x8100: o += 4; eth = struct.unpack('>H', pkt[o-2:o])[0]
+        if eth != 0x0800: return None
+    elif link == 0: o = 4
+    elif link in (12, 101): o = 0
+    elif link == 113: o = 16
+    else: return None
+    if len(pkt) < o + 20 or pkt[o] >> 4 != 4: return None
+    ihl = (pkt[o] & 0xf) * 4; proto = pkt[o + 9]; t = o + ihl
+    src, dst = pkt[o+12:o+16], pkt[o+16:o+20]
+    if proto == 17:
+        if len(pkt) < t + 8: return None
+        sp, dp = struct.unpack('>HH', pkt[t:t+4])
+        return 'udp', (src, sp, dst, dp), 0, pkt[t+8:]
+    if proto == 6:
+        if len(pkt) < t + 20: return None
+        sp, dp, seq = struct.unpack('>HHI', pkt[t:t+8])
+        return 'tcp', (src, sp, dst, dp), seq, pkt[t + (pkt[t+12] >> 4) * 4:]
+    return None
+
+RESTART = threading.Event()
+
+def feed(path, replay, pace, from_hms, loop):
+    first = True
+    while True:
+        if not first:                                # 重播：清空动态状态，布局/底图保留
+            print('[replay] 重新开始', flush=True)
+            with LOCK:
+                GAME.reset_dynamic(); STAT['session'] = None; STAT['pkts'] = STAT['msgs'] = 0
+                FLOWS.clear(); TCPW.flows.clear()
+            HUB.publish('reset', {})
+        first = False
+        RESTART.clear(); STAT['done'] = False
+        t0 = wall0 = None; from_ts = None; day = None
+        for ts, link, pkt in pcap_records(path, not replay, RESTART):
+            if day is None:
+                day = datetime.date.fromtimestamp(ts)
+                if from_hms:
+                    hh, mm, ss = [int(x) for x in from_hms.split(':')]
+                    from_ts = datetime.datetime.combine(day, datetime.time(hh, mm, ss)).timestamp()
+            r = parse_ip(link, pkt)
+            if not r: continue
+            proto, key, seq, pay = r
+            if proto == 'tcp':                       # 布局 ZIP 不受 --from 影响，保证能拿到底图
+                TCPW.feed(key, seq, pay); continue
+            if from_ts and ts < from_ts: continue
+            if replay and pace > 0:
+                if t0 is None: t0, wall0 = ts, time.time()
+                delay = (ts - t0) / pace - (time.time() - wall0)
+                while delay > 0 and not RESTART.is_set():
+                    time.sleep(min(delay, 0.05)); delay = (ts - t0) / pace - (time.time() - wall0)
+            STAT['pkts'] += 1; STAT['last_pkt_wall'] = time.time(); STAT['last_pkt_ts'] = ts
+            body = udp_payload(key, pay)
+            if body: apply_852(body, ts, key)
+        if not replay: return
+        if RESTART.is_set(): continue
+        STAT['done'] = True
+        print('[replay] 回放结束：位置推送 %d 次，852 消息 %d 条（页面上点 ↻ 可重播）' % (GAME.n_pos, STAT['msgs']), flush=True)
+        if loop: time.sleep(3.0)
+        else: RESTART.wait()
+
+# ---------------------------------------------------------------- HTTP
+class QuietServer(ThreadingHTTPServer):
+    daemon_threads = True
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, TimeoutError)): return
+        super().handle_error(request, client_address)
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def _send(self, code, ctype, body, cache='no-store'):
+        self.send_response(code); self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(body))); self.send_header('Cache-Control', cache)
+        self.end_headers(); self.wfile.write(body)
+    def _json(self, obj): self._send(200, 'application/json', json.dumps(obj, ensure_ascii=False).encode())
+    def do_GET(self):
+        u = urlparse(self.path); path = u.path; q = parse_qs(u.query)
+        try:
+            if path == '/':
+                self._send(200, 'text/html; charset=utf-8', open(HERE + '/live_map_v2.html', 'rb').read())
+            elif path == '/events': self.sse()
+            elif path == '/base.jpg':
+                b = GAME.base
+                if not b: return self._send(404, 'text/plain', b'no base yet')
+                self._send(200, 'image/jpeg', b[1], 'max-age=3600')
+            elif path.startswith('/sprite/'):
+                m = META.get(path[8:].split('.')[0])
+                f = ROOT + '/maps/prop_render/%s.png' % m['file'] if m else None
+                if not f or not os.path.exists(f): return self._send(404, 'text/plain', b'')
+                self._send(200, 'image/png', open(f, 'rb').read(), 'max-age=86400')
+            elif path.startswith('/icon/'):
+                f = ROOT + '/maps/prop_icons/' + os.path.basename(path)
+                if not f.endswith('.png') or not os.path.exists(f): return self._send(404, 'text/plain', b'')
+                self._send(200, 'image/png', open(f, 'rb').read(), 'max-age=86400')
+            elif path == '/toggle':
+                try: cid = int(q.get('id', ['0'])[0])
+                except ValueError: cid = 0
+                with LOCK:
+                    cur = GAME.manual.get(cid, cid in GAME.opened)
+                    GAME.manual[cid] = not cur; GAME.chest_dirty = True
+                print('[chest] 手动切换 id=%s -> %s' % (cid, '已开' if not cur else '未开'), flush=True)
+                self._json({'id': cid, 'opened': not cur})
+            elif path == '/restart':
+                RESTART.set(); self._json({'ok': True})
+            elif path == '/state': self._json(hello_snapshot())
+            else: self._send(404, 'text/plain', b'not found')
+        except (BrokenPipeError, ConnectionResetError):
+            self.close_connection = True
+    def sse(self):
+        q = HUB.add()
+        try:
+            self.send_response(200); self.send_header('Content-Type', 'text/event-stream; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store'); self.send_header('X-Accel-Buffering', 'no')
+            self.end_headers()
+            hello = 'event: hello\ndata: %s\n\n' % json.dumps(hello_snapshot(), ensure_ascii=False, separators=(',', ':'))
+            self.wfile.write(hello.encode()); self.wfile.flush()
+            while True:
+                try: msg = q.get(timeout=10)
+                except queue.Empty: msg = ': ping\n\n'
+                parts = [msg]
+                while len(parts) < 200:               # 积压时一次写完
+                    try: parts.append(q.get_nowait())
+                    except queue.Empty: break
+                self.wfile.write(''.join(parts).encode()); self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, OSError):
+            pass
+        finally:
+            HUB.remove(q); self.close_connection = True
+
+def main():
+    global UID
+    ap = argparse.ArgumentParser(description='实时地图 v2（客户端渲染 + SSE）')
+    ap.add_argument('--follow', help='正在写入的 pcap（tcpdump -U -w）')
+    ap.add_argument('--replay', help='回放已有 pcap')
+    ap.add_argument('--uid', type=int, default=27042035)
+    ap.add_argument('--port', type=int, default=8878)
+    ap.add_argument('--pace', type=float, default=1.0, help='回放倍速；0 = 不等待一口气放完')
+    ap.add_argument('--from', dest='from_', default=None, help='回放起点 HH:MM:SS')
+    ap.add_argument('--loop', action='store_true', help='回放结束后自动重播')
+    ap.add_argument('--layout', default=None, help='初始布局 info.bin（可选；正常由 TCP ZIP 自动获得）')
+    a = ap.parse_args()
+    src = a.follow or a.replay
+    if not src: print('需要 --follow 或 --replay'); return 2
+    UID = a.uid
+    STAT['mode'] = 'replay' if a.replay else 'follow'; STAT['src'] = src
+    print('[cfg] 物品名 %d 条，带价值的 prefab %d 个' % (len(DB.name), len(DB.value)), flush=True)
+    if a.layout and os.path.exists(a.layout):
+        try: set_layout(LP.decode_bytes(open(a.layout, 'rb').read()))
+        except Exception as e: print('初始布局失败:', e)
+    threading.Thread(target=feed, args=(src, bool(a.replay), a.pace, a.from_, a.loop), daemon=True).start()
+    threading.Thread(target=pump, daemon=True).start()
+    print('打开 http://127.0.0.1:%d   (%s %s, uid=%d)' % (a.port, STAT['mode'], src, UID), flush=True)
+    QuietServer(('127.0.0.1', a.port), Handler).serve_forever()
+
+if __name__ == '__main__':
+    sys.exit(main())

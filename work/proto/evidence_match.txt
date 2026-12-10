@@ -1,0 +1,844 @@
+
+====================================================================================================
+[A] transport frame: first 4 bytes = ushort BE channel | ushort BE cmd
+====================================================================================================
+# LDDLCDLHKGN::BDBKBDADEBP(byte[], int) -> void
+# LDDLCDLHKGN::BDBKBDADEBP(byte[], int) -> void
+IL_000c: ldarg.1        
+IL_000d: ldc.i4.0       
+IL_000e: ldelem.u1      
+IL_000f: ldc.i4.8       
+IL_0010: shl            
+IL_0011: ldarg.1        
+IL_0012: ldc.i4.1       
+IL_0013: ldelem.u1      
+IL_0014: add            
+IL_0015: stloc.0        
+IL_0016: ldarg.1        
+IL_0017: ldc.i4.2       
+IL_0018: ldelem.u1      
+IL_0019: ldc.i4.8       
+IL_001a: shl            
+IL_001b: ldarg.1        
+IL_001c: ldc.i4.3       
+IL_001d: ldelem.u1      
+IL_001e: add            
+IL_001f: stloc.1        
+IL_0020: ldloc.0        
+IL_0021: ldc.i4.s       16
+IL_0023: shl            
+IL_0024: ldloc.1        
+IL_0025: or             
+IL_0026: call           method DAHFBLGGJCL::PAGAPHLKKDA(uint) -> PKAJOMIEJHF
+IL_002b: stloc.2        
+IL_002c: ldloc.2        
+IL_002d: brtrue.s       48
+IL_002f: ret            
+IL_0030: ldloc.0        
+IL_0031: ldc.i4.3       
+IL_0032: ceq            
+IL_0034: stloc.3        
+IL_0035: ldloc.3        
+IL_0036: brfalse.s      66
+IL_0038: ldloc.1        
+IL_0039: ldc.i4         852
+IL_003e: ceq            
+
+# ANINJLKEGBI::BDBKBDADEBP(byte[], int, int) -> void
+# ANINJLKEGBI::BDBKBDADEBP(byte[], int, int) -> void
+IL_000c: ldarg.1        
+IL_000d: ldarg.2        
+IL_000e: ldelem.u1      
+IL_000f: ldc.i4.8       
+IL_0010: shl            
+IL_0011: ldarg.1        
+IL_0012: ldarg.2        
+IL_0013: ldc.i4.1       
+IL_0014: add            
+IL_0015: ldelem.u1      
+IL_0016: add            
+IL_0017: stloc.0        
+IL_0018: ldarg.1        
+IL_0019: ldarg.2        
+IL_001a: ldc.i4.2       
+IL_001b: add            
+IL_001c: ldelem.u1      
+IL_001d: ldc.i4.8       
+IL_001e: shl            
+IL_001f: ldarg.1        
+IL_0020: ldarg.2        
+IL_0021: ldc.i4.3       
+IL_0022: add            
+IL_0023: ldelem.u1      
+IL_0024: add            
+IL_0025: stloc.1        
+IL_0026: ldarg.2        
+IL_0027: ldc.i4.4       
+IL_0028: add            
+IL_0029: starg.s        argument(0x0002)
+IL_002b: ldloc.0        
+IL_002c: ldc.i4.s       16
+IL_002e: shl            
+IL_002f: ldloc.1        
+IL_0030: or             
+IL_0031: call           method DAHFBLGGJCL::PAGAPHLKKDA(uint) -> PKAJOMIEJHF
+IL_0036: stloc.2        
+IL_0037: ldloc.2        
+IL_0038: brtrue.s       110
+
+# JNDMOBJABEI::BDBKBDADEBP(byte[], int) -> void
+# JNDMOBJABEI::BDBKBDADEBP(byte[], int) -> void
+IL_000c: ldarg.1        
+IL_000d: ldc.i4.0       
+IL_000e: ldelem.u1      
+IL_000f: ldc.i4.8       
+IL_0010: shl            
+IL_0011: ldarg.1        
+IL_0012: ldc.i4.1       
+IL_0013: ldelem.u1      
+IL_0014: add            
+IL_0015: stloc.0        
+IL_0016: ldarg.1        
+IL_0017: ldc.i4.2       
+IL_0018: ldelem.u1      
+IL_0019: ldc.i4.8       
+IL_001a: shl            
+IL_001b: ldarg.1        
+IL_001c: ldc.i4.3       
+IL_001d: ldelem.u1      
+IL_001e: add            
+IL_001f: stloc.1        
+IL_0020: ldloc.0        
+IL_0021: ldc.i4.s       16
+IL_0023: shl            
+IL_0024: ldloc.1        
+IL_0025: or             
+IL_0026: call           method DAHFBLGGJCL::PAGAPHLKKDA(uint) -> PKAJOMIEJHF
+IL_002b: stloc.2        
+IL_002c: ldloc.2        
+IL_002d: brtrue.s       48
+IL_002f: ret            
+IL_0030: ldnull         
+IL_0031: stloc.3        
+IL_0032: ldc.i4.0       
+IL_0033: stloc.s        local(0x0004)
+IL_0035: ldarg.0        
+IL_0036: ldsfld         memberref Timer::time
+IL_003b: stfld          field JNDMOBJABEI::POOKECOEBPP
+IL_0040: ldsfld         field JNDMOBJABEI::LIBKAKKOPDO
+IL_0045: brfalse.s      171
+
+
+====================================================================================================
+[B] cmd enum: 852 = UGCScene (JJHDEAHPLBN)
+====================================================================================================
+enum members: [('SpaceSceneSync', 111), ('ClimbingSceneSync', 120), ('SceneSync', 850), ('UGCMove', 851), ('UGCScene', 852), ('UGCHold', 853), ('UGC2VoiceRecording', 858)]
+
+# 852 is compared right after (channel==3):
+# LDDLCDLHKGN::BDBKBDADEBP(byte[], int) -> void
+# LDDLCDLHKGN::BDBKBDADEBP(byte[], int) -> void
+IL_000c: ldarg.1        
+IL_000d: ldc.i4.0       
+IL_000e: ldelem.u1      
+IL_000f: ldc.i4.8       
+IL_0010: shl            
+IL_0011: ldarg.1        
+IL_0012: ldc.i4.1       
+IL_0013: ldelem.u1      
+IL_0014: add            
+IL_0015: stloc.0        
+IL_0016: ldarg.1        
+IL_0017: ldc.i4.2       
+IL_0018: ldelem.u1      
+IL_0019: ldc.i4.8       
+IL_001a: shl            
+IL_001b: ldarg.1        
+IL_001c: ldc.i4.3       
+IL_001d: ldelem.u1      
+IL_001e: add            
+IL_001f: stloc.1        
+IL_0020: ldloc.0        
+IL_0021: ldc.i4.s       16
+IL_0023: shl            
+IL_0024: ldloc.1        
+IL_0025: or             
+IL_0026: call           method DAHFBLGGJCL::PAGAPHLKKDA(uint) -> PKAJOMIEJHF
+IL_002b: stloc.2        
+IL_002c: ldloc.2        
+IL_002d: brtrue.s       48
+
+
+====================================================================================================
+[C] message classes of cmd 852
+====================================================================================================
+TYPE JNEHOJNBJPA (TypeDef 18567)
+   F 159910  GKIPPBNACMN              uint
+   F 159911  OLNGDFBPGGO              uint
+   F 159912  IPHHIBLGEOL              LNBBKEHAEEE[]
+   F 159913  JALDBFGJODE              uint
+   F 159914  KGHDONLJCDP              uint[]
+   F 159915  MGANMHPIBBP              uint
+
+TYPE LNBBKEHAEEE (TypeDef 3294)
+   F 36172   MGANIJPOKGJ              uint
+   F 36173   GBKPIAPPCME              ulong
+   F 36174   HNBAFLEAHAE              JGFHGHBCKEM
+   F 36175   CEHIKADCFOG              JJHEEKENPFD[]
+   F 36176   PPBLNEKMIEB              uint
+
+TYPE JJHEEKENPFD (TypeDef 3552)
+   F 38195   HHNFGDKELPA              LOCNFMJMODF
+   F 38196   LDIPJIKLJFH              uint
+   F 38197   JHBODKBIJPF              long[]
+   F 38198   LIDKKOAFBMM              uint
+   F 38199   MAFBGJDPKPH              byte[]
+
+# JNEHOJNBJPA::FNMFCIKDGIO(byte[], int, int) -> int
+# JNEHOJNBJPA::FNMFCIKDGIO(byte[], int, int) -> int
+IL_000c: ldarg.0        
+IL_000d: ldc.i4.0       
+IL_000e: stfld          field JNEHOJNBJPA::JALDBFGJODE
+IL_0013: ldarg.0        
+IL_0014: ldc.i4.0       
+IL_0015: stfld          field JNEHOJNBJPA::MGANMHPIBBP
+IL_001a: br             568
+IL_001f: ldarg.2        
+IL_0020: stloc.0        
+IL_0021: ldc.i4.0       
+IL_0022: conv.i8        
+IL_0023: stloc.1        
+IL_0024: ldarg.1        
+IL_0025: ldarga.s       argument(0x0002)
+IL_0027: ldloca.s       local(0x0001)
+IL_0029: ldarg.3        
+IL_002a: call           method OJMBCHDDDII::DGBMDMPILIN(byte[], byref int, byref ulong, int) -> int
+IL_002f: ldc.i4.0       
+IL_0030: bge.s          52
+IL_0032: ldc.i4.m1      
+IL_0033: ret            
+IL_0034: ldloc.1        
+IL_0035: ldc.i4.3       
+IL_0036: shr.un         
+IL_0037: conv.i4        
+IL_0038: stloc.2        
+IL_0039: ldloc.1        
+IL_003a: ldc.i4.7       
+IL_003b: conv.i8        
+IL_003c: and            
+IL_003d: conv.i4        
+IL_003e: stloc.3        
+IL_003f: ldloc.3        
+IL_0040: ldc.i4.4       
+IL_0041: bne.un.s       69
+IL_0043: ldc.i4.m1      
+IL_0044: ret            
+IL_0045: ldloc.2        
+IL_0046: ldc.i4.0       
+IL_0047: bgt.s          76
+IL_0049: ldc.i4.s       -2
+IL_004b: ret            
+IL_004c: ldloc.2        
+IL_004d: ldc.i4.4       
+IL_004e: sub            
+IL_004f: switch         switch(IL_0069, IL_008d, IL_00b1, IL_0179)
+IL_0064: br             535
+IL_0069: ldloc.3        
+IL_006a: brfalse.s      111
+IL_006c: ldc.i4.s       -2
+IL_006e: ret            
+IL_006f: ldarg.0        
+IL_0070: ldc.i4.0       
+IL_0071: stfld          field JNEHOJNBJPA::GKIPPBNACMN
+IL_0076: ldarg.1        
+IL_0077: ldarga.s       argument(0x0002)
+IL_0079: ldarg.0        
+IL_007a: ldflda         field JNEHOJNBJPA::GKIPPBNACMN
+IL_007f: ldarg.3        
+
+# LNBBKEHAEEE::FNMFCIKDGIO(byte[], int, int) -> int
+# LNBBKEHAEEE::FNMFCIKDGIO(byte[], int, int) -> int
+IL_000c: ldarg.0        
+IL_000d: ldc.i4.0       
+IL_000e: stfld          field LNBBKEHAEEE::PPBLNEKMIEB
+IL_0013: ldarg.0        
+IL_0014: ldc.i4.0       
+IL_0015: conv.i8        
+IL_0016: stfld          field LNBBKEHAEEE::GBKPIAPPCME
+IL_001b: br             349
+IL_0020: ldarg.2        
+IL_0021: stloc.0        
+IL_0022: ldc.i4.0       
+IL_0023: conv.i8        
+IL_0024: stloc.1        
+IL_0025: ldarg.1        
+IL_0026: ldarga.s       argument(0x0002)
+IL_0028: ldloca.s       local(0x0001)
+IL_002a: ldarg.3        
+IL_002b: call           method OJMBCHDDDII::DGBMDMPILIN(byte[], byref int, byref ulong, int) -> int
+IL_0030: ldc.i4.0       
+IL_0031: bge.s          53
+IL_0033: ldc.i4.m1      
+IL_0034: ret            
+IL_0035: ldloc.1        
+IL_0036: ldc.i4.3       
+IL_0037: shr.un         
+IL_0038: conv.i4        
+IL_0039: stloc.2        
+IL_003a: ldloc.1        
+IL_003b: ldc.i4.7       
+IL_003c: conv.i8        
+IL_003d: and            
+IL_003e: conv.i4        
+IL_003f: stloc.3        
+IL_0040: ldloc.3        
+IL_0041: ldc.i4.4       
+IL_0042: bne.un.s       70
+IL_0044: ldc.i4.m1      
+IL_0045: ret            
+IL_0046: ldloc.2        
+
+
+====================================================================================================
+[D] enums: entity kind (JGFHGHBCKEM) and attribute id (LOCNFMJMODF)
+====================================================================================================
+JGFHGHBCKEM (17 members, first 40):
+    [('None', 0), ('Item', 1), ('MoveItem', 2), ('Buff', 3), ('Actor', 4), ('Team', 5), ('Group', 6), ('Layer', 7), ('Effect', 8), ('BatchProcess', 9), ('LocalKV', 10), ('GameKV', 11), ('GlobalKV', 12), ('GameState', 13), ('NPC', 14), ('Skill', 15), ('UI', 16)]
+   ... Position/Rotation/Scale/UGC2PrefabId: []
+
+LOCNFMJMODF (461 members, first 40):
+    [('None', 0), ('Position', 1), ('Rotation', 2), ('Scale', 3), ('CanMove', 4), ('Exp', 5), ('LifeState', 6), ('Speed', 7), ('UI', 8), ('Jump', 9), ('Hold', 10), ('Ranks', 11), ('LeftTime', 12), ('GameStatus', 13), ('Owner', 14), ('BuffState', 15), ('Move', 16), ('SwitchState', 17), ('Hit', 18), ('TeamRanks', 19), ('Points', 20), ('TeamId', 21), ('Water', 22), ('Teleport', 23), ('LifeNum', 24), ('SurvivalInfo', 25), ('RebornPos', 26), ('MaxMember', 27), ('Dash', 28), ('Power', 29), ('Bag', 30), ('HP', 31), ('Squat', 32), ('Electric', 33), ('PickUp', 34), ('AddCollects', 35), ('Atk', 36), ('BeAtk', 37), ('AtkResult', 38), ('CanSell', 39)]
+   ... Position/Rotation/Scale/UGC2PrefabId: [('Position', 1), ('Rotation', 2), ('Scale', 3), ('GameStatus', 13), ('HP', 31), ('ObjValue', 41), ('UGC2PrefabId', 307)]
+
+
+====================================================================================================
+[E] handler: NHPCAPJMHDF::DIGHDLJKJOB(LNBBKEHAEEE) dispatches by entity kind
+====================================================================================================
+# HDIHAJCKBAJ::GDNKAJHELHF(JNEHOJNBJPA, int) -> void
+# HDIHAJCKBAJ::GDNKAJHELHF(JNEHOJNBJPA, int) -> void
+IL_000c: ldarg.2        
+IL_000d: brtrue.s       18
+IL_000f: ldarg.1        
+IL_0010: brtrue.s       36
+IL_0012: call           memberref Singleton`1<GAFDEHHMKOA>::get_Instance() -> !0
+IL_0017: ldarg.2        
+IL_0018: ldstr          "SecondTipUI"
+IL_001d: ldc.i4.0       
+IL_001e: callvirt       method GAFDEHHMKOA::FBBMDLFCMFD(int, string, uint) -> void
+IL_0023: ret            
+IL_0024: ldc.i4.0       
+IL_0025: call           method HIPDKPDAEPA::JINMLPOPOHD(int) -> HIPDKPDAEPA/BJAFDJBCGHN
+IL_002a: stloc.0        
+IL_002b: call           method NHPCAPJMHDF::DGHKEFAPAHF() -> NHPCAPJMHDF
+IL_0030: ldarg.1        
+IL_0031: ldfld          field JNEHOJNBJPA::GKIPPBNACMN
+IL_0036: stfld          field NHPCAPJMHDF::GKIPPBNACMN
+IL_003b: ldc.i4.0       
+IL_003c: stloc.1        
+IL_003d: br.s           85
+IL_003f: call           method NHPCAPJMHDF::DGHKEFAPAHF() -> NHPCAPJMHDF
+IL_0044: ldarg.1        
+IL_0045: ldfld          field JNEHOJNBJPA::IPHHIBLGEOL
+IL_004a: ldloc.1        
+IL_004b: ldelem.ref     
+IL_004c: callvirt       method NHPCAPJMHDF::DIGHDLJKJOB(LNBBKEHAEEE) -> void
+IL_0051: ldloc.1        
+IL_0052: ldc.i4.1       
+IL_0053: add            
+IL_0054: stloc.1        
+IL_0055: ldloc.1        
+IL_0056: conv.i8        
+IL_0057: ldarg.1        
+IL_0058: ldfld          field JNEHOJNBJPA::JALDBFGJODE
+IL_005d: conv.u8        
+IL_005e: bne.un.s       63
+IL_0060: ldc.i4.0       
+IL_0061: stloc.2        
+IL_0062: br.s           122
+
+# NHPCAPJMHDF::DIGHDLJKJOB(LNBBKEHAEEE) -> void
+# NHPCAPJMHDF::DIGHDLJKJOB(LNBBKEHAEEE) -> void
+IL_000c: ldarg.1        
+IL_000d: ldfld          field LNBBKEHAEEE::HNBAFLEAHAE
+IL_0012: stloc.2        
+IL_0013: ldloc.2        
+IL_0014: ldc.i4.1       
+IL_0015: sub            
+IL_0016: switch         switch(IL_00c4, IL_00c4, IL_0317, IL_005c, IL_0323, IL_043a, IL_043a, IL_043a, IL_043a, IL_043a, IL_043a, IL_043a, IL_030b, IL_032f, IL_042f, IL_0427)
+IL_005b: ret            
+IL_005c: ldnull         
+IL_005d: stloc.0        
+IL_005e: ldarg.0        
+IL_005f: call           method NHPCAPJMHDF::BCMHIJFBCHK() -> System.Collections.Generic.Dictionary`2<uint, DOOCDNGIFJB>
+IL_0064: ldarg.1        
+IL_0065: ldfld          field LNBBKEHAEEE::MGANIJPOKGJ
+IL_006a: ldloca.s       local(0x0000)
+IL_006c: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, DOOCDNGIFJB>::TryGetValue(!0, byref !1) -> bool
+IL_0071: brtrue.s       181
+IL_0073: ldarg.0        
+IL_0074: ldfld          field NHPCAPJMHDF::IECFMONEIKC
+IL_0079: ldarg.1        
+IL_007a: ldfld          field LNBBKEHAEEE::MGANIJPOKGJ
+IL_007f: ldloca.s       local(0x0003)
+IL_0081: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, FIMMNMHFFGH>::TryGetValue(!0, byref !1) -> bool
+IL_0086: brfalse.s      146
+IL_0088: ldarg.0        
+IL_0089: ldloc.3        
+IL_008a: ldarg.1        
+IL_008b: call           method NHPCAPJMHDF::IJCPPCHKNFA(FIMMNMHFFGH, LNBBKEHAEEE) -> void
+IL_0090: br.s           181
+IL_0092: ldc.i4.1       
+IL_0093: newarr         typeref System.Object
+IL_0098: dup            
+IL_0099: ldc.i4.0       
+IL_009a: ldstr          "MsgPlayerDic not containsKey: {0}"
+IL_009f: ldarg.1        
+IL_00a0: ldfld          field LNBBKEHAEEE::MGANIJPOKGJ
+IL_00a5: box            typeref System.UInt32
+IL_00aa: call           memberref System.String::Format(string, object) -> string
+IL_00af: stelem.ref     
+IL_00b0: call           memberref Log::Warning(object[]) -> void
+IL_00b5: ldloc.0        
+IL_00b6: brfalse        1082
+IL_00bb: ldloc.0        
+IL_00bc: ldarg.1        
+IL_00bd: ldc.i4.0       
+IL_00be: callvirt       method DOOCDNGIFJB::HOGGLGFAFHI(LNBBKEHAEEE, bool) -> void
+IL_00c3: ret            
+IL_00c4: ldnull         
+IL_00c5: stloc.1        
+IL_00c6: ldarg.0        
+IL_00c7: ldfld          field NHPCAPJMHDF::FOOEAJILDEE
+IL_00cc: ldarg.1        
+IL_00cd: ldfld          field LNBBKEHAEEE::MGANIJPOKGJ
+IL_00d2: ldloca.s       local(0x0001)
+IL_00d4: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, HDLOBBEFGHC>::TryGetValue(!0, byref !1) -> bool
+IL_00d9: brtrue         703
+IL_00de: ldarg.1        
+IL_00df: ldfld          field LNBBKEHAEEE::CEHIKADCFOG
+IL_00e4: ldlen          
+IL_00e5: brfalse.s      293
+IL_00e7: ldarg.1        
+IL_00e8: ldfld          field LNBBKEHAEEE::CEHIKADCFOG
+IL_00ed: ldc.i4.0       
+IL_00ee: ldelem.ref     
+IL_00ef: ldfld          field JJHEEKENPFD::HHNFGDKELPA
+IL_00f4: ldc.i4         307
+IL_00f9: bne.un.s       293
+IL_00fb: ldarg.1        
+IL_00fc: ldfld          field LNBBKEHAEEE::CEHIKADCFOG
+IL_0101: ldc.i4.0       
+IL_0102: ldelem.ref     
+IL_0103: stloc.s        local(0x0004)
+IL_0105: ldloc.s        local(0x0004)
+IL_0107: ldfld          field JJHEEKENPFD::LIDKKOAFBMM
+IL_010c: ldc.i4.0       
+IL_010d: ble.un.s       293
+IL_010f: ldloc.s        local(0x0004)
+IL_0111: ldfld          field JJHEEKENPFD::JHBODKBIJPF
+IL_0116: ldc.i4.0       
+IL_0117: ldelem.i8      
+IL_0118: conv.u4        
+IL_0119: ldarg.1        
+IL_011a: ldfld          field LNBBKEHAEEE::MGANIJPOKGJ
+IL_011f: call           method HDLOBBEFGHC::MNEMELODPHL(uint, uint) -> HDLOBBEFGHC
+IL_0124: stloc.1        
+IL_0125: ldloc.1        
+IL_0126: brtrue.s       315
+IL_0128: ldarg.1        
+IL_0129: ldfld          field LNBBKEHAEEE::GBKPIAPPCME
+IL_012e: conv.u4        
+IL_012f: ldarg.1        
+IL_0130: ldfld          field LNBBKEHAEEE::MGANIJPOKGJ
+IL_0135: call           method HDLOBBEFGHC::IMPMAOGFOLI(uint, uint) -> HDLOBBEFGHC
+IL_013a: stloc.1        
+IL_013b: ldloc.1        
+IL_013c: brtrue.s       319
+IL_013e: ret            
+IL_013f: ldarg.0        
+IL_0140: ldfld          field NHPCAPJMHDF::FOOEAJILDEE
+IL_0145: ldarg.1        
+IL_0146: ldfld          field LNBBKEHAEEE::MGANIJPOKGJ
+IL_014b: ldloc.1        
+IL_014c: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, HDLOBBEFGHC>::Add(!0, !1) -> void
+IL_0151: ldc.i4.s       13
+IL_0153: ldc.i4.2       
+IL_0154: newarr         typeref System.Object
+IL_0159: dup            
+IL_015a: ldc.i4.0       
+IL_015b: ldarg.1        
+
+
+====================================================================================================
+[F] coordinate conversion: Position attr long[] / scale (1000) -> Vector3 meters
+====================================================================================================
+# HDLOBBEFGHC::DPEHLJNLJOO(JJHEEKENPFD) -> void
+# HDLOBBEFGHC::DPEHLJNLJOO(JJHEEKENPFD) -> void
+IL_000c: ldarg.1        
+IL_000d: brfalse.s      24
+IL_000f: ldarg.1        
+IL_0010: ldfld          field JJHEEKENPFD::LIDKKOAFBMM
+IL_0015: ldc.i4.5       
+IL_0016: bge.un.s       25
+IL_0018: ret            
+IL_0019: ldsfld         field LMPDAHGJAJH::GIPPJOCMPNO
+IL_001e: callvirt       method KOEDNNEGGDD::LHNOCBNOLMM() -> uint
+IL_0023: ldc.i4         1209
+IL_0028: beq.s          43
+IL_002a: ret            
+IL_002b: ldarg.1        
+IL_002c: ldfld          field JJHEEKENPFD::JHBODKBIJPF
+IL_0031: ldc.i4.0       
+IL_0032: ldelem.i8      
+IL_0033: conv.u4        
+IL_0034: stloc.0        
+IL_0035: ldarg.1        
+IL_0036: ldfld          field JJHEEKENPFD::JHBODKBIJPF
+IL_003b: ldc.i4.1       
+IL_003c: ldelem.i8      
+IL_003d: conv.u4        
+IL_003e: stloc.1        
+IL_003f: ldloca.s       local(0x0002)
+IL_0041: ldarg.1        
+IL_0042: ldfld          field JJHEEKENPFD::JHBODKBIJPF
+IL_0047: ldc.i4.2       
+IL_0048: ldelem.i8      
+IL_0049: conv.r4        
+IL_004a: ldc.r4         1000.0
+IL_004f: div            
+IL_0050: ldarg.1        
+IL_0051: ldfld          field JJHEEKENPFD::JHBODKBIJPF
+IL_0056: ldc.i4.3       
+IL_0057: ldelem.i8      
+IL_0058: conv.r4        
+IL_0059: ldc.r4         1000.0
+IL_005e: div            
+
+# debug-string formatter: value * 1.0f / JJHEEKENPFD.LDIPJIKLJFH (scale)
+# DOOCDNGIFJB::BICLJPNJFDP(LNBBKEHAEEE) -> string
+# DOOCDNGIFJB::BICLJPNJFDP(LNBBKEHAEEE) -> string
+IL_000c: newobj         memberref System.Text.StringBuilder::.ctor() -> void
+IL_0011: stloc.0        
+IL_0012: ldc.i4.0       
+IL_0013: stloc.1        
+IL_0014: br             230
+IL_0019: ldarg.1        
+IL_001a: ldfld          field LNBBKEHAEEE::CEHIKADCFOG
+IL_001f: ldloc.1        
+IL_0020: ldelem.ref     
+IL_0021: stloc.2        
+IL_0022: ldloc.0        
+IL_0023: ldstr          "("
+IL_0028: callvirt       memberref System.Text.StringBuilder::Append(string) -> System.Text.StringBuilder
+IL_002d: pop            
+IL_002e: ldloc.0        
+IL_002f: ldloc.2        
+IL_0030: ldflda         field JJHEEKENPFD::HHNFGDKELPA
+IL_0035: constrained.   type LOCNFMJMODF
+IL_003b: callvirt       memberref System.Object::ToString() -> string
+IL_0040: callvirt       memberref System.Text.StringBuilder::Append(string) -> System.Text.StringBuilder
+IL_0045: pop            
+IL_0046: ldloc.0        
+IL_0047: ldstr          ":"
+IL_004c: callvirt       memberref System.Text.StringBuilder::Append(string) -> System.Text.StringBuilder
+IL_0051: pop            
+IL_0052: ldloc.2        
+IL_0053: ldfld          field JJHEEKENPFD::LDIPJIKLJFH
+IL_0058: ldc.i4.0       
+IL_0059: ble.un.s       159
+IL_005b: ldc.i4.0       
+IL_005c: stloc.3        
+IL_005d: br.s           146
+IL_005f: ldloc.2        
+IL_0060: ldfld          field JJHEEKENPFD::JHBODKBIJPF
+IL_0065: ldloc.3        
+IL_0066: ldelem.i8      
+IL_0067: stloc.s        local(0x0004)
+IL_0069: ldloc.0        
+IL_006a: ldloc.s        local(0x0004)
+IL_006c: conv.r4        
+IL_006d: ldc.r4         1.0
+IL_0072: mul            
+IL_0073: ldloc.2        
+IL_0074: ldfld          field JJHEEKENPFD::LDIPJIKLJFH
+
+
+====================================================================================================
+[G] id semantics: tag1 = runtime entity id, tag2 = layout entity id (MCOEAHEDKEH)
+====================================================================================================
+# HDLOBBEFGHC::MNEMELODPHL(uint, uint) -> HDLOBBEFGHC
+# HDLOBBEFGHC::MNEMELODPHL(uint, uint) -> HDLOBBEFGHC
+IL_000c: ldarg.0        
+IL_000d: call           method DataConfig.UGC2PrefabConfigTable::GetByID(uint) -> DataConfig.UGC2PrefabConfig
+IL_0012: stloc.0        
+IL_0013: newobj         method MCOEAHEDKEH::.ctor() -> void
+IL_0018: stloc.1        
+IL_0019: ldloc.1        
+IL_001a: newobj         method FDBKEDHMFFA::.ctor() -> void
+IL_001f: stfld          field MCOEAHEDKEH::IJKPAONMKCK
+IL_0024: ldloc.1        
+IL_0025: ldarg.0        
+IL_0026: stfld          field MCOEAHEDKEH::PBNJGHJGPLN
+IL_002b: ldc.i4.0       
+IL_002c: ldarg.1        
+IL_002d: ldloc.1        
+IL_002e: ldloc.0        
+IL_002f: call           method HDLOBBEFGHC::MKEELJFOMCA(uint, uint, MCOEAHEDKEH, DataConfig.UGC2PrefabConfig) -> HDLOBBEFGHC
+IL_0034: ret            
+
+# HDLOBBEFGHC::IMPMAOGFOLI(uint, uint) -> HDLOBBEFGHC
+# HDLOBBEFGHC::IMPMAOGFOLI(uint, uint) -> HDLOBBEFGHC
+IL_000c: call           method NHPCAPJMHDF::DGHKEFAPAHF() -> NHPCAPJMHDF
+IL_0011: ldarg.0        
+IL_0012: callvirt       method NHPCAPJMHDF::EDDFBKJFHHE(uint) -> MCOEAHEDKEH
+IL_0017: stloc.0        
+IL_0018: ldnull         
+IL_0019: stloc.1        
+IL_001a: ldloc.0        
+IL_001b: brfalse.s      43
+IL_001d: ldloc.0        
+IL_001e: ldfld          field MCOEAHEDKEH::PBNJGHJGPLN
+IL_0023: ldloca.s       local(0x0001)
+IL_0025: call           method DataConfig.UGC2PrefabConfigTable::TryGetByID(uint, byref DataConfig.UGC2PrefabConfig) -> bool
+IL_002a: pop            
+IL_002b: ldarg.0        
+IL_002c: ldarg.1        
+IL_002d: ldloc.0        
+IL_002e: ldloc.1        
+IL_002f: call           method HDLOBBEFGHC::MKEELJFOMCA(uint, uint, MCOEAHEDKEH, DataConfig.UGC2PrefabConfig) -> HDLOBBEFGHC
+IL_0034: ret            
+
+# NHPCAPJMHDF.EDDFBKJFHHE(uint) -> MCOEAHEDKEH (dictionary keyed by MCOEAHEDKEH.GBKPIAPPCME)
+# NHPCAPJMHDF::EDDFBKJFHHE(uint) -> MCOEAHEDKEH
+# NHPCAPJMHDF::EDDFBKJFHHE(uint) -> MCOEAHEDKEH
+IL_000c: ldnull         
+IL_000d: stloc.0        
+IL_000e: ldarg.0        
+IL_000f: ldfld          field NHPCAPJMHDF::NKIADOMGECI
+IL_0014: ldarg.1        
+IL_0015: ldloca.s       local(0x0000)
+IL_0017: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, MCOEAHEDKEH>::TryGetValue(!0, byref !1) -> bool
+IL_001c: brfalse.s      32
+IL_001e: ldloc.0        
+IL_001f: ret            
+IL_0020: ldsfld         memberref Log::mask
+IL_0025: ldc.i4.0       
+IL_0026: ble.s          70
+IL_0028: ldc.i4.1       
+IL_0029: newarr         typeref System.Object
+IL_002e: dup            
+IL_002f: ldc.i4.0       
+IL_0030: ldstr          "Not Find ObjectInfo {0}"
+IL_0035: ldarg.1        
+
+
+====================================================================================================
+[H] where the layout really comes from: RPC(module=22,cmd=16) + ZIP(GJIPJDLMBIB)
+====================================================================================================
+# DOJCPBNLOOJ::KANFPEHMGMJ(ulong, ulong, bool, System.Action`1<OGICIEPDONM>, bool, uint, uint) -> void
+# DOJCPBNLOOJ::KANFPEHMGMJ(ulong, ulong, bool, System.Action`1<OGICIEPDONM>, bool, uint, uint) -> void
+IL_000c: newobj         method DOJCPBNLOOJ/FDFDEDJFHJN::.ctor() -> void
+IL_0011: stloc.0        
+IL_0012: ldloc.0        
+IL_0013: ldarg.0        
+IL_0014: stfld          field DOJCPBNLOOJ/FDFDEDJFHJN::<>4__this
+IL_0019: ldloc.0        
+IL_001a: ldarg.1        
+IL_001b: stfld          field DOJCPBNLOOJ/FDFDEDJFHJN::id
+IL_0020: ldloc.0        
+IL_0021: ldarg.2        
+IL_0022: stfld          field DOJCPBNLOOJ/FDFDEDJFHJN::pRoomId
+IL_0027: ldloc.0        
+IL_0028: ldarg.3        
+IL_0029: stfld          field DOJCPBNLOOJ/FDFDEDJFHJN::isEditor
+IL_002e: ldloc.0        
+IL_002f: ldarg.s        argument(0x0004)
+IL_0031: stfld          field DOJCPBNLOOJ/FDFDEDJFHJN::callback
+IL_0036: ldloc.0        
+IL_0037: ldarg.s        argument(0x0005)
+IL_0039: stfld          field DOJCPBNLOOJ/FDFDEDJFHJN::forGame
+IL_003e: ldloc.0        
+IL_003f: ldarg.s        argument(0x0006)
+IL_0041: stfld          field DOJCPBNLOOJ/FDFDEDJFHJN::pType
+IL_0046: ldstr          "1.18.13"
+IL_004b: call           method KHLGIDDAOGO::DJEHLOFDKMB(string) -> bool
+IL_0050: brtrue.s       127
+IL_0052: ldarg.0        
+IL_0053: ldloc.0        
+IL_0054: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::id
+IL_0059: ldloc.0        
+IL_005a: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::pRoomId
+IL_005f: ldloc.0        
+IL_0060: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::isEditor
+IL_0065: ldloc.0        
+IL_0066: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::callback
+IL_006b: ldloc.0        
+IL_006c: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::forGame
+IL_0071: ldloc.0        
+IL_0072: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::pType
+IL_0077: ldarg.s        argument(0x0007)
+IL_0079: call           method DOJCPBNLOOJ::GIJKGIMGNPA(ulong, ulong, bool, System.Action`1<OGICIEPDONM>, bool, uint, uint) -> void
+IL_007e: ret            
+IL_007f: newobj         method JKMEFIGOPCK::.ctor() -> void
+IL_0084: dup            
+IL_0085: ldloc.0        
+IL_0086: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::id
+IL_008b: stfld          field JKMEFIGOPCK::MGANIJPOKGJ
+IL_0090: dup            
+IL_0091: ldloc.0        
+IL_0092: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::isEditor
+IL_0097: brtrue.s       156
+IL_0099: ldc.i4.1       
+IL_009a: br.s           157
+IL_009c: ldc.i4.0       
+IL_009d: stfld          field JKMEFIGOPCK::LPFBPIFKJBE
+IL_00a2: dup            
+IL_00a3: ldloc.0        
+IL_00a4: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::forGame
+IL_00a9: stfld          field JKMEFIGOPCK::IKCPFMFAMAP
+
+# INFBPBDBHMH::DCJBLIPCIIL(JKMEFIGOPCK, System.Action`2<NBIGNJPAHJL, int>) -> void
+# INFBPBDBHMH::DCJBLIPCIIL(JKMEFIGOPCK, System.Action`2<NBIGNJPAHJL, int>) -> void
+IL_0001: ldsfld         field PNNJAPCNNCK::AIIOBICPPJO
+IL_0006: ldc.i4.s       22
+IL_0008: ldc.i4.s       16
+IL_000a: ldarg.0        
+IL_000b: ldarg.1        
+IL_000c: callvirt       methodspec LBNMINFDGJJ::CPPHJGNCIMI(ushort, ushort, AFEELLJCBIH, System.Action`2<!!0, int>) -> bool<>
+IL_0011: pop            
+IL_0012: ret            
+
+# DOJCPBNLOOJ/FDFDEDJFHJN::ONLKFBGJAJD(NBIGNJPAHJL, int) -> void
+# DOJCPBNLOOJ/FDFDEDJFHJN::ONLKFBGJAJD(NBIGNJPAHJL, int) -> void
+IL_000c: ldarg.2        
+IL_000d: brfalse.s      79
+IL_000f: call           memberref Singleton`1<GAFDEHHMKOA>::get_Instance() -> !0
+IL_0014: ldarg.2        
+IL_0015: ldstr          "SecondTipUI"
+IL_001a: ldc.i4.0       
+IL_001b: callvirt       method GAFDEHHMKOA::FBBMDLFCMFD(int, string, uint) -> void
+IL_0020: call           method LMPDAHGJAJH::GJMGOHOMAHD() -> KEOAECKHLNB
+IL_0025: callvirt       method KEOAECKHLNB::DNIEMJDFFKJ() -> HorMainScreenUI
+IL_002a: ldnull         
+IL_002b: call           memberref UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object) -> bool
+IL_0030: brfalse.s      78
+IL_0032: call           method LMPDAHGJAJH::GJMGOHOMAHD() -> KEOAECKHLNB
+IL_0037: callvirt       method KEOAECKHLNB::DNIEMJDFFKJ() -> HorMainScreenUI
+IL_003c: callvirt       method BaseUI::get_isOpen() -> bool
+IL_0041: brfalse.s      78
+IL_0043: call           method LMPDAHGJAJH::GJMGOHOMAHD() -> KEOAECKHLNB
+IL_0048: ldc.i4.0       
+IL_0049: callvirt       method KEOAECKHLNB::OPEPHJOKMAD(MainScreenState) -> void
+IL_004e: ret            
+IL_004f: newobj         method OGICIEPDONM::.ctor() -> void
+IL_0054: stloc.0        
+IL_0055: ldloc.0        
+IL_0056: newobj         method GJIPJDLMBIB::.ctor() -> void
+IL_005b: stfld          field OGICIEPDONM::OAHJMENDNEH
+IL_0060: ldarg.1        
+IL_0061: ldfld          field NBIGNJPAHJL::OAHJMENDNEH
+IL_0066: call           memberref ZipHelper::UnZipBytes(byte[]) -> byte[]
+IL_006b: stloc.1        
+IL_006c: ldloc.1        
+IL_006d: brfalse.s      125
+IL_006f: ldloc.0        
+IL_0070: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_0075: ldloc.1        
+IL_0076: call           method FBJOEFHOEAH::JILKKNDIDFB(AFEELLJCBIH, byte[]) -> bool
+IL_007b: brtrue.s       174
+IL_007d: ldarg.0        
+IL_007e: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::<>4__this
+IL_0083: ldarg.0        
+IL_0084: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::id
+IL_0089: ldarg.0        
+IL_008a: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::pRoomId
+IL_008f: ldarg.0        
+IL_0090: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::isEditor
+IL_0095: ldarg.0        
+IL_0096: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::callback
+IL_009b: ldarg.0        
+IL_009c: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::forGame
+IL_00a1: ldarg.0        
+IL_00a2: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::pType
+IL_00a7: ldc.i4.0       
+IL_00a8: call           method DOJCPBNLOOJ::GIJKGIMGNPA(ulong, ulong, bool, System.Action`1<OGICIEPDONM>, bool, uint, uint) -> void
+IL_00ad: ret            
+IL_00ae: ldloc.0        
+IL_00af: brfalse.s      236
+IL_00b1: ldloc.0        
+IL_00b2: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_00b7: brfalse.s      236
+IL_00b9: ldc.i4.1       
+IL_00ba: newarr         typeref System.Object
+IL_00bf: dup            
+IL_00c0: ldc.i4.0       
+IL_00c1: ldstr          "[UGC2GateSystem] OnReqDetail reqId:{0} | retId:{1}"
+IL_00c6: ldarg.0        
+IL_00c7: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::id
+IL_00cc: box            typeref System.UInt64
+IL_00d1: ldloc.0        
+IL_00d2: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_00d7: ldfld          field GJIPJDLMBIB::NCJFJOMJNMB
+IL_00dc: box            typeref System.UInt64
+IL_00e1: call           memberref System.String::Format(string, object, object) -> string
+IL_00e6: stelem.ref     
+IL_00e7: call           memberref Log::Info(object[]) -> void
+IL_00ec: ldarg.0        
+IL_00ed: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::<>4__this
+IL_00f2: ldloc.0        
+IL_00f3: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_00f8: ldarg.0        
+IL_00f9: ldfld          field DOJCPBNLOOJ/FDFDEDJFHJN::isEditor
+
+# FBJOEFHOEAH::JILKKNDIDFB(AFEELLJCBIH, byte[]) -> bool
+# FBJOEFHOEAH::JILKKNDIDFB(AFEELLJCBIH, byte[]) -> bool
+IL_000c: ldarg.0        
+IL_000d: callvirt       method AFEELLJCBIH::HDHCHLPBICC() -> int
+IL_0012: stloc.0        
+IL_0013: ldarg.1        
+IL_0014: ldlen          
+IL_0015: conv.i4        
+IL_0016: stloc.1        
+IL_0017: ldarg.1        
+IL_0018: ldlen          
+IL_0019: conv.i4        
+IL_001a: ldloc.0        
+IL_001b: bge.s          31
+IL_001d: ldc.i4.0       
+IL_001e: ret            
+IL_001f: nop            
+IL_0020: ldarg.0        
+IL_0021: ldarg.1        
+IL_0022: ldc.i4.0       
+IL_0023: ldloc.1        
+IL_0024: callvirt       method AFEELLJCBIH::FNMFCIKDGIO(byte[], int, int) -> int
+IL_0029: pop            
+IL_002a: leave.s        77
+IL_002c: stloc.2        
+IL_002d: ldc.i4.2       
+
+# ZipHelper::UnZipBytes(byte[]) uses System.IO.Compression.ZipArchive (ZIP, PK\x03\x04)
+# ZipHelper::UnZipBytes(byte[])
+# ZipHelper::UnZipBytes(byte[]) -> byte[]
+IL_000c: ldarg.0        
+IL_000d: newobj         memberref System.IO.MemoryStream::.ctor(byte[]) -> void
+IL_0012: stloc.0        
+IL_0013: ldloc.0        
+IL_0014: ldc.i4.0       
+IL_0015: newobj         memberref System.IO.Compression.ZipArchive::.ctor(System.IO.Stream, System.IO.Compression.ZipArchiveMode) -> void
+IL_001a: stloc.1        
+IL_001b: ldloc.1        
+IL_001c: callvirt       memberref System.IO.Compression.ZipArchive::get_Entries() -> System.Collections.ObjectModel.ReadOnlyCollection`1<System.IO.Compression.ZipArchiveEntry>
+IL_0021: callvirt       memberref System.Collections.ObjectModel.ReadOnlyCollection`1<System.IO.Compression.ZipArchiveEntry>::GetEnumerator() -> System.Collections.Generic.IEnumerator`1<!0>
+IL_0026: stloc.2        
+IL_0027: br.s           107
+IL_0029: ldloc.2        
+IL_002a: callvirt       memberref System.Collections.Generic.IEnumerator`1<System.IO.Compression.ZipArchiveEntry>::get_Current() -> !0
+IL_002f: stloc.3        
+IL_0030: newobj         memberref System.IO.MemoryStream::.ctor() -> void
+IL_0035: stloc.s        local(0x0004)
+IL_0037: ldloc.3        
+IL_0038: callvirt       memberref System.IO.Compression.ZipArchiveEntry::Open() -> System.IO.Stream
+IL_003d: stloc.s        local(0x0005)
+IL_003f: ldloc.s        local(0x0005)
+IL_0041: ldloc.s        local(0x0004)
+IL_0043: callvirt       memberref System.IO.Stream::CopyTo(System.IO.Stream) -> void

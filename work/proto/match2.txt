@@ -1,0 +1,2090 @@
+对局抓包解码（cmd 852 = UGCScene / 场景实体属性同步）
+frames: g00_1057.bin, g01_541.bin, g02_1480.bin, g03_2063.bin, g04_812.bin, g05_945.bin, g06_563.bin, g07_527.bin, g08_598.bin, g09_513.bin, g10_514.bin, g11_522.bin, g12_514.bin, g13_538.bin, g14_515.bin, g15_524.bin, g16_673.bin, g17_513.bin, g18_856.bin, g19_518.bin, g20_528.bin, g21_616.bin, g22_804.bin, g23_939.bin, g24_580.bin, g25_580.bin, g26_818.bin, g27_539.bin, g28_541.bin, g29_861.bin, g30_776.bin, g31_638.bin, g32_626.bin, g33_568.bin, g34_518.bin, g35_681.bin, g36_758.bin, g37_570.bin, g38_750.bin
+schema: work/proto/schema.json (types=82, fields=551, enums=32)
+
+====================================================================================================
+FRAME g00_1057.bin           1057 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=19  OLNGDFBPGGO=76
+  records=4  removed_ids=[]
+  entity_kinds={'Actor': 4}
+  attr_keys={'ActorBag': 4, 'AuxiliarySettings': 4, 'BuffDisplaySource': 4, 'Cabinet': 3, 'CanMove': 4, 'FruityRoboTransform': 4, 'Grounded': 4, 'HP': 4, 'JetpackStat': 4, 'LifeNum': 4, 'LifeState': 4, 'MinimapIconColor': 4, 'NightVisionBag': 4, 'PickUp': 2, 'Position': 4, 'Power': 4, 'Rotation': 4, 'Scale': 4, 'Spear': 1, 'Speed': 4, 'TeamId': 4, 'TeamMemberId': 4}
+
+  [00] runtimeId=100498 uid=3362211 kind=Actor
+       attr Position       scale=1000   raw=[-29500, 2332, 87500] -> [-29.5, 2.332, 87.5]
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+       attr CanMove        scale=0      raw=[1]
+       attr LifeState      scale=0      raw=[2]
+       attr Speed          scale=100    raw=[0, 0, 0] -> [0.0, 0.0, 0.0]
+       attr TeamId         scale=0      raw=[1]
+       attr LifeNum        scale=0      raw=[1]
+       attr Power          scale=0      raw=[100, 0, 100, 100]
+       attr HP             scale=0      raw=[100, 100, 0, 0, 100]
+       attr Cabinet        scale=0      raw=[]
+             bytes=18904e
+       attr Grounded       scale=0      raw=[1]
+       attr MinimapIconColor scale=0      raw=[1]
+       attr JetpackStat    scale=0      raw=[0, 0]
+       attr NightVisionBag scale=0      raw=[0]
+       attr TeamMemberId   scale=0      raw=[2]
+       attr ActorBag       scale=0      raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+       attr FruityRoboTransform scale=0      raw=[0, 0, 0, 0]
+       attr AuxiliarySettings scale=0      raw=[]
+             bytes=0801
+       attr BuffDisplaySource scale=0      raw=[100502, 100500, 100503, 100501]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29500, 2476, 83000] -> [-29.5, 2.476, 83.0]
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+       attr CanMove        scale=0      raw=[1]
+       attr LifeState      scale=0      raw=[2]
+       attr Speed          scale=100    raw=[0, -5415, 0] -> [0.0, -54.15, 0.0]
+       attr TeamId         scale=0      raw=[1]
+       attr LifeNum        scale=0      raw=[1]
+       attr Power          scale=0      raw=[100, 0, 100, 100]
+       attr HP             scale=0      raw=[100, 100, 0, 0, 100]
+       attr Grounded       scale=0      raw=[1]
+       attr MinimapIconColor scale=0      raw=[1]
+       attr JetpackStat    scale=0      raw=[0, 0]
+       attr NightVisionBag scale=0      raw=[0]
+       attr TeamMemberId   scale=0      raw=[4]
+       attr ActorBag       scale=0      raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006...
+       attr FruityRoboTransform scale=0      raw=[0, 0, 0, 0]
+       attr AuxiliarySettings scale=0      raw=[]
+             bytes=0801
+       attr BuffDisplaySource scale=0      raw=[100521, 100519, 100522, 100520]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29500, 2332, 86000] -> [-29.5, 2.332, 86.0]
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+       attr CanMove        scale=0      raw=[1]
+       attr LifeState      scale=0      raw=[2]
+       attr Speed          scale=100    raw=[0, 0, 0] -> [0.0, 0.0, 0.0]
+       attr TeamId         scale=0      raw=[1]
+       attr LifeNum        scale=0      raw=[1]
+       attr Power          scale=0      raw=[100, 0, 100, 100]
+       attr HP             scale=0      raw=[100, 100, 0, 0, 100]
+       attr PickUp         scale=0      raw=[100497, 1]
+       attr Cabinet        scale=0      raw=[]
+             bytes=18904e
+       attr Grounded       scale=0      raw=[1]
+       attr MinimapIconColor scale=0      raw=[1]
+       attr JetpackStat    scale=0      raw=[0, 0]
+       attr NightVisionBag scale=0      raw=[0]
+       attr TeamMemberId   scale=0      raw=[1]
+       attr ActorBag       scale=0      raw=[]
+             bytes=0805120012020801120208021206080310919106120a0804109091061801...
+       attr Spear          scale=0      raw=[0]
+       attr FruityRoboTransform scale=0      raw=[0, 0, 0, 0]
+       attr AuxiliarySettings scale=0      raw=[]
+       attr BuffDisplaySource scale=0      raw=[100492, 100490, 100493, 100491]
+  [03] runtimeId=100505 uid=6120224 kind=Actor
+       attr Position       scale=1000   raw=[-29500, 2332, 84500] -> [-29.5, 2.332, 84.5]
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+       attr CanMove        scale=0      raw=[1]
+       attr LifeState      scale=0      raw=[2]
+       attr Speed          scale=100    raw=[0, 0, 0] -> [0.0, 0.0, 0.0]
+       attr TeamId         scale=0      raw=[1]
+       attr LifeNum        scale=0      raw=[1]
+       attr Power          scale=0      raw=[100, 0, 100, 100]
+       attr HP             scale=0      raw=[100, 100, 0, 0, 100]
+       attr PickUp         scale=0      raw=[100515, 1]
+       attr Cabinet        scale=0      raw=[]
+             bytes=18904e
+       attr Grounded       scale=0      raw=[1]
+       attr MinimapIconColor scale=0      raw=[1]
+       attr JetpackStat    scale=0      raw=[0, 0]
+       attr NightVisionBag scale=0      raw=[100515]
+       attr TeamMemberId   scale=0      raw=[3]
+       attr ActorBag       scale=0      raw=[]
+             bytes=08041200120208011202080212020803120a080410a2910618012006120a...
+       attr FruityRoboTransform scale=0      raw=[0, 0, 0, 0]
+       attr AuxiliarySettings scale=0      raw=[]
+             bytes=0801
+       attr BuffDisplaySource scale=0      raw=[100512, 100508, 100513, 100509]
+====================================================================================================
+FRAME g01_541.bin            541 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=20  OLNGDFBPGGO=None
+  records=17  removed_ids=[]
+  entity_kinds={'Actor': 10, 'MoveItem': 7}
+  attr_keys={'ActorBag': 2, 'GunChamber': 1, 'GunRepairCost': 1, 'GunReserveAmmunition': 1, 'JetpackStat': 2, 'NightVisionBag': 2, 'PickUp': 4, 'Position': 3, 'Speed': 1}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29500, 2357, 83000] -> [-29.5, 2.357, 83.0]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[0, -284, 0] -> [0.0, -2.84, 0.0]
+  [02] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr Position       scale=1000   raw=[-29500, 3703, 83000] -> [-29.5, 3.703, 83.0]
+  [03] runtimeId=100525 layoutEntityId=25029 kind=MoveItem
+       attr Position       scale=1000   raw=[-29500, 3703, 83000] -> [-29.5, 3.703, 83.0]
+  [04] runtimeId=100516 uid=27042035 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [05] runtimeId=100516 uid=27042035 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=080512001202080112020802120208031206080418012006120a080510ac...
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [07] runtimeId=100516 uid=27042035 kind=Actor
+       attr PickUp         scale=100    raw=[100524, 1] -> [1005.24, 0.01]
+  [08] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr PickUp         scale=100    raw=[100516, 0] -> [1005.16, 0.0]
+  [09] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr GunChamber     scale=100    raw=[10283] -> [102.83]
+  [10] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr GunRepairCost  scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr GunReserveAmmunition scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [12] runtimeId=100516 uid=27042035 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [13] runtimeId=100516 uid=27042035 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=08051200120208011206080210ad9106120208031206080418012006120a...
+  [14] runtimeId=100516 uid=27042035 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [15] runtimeId=100516 uid=27042035 kind=Actor
+       attr PickUp         scale=100    raw=[100525, 1] -> [1005.25, 0.01]
+  [16] runtimeId=100525 layoutEntityId=25029 kind=MoveItem
+       attr PickUp         scale=100    raw=[100516, 0] -> [1005.16, 0.0]
+====================================================================================================
+FRAME g02_1480.bin           1480 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=600  OLNGDFBPGGO=None
+  records=25  removed_ids=[]
+  entity_kinds={'Actor': 21, 'MoveItem': 1, 'Team': 3}
+  attr_keys={'ActorBag': 4, 'Cabinet': 5, 'CycleBattery': 1, 'JetpackStat': 4, 'Move': 2, 'NightVisionBag': 4, 'Position': 1, 'Power': 1, 'RecoveryPercent': 1, 'Shop': 1, 'Speed': 1}
+
+  [00] runtimeId=1 kind=Team
+       attr Shop           scale=100    raw=[]
+             bytes=0a0a08a9c30110d00f18d00f0a0a08aac30110a01f18a01f0a0a08abc301...
+  [01] runtimeId=1 kind=Team
+       attr RecoveryPercent scale=100    raw=[0] -> [0.0]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=18904e
+  [03] runtimeId=100498 uid=3362211 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=18904e
+  [04] runtimeId=100505 uid=6120224 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=18904e
+  [05] runtimeId=100516 uid=27042035 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=18904e
+  [06] runtimeId=1 kind=Team
+       attr Cabinet        scale=100    raw=[]
+             bytes=18904e
+  [07] runtimeId=100498 uid=3362211 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [08] runtimeId=100498 uid=3362211 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+  [09] runtimeId=100498 uid=3362211 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [10] runtimeId=100505 uid=6120224 kind=Actor
+       attr NightVisionBag scale=100    raw=[100515] -> [1005.15]
+  [11] runtimeId=100505 uid=6120224 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=08031200120208011202080212020803120a080410a2910618012006120a...
+  [12] runtimeId=100505 uid=6120224 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [13] runtimeId=100516 uid=27042035 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [14] runtimeId=100516 uid=27042035 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=08051200120208011206080210ad9106120208031206080418012006120a...
+  [15] runtimeId=100516 uid=27042035 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [16] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [17] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=0805120012020801120208021206080310919106120a0804109091061801...
+  [18] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [19] runtimeId=100505 uid=6120224 kind=Actor
+       attr Move           scale=10000  raw=[0, 0, 0, -800, -500, 10000] -> [0.0, 0.0, 0.0, -0.08, -0.05, 1.0]
+  [20] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-1400, 0, -9900, 500, -4500, -8900] -> [-0.14, 0.0, -0.99, 0.05, -0.45, -0.89]
+  [21] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[93, 0, 100, 100] -> [0.93, 0.0, 1.0, 1.0]
+  [22] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-30316, 2332, 86020] -> [-30.316, 2.332, 86.02]
+  [23] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-86, 0, -853] -> [-0.86, 0.0, -8.53]
+  [24] runtimeId=100515 layoutEntityId=25037 kind=MoveItem
+       attr CycleBattery   scale=100    raw=[1, 97, 100] -> [0.01, 0.97, 1.0]
+====================================================================================================
+FRAME g03_2063.bin           2063 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=700  OLNGDFBPGGO=None
+  records=74  removed_ids=[]
+  entity_kinds={'Actor': 4, 'GameState': 3, 'MoveItem': 67}
+  attr_keys={'CycleBattery': 1, 'GameStatus': 1, 'Grounded': 5, 'LeftTime': 1, 'LightState': 1, 'Move': 1, 'ObjValue': 15, 'Position': 16, 'Power': 1, 'Rotation': 15, 'Scale': 15, 'Speed': 1, 'SurvivalInfo': 1}
+
+  [00] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [01] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [02] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [03] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr ObjValue       scale=100    raw=[12000] -> [120.0]
+  [04] runtimeId=100527 layoutEntityId=25142 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [05] runtimeId=100527 layoutEntityId=25142 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [06] runtimeId=100527 layoutEntityId=25142 kind=MoveItem
+       attr ObjValue       scale=100    raw=[10000] -> [100.0]
+  [07] runtimeId=100528 layoutEntityId=25144 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [08] runtimeId=100528 layoutEntityId=25144 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [09] runtimeId=100528 layoutEntityId=25144 kind=MoveItem
+       attr ObjValue       scale=100    raw=[300] -> [3.0]
+  [10] runtimeId=100529 layoutEntityId=25137 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [11] runtimeId=100529 layoutEntityId=25137 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [12] runtimeId=100529 layoutEntityId=25137 kind=MoveItem
+       attr ObjValue       scale=100    raw=[1200] -> [12.0]
+  [13] runtimeId=100530 layoutEntityId=25139 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [14] runtimeId=100530 layoutEntityId=25139 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [15] runtimeId=100530 layoutEntityId=25139 kind=MoveItem
+       attr ObjValue       scale=100    raw=[600] -> [6.0]
+  [16] runtimeId=100531 layoutEntityId=25139 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [17] runtimeId=100531 layoutEntityId=25139 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [18] runtimeId=100531 layoutEntityId=25139 kind=MoveItem
+       attr ObjValue       scale=100    raw=[600] -> [6.0]
+  [19] runtimeId=100532 layoutEntityId=25133 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [20] runtimeId=100532 layoutEntityId=25133 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [21] runtimeId=100532 layoutEntityId=25133 kind=MoveItem
+       attr ObjValue       scale=100    raw=[300] -> [3.0]
+  [22] runtimeId=100533 layoutEntityId=25161 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [23] runtimeId=100533 layoutEntityId=25161 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [24] runtimeId=100533 layoutEntityId=25161 kind=MoveItem
+       attr ObjValue       scale=100    raw=[2400] -> [24.0]
+  [25] runtimeId=100534 layoutEntityId=25148 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [26] runtimeId=100534 layoutEntityId=25148 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [27] runtimeId=100534 layoutEntityId=25148 kind=MoveItem
+       attr ObjValue       scale=100    raw=[800] -> [8.0]
+  [28] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [29] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [30] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr ObjValue       scale=100    raw=[2400] -> [24.0]
+  [31] runtimeId=100536 layoutEntityId=25145 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [32] runtimeId=100536 layoutEntityId=25145 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [33] runtimeId=100536 layoutEntityId=25145 kind=MoveItem
+       attr ObjValue       scale=100    raw=[2400] -> [24.0]
+  [34] runtimeId=100537 layoutEntityId=25147 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [35] runtimeId=100537 layoutEntityId=25147 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [36] runtimeId=100537 layoutEntityId=25147 kind=MoveItem
+       attr ObjValue       scale=100    raw=[300] -> [3.0]
+  [37] runtimeId=100538 layoutEntityId=25134 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [38] runtimeId=100538 layoutEntityId=25134 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [39] runtimeId=100538 layoutEntityId=25134 kind=MoveItem
+       attr ObjValue       scale=100    raw=[600] -> [6.0]
+  [40] runtimeId=100539 layoutEntityId=25147 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [41] runtimeId=100539 layoutEntityId=25147 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [42] runtimeId=100539 layoutEntityId=25147 kind=MoveItem
+       attr ObjValue       scale=100    raw=[300] -> [3.0]
+  [43] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [44] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [45] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr ObjValue       scale=100    raw=[300] -> [3.0]
+  [46] runtimeId=100531 layoutEntityId=25139 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [47] runtimeId=100531 layoutEntityId=25139 kind=MoveItem
+       attr Position       scale=1000   raw=[-2818, -199923, 63237] -> [-2.818, -199.923, 63.237]
+  [48] runtimeId=100538 layoutEntityId=25134 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [49] runtimeId=100538 layoutEntityId=25134 kind=MoveItem
+       attr Position       scale=1000   raw=[-2445, -199914, 60828] -> [-2.445, -199.914, 60.828]
+  [50] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [51] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr Position       scale=1000   raw=[2863, -199884, 66439] -> [2.863, -199.884, 66.439]
+  [52] runtimeId=4294957295 kind=GameState
+       attr GameStatus     scale=100    raw=[4] -> [0.04]
+  [53] runtimeId=4294957295 kind=GameState
+       attr SurvivalInfo   scale=100    raw=[1, 0] -> [0.01, 0.0]
+  [54] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-7900, 0, 6100, 5000, -4500, 7400] -> [-0.79, 0.0, 0.61, 0.5, -0.45, 0.74]
+  [55] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[89, 0, 100, 100] -> [0.89, 0.0, 1.0, 1.0]
+  [56] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-31878, 2332, 86462] -> [-31.878, 2.332, 86.462]
+  [57] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-1, 0, 255] -> [-0.01, 0.0, 2.55]
+  [58] runtimeId=100515 layoutEntityId=25037 kind=MoveItem
+       attr CycleBattery   scale=100    raw=[1, 96, 100] -> [0.01, 0.96, 1.0]
+  [59] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr Position       scale=1000   raw=[19649, -199499, 53247] -> [19.649, -199.499, 53.247]
+  [60] runtimeId=100527 layoutEntityId=25142 kind=MoveItem
+       attr Position       scale=1000   raw=[42278, -199856, 40018] -> [42.278, -199.856, 40.018]
+  [61] runtimeId=100528 layoutEntityId=25144 kind=MoveItem
+       attr Position       scale=1000   raw=[-7089, -199976, -3167] -> [-7.089, -199.976, -3.167]
+  [62] runtimeId=100529 layoutEntityId=25137 kind=MoveItem
+       attr Position       scale=1000   raw=[-30250, -199976, 10211] -> [-30.25, -199.976, 10.211]
+  [63] runtimeId=100530 layoutEntityId=25139 kind=MoveItem
+       attr Position       scale=1000   raw=[17437, -199783, -27256] -> [17.437, -199.783, -27.256]
+  [64] runtimeId=100532 layoutEntityId=25133 kind=MoveItem
+       attr Position       scale=1000   raw=[-58750, -199856, 4747] -> [-58.75, -199.856, 4.747]
+  [65] runtimeId=100533 layoutEntityId=25161 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [66] runtimeId=100533 layoutEntityId=25161 kind=MoveItem
+       attr Position       scale=1000   raw=[13550, -199971, -13710] -> [13.55, -199.971, -13.71]
+  [67] runtimeId=100534 layoutEntityId=25148 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [68] runtimeId=100534 layoutEntityId=25148 kind=MoveItem
+       attr Position       scale=1000   raw=[-47469, -199887, 5448] -> [-47.469, -199.887, 5.448]
+  [69] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr Position       scale=1000   raw=[28037, -199944, 45219] -> [28.037, -199.944, 45.219]
+  [70] runtimeId=100536 layoutEntityId=25145 kind=MoveItem
+       attr Position       scale=1000   raw=[-850, -199976, -7590] -> [-0.85, -199.976, -7.59]
+  [71] runtimeId=100537 layoutEntityId=25147 kind=MoveItem
+       attr Position       scale=1000   raw=[17821, -199976, 46609] -> [17.821, -199.976, 46.609]
+  [72] runtimeId=100539 layoutEntityId=25147 kind=MoveItem
+       attr Position       scale=1000   raw=[-30250, -199976, 9634] -> [-30.25, -199.976, 9.634]
+  [73] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[1995, 5] -> [19.95, 0.05]
+====================================================================================================
+FRAME g04_812.bin            812 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=701  OLNGDFBPGGO=None
+  records=25  removed_ids=[]
+  entity_kinds={'Actor': 4, 'GameState': 1, 'MoveItem': 20}
+  attr_keys={'CycleBattery': 1, 'Grounded': 9, 'LeftTime': 1, 'Move': 1, 'Position': 11, 'Power': 1, 'Speed': 1}
+
+  [00] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [01] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr Position       scale=1000   raw=[19649, -199543, 53247] -> [19.649, -199.543, 53.247]
+  [02] runtimeId=100528 layoutEntityId=25144 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [03] runtimeId=100528 layoutEntityId=25144 kind=MoveItem
+       attr Position       scale=1000   raw=[-7089, -200013, -3167] -> [-7.089, -200.013, -3.167]
+  [04] runtimeId=100529 layoutEntityId=25137 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [05] runtimeId=100529 layoutEntityId=25137 kind=MoveItem
+       attr Position       scale=1000   raw=[-30250, -200013, 10211] -> [-30.25, -200.013, 10.211]
+  [06] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [07] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr Position       scale=1000   raw=[28037, -199962, 45219] -> [28.037, -199.962, 45.219]
+  [08] runtimeId=100536 layoutEntityId=25145 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [09] runtimeId=100536 layoutEntityId=25145 kind=MoveItem
+       attr Position       scale=1000   raw=[-850, -200013, -7590] -> [-0.85, -200.013, -7.59]
+  [10] runtimeId=100537 layoutEntityId=25147 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [11] runtimeId=100537 layoutEntityId=25147 kind=MoveItem
+       attr Position       scale=1000   raw=[17821, -200013, 46609] -> [17.821, -200.013, 46.609]
+  [12] runtimeId=100539 layoutEntityId=25147 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [13] runtimeId=100539 layoutEntityId=25147 kind=MoveItem
+       attr Position       scale=1000   raw=[-30250, -200013, 9634] -> [-30.25, -200.013, 9.634]
+  [14] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-3100, 0, 9500, 5000, -4500, 7400] -> [-0.31, 0.0, 0.95, 0.5, -0.45, 0.74]
+  [15] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[89, 0, 100, 100] -> [0.89, 0.0, 1.0, 1.0]
+  [16] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-31901, 2332, 86707] -> [-31.901, 2.332, 86.707]
+  [17] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-53, 0, 556] -> [-0.53, 0.0, 5.56]
+  [18] runtimeId=100515 layoutEntityId=25037 kind=MoveItem
+       attr CycleBattery   scale=100    raw=[1, 96, 100] -> [0.01, 0.96, 1.0]
+  [19] runtimeId=100527 layoutEntityId=25142 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [20] runtimeId=100527 layoutEntityId=25142 kind=MoveItem
+       attr Position       scale=1000   raw=[42278, -199999, 40018] -> [42.278, -199.999, 40.018]
+  [21] runtimeId=100530 layoutEntityId=25139 kind=MoveItem
+       attr Position       scale=1000   raw=[17437, -199951, -27256] -> [17.437, -199.951, -27.256]
+  [22] runtimeId=100532 layoutEntityId=25133 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [23] runtimeId=100532 layoutEntityId=25133 kind=MoveItem
+       attr Position       scale=1000   raw=[-58750, -199934, 4747] -> [-58.75, -199.934, 4.747]
+  [24] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[1990, 10] -> [19.9, 0.1]
+====================================================================================================
+FRAME g05_945.bin            945 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=882  OLNGDFBPGGO=None
+  records=34  removed_ids=[[100517, 100518, 100519, 100520]]
+  entity_kinds={'Actor': 10, 'Buff': 10, 'GameState': 1, 'MoveItem': 1, 'Skill': 12}
+  attr_keys={'ActorBag': 1, 'BuffActive': 2, 'BuffBase': 2, 'BuffDisplaySource': 2, 'BuffState': 4, 'CycleBattery': 1, 'FruityRoboTransform': 1, 'JetpackStat': 1, 'LeftTime': 1, 'Move': 1, 'NightVisionBag': 1, 'Owner': 2, 'Position': 1, 'Power': 1, 'SkillBase': 3, 'SkillCoolTime': 3, 'SkillCooldownCoe': 3, 'SkillUseNum': 3, 'Speed': 1}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=08051200120208011206080210ad9106120208031206080418012006120a...
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [03] runtimeId=100521 uid=50068 kind=Buff
+       attr BuffState      scale=100    raw=[1764, 5, 100516, 0] -> [17.64, 0.05, 1005.16, 0.0]
+  [04] runtimeId=100522 uid=50067 kind=Buff
+       attr BuffState      scale=100    raw=[1764, 5, 100516, 0] -> [17.64, 0.05, 1005.16, 0.0]
+  [05] runtimeId=100541 kind=Skill
+       attr SkillBase      scale=100    raw=[100516, 1, 11] -> [1005.16, 0.01, 0.11]
+  [06] runtimeId=100541 kind=Skill
+       attr SkillCooldownCoe scale=100    raw=[100] -> [1.0]
+  [07] runtimeId=100541 kind=Skill
+       attr SkillCoolTime  scale=100    raw=[0, 60000, 0, 0, 0] -> [0.0, 600.0, 0.0, 0.0, 0.0]
+  [08] runtimeId=100541 kind=Skill
+       attr SkillUseNum    scale=100    raw=[1, 0, 60000, 1, 0] -> [0.01, 0.0, 600.0, 0.01, 0.0]
+  [09] runtimeId=100542 kind=Skill
+       attr SkillBase      scale=100    raw=[100516, 2, 13] -> [1005.16, 0.02, 0.13]
+  [10] runtimeId=100542 kind=Skill
+       attr SkillCooldownCoe scale=100    raw=[100] -> [1.0]
+  [11] runtimeId=100542 kind=Skill
+       attr SkillCoolTime  scale=100    raw=[0, 0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0, 0.0]
+  [12] runtimeId=100542 kind=Skill
+       attr SkillUseNum    scale=100    raw=[1, 0, 0, 1, 0] -> [0.01, 0.0, 0.0, 0.01, 0.0]
+  [13] runtimeId=100543 kind=Skill
+       attr SkillBase      scale=100    raw=[100516, 3, 3] -> [1005.16, 0.03, 0.03]
+  [14] runtimeId=100543 kind=Skill
+       attr SkillCooldownCoe scale=100    raw=[100] -> [1.0]
+  [15] runtimeId=100543 kind=Skill
+       attr SkillCoolTime  scale=100    raw=[0, 0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0, 0.0]
+  [16] runtimeId=100543 kind=Skill
+       attr SkillUseNum    scale=100    raw=[1, 0, 0, 1, 0] -> [0.01, 0.0, 0.0, 0.01, 0.0]
+  [17] runtimeId=100516 uid=27042035 kind=Actor
+       attr BuffDisplaySource scale=100    raw=[100544, 100542] -> [1005.44, 1005.42]
+  [18] runtimeId=100544 uid=50017 kind=Buff
+       attr Owner          scale=100    raw=[100516] -> [1005.16]
+  [19] runtimeId=100544 uid=50017 kind=Buff
+       attr BuffState      scale=100    raw=[1764, 1, 100516, 18, 0, 0] -> [17.64, 0.01, 1005.16, 0.18, 0.0, 0.0]
+  [20] runtimeId=100544 uid=50017 kind=Buff
+       attr BuffActive     scale=100    raw=[100516, 0] -> [1005.16, 0.0]
+  [21] runtimeId=100544 uid=50017 kind=Buff
+       attr BuffBase       scale=100    raw=[100516, 100542] -> [1005.16, 1005.42]
+  [22] runtimeId=100516 uid=27042035 kind=Actor
+       attr BuffDisplaySource scale=100    raw=[100544, 100542, 100545, 100543] -> [1005.44, 1005.42, 1005.45, 1005.43]
+  [23] runtimeId=100545 uid=50018 kind=Buff
+       attr Owner          scale=100    raw=[100516] -> [1005.16]
+  [24] runtimeId=100545 uid=50018 kind=Buff
+       attr BuffState      scale=100    raw=[1764, 1, 100516, 7, 0, 0, 3, 400, 200, 0] -> [17.64, 0.01, 1005.16, 0.07, 0.0, 0.0, 0.03, 4.0, 2.0, 0.0]
+  [25] runtimeId=100545 uid=50018 kind=Buff
+       attr BuffActive     scale=100    raw=[100516, 1] -> [1005.16, 0.01]
+  [26] runtimeId=100545 uid=50018 kind=Buff
+       attr BuffBase       scale=100    raw=[100516, 100543] -> [1005.16, 1005.43]
+  [27] runtimeId=100516 uid=27042035 kind=Actor
+       attr FruityRoboTransform scale=100    raw=[0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0]
+  [28] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-1400, 0, 9900, -1700, -4700, 8700] -> [-0.14, 0.0, 0.99, -0.17, -0.47, 0.87]
+  [29] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[86, 0, 100, 100] -> [0.86, 0.0, 1.0, 1.0]
+  [30] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-31062, 3348, 87595] -> [-31.062, 3.348, 87.595]
+  [31] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[0, -599, 0] -> [0.0, -5.99, 0.0]
+  [32] runtimeId=100515 layoutEntityId=25037 kind=MoveItem
+       attr CycleBattery   scale=100    raw=[0, 95, 100] -> [0.0, 0.95, 1.0]
+  [33] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[1084, 915] -> [10.84, 9.15]
+====================================================================================================
+FRAME g06_563.bin            563 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1100  OLNGDFBPGGO=None
+  records=19  removed_ids=[]
+  entity_kinds={'Actor': 8, 'GameState': 2, 'MoveItem': 9}
+  attr_keys={'GameStatus': 1, 'HydraulicSwitch': 1, 'LeftTime': 1, 'Position': 5, 'Rotation': 1, 'TeleporterBtnCD': 8, 'TeleporterBtnState': 2}
+
+  [00] runtimeId=100498 uid=3362211 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [01] runtimeId=100505 uid=6120224 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [03] runtimeId=100488 uid=1484571355 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [04] runtimeId=100466 layoutEntityId=20016 kind=MoveItem
+       attr TeleporterBtnState scale=100    raw=[2, 0] -> [0.02, 0.0]
+  [05] runtimeId=100498 uid=3362211 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [06] runtimeId=100505 uid=6120224 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [07] runtimeId=100516 uid=27042035 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [08] runtimeId=100488 uid=1484571355 kind=Actor
+       attr TeleporterBtnCD scale=100    raw=[0, 13500, 0, 0, 100485, 0] -> [0.0, 135.0, 0.0, 0.0, 1004.85, 0.0]
+  [09] runtimeId=100486 layoutEntityId=20017 kind=MoveItem
+       attr TeleporterBtnState scale=100    raw=[2, 13500] -> [0.02, 135.0]
+  [10] runtimeId=4294957295 kind=GameState
+       attr GameStatus     scale=100    raw=[5] -> [0.05]
+  [11] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 0] -> [0.01, 0.0]
+  [12] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 2915, 95177] -> [-29.92, 2.915, 95.177]
+  [13] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Position       scale=1000   raw=[-29940, 5785, 94999] -> [-29.94, 5.785, 94.999]
+  [14] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 3525, 95078] -> [-29.92, 3.525, 95.078]
+  [15] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 4995, 94999] -> [-29.92, 4.995, 94.999]
+  [16] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 4235, 94998] -> [-29.92, 4.235, 94.998]
+  [17] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9999, 33, 0] -> [0.0, 1.0, 0.003, 0.0]
+  [18] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[795, 2004] -> [7.95, 20.04]
+====================================================================================================
+FRAME g07_527.bin            527 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1141  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 7, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 3, 'Position': 5, 'Rotation': 3, 'Speed': 2}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-4591, 0, 8883, 0, 0, 10000] -> [-0.459, 0.0, 0.888, 0.0, 0.0, 1.0]
+  [01] runtimeId=100505 uid=6120224 kind=Actor
+       attr Move           scale=10000  raw=[0, 0, 0, 600, -2500, 9700] -> [0.0, 0.0, 0.0, 0.06, -0.25, 0.97]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-1100, 0, 9900, 100, -4700, 8800] -> [-0.11, 0.0, 0.99, 0.01, -0.47, 0.88]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29245, 2332, 94361] -> [-29.245, 2.332, 94.361]
+  [04] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-92, 0, 283] -> [-0.92, 0.0, 2.83]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29104, 2332, 95296] -> [-29.104, 2.332, 95.296]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-24, 0, 276] -> [-0.24, 0.0, 2.76]
+  [07] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 34] -> [0.01, 0.34]
+  [08] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 4965, 95013] -> [-29.92, 4.965, 95.013]
+  [09] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -5556, 8314, 0] -> [0.0, -0.556, 0.831, 0.0]
+  [10] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5575, 94975] -> [-29.92, 5.575, 94.975]
+  [11] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9099, -4146, 0] -> [0.0, 0.91, -0.415, 0.0]
+  [12] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 6285, 94916] -> [-29.92, 6.285, 94.916]
+  [13] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 359, 9993, 0] -> [0.0, 0.036, 0.999, 0.0]
+  [14] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[590, 2209] -> [5.9, 22.09]
+====================================================================================================
+FRAME g08_598.bin            598 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1143  OLNGDFBPGGO=None
+  records=19  removed_ids=[]
+  entity_kinds={'Actor': 11, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'Dash': 1, 'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 3, 'Position': 5, 'Power': 1, 'Rotation': 3, 'Speed': 2, 'Squat': 1, 'UI': 1}
+
+  [00] runtimeId=100505 uid=6120224 kind=Actor
+       attr Move           scale=10000  raw=[0, 0, 0, 600, 0, 10000] -> [0.0, 0.0, 0.0, 0.06, 0.0, 1.0]
+  [01] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Squat          scale=100    raw=[0] -> [0.0]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Dash           scale=100    raw=[1] -> [0.01]
+  [03] runtimeId=100488 uid=1484571355 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 5] -> [0.05, 0.04, 0.05]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-33, 0, 274] -> [-0.33, 0.0, 2.74]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-1300, 0, 9900, 100, -4700, 8800] -> [-0.13, 0.0, 0.99, 0.01, -0.47, 0.88]
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[1498, 0, 9887, 0, 0, 10000] -> [0.15, 0.0, 0.989, 0.0, 0.0, 1.0]
+  [07] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29241, 2332, 94629] -> [-29.241, 2.332, 94.629]
+  [08] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[56, 0, 256] -> [0.56, 0.0, 2.56]
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[99, 0, 100, 100] -> [0.99, 0.0, 1.0, 1.0]
+  [10] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29136, 2332, 95570] -> [-29.136, 2.332, 95.57]
+  [11] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 36] -> [0.01, 0.36]
+  [12] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5065, 95005] -> [-29.92, 5.065, 95.005]
+  [13] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -4886, 8724, 0] -> [0.0, -0.489, 0.872, 0.0]
+  [14] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5675, 94970] -> [-29.92, 5.675, 94.97]
+  [15] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 8746, -4847, 0] -> [0.0, 0.875, -0.485, 0.0]
+  [16] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 6385, 94912] -> [-29.92, 6.385, 94.912]
+  [17] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 1142, 9934, 0] -> [0.0, 0.114, 0.993, 0.0]
+  [18] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[580, 2219] -> [5.8, 22.19]
+====================================================================================================
+FRAME g09_513.bin            513 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1145  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 7, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 2, 'Position': 5, 'Power': 1, 'Rotation': 3, 'Speed': 2}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-1400, 0, 9900, 100, -4700, 8800] -> [-0.14, 0.0, 0.99, 0.01, -0.47, 0.88]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-2700, 0, 9600, 0, 0, 10000] -> [-0.27, 0.0, 0.96, 0.0, 0.0, 1.0]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29229, 2332, 94915] -> [-29.229, 2.332, 94.915]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-66, 0, 0] -> [-0.66, 0.0, 0.0]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[99, 0, 100, 100] -> [0.99, 0.0, 1.0, 1.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29157, 2332, 96116] -> [-29.157, 2.332, 96.116]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-32, 0, 230] -> [-0.32, 0.0, 2.3]
+  [07] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 38] -> [0.01, 0.38]
+  [08] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5165, 94997] -> [-29.92, 5.165, 94.997]
+  [09] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -4187, 9081, 0] -> [0.0, -0.419, 0.908, 0.0]
+  [10] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5775, 94965] -> [-29.92, 5.775, 94.965]
+  [11] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 8339, -5518, 0] -> [0.0, 0.834, -0.552, 0.0]
+  [12] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 6485, 94908] -> [-29.92, 6.485, 94.908]
+  [13] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 1918, 9814, 0] -> [0.0, 0.192, 0.981, 0.0]
+  [14] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[570, 2229] -> [5.7, 22.29]
+====================================================================================================
+FRAME g10_514.bin            514 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1154  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 7, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 2, 'Position': 4, 'Power': 1, 'Rotation': 4, 'Speed': 2}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-1595, 0, 9871, 100, -4700, 8800] -> [-0.16, 0.0, 0.987, 0.01, -0.47, 0.88]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-2300, 0, 9700, 0, 0, 10000] -> [-0.23, 0.0, 0.97, 0.0, 0.0, 1.0]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29676, 2332, 95236] -> [-29.676, 2.332, 95.236]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-101, 0, 410] -> [-1.01, 0.0, 4.1]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[98, 0, 100, 100] -> [0.98, 0.0, 1.0, 1.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29511, 2410, 97973] -> [-29.511, 2.41, 97.973]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-96, 261, 596] -> [-0.96, 2.61, 5.96]
+  [07] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 45] -> [0.01, 0.45]
+  [08] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5615, 94961] -> [-29.92, 5.615, 94.961]
+  [09] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -785, 9969, 0] -> [0.0, -0.079, 0.997, 0.0]
+  [10] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 6225, 94943] -> [-29.92, 6.225, 94.943]
+  [11] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -5913, 8063, 0] -> [0.0, -0.591, 0.806, 0.0]
+  [12] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9390, -3436, 0] -> [0.0, 0.939, -0.344, 0.0]
+  [13] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 5196, 8543, 0] -> [0.0, 0.52, 0.854, 0.0]
+  [14] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[525, 2274] -> [5.25, 22.74]
+====================================================================================================
+FRAME g11_522.bin            522 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1155  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 7, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 2, 'Position': 4, 'Power': 1, 'Rotation': 4, 'Speed': 2}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-2095, 0, 9778, 0, 0, 10000] -> [-0.209, 0.0, 0.978, 0.0, 0.0, 1.0]
+  [01] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-1400, 0, 9900, 100, -4700, 8800] -> [-0.14, 0.0, 0.99, 0.01, -0.47, 0.88]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29725, 2332, 95452] -> [-29.725, 2.332, 95.452]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-92, 0, 433] -> [-0.92, 0.0, 4.33]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[98, 0, 100, 100] -> [0.98, 0.0, 1.0, 1.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29557, 2417, 98289] -> [-29.557, 2.417, 98.289]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-91, -4, 644] -> [-0.91, -0.04, 6.44]
+  [07] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 46] -> [0.01, 0.46]
+  [08] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5665, 94957] -> [-29.92, 5.665, 94.957]
+  [09] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -393, 9992, 0] -> [0.0, -0.039, 0.999, 0.0]
+  [10] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 6275, 94940] -> [-29.92, 6.275, 94.94]
+  [11] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -5592, 8289, 0] -> [0.0, -0.559, 0.829, 0.0]
+  [12] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9248, -3802, 0] -> [0.0, 0.925, -0.38, 0.0]
+  [13] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 5528, 8333, 0] -> [0.0, 0.553, 0.833, 0.0]
+  [14] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[520, 2279] -> [5.2, 22.79]
+====================================================================================================
+FRAME g12_514.bin            514 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1157  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 7, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 2, 'Position': 4, 'Power': 1, 'Rotation': 4, 'Speed': 2}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-1800, 0, 9800, 0, 0, 10000] -> [-0.18, 0.0, 0.98, 0.0, 0.0, 1.0]
+  [01] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-896, 0, 9959, 100, -4700, 8800] -> [-0.09, 0.0, 0.996, 0.01, -0.47, 0.88]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29814, 2332, 95886] -> [-29.814, 2.332, 95.886]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-79, 0, 434] -> [-0.79, 0.0, 4.34]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[97, 0, 100, 100] -> [0.97, 0.0, 1.0, 1.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29635, 2352, 98950] -> [-29.635, 2.352, 98.95]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-67, -150, 670] -> [-0.67, -1.5, 6.7]
+  [07] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 48] -> [0.01, 0.48]
+  [08] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5765, 94949] -> [-29.92, 5.765, 94.949]
+  [09] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 391, 9992, 0] -> [0.0, 0.039, 0.999, 0.0]
+  [10] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 6375, 94935] -> [-29.92, 6.375, 94.935]
+  [11] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -4924, 8703, 0] -> [0.0, -0.492, 0.87, 0.0]
+  [12] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 8921, -4516, 0] -> [0.0, 0.892, -0.452, 0.0]
+  [13] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 6164, 7873, 0] -> [0.0, 0.616, 0.787, 0.0]
+  [14] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[510, 2289] -> [5.1, 22.89]
+====================================================================================================
+FRAME g13_538.bin            538 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1159  OLNGDFBPGGO=None
+  records=16  removed_ids=[]
+  entity_kinds={'Actor': 8, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 2, 'Position': 4, 'Power': 1, 'Rotation': 4, 'Spear': 1, 'Speed': 2}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-698, 0, 9975, 100, -4700, 8800] -> [-0.07, 0.0, 0.998, 0.01, -0.47, 0.88]
+  [01] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Spear          scale=100    raw=[1] -> [0.01]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-499, 0, 9987, 0, 0, 10000] -> [-0.05, 0.0, 0.999, 0.0, 0.0, 1.0]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29867, 2332, 96324] -> [-29.867, 2.332, 96.324]
+  [04] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-35, 0, 441] -> [-0.35, 0.0, 4.41]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[97, 0, 100, 100] -> [0.97, 0.0, 1.0, 1.0]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29692, 1940, 99641] -> [-29.692, 1.94, 99.641]
+  [07] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-49, -387, 700] -> [-0.49, -3.87, 7.0]
+  [08] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 50] -> [0.01, 0.5]
+  [09] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 5865, 94941] -> [-29.92, 5.865, 94.941]
+  [10] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 1174, 9930, 0] -> [0.0, 0.117, 0.993, 0.0]
+  [11] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Position       scale=1000   raw=[-29920, 6475, 94930] -> [-29.92, 6.475, 94.93]
+  [12] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -4226, 9062, 0] -> [0.0, -0.423, 0.906, 0.0]
+  [13] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 8540, -5202, 0] -> [0.0, 0.854, -0.52, 0.0]
+  [14] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 6763, 7365, 0] -> [0.0, 0.676, 0.737, 0.0]
+  [15] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[500, 2299] -> [5.0, 22.99]
+====================================================================================================
+FRAME g14_515.bin            515 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1182  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 7, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 2, 'Position': 2, 'Power': 1, 'Rotation': 6, 'Speed': 2}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-17, -411, 442] -> [-0.17, -4.11, 4.42]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-299, 0, 9995, 2000, -2000, 9600] -> [-0.03, 0.0, 1.0, 0.2, -0.2, 0.96]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[2300, 0, 9700, 1000, -2800, 9600] -> [0.23, 0.0, 0.97, 0.1, -0.28, 0.96]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29880, 292, 101414] -> [-29.88, 0.292, 101.414]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[94, 0, 100, 100] -> [0.94, 0.0, 1.0, 1.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29320, -333, 108788] -> [-29.32, -0.333, 108.788]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[180, 1, 841] -> [1.8, 0.01, 8.41]
+  [07] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 69] -> [0.01, 0.69]
+  [08] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9117, -4106, 0] -> [0.0, 0.912, -0.411, 0.0]
+  [09] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 8525, 5225, 0] -> [0.0, 0.853, 0.522, 0.0]
+  [10] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -6663, 7456, 0] -> [0.0, -0.666, 0.746, 0.0]
+  [11] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 4500, 8930, 0] -> [0.0, 0.45, 0.893, 0.0]
+  [12] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -1201, 9927, 0] -> [0.0, -0.12, 0.993, 0.0]
+  [13] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9971, -751, 0] -> [0.0, 0.997, -0.075, 0.0]
+  [14] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[385, 2414] -> [3.85, 24.14]
+====================================================================================================
+FRAME g15_524.bin            524 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1186  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 7, 'GameState': 1, 'MoveItem': 7}
+  attr_keys={'HydraulicSwitch': 1, 'LeftTime': 1, 'Move': 2, 'Position': 2, 'Power': 1, 'Rotation': 6, 'Speed': 2}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[3300, 0, 9400, 1000, -2800, 9600] -> [0.33, 0.0, 0.94, 0.1, -0.28, 0.96]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-2190, 0, 9757, 1900, -1900, 9600] -> [-0.219, 0.0, 0.976, 0.19, -0.19, 0.96]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29907, -88, 102297] -> [-29.907, -0.088, 102.297]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-97, -7, 432] -> [-0.97, -0.07, 4.32]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[93, 0, 100, 100] -> [0.93, 0.0, 1.0, 1.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-28824, -333, 110448] -> [-28.824, -0.333, 110.448]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[288, -5, 821] -> [2.88, -0.05, 8.21]
+  [07] runtimeId=100483 layoutEntityId=20005 kind=MoveItem
+       attr HydraulicSwitch scale=100    raw=[1, 73] -> [0.01, 0.73]
+  [08] runtimeId=100469 layoutEntityId=20009 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 8363, -5482, 0] -> [0.0, 0.836, -0.548, 0.0]
+  [09] runtimeId=100477 layoutEntityId=20004 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9238, 3827, 0] -> [0.0, 0.924, 0.383, 0.0]
+  [10] runtimeId=100478 layoutEntityId=20006 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -5414, 8407, 0] -> [0.0, -0.541, 0.841, 0.0]
+  [11] runtimeId=100482 layoutEntityId=20003 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 5841, 8116, 0] -> [0.0, 0.584, 0.812, 0.0]
+  [12] runtimeId=100484 layoutEntityId=20007 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 366, 9993, 0] -> [0.0, 0.037, 0.999, 0.0]
+  [13] runtimeId=100487 layoutEntityId=20002 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 9731, -2302, 0] -> [0.0, 0.973, -0.23, 0.0]
+  [14] runtimeId=4294957295 kind=GameState
+       attr LeftTime       scale=100    raw=[365, 2434] -> [3.65, 24.34]
+====================================================================================================
+FRAME g16_673.bin            673 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1587  OLNGDFBPGGO=None
+  records=22  removed_ids=[]
+  entity_kinds={'Actor': 9, 'MoveItem': 13}
+  attr_keys={'BoxState': 1, 'Grounded': 1, 'Move': 2, 'ObjValue': 2, 'Position': 4, 'Power': 3, 'Rotation': 2, 'Scale': 2, 'ScryStat': 1, 'Speed': 2, 'UserLimit': 2}
+
+  [00] runtimeId=100546 layoutEntityId=25142 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [01] runtimeId=100546 layoutEntityId=25142 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [02] runtimeId=100546 layoutEntityId=25142 kind=MoveItem
+       attr ObjValue       scale=100    raw=[10000] -> [100.0]
+  [03] runtimeId=100546 layoutEntityId=25142 kind=MoveItem
+       attr UserLimit      scale=100    raw=[6120224] -> [61202.24]
+  [04] runtimeId=100547 layoutEntityId=25136 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [05] runtimeId=100547 layoutEntityId=25136 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [06] runtimeId=100547 layoutEntityId=25136 kind=MoveItem
+       attr ObjValue       scale=100    raw=[1800] -> [18.0]
+  [07] runtimeId=100547 layoutEntityId=25136 kind=MoveItem
+       attr UserLimit      scale=100    raw=[6120224] -> [61202.24]
+  [08] runtimeId=100463 layoutEntityId=100463 kind=MoveItem
+       attr ScryStat       scale=100    raw=[2, 1, 100505] -> [0.02, 0.01, 1005.05]
+  [09] runtimeId=100463 layoutEntityId=100463 kind=MoveItem
+       attr BoxState       scale=100    raw=[100505, 4, 100, 5, 100547, 10000, 0] -> [1005.05, 0.04, 1.0, 0.05, 1005.47, 100.0, 0.0]
+  [10] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[2300, 0, 9700, 6700, -2700, 6900] -> [0.23, 0.0, 0.97, 0.67, -0.27, 0.69]
+  [11] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[9975, 0, -698, 8700, -4100, -2600] -> [0.998, 0.0, -0.07, 0.87, -0.41, -0.26]
+  [12] runtimeId=100505 uid=6120224 kind=Actor
+       attr Power          scale=100    raw=[82, 0, 100, 100] -> [0.82, 0.0, 1.0, 1.0]
+  [13] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[33, 0, 100, 100] -> [0.33, 0.0, 1.0, 1.0]
+  [14] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-4839, -199935, 41266] -> [-4.839, -199.935, 41.266]
+  [15] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[199, 0, 976] -> [1.99, 0.0, 9.76]
+  [16] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[89, 0, 100, 100] -> [0.89, 0.0, 1.0, 1.0]
+  [17] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[15113, -200013, 41394] -> [15.113, -200.013, 41.394]
+  [18] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[197, 0, 243] -> [1.97, 0.0, 2.43]
+  [19] runtimeId=100546 layoutEntityId=25142 kind=MoveItem
+       attr Position       scale=1000   raw=[-43680, -199064, 5251] -> [-43.68, -199.064, 5.251]
+  [20] runtimeId=100547 layoutEntityId=25136 kind=MoveItem
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [21] runtimeId=100547 layoutEntityId=25136 kind=MoveItem
+       attr Position       scale=1000   raw=[-43680, -199046, 4251] -> [-43.68, -199.046, 4.251]
+====================================================================================================
+FRAME g17_513.bin            513 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1628  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 13, 'MoveItem': 2}
+  attr_keys={'ActorBag': 1, 'DirtPile': 2, 'JetpackStat': 1, 'Move': 1, 'NightVisionBag': 1, 'Position': 2, 'Power': 2, 'Rotation': 1, 'Spear': 1, 'Speed': 1, 'Teleport': 1, 'UI': 1}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[9999, 0, -99, 9400, -3500, -100] -> [1.0, 0.0, -0.01, 0.94, -0.35, -0.01]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[31, 0, 100, 100] -> [0.31, 0.0, 1.0, 1.0]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-396, -199935, 42787] -> [-0.396, -199.935, 42.787]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[470, 0, 177] -> [4.7, 0.0, 1.77]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[85, 0, 100, 100] -> [0.85, 0.0, 1.0, 1.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Spear          scale=100    raw=[0] -> [0.0]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [07] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=0803120012020801120208021206080310919106120a0804109091061801...
+  [08] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Teleport       scale=100    raw=[2926, -20000, 4027, 100, 0] -> [29.26, -200.0, 40.27, 1.0, 0.0]
+  [10] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Rotation       scale=10000  raw=[0, 8851, 0, 4652] -> [0.0, 0.885, 0.0, 0.465]
+  [11] runtimeId=100412 layoutEntityId=100412 kind=MoveItem
+       attr DirtPile       scale=100    raw=[1, 100488, 0] -> [0.01, 1004.88, 0.0]
+  [12] runtimeId=100488 uid=1484571355 kind=Actor
+       attr DirtPile       scale=100    raw=[1, 100412] -> [0.01, 1004.12]
+  [13] runtimeId=100488 uid=1484571355 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 52] -> [0.05, 0.04, 0.52]
+  [14] runtimeId=100268 layoutEntityId=100268 kind=MoveItem
+       attr Position       scale=1000   raw=[0, -200000, 41125] -> [0.0, -200.0, 41.125]
+====================================================================================================
+FRAME g18_856.bin            856 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1688  OLNGDFBPGGO=None
+  records=30  removed_ids=[]
+  entity_kinds={'Actor': 12, 'Buff': 1, 'NPC': 17}
+  attr_keys={'AIStatus': 1, 'ActorBag': 1, 'BuffParamUpdate': 1, 'CanMove': 1, 'FruityRoboTransform': 1, 'Grounded': 1, 'HP': 2, 'InArea': 1, 'JetpackStat': 1, 'LifeState': 1, 'Move': 1, 'NightVisionBag': 1, 'Owner': 1, 'Position': 4, 'Power': 3, 'Rotation': 1, 'Scale': 1, 'Speed': 2, 'TeamId': 1, 'TeamTarget': 4}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[9600, 0, 2800, 8300, -5600, 800] -> [0.96, 0.0, 0.28, 0.83, -0.56, 0.08]
+  [01] runtimeId=100505 uid=6120224 kind=Actor
+       attr Speed          scale=100    raw=[0, 0, 0] -> [0.0, 0.0, 0.0]
+  [02] runtimeId=100505 uid=6120224 kind=Actor
+       attr Position       scale=1000   raw=[-43252, -200000, 2459] -> [-43.252, -200.0, 2.459]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[14, 1, 100, 100] -> [0.14, 0.01, 1.0, 1.0]
+  [04] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[22589, -200013, 43041] -> [22.589, -200.013, 43.041]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[98, 0, 100, 100] -> [0.98, 0.0, 1.0, 1.0]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[32191, -199793, 41136] -> [32.191, -199.793, 41.136]
+  [07] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[624, 53, 182] -> [6.24, 0.53, 1.82]
+  [08] runtimeId=100549 uid=25747 kind=NPC
+       attr FruityRoboTransform scale=100    raw=[0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0]
+  [09] runtimeId=100549 uid=25747 kind=NPC
+       attr Position       scale=1000   raw=[-43252, -199900, 2459] -> [-43.252, -199.9, 2.459]
+  [10] runtimeId=100549 uid=25747 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [11] runtimeId=100549 uid=25747 kind=NPC
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [12] runtimeId=100549 uid=25747 kind=NPC
+       attr CanMove        scale=100    raw=[1] -> [0.01]
+  [13] runtimeId=100549 uid=25747 kind=NPC
+       attr LifeState      scale=100    raw=[2] -> [0.02]
+  [14] runtimeId=100549 uid=25747 kind=NPC
+       attr Power          scale=100    raw=[100, 0, 100, 100] -> [1.0, 0.0, 1.0, 1.0]
+  [15] runtimeId=100549 uid=25747 kind=NPC
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [16] runtimeId=100549 uid=25747 kind=NPC
+       attr HP             scale=100    raw=[1000000, 1000000, 0, 0, 1000000] -> [10000.0, 10000.0, 0.0, 0.0, 10000.0]
+  [17] runtimeId=100549 uid=25747 kind=NPC
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [18] runtimeId=100549 uid=25747 kind=NPC
+       attr ActorBag       scale=100    raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+  [19] runtimeId=100549 uid=25747 kind=NPC
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [20] runtimeId=100549 uid=25747 kind=NPC
+       attr TeamId         scale=100    raw=[1] -> [0.01]
+  [21] runtimeId=100549 uid=25747 kind=NPC
+       attr Owner          scale=100    raw=[100505] -> [1005.05]
+  [22] runtimeId=100549 uid=25747 kind=NPC
+       attr HP             scale=100    raw=[1000000, 0, 0, 0, 1000000] -> [10000.0, 0.0, 0.0, 0.0, 10000.0]
+  [23] runtimeId=100549 uid=25747 kind=NPC
+       attr AIStatus       scale=100    raw=[27, 2] -> [0.27, 0.02]
+  [24] runtimeId=100488 uid=1484571355 kind=Actor
+       attr TeamTarget     scale=100    raw=[0] -> [0.0]
+  [25] runtimeId=100498 uid=3362211 kind=Actor
+       attr TeamTarget     scale=100    raw=[7] -> [0.07]
+  [26] runtimeId=100505 uid=6120224 kind=Actor
+       attr TeamTarget     scale=100    raw=[0] -> [0.0]
+  [27] runtimeId=100516 uid=27042035 kind=Actor
+       attr TeamTarget     scale=100    raw=[0] -> [0.0]
+  [28] runtimeId=100549 uid=25747 kind=NPC
+       attr InArea         scale=100    raw=[1] -> [0.01]
+  [29] runtimeId=100548 uid=50148 kind=Buff
+       attr BuffParamUpdate scale=100    raw=[100505, 100549, -43252, -199900, 2459, 0] -> [1005.05, 1005.49, -432.52, -1999.0, 24.59, 0.0]
+====================================================================================================
+FRAME g19_518.bin            518 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1782  OLNGDFBPGGO=None
+  records=13  removed_ids=[]
+  entity_kinds={'Actor': 11, 'MoveItem': 1, 'NPC': 1}
+  attr_keys={'BoxState': 1, 'Move': 3, 'Position': 3, 'Power': 3, 'Speed': 2, 'UI': 1}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[0, 0, 0, 2600, -6400, -7200] -> [0.0, 0.0, 0.0, 0.26, -0.64, -0.72]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-5700, 0, -8200, 3300, -5400, -7700] -> [-0.57, 0.0, -0.82, 0.33, -0.54, -0.77]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[100, 0, 100, 100] -> [1.0, 0.0, 1.0, 1.0]
+  [03] runtimeId=100462 layoutEntityId=100462 kind=MoveItem
+       attr BoxState       scale=100    raw=[100488, 2, 73, 5, 0, 12000, 0] -> [1004.88, 0.02, 0.73, 0.05, 0.0, 120.0, 0.0]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 17] -> [0.05, 0.04, 0.17]
+  [05] runtimeId=100505 uid=6120224 kind=Actor
+       attr Move           scale=10000  raw=[9975, 0, -698, 9300, -3800, -100] -> [0.998, 0.0, -0.07, 0.93, -0.38, -0.01]
+  [06] runtimeId=100505 uid=6120224 kind=Actor
+       attr Power          scale=100    raw=[69, 0, 100, 100] -> [0.69, 0.0, 1.0, 1.0]
+  [07] runtimeId=100505 uid=6120224 kind=Actor
+       attr Position       scale=1000   raw=[-30237, -200013, 5397] -> [-30.237, -200.013, 5.397]
+  [08] runtimeId=100505 uid=6120224 kind=Actor
+       attr Speed          scale=100    raw=[762, 0, -92] -> [7.62, 0.0, -0.92]
+  [09] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[51, 0, 100, 100] -> [0.51, 0.0, 1.0, 1.0]
+  [10] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[35868, -199790, 41501] -> [35.868, -199.79, 41.501]
+  [11] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-249, -108, -357] -> [-2.49, -1.08, -3.57]
+  [12] runtimeId=100549 uid=25747 kind=NPC
+       attr Position       scale=1000   raw=[-40134, -199974, 6541] -> [-40.134, -199.974, 6.541]
+====================================================================================================
+FRAME g20_528.bin            528 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=1891  OLNGDFBPGGO=None
+  records=18  removed_ids=[[100549]]
+  entity_kinds={'Actor': 8, 'Buff': 1, 'GameState': 1, 'MoveItem': 1, 'NPC': 7}
+  attr_keys={'ActorBag': 1, 'BoxState': 1, 'BuffState': 1, 'InArea': 1, 'JetpackStat': 2, 'LifeState': 1, 'Move': 2, 'NightVisionBag': 1, 'Position': 1, 'Power': 1, 'Rotation': 1, 'Speed': 1, 'SurvivalInfo': 1, 'Teleport': 2, 'UI': 1}
+
+  [00] runtimeId=100505 uid=6120224 kind=Actor
+       attr Rotation       scale=10000  raw=[0, 10000, 0, 0] -> [0.0, 1.0, 0.0, 0.0]
+  [01] runtimeId=100505 uid=6120224 kind=Actor
+       attr Teleport       scale=100    raw=[-1869, 212, 14589, 0, 0] -> [-18.69, 2.12, 145.89, 0.0, 0.0]
+  [02] runtimeId=100505 uid=6120224 kind=Actor
+       attr InArea         scale=100    raw=[0] -> [0.0]
+  [03] runtimeId=100549 kind=NPC
+       attr LifeState      scale=100    raw=[4, 0, 0] -> [0.04, 0.0, 0.0]
+  [04] runtimeId=100549 kind=NPC
+       attr Teleport       scale=100    raw=[-1869, 212, 14589, 0, 0] -> [-18.69, 2.12, 145.89, 0.0, 0.0]
+  [05] runtimeId=100549 kind=NPC
+       attr Move           scale=10000  raw=[0, 0, 0, 9620, 0, 2730] -> [0.0, 0.0, 0.0, 0.962, 0.0, 0.273]
+  [06] runtimeId=100549 kind=NPC
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [07] runtimeId=100549 kind=NPC
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [08] runtimeId=100549 kind=NPC
+       attr ActorBag       scale=100    raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+  [09] runtimeId=100549 kind=NPC
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [10] runtimeId=4294957295 kind=GameState
+       attr SurvivalInfo   scale=100    raw=[1, 0] -> [0.01, 0.0]
+  [11] runtimeId=100548 uid=50148 kind=Buff
+       attr BuffState      scale=100    raw=[3783, 5, 100505, 0] -> [37.83, 0.05, 1005.05, 0.0]
+  [12] runtimeId=100505 uid=6120224 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 6] -> [0.05, 0.04, 0.06]
+  [13] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[0, 26, -163] -> [0.0, 0.26, -1.63]
+  [14] runtimeId=100462 layoutEntityId=100462 kind=MoveItem
+       attr BoxState       scale=100    raw=[100488, 2, 61, 5, 0, 12000, 0] -> [1004.88, 0.02, 0.61, 0.05, 0.0, 120.0, 0.0]
+  [15] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[9000, 0, -4300, 1900, -5700, -8000] -> [0.9, 0.0, -0.43, 0.19, -0.57, -0.8]
+  [16] runtimeId=100505 uid=6120224 kind=Actor
+       attr Power          scale=100    raw=[58, 0, 100, 100] -> [0.58, 0.0, 1.0, 1.0]
+  [17] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[36385, -199574, 42962] -> [36.385, -199.574, 42.962]
+====================================================================================================
+FRAME g21_616.bin            616 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=2589  OLNGDFBPGGO=None
+  records=22  removed_ids=[]
+  entity_kinds={'Actor': 4, 'MoveItem': 2, 'NPC': 16}
+  attr_keys={'AIStatus': 1, 'ActorBag': 1, 'CanMove': 1, 'FruityRoboTransform': 1, 'Grounded': 1, 'HP': 2, 'InArea': 1, 'JetpackStat': 1, 'LifeState': 1, 'Move': 1, 'NightVisionBag': 1, 'OutVent': 2, 'Position': 2, 'Power': 2, 'Rotation': 1, 'Scale': 1, 'Speed': 1, 'VentSound': 1}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[797, 0, 9968, 800, -3800, 9200] -> [0.08, 0.0, 0.997, 0.08, -0.38, 0.92]
+  [01] runtimeId=100553 uid=25614 kind=NPC
+       attr FruityRoboTransform scale=100    raw=[0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0]
+  [02] runtimeId=100553 uid=25614 kind=NPC
+       attr Position       scale=1000   raw=[-1955, -198865, 43864] -> [-1.955, -198.865, 43.864]
+  [03] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [04] runtimeId=100553 uid=25614 kind=NPC
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [05] runtimeId=100553 uid=25614 kind=NPC
+       attr CanMove        scale=100    raw=[1] -> [0.01]
+  [06] runtimeId=100553 uid=25614 kind=NPC
+       attr LifeState      scale=100    raw=[2] -> [0.02]
+  [07] runtimeId=100553 uid=25614 kind=NPC
+       attr Power          scale=100    raw=[100, 0, 100, 100] -> [1.0, 0.0, 1.0, 1.0]
+  [08] runtimeId=100553 uid=25614 kind=NPC
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [09] runtimeId=100553 uid=25614 kind=NPC
+       attr HP             scale=100    raw=[300, 300, 0, 0, 300] -> [3.0, 3.0, 0.0, 0.0, 3.0]
+  [10] runtimeId=100553 uid=25614 kind=NPC
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100553 uid=25614 kind=NPC
+       attr ActorBag       scale=100    raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+  [12] runtimeId=100553 uid=25614 kind=NPC
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [13] runtimeId=100553 uid=25614 kind=NPC
+       attr InArea         scale=100    raw=[1] -> [0.01]
+  [14] runtimeId=100553 uid=25614 kind=NPC
+       attr HP             scale=100    raw=[300, 0, 0, 0, 300] -> [3.0, 0.0, 0.0, 0.0, 3.0]
+  [15] runtimeId=100553 uid=25614 kind=NPC
+       attr AIStatus       scale=100    raw=[27, 2] -> [0.27, 0.02]
+  [16] runtimeId=100553 uid=25614 kind=NPC
+       attr OutVent        scale=100    raw=[5180, 100271] -> [51.8, 1002.71]
+  [17] runtimeId=100271 layoutEntityId=100271 kind=MoveItem
+       attr OutVent        scale=100    raw=[5180, 100553] -> [51.8, 1005.53]
+  [18] runtimeId=100271 layoutEntityId=100271 kind=MoveItem
+       attr VentSound      scale=100    raw=[21, 2] -> [0.21, 0.02]
+  [19] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[91, 0, 100, 100] -> [0.91, 0.0, 1.0, 1.0]
+  [20] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-6342, -199935, 46406] -> [-6.342, -199.935, 46.406]
+  [21] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[86, 0, 569] -> [0.86, 0.0, 5.69]
+====================================================================================================
+FRAME g22_804.bin            804 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3042  OLNGDFBPGGO=None
+  records=31  removed_ids=[]
+  entity_kinds={'Actor': 7, 'MoveItem': 24}
+  attr_keys={'LightState': 24, 'Move': 1, 'Position': 2, 'Power': 2, 'Speed': 2}
+
+  [00] runtimeId=100288 layoutEntityId=100288 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [01] runtimeId=100312 layoutEntityId=100312 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [02] runtimeId=100223 layoutEntityId=100223 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [03] runtimeId=100229 layoutEntityId=100229 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [04] runtimeId=100243 layoutEntityId=100243 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [05] runtimeId=100254 layoutEntityId=100254 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [06] runtimeId=100274 layoutEntityId=100274 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [07] runtimeId=100382 layoutEntityId=100382 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [08] runtimeId=100357 layoutEntityId=100357 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [09] runtimeId=100377 layoutEntityId=100377 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [10] runtimeId=100413 layoutEntityId=100413 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100424 layoutEntityId=100424 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [12] runtimeId=100430 layoutEntityId=100430 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [13] runtimeId=100451 layoutEntityId=100451 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [14] runtimeId=100249 layoutEntityId=100249 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [15] runtimeId=100262 layoutEntityId=100262 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [16] runtimeId=100279 layoutEntityId=100279 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [17] runtimeId=100442 layoutEntityId=100442 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [18] runtimeId=100327 layoutEntityId=100327 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [19] runtimeId=100347 layoutEntityId=100347 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [20] runtimeId=100352 layoutEntityId=100352 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [21] runtimeId=100396 layoutEntityId=100396 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [22] runtimeId=100437 layoutEntityId=100437 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [23] runtimeId=100457 layoutEntityId=100457 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [24] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-8083, 0, -5887, -8200, -5200, -2500] -> [-0.808, 0.0, -0.589, -0.82, -0.52, -0.25]
+  [25] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[70, 0, 100, 100] -> [0.7, 0.0, 1.0, 1.0]
+  [26] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-16763, -199935, 40499] -> [-16.763, -199.935, 40.499]
+  [27] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-237, 0, 122] -> [-2.37, 0.0, 1.22]
+  [28] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[96, 0, 100, 100] -> [0.96, 0.0, 1.0, 1.0]
+  [29] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[5682, -199717, 65888] -> [5.682, -199.717, 65.888]
+  [30] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-383, -72, -296] -> [-3.83, -0.72, -2.96]
+====================================================================================================
+FRAME g23_939.bin            939 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3044  OLNGDFBPGGO=None
+  records=35  removed_ids=[]
+  entity_kinds={'Actor': 8, 'MoveItem': 27}
+  attr_keys={'LightState': 26, 'Move': 2, 'Position': 3, 'Power': 2, 'Speed': 2}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-5100, 0, 8600, 9700, -900, -2200] -> [-0.51, 0.0, 0.86, 0.97, -0.09, -0.22]
+  [01] runtimeId=100352 layoutEntityId=100352 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [02] runtimeId=100396 layoutEntityId=100396 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [03] runtimeId=100437 layoutEntityId=100437 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [04] runtimeId=100457 layoutEntityId=100457 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [05] runtimeId=100288 layoutEntityId=100288 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [06] runtimeId=100312 layoutEntityId=100312 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [07] runtimeId=100223 layoutEntityId=100223 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [08] runtimeId=100229 layoutEntityId=100229 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [09] runtimeId=100243 layoutEntityId=100243 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [10] runtimeId=100254 layoutEntityId=100254 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [11] runtimeId=100274 layoutEntityId=100274 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [12] runtimeId=100382 layoutEntityId=100382 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [13] runtimeId=100357 layoutEntityId=100357 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [14] runtimeId=100377 layoutEntityId=100377 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [15] runtimeId=100413 layoutEntityId=100413 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [16] runtimeId=100424 layoutEntityId=100424 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [17] runtimeId=100430 layoutEntityId=100430 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [18] runtimeId=100451 layoutEntityId=100451 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [19] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [20] runtimeId=100551 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [21] runtimeId=100249 layoutEntityId=100249 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [22] runtimeId=100262 layoutEntityId=100262 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [23] runtimeId=100279 layoutEntityId=100279 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [24] runtimeId=100442 layoutEntityId=100442 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [25] runtimeId=100327 layoutEntityId=100327 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [26] runtimeId=100347 layoutEntityId=100347 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [27] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-9000, 0, -4300, -7600, -6300, -1400] -> [-0.9, 0.0, -0.43, -0.76, -0.63, -0.14]
+  [28] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[69, 0, 100, 100] -> [0.69, 0.0, 1.0, 1.0]
+  [29] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-17119, -199935, 40870] -> [-17.119, -199.935, 40.87]
+  [30] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-302, 0, 510] -> [-3.02, 0.0, 5.1]
+  [31] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[96, 0, 100, 100] -> [0.96, 0.0, 1.0, 1.0]
+  [32] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[5268, -199897, 65622] -> [5.268, -199.897, 65.622]
+  [33] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-435, 2, -237] -> [-4.35, 0.02, -2.37]
+  [34] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-15107, -198397, 40149] -> [-15.107, -198.397, 40.149]
+====================================================================================================
+FRAME g24_580.bin            580 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3043  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 8, 'MoveItem': 6, 'NPC': 1}
+  attr_keys={'Bullet2Gun': 1, 'GunChamber': 1, 'Move': 2, 'Position': 4, 'Power': 2, 'Rotation': 2, 'Scale': 1, 'Speed': 2}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-8366, 0, -5477, -8000, -5700, -2100] -> [-0.837, 0.0, -0.548, -0.8, -0.57, -0.21]
+  [01] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 7817, 0, 6236] -> [0.0, 0.782, 0.0, 0.624]
+  [02] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr GunChamber     scale=100    raw=[10283] -> [102.83]
+  [03] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-16855, -198235, 40546] -> [-16.855, -198.235, 40.546]
+  [04] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [05] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Bullet2Gun     scale=100    raw=[100524, 1] -> [1005.24, 0.01]
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-6200, 0, 7799, 9700, -900, -2200] -> [-0.62, 0.0, 0.78, 0.97, -0.09, -0.22]
+  [07] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[70, 0, 100, 100] -> [0.7, 0.0, 1.0, 1.0]
+  [08] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-16953, -199935, 40630] -> [-16.953, -199.935, 40.63]
+  [09] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-393, 0, 334] -> [-3.93, 0.0, 3.34]
+  [10] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[96, 0, 100, 100] -> [0.96, 0.0, 1.0, 1.0]
+  [11] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[5480, -199862, 65749] -> [5.48, -199.862, 65.749]
+  [12] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-410, -392, -269] -> [-4.1, -3.92, -2.69]
+  [13] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Rotation       scale=10000  raw=[282, 7798, -351, 6227] -> [0.028, 0.78, -0.035, 0.623]
+  [14] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-16272, -198289, 40414] -> [-16.272, -198.289, 40.414]
+====================================================================================================
+FRAME g25_580.bin            580 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3043  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 8, 'MoveItem': 6, 'NPC': 1}
+  attr_keys={'Bullet2Gun': 1, 'GunChamber': 1, 'Move': 2, 'Position': 4, 'Power': 2, 'Rotation': 2, 'Scale': 1, 'Speed': 2}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-8366, 0, -5477, -8000, -5700, -2100] -> [-0.837, 0.0, -0.548, -0.8, -0.57, -0.21]
+  [01] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 7817, 0, 6236] -> [0.0, 0.782, 0.0, 0.624]
+  [02] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr GunChamber     scale=100    raw=[10283] -> [102.83]
+  [03] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-16855, -198235, 40546] -> [-16.855, -198.235, 40.546]
+  [04] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [05] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Bullet2Gun     scale=100    raw=[100524, 1] -> [1005.24, 0.01]
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-6200, 0, 7799, 9700, -900, -2200] -> [-0.62, 0.0, 0.78, 0.97, -0.09, -0.22]
+  [07] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[70, 0, 100, 100] -> [0.7, 0.0, 1.0, 1.0]
+  [08] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-16953, -199935, 40630] -> [-16.953, -199.935, 40.63]
+  [09] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-393, 0, 334] -> [-3.93, 0.0, 3.34]
+  [10] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[96, 0, 100, 100] -> [0.96, 0.0, 1.0, 1.0]
+  [11] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[5480, -199862, 65749] -> [5.48, -199.862, 65.749]
+  [12] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-410, -392, -269] -> [-4.1, -3.92, -2.69]
+  [13] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Rotation       scale=10000  raw=[282, 7798, -351, 6227] -> [0.028, 0.78, -0.035, 0.623]
+  [14] runtimeId=100557 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-16272, -198289, 40414] -> [-16.272, -198.289, 40.414]
+====================================================================================================
+FRAME g26_818.bin            818 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3082  OLNGDFBPGGO=None
+  records=34  removed_ids=[]
+  entity_kinds={'Actor': 5, 'Buff': 3, 'MoveItem': 26}
+  attr_keys={'BuffActive': 1, 'BuffDisplaySource': 1, 'BuffState': 1, 'LightState': 26, 'Move': 1, 'Owner': 1, 'Position': 1, 'Power': 1, 'Speed': 1}
+
+  [00] runtimeId=100413 layoutEntityId=100413 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [01] runtimeId=100424 layoutEntityId=100424 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [02] runtimeId=100430 layoutEntityId=100430 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [03] runtimeId=100451 layoutEntityId=100451 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [04] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [05] runtimeId=100551 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [06] runtimeId=100249 layoutEntityId=100249 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [07] runtimeId=100262 layoutEntityId=100262 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [08] runtimeId=100279 layoutEntityId=100279 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [09] runtimeId=100442 layoutEntityId=100442 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [10] runtimeId=100327 layoutEntityId=100327 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100347 layoutEntityId=100347 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [12] runtimeId=100352 layoutEntityId=100352 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [13] runtimeId=100396 layoutEntityId=100396 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [14] runtimeId=100437 layoutEntityId=100437 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [15] runtimeId=100457 layoutEntityId=100457 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [16] runtimeId=100288 layoutEntityId=100288 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [17] runtimeId=100312 layoutEntityId=100312 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [18] runtimeId=100223 layoutEntityId=100223 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [19] runtimeId=100229 layoutEntityId=100229 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [20] runtimeId=100243 layoutEntityId=100243 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [21] runtimeId=100254 layoutEntityId=100254 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [22] runtimeId=100274 layoutEntityId=100274 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [23] runtimeId=100382 layoutEntityId=100382 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [24] runtimeId=100357 layoutEntityId=100357 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [25] runtimeId=100377 layoutEntityId=100377 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [26] runtimeId=100516 uid=27042035 kind=Actor
+       attr BuffDisplaySource scale=100    raw=[100544, 100542, 100545, 100543] -> [1005.44, 1005.42, 1005.45, 1005.43]
+  [27] runtimeId=100558 uid=52097 kind=Buff
+       attr Owner          scale=100    raw=[100516] -> [1005.16]
+  [28] runtimeId=100558 uid=52097 kind=Buff
+       attr BuffState      scale=100    raw=[6165, 1, 100516, 3, 2000, 2000] -> [61.65, 0.01, 1005.16, 0.03, 20.0, 20.0]
+  [29] runtimeId=100558 uid=52097 kind=Buff
+       attr BuffActive     scale=100    raw=[100516, 1] -> [1005.16, 0.01]
+  [30] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[9995, 0, -299, 9700, -900, -2300] -> [1.0, 0.0, -0.03, 0.97, -0.09, -0.23]
+  [31] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[68, 0, 100, 100] -> [0.68, 0.0, 1.0, 1.0]
+  [32] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-10541, -199935, 42520] -> [-10.541, -199.935, 42.52]
+  [33] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[969, 0, 48] -> [9.69, 0.0, 0.48]
+====================================================================================================
+FRAME g27_539.bin            539 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3099  OLNGDFBPGGO=None
+  records=16  removed_ids=[]
+  entity_kinds={'Actor': 9, 'MoveItem': 6, 'NPC': 1}
+  attr_keys={'ActorBag': 2, 'InExtraBag': 2, 'JetpackStat': 2, 'NightVisionBag': 2, 'PickUp': 3, 'Position': 1, 'Power': 1, 'Rotation': 2, 'UI': 1}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [01] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=0802120410c791061206080110c89106120208021206080310919106120a...
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [03] runtimeId=100299 layoutEntityId=100299 kind=MoveItem
+       attr InExtraBag     scale=100    raw=[0] -> [0.0]
+  [04] runtimeId=100299 layoutEntityId=100299 kind=MoveItem
+       attr PickUp         scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [05] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [06] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=0803120410c791061206080110c89106120208021206080310919106120a...
+  [07] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [08] runtimeId=100299 layoutEntityId=100299 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, -3628, 0, 9318] -> [0.0, -0.363, 0.0, 0.932]
+  [09] runtimeId=100299 layoutEntityId=100299 kind=MoveItem
+       attr PickUp         scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [10] runtimeId=100299 layoutEntityId=100299 kind=MoveItem
+       attr InExtraBag     scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100488 uid=1484571355 kind=Actor
+       attr PickUp         scale=100    raw=[100299, 2] -> [1002.99, 0.02]
+  [12] runtimeId=100488 uid=1484571355 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 3] -> [0.05, 0.04, 0.03]
+  [13] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 7084, 0, 7057] -> [0.0, 0.708, 0.0, 0.706]
+  [14] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[72, 0, 100, 100] -> [0.72, 0.0, 1.0, 1.0]
+  [15] runtimeId=100299 layoutEntityId=100299 kind=MoveItem
+       attr Position       scale=1000   raw=[1542, -198332, 65674] -> [1.542, -198.332, 65.674]
+====================================================================================================
+FRAME g28_541.bin            541 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3118  OLNGDFBPGGO=None
+  records=16  removed_ids=[]
+  entity_kinds={'Actor': 10, 'MoveItem': 6}
+  attr_keys={'ActorBag': 2, 'InExtraBag': 2, 'JetpackStat': 2, 'Move': 1, 'NightVisionBag': 2, 'PickUp': 3, 'Position': 1, 'Power': 1, 'Rotation': 1, 'UI': 1}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[0, 0, 0, 9100, -600, 4100] -> [0.0, 0.0, 0.0, 0.91, -0.06, 0.41]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[82, 0, 100, 100] -> [0.82, 0.0, 1.0, 1.0]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [03] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=0806120410c791061206080110c89106120208021206080310919106120a...
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [05] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr InExtraBag     scale=100    raw=[0] -> [0.0]
+  [06] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr PickUp         scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [07] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [08] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=120410c791061206080110c89106120208021206080310919106120a0804...
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [10] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr Rotation       scale=10000  raw=[0, 8657, 0, -5005] -> [0.0, 0.866, 0.0, -0.5]
+  [11] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr PickUp         scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [12] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr InExtraBag     scale=100    raw=[0] -> [0.0]
+  [13] runtimeId=100488 uid=1484571355 kind=Actor
+       attr PickUp         scale=100    raw=[100540, 2] -> [1005.4, 0.02]
+  [14] runtimeId=100488 uid=1484571355 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 3] -> [0.05, 0.04, 0.03]
+  [15] runtimeId=100540 layoutEntityId=25147 kind=MoveItem
+       attr Position       scale=1000   raw=[1616, -198290, 65666] -> [1.616, -198.29, 65.666]
+====================================================================================================
+FRAME g29_861.bin            861 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3168  OLNGDFBPGGO=None
+  records=34  removed_ids=[]
+  entity_kinds={'Actor': 8, 'MoveItem': 26}
+  attr_keys={'LightState': 26, 'Move': 2, 'Position': 2, 'Power': 2, 'Speed': 2}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-10000, 0, 0, -9900, -200, 1400] -> [-1.0, 0.0, 0.0, -0.99, -0.02, 0.14]
+  [01] runtimeId=100243 layoutEntityId=100243 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [02] runtimeId=100254 layoutEntityId=100254 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [03] runtimeId=100274 layoutEntityId=100274 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [04] runtimeId=100382 layoutEntityId=100382 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [05] runtimeId=100357 layoutEntityId=100357 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [06] runtimeId=100377 layoutEntityId=100377 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [07] runtimeId=100413 layoutEntityId=100413 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [08] runtimeId=100424 layoutEntityId=100424 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [09] runtimeId=100430 layoutEntityId=100430 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [10] runtimeId=100451 layoutEntityId=100451 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [11] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [12] runtimeId=100551 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [13] runtimeId=100249 layoutEntityId=100249 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [14] runtimeId=100262 layoutEntityId=100262 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [15] runtimeId=100279 layoutEntityId=100279 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [16] runtimeId=100442 layoutEntityId=100442 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [17] runtimeId=100327 layoutEntityId=100327 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [18] runtimeId=100347 layoutEntityId=100347 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [19] runtimeId=100352 layoutEntityId=100352 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [20] runtimeId=100396 layoutEntityId=100396 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [21] runtimeId=100437 layoutEntityId=100437 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [22] runtimeId=100457 layoutEntityId=100457 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [23] runtimeId=100288 layoutEntityId=100288 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [24] runtimeId=100312 layoutEntityId=100312 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [25] runtimeId=100223 layoutEntityId=100223 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [26] runtimeId=100229 layoutEntityId=100229 kind=MoveItem
+       attr LightState     scale=100    raw=[1] -> [0.01]
+  [27] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[1400, 0, 9900, -3100, -7400, 5899] -> [0.14, 0.0, 0.99, -0.31, -0.74, 0.59]
+  [28] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[70, 0, 100, 100] -> [0.7, 0.0, 1.0, 1.0]
+  [29] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-19475, -199935, 41197] -> [-19.475, -199.935, 41.197]
+  [30] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-912, 0, 0] -> [-9.12, 0.0, 0.0]
+  [31] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[99, 0, 100, 100] -> [0.99, 0.0, 1.0, 1.0]
+  [32] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[1944, -199564, 65945] -> [1.944, -199.564, 65.945]
+  [33] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-28, 64, 314] -> [-0.28, 0.64, 3.14]
+====================================================================================================
+FRAME g30_776.bin            776 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3206  OLNGDFBPGGO=None
+  records=32  removed_ids=[]
+  entity_kinds={'Actor': 5, 'MoveItem': 27}
+  attr_keys={'LightState': 26, 'Move': 1, 'Position': 2, 'Power': 2, 'Speed': 1}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[9700, 0, 2300, -10000, -900, -300] -> [0.97, 0.0, 0.23, -1.0, -0.09, -0.03]
+  [01] runtimeId=100249 layoutEntityId=100249 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [02] runtimeId=100262 layoutEntityId=100262 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [03] runtimeId=100279 layoutEntityId=100279 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [04] runtimeId=100442 layoutEntityId=100442 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [05] runtimeId=100327 layoutEntityId=100327 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [06] runtimeId=100347 layoutEntityId=100347 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [07] runtimeId=100352 layoutEntityId=100352 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [08] runtimeId=100396 layoutEntityId=100396 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [09] runtimeId=100437 layoutEntityId=100437 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [10] runtimeId=100457 layoutEntityId=100457 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100288 layoutEntityId=100288 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [12] runtimeId=100312 layoutEntityId=100312 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [13] runtimeId=100223 layoutEntityId=100223 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [14] runtimeId=100229 layoutEntityId=100229 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [15] runtimeId=100243 layoutEntityId=100243 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [16] runtimeId=100254 layoutEntityId=100254 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [17] runtimeId=100274 layoutEntityId=100274 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [18] runtimeId=100382 layoutEntityId=100382 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [19] runtimeId=100357 layoutEntityId=100357 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [20] runtimeId=100377 layoutEntityId=100377 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [21] runtimeId=100413 layoutEntityId=100413 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [22] runtimeId=100424 layoutEntityId=100424 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [23] runtimeId=100430 layoutEntityId=100430 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [24] runtimeId=100451 layoutEntityId=100451 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [25] runtimeId=100526 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [26] runtimeId=100551 layoutEntityId=25150 kind=MoveItem
+       attr LightState     scale=100    raw=[0] -> [0.0]
+  [27] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[67, 0, 100, 100] -> [0.67, 0.0, 1.0, 1.0]
+  [28] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-22830, -199935, 42195] -> [-22.83, -199.935, 42.195]
+  [29] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[570, 0, 135] -> [5.7, 0.0, 1.35]
+  [30] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[99, 0, 100, 100] -> [0.99, 0.0, 1.0, 1.0]
+  [31] runtimeId=100562 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-29277, -198772, 41870] -> [-29.277, -198.772, 41.87]
+====================================================================================================
+FRAME g31_638.bin            638 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3458  OLNGDFBPGGO=None
+  records=22  removed_ids=[]
+  entity_kinds={'Actor': 4, 'MoveItem': 2, 'NPC': 16}
+  attr_keys={'AIStatus': 1, 'ActorBag': 1, 'CanMove': 1, 'FruityRoboTransform': 1, 'Grounded': 1, 'HP': 2, 'InArea': 1, 'JetpackStat': 1, 'LifeState': 1, 'Move': 1, 'NightVisionBag': 1, 'OutVent': 2, 'Position': 2, 'Power': 2, 'Rotation': 1, 'Scale': 1, 'Speed': 1, 'VentSound': 1}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[9800, 0, -1800, 10000, -600, -100] -> [0.98, 0.0, -0.18, 1.0, -0.06, -0.01]
+  [01] runtimeId=100573 uid=25594 kind=NPC
+       attr FruityRoboTransform scale=100    raw=[0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0]
+  [02] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-32130, -199215, 79981] -> [-32.13, -199.215, 79.981]
+  [03] runtimeId=100573 uid=25594 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [04] runtimeId=100573 uid=25594 kind=NPC
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [05] runtimeId=100573 uid=25594 kind=NPC
+       attr CanMove        scale=100    raw=[1] -> [0.01]
+  [06] runtimeId=100573 uid=25594 kind=NPC
+       attr LifeState      scale=100    raw=[2] -> [0.02]
+  [07] runtimeId=100573 uid=25594 kind=NPC
+       attr Power          scale=100    raw=[100, 0, 100, 100] -> [1.0, 0.0, 1.0, 1.0]
+  [08] runtimeId=100573 uid=25594 kind=NPC
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [09] runtimeId=100573 uid=25594 kind=NPC
+       attr HP             scale=100    raw=[150, 150, 0, 0, 150] -> [1.5, 1.5, 0.0, 0.0, 1.5]
+  [10] runtimeId=100573 uid=25594 kind=NPC
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100573 uid=25594 kind=NPC
+       attr ActorBag       scale=100    raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+  [12] runtimeId=100573 uid=25594 kind=NPC
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [13] runtimeId=100573 uid=25594 kind=NPC
+       attr InArea         scale=100    raw=[1] -> [0.01]
+  [14] runtimeId=100573 uid=25594 kind=NPC
+       attr HP             scale=100    raw=[150, 0, 0, 0, 150] -> [1.5, 0.0, 0.0, 0.0, 1.5]
+  [15] runtimeId=100573 uid=25594 kind=NPC
+       attr AIStatus       scale=100    raw=[27, 1] -> [0.27, 0.01]
+  [16] runtimeId=100573 uid=25594 kind=NPC
+       attr OutVent        scale=100    raw=[6918, 100447] -> [69.18, 1004.47]
+  [17] runtimeId=100447 layoutEntityId=100447 kind=MoveItem
+       attr OutVent        scale=100    raw=[6918, 100573] -> [69.18, 1005.73]
+  [18] runtimeId=100447 layoutEntityId=100447 kind=MoveItem
+       attr VentSound      scale=100    raw=[1, 2] -> [0.01, 0.02]
+  [19] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-39273, -199935, 43356] -> [-39.273, -199.935, 43.356]
+  [20] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[429, 0, -78] -> [4.29, 0.0, -0.78]
+  [21] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[70, 0, 100, 100] -> [0.7, 0.0, 1.0, 1.0]
+====================================================================================================
+FRAME g32_626.bin            626 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3605  OLNGDFBPGGO=None
+  records=16  removed_ids=[]
+  entity_kinds={'Actor': 7, 'MoveItem': 6, 'NPC': 3}
+  attr_keys={'Bullet2Gun': 1, 'GunChamber': 1, 'Move': 2, 'Position': 5, 'Power': 1, 'Rotation': 2, 'Scale': 1, 'Speed': 3}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-2300, 0, -9700, 0, -3400, -9400] -> [-0.23, 0.0, -0.97, 0.0, -0.34, -0.94]
+  [01] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-9982, 0, -598, 10000, -600, 0] -> [-0.998, 0.0, -0.06, 1.0, -0.06, 0.0]
+  [02] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, -6969, 0, 7171] -> [0.0, -0.697, 0.0, 0.717]
+  [03] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-19103, -199935, 75551] -> [-19.103, -199.935, 75.551]
+  [04] runtimeId=100573 uid=25594 kind=NPC
+       attr Speed          scale=100    raw=[52, 0, -425] -> [0.52, 0.0, -4.25]
+  [05] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-35767, -199935, 43102] -> [-35.767, -199.935, 43.102]
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-437, 0, -26] -> [-4.37, 0.0, -0.26]
+  [07] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[95, 0, 100, 100] -> [0.95, 0.0, 1.0, 1.0]
+  [08] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-18451, -199935, 12952] -> [-18.451, -199.935, 12.952]
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-117, 0, -494] -> [-1.17, 0.0, -4.94]
+  [10] runtimeId=100524 layoutEntityId=25106 kind=MoveItem
+       attr GunChamber     scale=100    raw=[10283] -> [102.83]
+  [11] runtimeId=100577 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-35767, -198235, 43102] -> [-35.767, -198.235, 43.102]
+  [12] runtimeId=100577 layoutEntityId=25108 kind=MoveItem
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [13] runtimeId=100577 layoutEntityId=25108 kind=MoveItem
+       attr Position       scale=1000   raw=[-35767, -198235, 43102] -> [-35.767, -198.235, 43.102]
+  [14] runtimeId=100577 layoutEntityId=25108 kind=MoveItem
+       attr Bullet2Gun     scale=100    raw=[100524, 1] -> [1005.24, 0.01]
+  [15] runtimeId=100577 layoutEntityId=25108 kind=MoveItem
+       attr Rotation       scale=10000  raw=[423, 7058, 0, 7071] -> [0.042, 0.706, 0.0, 0.707]
+====================================================================================================
+FRAME g33_568.bin            568 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3729  OLNGDFBPGGO=None
+  records=13  removed_ids=[]
+  entity_kinds={'Actor': 8, 'MoveItem': 1, 'NPC': 4}
+  attr_keys={'Move': 3, 'Position': 4, 'Power': 2, 'Rotation': 1, 'Speed': 3}
+
+  [00] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[9170, 0, -3987, 6300, -2800, -7200] -> [0.917, 0.0, -0.399, 0.63, -0.28, -0.72]
+  [01] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, -7690, 0, 6391] -> [0.0, -0.769, 0.0, 0.639]
+  [02] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-18092, -199935, 61915] -> [-18.092, -199.935, 61.915]
+  [03] runtimeId=100573 uid=25594 kind=NPC
+       attr Speed          scale=100    raw=[-70, 0, -1] -> [-0.7, 0.0, -0.01]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[1595, 0, -9871, -1500, -1400, -9800] -> [0.16, 0.0, -0.987, -0.15, -0.14, -0.98]
+  [05] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[95, 0, 100, 100] -> [0.95, 0.0, 1.0, 1.0]
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-32716, -199747, 40799] -> [-32.716, -199.747, 40.799]
+  [07] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[602, 0, -261] -> [6.02, 0.0, -2.61]
+  [08] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[85, 0, 100, 100] -> [0.85, 0.0, 1.0, 1.0]
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-17827, 162, 142983] -> [-17.827, 0.162, 142.983]
+  [10] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[95, -32, -521] -> [0.95, -0.32, -5.21]
+  [11] runtimeId=100573 uid=25594 kind=NPC
+       attr Move           scale=10000  raw=[-1412, 0, -9899, -1412, 0, -9899] -> [-0.141, 0.0, -0.99, -0.141, 0.0, -0.99]
+  [12] runtimeId=100284 layoutEntityId=100284 kind=MoveItem
+       attr Position       scale=1000   raw=[-18117, -200000, 61281] -> [-18.117, -200.0, 61.281]
+====================================================================================================
+FRAME g34_518.bin            518 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3871  OLNGDFBPGGO=None
+  records=14  removed_ids=[]
+  entity_kinds={'Actor': 7, 'NPC': 7}
+  attr_keys={'AIStatus': 2, 'Move': 1, 'Position': 4, 'Power': 2, 'Rotation': 1, 'Speed': 4}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-2589, 0, -9659, -3400, -1800, -9200] -> [-0.259, 0.0, -0.966, -0.34, -0.18, -0.92]
+  [01] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 6868, 0, 7267] -> [0.0, 0.687, 0.0, 0.727]
+  [02] runtimeId=100553 uid=25614 kind=NPC
+       attr AIStatus       scale=100    raw=[12, 2, 100516] -> [0.12, 0.02, 1005.16]
+  [03] runtimeId=100553 uid=25614 kind=NPC
+       attr AIStatus       scale=100    raw=[3, 3, 100516] -> [0.03, 0.03, 1005.16]
+  [04] runtimeId=100553 uid=25614 kind=NPC
+       attr Speed          scale=100    raw=[0, 0, 0] -> [0.0, 0.0, 0.0]
+  [05] runtimeId=100553 uid=25614 kind=NPC
+       attr Position       scale=1000   raw=[-14969, -200013, 5651] -> [-14.969, -200.013, 5.651]
+  [06] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-18458, -199800, 68122] -> [-18.458, -199.8, 68.122]
+  [07] runtimeId=100573 uid=25594 kind=NPC
+       attr Speed          scale=100    raw=[6, 0, 429] -> [0.06, 0.0, 4.29]
+  [08] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[48, 0, 100, 100] -> [0.48, 0.0, 1.0, 1.0]
+  [09] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-1446, -199922, 6407] -> [-1.446, -199.922, 6.407]
+  [10] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[0, -3, -34] -> [0.0, -0.03, -0.34]
+  [11] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[63, 0, 100, 100] -> [0.63, 0.0, 1.0, 1.0]
+  [12] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-28138, -325, 105544] -> [-28.138, -0.325, 105.544]
+  [13] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-153, 0, -570] -> [-1.53, 0.0, -5.7]
+====================================================================================================
+FRAME g35_681.bin            681 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3933  OLNGDFBPGGO=None
+  records=21  removed_ids=[]
+  entity_kinds={'Actor': 11, 'MoveItem': 5, 'NPC': 2, 'Team': 3}
+  attr_keys={'ActorBag': 1, 'AddCollects': 1, 'Cabinet': 5, 'InCabinet': 4, 'JetpackStat': 1, 'NightVisionBag': 1, 'Points': 2, 'Position': 2, 'Power': 2, 'Rotation': 1, 'UI': 1}
+
+  [00] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 12, 0, 9999] -> [0.0, 0.001, 0.0, 1.0]
+  [01] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-18425, -199935, 60817] -> [-18.425, -199.935, 60.817]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[34, 0, 100, 100] -> [0.34, 0.0, 1.0, 1.0]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-14715, -710, 132976] -> [-14.715, -0.71, 132.976]
+  [04] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[65, 0, 100, 100] -> [0.65, 0.0, 1.0, 1.0]
+  [05] runtimeId=100551 layoutEntityId=25150 kind=MoveItem
+       attr InCabinet      scale=100    raw=[100472] -> [1004.72]
+  [06] runtimeId=100552 layoutEntityId=25142 kind=MoveItem
+       attr InCabinet      scale=100    raw=[100472] -> [1004.72]
+  [07] runtimeId=100299 layoutEntityId=100299 kind=MoveItem
+       attr InCabinet      scale=100    raw=[100472] -> [1004.72]
+  [08] runtimeId=100554 layoutEntityId=25157 kind=MoveItem
+       attr InCabinet      scale=100    raw=[100472] -> [1004.72]
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [10] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=0802120012020801120208021206080310919106120a0804109091061801...
+  [11] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [12] runtimeId=1 kind=Team
+       attr AddCollects    scale=100    raw=[100488, 100551, 100488, 100552, 100488, 100299, 100488, 100554] -> [1004.88, 1005.51, 1004.88, 1005.52, 1004.88, 1002.99, 1004.88, 1005.54]
+  [13] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=08e8810210f8cf0218904e220cc79106c89106cb8f06ca910628889106
+  [14] runtimeId=100498 uid=3362211 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=10f8cf0218904e28889106
+  [15] runtimeId=100505 uid=6120224 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=08904e10f8cf0218904e2203c2910628889106
+  [16] runtimeId=100516 uid=27042035 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=10f8cf0218904e28889106
+  [17] runtimeId=1 kind=Team
+       attr Cabinet        scale=100    raw=[]
+             bytes=10f8cf0218904e28889106
+  [18] runtimeId=1 kind=Team
+       attr Points         scale=100    raw=[43000, 33000, 10000] -> [430.0, 330.0, 100.0]
+  [19] runtimeId=100471 layoutEntityId=20012 kind=MoveItem
+       attr Points         scale=100    raw=[43000, 33000, 10000] -> [430.0, 330.0, 100.0]
+  [20] runtimeId=100488 uid=1484571355 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 21] -> [0.05, 0.04, 0.21]
+====================================================================================================
+FRAME g36_758.bin            758 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3956  OLNGDFBPGGO=None
+  records=25  removed_ids=[]
+  entity_kinds={'Actor': 5, 'MoveItem': 2, 'NPC': 18}
+  attr_keys={'AIStatus': 1, 'ActorBag': 1, 'CanMove': 1, 'FruityRoboTransform': 1, 'Grounded': 1, 'HP': 2, 'InArea': 1, 'JetpackStat': 1, 'LifeState': 1, 'Move': 1, 'NightVisionBag': 1, 'OutVent': 2, 'Position': 3, 'Power': 3, 'Rotation': 1, 'Scale': 1, 'Speed': 2, 'VentSound': 1}
+
+  [00] runtimeId=100580 uid=25599 kind=NPC
+       attr FruityRoboTransform scale=100    raw=[0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0]
+  [01] runtimeId=100580 uid=25599 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [02] runtimeId=100580 uid=25599 kind=NPC
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [03] runtimeId=100580 uid=25599 kind=NPC
+       attr CanMove        scale=100    raw=[1] -> [0.01]
+  [04] runtimeId=100580 uid=25599 kind=NPC
+       attr LifeState      scale=100    raw=[2] -> [0.02]
+  [05] runtimeId=100580 uid=25599 kind=NPC
+       attr Power          scale=100    raw=[100, 0, 100, 100] -> [1.0, 0.0, 1.0, 1.0]
+  [06] runtimeId=100580 uid=25599 kind=NPC
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [07] runtimeId=100580 uid=25599 kind=NPC
+       attr HP             scale=100    raw=[60, 60, 0, 0, 60] -> [0.6, 0.6, 0.0, 0.0, 0.6]
+  [08] runtimeId=100580 uid=25599 kind=NPC
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [09] runtimeId=100580 uid=25599 kind=NPC
+       attr ActorBag       scale=100    raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+  [10] runtimeId=100580 uid=25599 kind=NPC
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [11] runtimeId=100580 uid=25599 kind=NPC
+       attr InArea         scale=100    raw=[1] -> [0.01]
+  [12] runtimeId=100580 uid=25599 kind=NPC
+       attr HP             scale=100    raw=[60, 0, 0, 0, 60] -> [0.6, 0.0, 0.0, 0.0, 0.6]
+  [13] runtimeId=100580 uid=25599 kind=NPC
+       attr AIStatus       scale=100    raw=[27, 1] -> [0.27, 0.01]
+  [14] runtimeId=100580 uid=25599 kind=NPC
+       attr OutVent        scale=100    raw=[7913, 100420] -> [79.13, 1004.2]
+  [15] runtimeId=100420 layoutEntityId=100420 kind=MoveItem
+       attr OutVent        scale=100    raw=[7913, 100580] -> [79.13, 1005.8]
+  [16] runtimeId=100420 layoutEntityId=100420 kind=MoveItem
+       attr VentSound      scale=100    raw=[6, 2] -> [0.06, 0.02]
+  [17] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-20698, -199935, 56734] -> [-20.698, -199.935, 56.734]
+  [18] runtimeId=100516 uid=27042035 kind=Actor
+       attr Move           scale=10000  raw=[-4700, 0, -8800, -4400, -1100, -8900] -> [-0.47, 0.0, -0.88, -0.44, -0.11, -0.89]
+  [19] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[28, 0, 100, 100] -> [0.28, 0.0, 1.0, 1.0]
+  [20] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-19823, -500, 121199] -> [-19.823, -0.5, 121.199]
+  [21] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-453, 86, -876] -> [-4.53, 0.86, -8.76]
+  [22] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[78, 0, 100, 100] -> [0.78, 0.0, 1.0, 1.0]
+  [23] runtimeId=100580 uid=25599 kind=NPC
+       attr Position       scale=1000   raw=[-32145, -199858, 47045] -> [-32.145, -199.858, 47.045]
+  [24] runtimeId=100580 uid=25599 kind=NPC
+       attr Speed          scale=100    raw=[0, -3974, 0] -> [0.0, -39.74, 0.0]
+====================================================================================================
+FRAME g37_570.bin            570 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=3998  OLNGDFBPGGO=None
+  records=15  removed_ids=[]
+  entity_kinds={'Actor': 13, 'NPC': 2}
+  attr_keys={'ActorBag': 1, 'Dash': 1, 'JetpackStat': 1, 'Move': 2, 'NightVisionBag': 1, 'Position': 3, 'Power': 2, 'Spear': 1, 'Speed': 2, 'UI': 1}
+
+  [00] runtimeId=100573 uid=25594 kind=NPC
+       attr Move           scale=10000  raw=[-6253, 0, 7803, -6253, 0, 7803] -> [-0.625, 0.0, 0.78, -0.625, 0.0, 0.78]
+  [01] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-28829, -199691, 56813] -> [-28.829, -199.691, 56.813]
+  [02] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-3400, 0, 9400, -6800, -4600, 5800] -> [-0.34, 0.0, 0.94, -0.68, -0.46, 0.58]
+  [03] runtimeId=100516 uid=27042035 kind=Actor
+       attr Dash           scale=100    raw=[0] -> [0.0]
+  [04] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[10, 1, 100, 100] -> [0.1, 0.01, 1.0, 1.0]
+  [05] runtimeId=100516 uid=27042035 kind=Actor
+       attr Position       scale=1000   raw=[-29441, -294, 102935] -> [-29.441, -0.294, 102.935]
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr Speed          scale=100    raw=[-314, -21, -789] -> [-3.14, -0.21, -7.89]
+  [07] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[80, 0, 100, 100] -> [0.8, 0.0, 1.0, 1.0]
+  [08] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Spear          scale=100    raw=[0] -> [0.0]
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [10] runtimeId=100488 uid=1484571355 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=0804120012020801120208021206080310919106120a0804109091061801...
+  [11] runtimeId=100488 uid=1484571355 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [12] runtimeId=100488 uid=1484571355 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 11] -> [0.05, 0.04, 0.11]
+  [13] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-30861, 2332, 88171] -> [-30.861, 2.332, 88.171]
+  [14] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-318, 0, 750] -> [-3.18, 0.0, 7.5]
+====================================================================================================
+FRAME g38_750.bin            750 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=4053  OLNGDFBPGGO=None
+  records=22  removed_ids=[]
+  entity_kinds={'Actor': 13, 'MoveItem': 3, 'NPC': 3, 'Team': 3}
+  attr_keys={'ActorBag': 1, 'AddCollects': 1, 'Cabinet': 5, 'InCabinet': 1, 'JetpackStat': 1, 'Move': 1, 'NightVisionBag': 1, 'OpenState': 1, 'Points': 2, 'Position': 3, 'Power': 2, 'Speed': 2, 'UI': 1}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[-8200, 0, 5700, -800, -3800, 9200] -> [-0.82, 0.0, 0.57, -0.08, -0.38, 0.92]
+  [01] runtimeId=100573 uid=25594 kind=NPC
+       attr Position       scale=1000   raw=[-23452, -199935, 55878] -> [-23.452, -199.935, 55.878]
+  [02] runtimeId=100516 uid=27042035 kind=Actor
+       attr Power          scale=100    raw=[31, 0, 100, 100] -> [0.31, 0.0, 1.0, 1.0]
+  [03] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr InCabinet      scale=100    raw=[100472] -> [1004.72]
+  [04] runtimeId=100535 layoutEntityId=25161 kind=MoveItem
+       attr OpenState      scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [05] runtimeId=100516 uid=27042035 kind=Actor
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [06] runtimeId=100516 uid=27042035 kind=Actor
+       attr ActorBag       scale=100    raw=[]
+             bytes=08051200120208011206080210ad9106120208031206080418012006120a...
+  [07] runtimeId=100516 uid=27042035 kind=Actor
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [08] runtimeId=1 kind=Team
+       attr AddCollects    scale=100    raw=[100516, 100535] -> [1005.16, 1005.35]
+  [09] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=08e8810210d8e20218904e220cc79106c89106cb8f06ca910628a49106
+  [10] runtimeId=100498 uid=3362211 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=10d8e20218904e28a49106
+  [11] runtimeId=100505 uid=6120224 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=08904e10d8e20218904e2203c2910628a49106
+  [12] runtimeId=100516 uid=27042035 kind=Actor
+       attr Cabinet        scale=100    raw=[]
+             bytes=08e01210d8e20218904e2203b7910628a49106
+  [13] runtimeId=1 kind=Team
+       attr Cabinet        scale=100    raw=[]
+             bytes=10d8e20218904e28a49106
+  [14] runtimeId=1 kind=Team
+       attr Points         scale=100    raw=[45400, 2400, 10000] -> [454.0, 24.0, 100.0]
+  [15] runtimeId=100471 layoutEntityId=20012 kind=MoveItem
+       attr Points         scale=100    raw=[45400, 2400, 10000] -> [454.0, 24.0, 100.0]
+  [16] runtimeId=100516 uid=27042035 kind=Actor
+       attr UI             scale=100    raw=[5, 4, 21] -> [0.05, 0.04, 0.21]
+  [17] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[81, 0, 100, 100] -> [0.81, 0.0, 1.0, 1.0]
+  [18] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-29924, 2332, 91297] -> [-29.924, 2.332, 91.297]
+  [19] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[-420, 0, 292] -> [-4.2, 0.0, 2.92]
+  [20] runtimeId=100580 uid=25599 kind=NPC
+       attr Position       scale=1000   raw=[-31091, -199747, 44856] -> [-31.091, -199.747, 44.856]
+  [21] runtimeId=100580 uid=25599 kind=NPC
+       attr Speed          scale=100    raw=[2, 0, -599] -> [0.02, 0.0, -5.99]
+
+====================================================================================================
+AGGREGATE
+====================================================================================================
+frames=39  records=834  runtime_ids=88  layout_entity_ids=74
+UGC2PrefabId(307) attrs found = 0 (0 -> 这批不是 spawn/布局, 只是状态同步；布局来自 GJIPJDLMBIB 经 RPC/zip 的另一条连接)
+Position attrs = 138
+  x range [-58.75, 42.28]  y range [-200.01, 6.49]  z range [-27.26, 142.98]
+  first 12 positions (meters, long[]/scale):
+    (-29.5, 2.332, 87.5)
+    (-29.5, 2.476, 83.0)
+    (-29.5, 2.332, 86.0)
+    (-29.5, 2.332, 84.5)
+    (-29.5, 2.357, 83.0)
+    (-29.5, 3.703, 83.0)
+    (-29.5, 3.703, 83.0)
+    (-30.316, 2.332, 86.02)
+    (-2.818, -199.923, 63.237)
+    (-2.445, -199.914, 60.828)
+    (2.863, -199.884, 66.439)
+    (-31.878, 2.332, 86.462)

@@ -1,0 +1,4797 @@
+{
+ "10040": {
+  "name": "入口房间",
+  "tiles": [
+   "Main"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10057": {
+  "name": "迷宫房间—大龙房",
+  "tiles": [
+   "PassageE"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10064": {
+  "name": "迷宫房间—拐角",
+  "tiles": [
+   "PassageC"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10065": {
+  "name": "迷宫房间—十字路口",
+  "tiles": [
+   "PassageD"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10066": {
+  "name": "大洞房间",
+  "tiles": [
+   "HoleRoom1",
+   "HoleRoom2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "10067": {
+  "name": "核电房",
+  "tiles": [
+   "Nuclear"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    3
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10068": {
+  "name": "机房",
+  "tiles": [
+   "ComputerRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10070": {
+  "name": "地窖房",
+  "tiles": [
+   "StoreroomC1",
+   "StoreroomC2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "10071": {
+  "name": "小储藏室",
+  "tiles": [
+   "StoreroomB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10072": {
+  "name": "大储藏室",
+  "tiles": [
+   "Stash"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10073": {
+  "name": "长走廊",
+  "tiles": [
+   "PlatformRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10074": {
+  "name": "双T走廊",
+  "tiles": [
+   "plateCRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10075": {
+  "name": "二层楼梯",
+  "tiles": [
+   "PassageF1",
+   "PassageF2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "10076": {
+  "name": "十字路口2",
+  "tiles": [
+   "PassageA"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10077": {
+  "name": "test_A房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10078": {
+  "name": "test_B房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10079": {
+  "name": "test_C房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10080": {
+  "name": "test_D房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10081": {
+  "name": "test_E房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10082": {
+  "name": "test_plateCRoom房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10083": {
+  "name": "test__PlatformRoom房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10084": {
+  "name": "test_StoreroomB房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10085": {
+  "name": "test_F房间",
+  "tiles": [],
+  "family": "DG",
+  "cells": [],
+  "have": []
+ },
+ "10096": {
+  "name": "LargeForkTileB房间",
+  "tiles": [
+   "LargeForkTileB1",
+   "LargeForkTileB2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "10098": {
+  "name": "DG_PlatformRoom_MD",
+  "tiles": [
+   "PlatformRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10099": {
+  "name": "DG_plateCRoom_MD",
+  "tiles": [
+   "plateCRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "10104": {
+  "name": "十字路B型",
+  "tiles": [
+   "PassageB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510001": {
+  "name": "房间-货房1",
+  "tiles": [
+   "StoreroomB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510002": {
+  "name": "走廊-T字",
+  "tiles": [
+   "PlatformRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510003": {
+  "name": "走廊-上下楼",
+  "tiles": [
+   "PassageF1",
+   "PassageF2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "510004": {
+  "name": "迷宫-十字路2",
+  "tiles": [
+   "PassageB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510005": {
+  "name": "房间-初始房间",
+  "tiles": [
+   "Main"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510006": {
+  "name": "走廊-长走廊",
+  "tiles": [
+   "plateCRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510007": {
+  "name": "房间-超大房间",
+  "tiles": [
+   "LargeForkTileB1",
+   "LargeForkTileB2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "510008": {
+  "name": "房间-L型大储藏室",
+  "tiles": [
+   "StoreroomC"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510009": {
+  "name": "房间-小L房间",
+  "tiles": [
+   "Stash"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510010": {
+  "name": "房间-核电室",
+  "tiles": [
+   "Nuclear"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    3
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510011": {
+  "name": "房间-空洞二楼",
+  "tiles": [
+   "HoleRoom1",
+   "HoleRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "510012": {
+  "name": "房间-机房",
+  "tiles": [
+   "ComputerRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510013": {
+  "name": "迷宫-十字路1",
+  "tiles": [
+   "PassageA"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510014": {
+  "name": "迷宫-拐角",
+  "tiles": [
+   "PassageC"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510015": {
+  "name": "迷宫-十字路3",
+  "tiles": [
+   "PassageD"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "510016": {
+  "name": "迷宫-大龙路",
+  "tiles": [
+   "PassageE"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "600030": {
+  "name": "岔路房间1",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600033": {
+  "name": "岔路房间1x",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600034": {
+  "name": "岔路房间2",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600035": {
+  "name": "岔路房间3",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600073": {
+  "name": "岔路房间2镜像",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600074": {
+  "name": "后室房间1",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600075": {
+  "name": "后室房间2",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600076": {
+  "name": "后室房间3",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600085": {
+  "name": "后室房间4",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600086": {
+  "name": "后室房间5",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "600087": {
+  "name": "岔路房间4",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700007": {
+  "name": "岔路房间5",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700015": {
+  "name": "新岔路房间1",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700028": {
+  "name": "新岔路房间2",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700029": {
+  "name": "新岔路房间3",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700030": {
+  "name": "新岔路房间4",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700032": {
+  "name": "新岔路房间5左",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700033": {
+  "name": "新岔路房间5右",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700035": {
+  "name": "新岔路房间5右无框",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700037": {
+  "name": "新岔路房间6",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700041": {
+  "name": "八番房间1A",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700042": {
+  "name": "八番房间2A",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700043": {
+  "name": "八番房间3A",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700044": {
+  "name": "八番房间3B",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700048": {
+  "name": "八番房间1B",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700049": {
+  "name": "八番房间4A",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700194": {
+  "name": "新八幡1测试",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "700373": {
+  "name": "地宫房1",
+  "tiles": [
+   "ComputerRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700374": {
+  "name": "地宫房2",
+  "tiles": [
+   "HoleRoom1",
+   "HoleRoom2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "700375": {
+  "name": "地宫房3",
+  "tiles": [
+   "LargeForkTileB1",
+   "LargeForkTileB2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "700376": {
+  "name": "地宫房4",
+  "tiles": [
+   "Main"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700377": {
+  "name": "地宫房5",
+  "tiles": [
+   "Nuclear"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    3
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700378": {
+  "name": "地宫房6",
+  "tiles": [
+   "PassageA"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700379": {
+  "name": "地宫房7",
+  "tiles": [
+   "PassageB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700380": {
+  "name": "地宫房8",
+  "tiles": [
+   "PassageC"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700381": {
+  "name": "地宫房9",
+  "tiles": [
+   "PassageD"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700382": {
+  "name": "地宫房10",
+  "tiles": [
+   "PassageE"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700383": {
+  "name": "地宫房11",
+  "tiles": [
+   "PassageF1",
+   "PassageF2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "700384": {
+  "name": "地宫房12",
+  "tiles": [
+   "plateCRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700385": {
+  "name": "地宫房13",
+  "tiles": [
+   "PlatformRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700386": {
+  "name": "地宫房14",
+  "tiles": [
+   "Main"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700387": {
+  "name": "地宫房15",
+  "tiles": [
+   "Stash"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700388": {
+  "name": "地宫房16",
+  "tiles": [
+   "StoreroomB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700389": {
+  "name": "地宫房17",
+  "tiles": [
+   "StoreroomC1",
+   "StoreroomC2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "700390": {
+  "name": "古城房1",
+  "tiles": [
+   "CloverTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700391": {
+  "name": "古城房2",
+  "tiles": [
+   "HallwayTileTypeA"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700392": {
+  "name": "古城房3",
+  "tiles": [
+   "HallwayTileTypeB"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700393": {
+  "name": "古城房4",
+  "tiles": [
+   "HallwayTileTypeC"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700394": {
+  "name": "古城房5",
+  "tiles": [
+   "HallwayTileTypeD"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700395": {
+  "name": "古城房6",
+  "tiles": [
+   "KitchenTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700396": {
+  "name": "古城房7",
+  "tiles": [
+   "LargeHallwayOpeningTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700397": {
+  "name": "古城房8",
+  "tiles": [
+   "LibraryTile1",
+   "LibraryTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ],
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "700398": {
+  "name": "古城房9",
+  "tiles": [
+   "LivingRoomTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700399": {
+  "name": "古城房10",
+  "tiles": [
+   "ManorStairTile1",
+   "ManorStairTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ],
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "700400": {
+  "name": "古城房11",
+  "tiles": [
+   "ManorStartRoom1",
+   "ManorStartRoom2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    3.887
+   ],
+   [
+    2.915,
+    3.887
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "700401": {
+  "name": "古城房12",
+  "tiles": [
+   "WindowTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "700402": {
+  "name": "古城外景",
+  "tiles": [],
+  "family": "DT",
+  "cells": [],
+  "have": []
+ },
+ "800001": {
+  "name": "DG_ComputerRoom",
+  "tiles": [
+   "ComputerRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800002": {
+  "name": "DG_HoleRoom",
+  "tiles": [
+   "HoleRoom1",
+   "HoleRoom2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800003": {
+  "name": "DG_LargeForkTileB",
+  "tiles": [
+   "LargeForkTileB1",
+   "LargeForkTileB2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800004": {
+  "name": "DG_MainRoom",
+  "tiles": [
+   "Main"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800005": {
+  "name": "DG_Nuclear",
+  "tiles": [
+   "Nuclear"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    3
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800006": {
+  "name": "DG_PassageA",
+  "tiles": [
+   "PassageA"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800007": {
+  "name": "DG_PassageB",
+  "tiles": [
+   "PassageB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800008": {
+  "name": "DG_PassageC",
+  "tiles": [
+   "PassageC"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800009": {
+  "name": "DG_PassageD",
+  "tiles": [
+   "PassageD"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800010": {
+  "name": "DG_PassageE",
+  "tiles": [
+   "PassageE"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800011": {
+  "name": "DG_PassageF",
+  "tiles": [
+   "PassageF1",
+   "PassageF2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800012": {
+  "name": "DG_plateCRoom",
+  "tiles": [
+   "plateCRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800013": {
+  "name": "DG_PlatformRoom",
+  "tiles": [
+   "PlatformRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800014": {
+  "name": "DG_StartNode",
+  "tiles": [
+   "Main"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800015": {
+  "name": "DG_Stash",
+  "tiles": [
+   "Stash"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800016": {
+  "name": "DG_StoreroomB",
+  "tiles": [
+   "StoreroomB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800017": {
+  "name": "DG_StoreroomC",
+  "tiles": [
+   "StoreroomC1",
+   "StoreroomC2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800020": {
+  "name": "DG_ComputerRoomNew",
+  "tiles": [
+   "ComputerRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800021": {
+  "name": "DG_HoleRoomNew",
+  "tiles": [
+   "HoleRoom1",
+   "HoleRoom2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800022": {
+  "name": "DG_LargeForkTileBNew",
+  "tiles": [
+   "LargeForkTileB1",
+   "LargeForkTileB2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800023": {
+  "name": "DG_MainRoomNew",
+  "tiles": [
+   "Main"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800024": {
+  "name": "DG_NuclearNew",
+  "tiles": [
+   "Nuclear"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    3
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800025": {
+  "name": "DG_PassageANew",
+  "tiles": [
+   "PassageA"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800026": {
+  "name": "DG_PassageBNew",
+  "tiles": [
+   "PassageB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800027": {
+  "name": "DG_PassageCNew",
+  "tiles": [
+   "PassageC"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800028": {
+  "name": "DG_PassageDNew",
+  "tiles": [
+   "PassageD"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800029": {
+  "name": "DG_PassageENew",
+  "tiles": [
+   "PassageE"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800030": {
+  "name": "DG_PassageFNew",
+  "tiles": [
+   "PassageF1",
+   "PassageF2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800031": {
+  "name": "DG_plateCRoomNew",
+  "tiles": [
+   "plateCRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800032": {
+  "name": "DG_PlatformRoomNew",
+  "tiles": [
+   "PlatformRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800033": {
+  "name": "DG_StashNew",
+  "tiles": [
+   "Stash"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800034": {
+  "name": "DG_StoreroomBNew",
+  "tiles": [
+   "StoreroomB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800035": {
+  "name": "DG_StoreroomCNew",
+  "tiles": [
+   "StoreroomC1",
+   "StoreroomC2"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800036": {
+  "name": "PVP_Bossroom02_MD",
+  "tiles": [
+   "PVPBossRoom1",
+   "PVPBossRoom2"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    7,
+    4
+   ],
+   [
+    7,
+    4
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800037": {
+  "name": "PVP_Bossroom03_MD",
+  "tiles": [
+   "PVPBossRoom1",
+   "PVPBossRoom2"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    7,
+    4
+   ],
+   [
+    7,
+    4
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800038": {
+  "name": "古蜀遗迹宝藏房间",
+  "tiles": [
+   "DGDragonBallRoom"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    2
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800101": {
+  "name": "UN_CloverTile_MD",
+  "tiles": [
+   "CloverTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800102": {
+  "name": "UN_HallwayTileTypeA_MD",
+  "tiles": [
+   "HallwayTileTypeA"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800103": {
+  "name": "UN_HallwayTileTypeB_MD",
+  "tiles": [
+   "HallwayTileTypeB"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800104": {
+  "name": "UN_HallwayTileTypeC_MD",
+  "tiles": [
+   "HallwayTileTypeC"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800105": {
+  "name": "UN_HallwayTileTypeD_MD",
+  "tiles": [
+   "HallwayTileTypeD"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800106": {
+  "name": "UN_KitchenTile_MD",
+  "tiles": [
+   "KitchenTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800107": {
+  "name": "UN_LargeHallwayOpeningTile_MD",
+  "tiles": [
+   "LargeHallwayOpeningTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800108": {
+  "name": "UN_LibraryTile_MD",
+  "tiles": [
+   "LibraryTile1",
+   "LibraryTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ],
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800109": {
+  "name": "UN_LivingRoomTile_MD",
+  "tiles": [
+   "LivingRoomTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800110": {
+  "name": "UN_ManorStairTile_MD",
+  "tiles": [
+   "ManorStairTile1",
+   "ManorStairTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ],
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800111": {
+  "name": "UN_ManorStartRoom_MD",
+  "tiles": [
+   "ManorStartRoom1",
+   "ManorStartRoom2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    3.887
+   ],
+   [
+    2.915,
+    3.887
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800112": {
+  "name": "UN_WindowTile_MD",
+  "tiles": [
+   "WindowTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800134": {
+  "name": "UN_ManorStairTile02_MD",
+  "tiles": [
+   "ManorStairTile1",
+   "ManorStairTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ],
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "800135": {
+  "name": "精绝古城连通直管道",
+  "tiles": [
+   "PassageSA"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "800136": {
+  "name": "精绝古城连通弯曲管道",
+  "tiles": [
+   "PassageSB"
+  ],
+  "family": "DG",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801001": {
+  "name": "UN_CloverTileNew",
+  "tiles": [
+   "CloverTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801002": {
+  "name": "UN_HallwayTileTypeANew",
+  "tiles": [
+   "HallwayTileTypeA"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801003": {
+  "name": "UN_HallwayTileTypeBNew",
+  "tiles": [
+   "HallwayTileTypeB"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801004": {
+  "name": "UN_HallwayTileTypeCNew",
+  "tiles": [
+   "HallwayTileTypeC"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801005": {
+  "name": "UN_HallwayTileTypeDNew",
+  "tiles": [
+   "HallwayTileTypeD"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801006": {
+  "name": "UN_KitchenTileNew",
+  "tiles": [
+   "KitchenTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801007": {
+  "name": "UN_LargeHallwayOpeningTileNew",
+  "tiles": [
+   "LargeHallwayOpeningTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801008": {
+  "name": "UN_LibraryTileNew",
+  "tiles": [
+   "LibraryTile1",
+   "LibraryTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ],
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "801009": {
+  "name": "UN_LivingRoomTileNew",
+  "tiles": [
+   "LivingRoomTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801010": {
+  "name": "UN_ManorStairTileNew",
+  "tiles": [
+   "ManorStairTile1",
+   "ManorStairTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ],
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "801011": {
+  "name": "UN_ManorStartRoomNew",
+  "tiles": [
+   "ManorStartRoom2_1",
+   "ManorStartRoom2_2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    4.858,
+    7.773
+   ],
+   [
+    4.858,
+    7.773
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "801012": {
+  "name": "UN_WindowTileNew",
+  "tiles": [
+   "WindowTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801013": {
+  "name": "UN_KitchenTileNew02",
+  "tiles": [
+   "KitchenTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801014": {
+  "name": "UN_HallwayTileTypeCNew02",
+  "tiles": [
+   "HallwayTileTypeC"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801015": {
+  "name": "UN_LivingRoomTileNew02",
+  "tiles": [
+   "LivingRoomTile2"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801016": {
+  "name": "UN_WindowTileNew02",
+  "tiles": [
+   "WindowTile"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    2.915,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "801018": {
+  "name": "精绝古城宝藏房间",
+  "tiles": [
+   "UNDragonBallRoom"
+  ],
+  "family": "UN",
+  "cells": [
+   [
+    0.972,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802001": {
+  "name": "TS_BodyRoom_Map",
+  "tiles": [
+   "TS_BodyRoom_0",
+   "TS_BodyRoom"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    2.429,
+    4.049
+   ],
+   [
+    2.429,
+    4.049
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "802002": {
+  "name": "TS_CaveCrampedIntersectTile_Map",
+  "tiles": [
+   "TS_CaveCrampedIntersectTile"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802003": {
+  "name": "TS_CaveForkStairTile_Map",
+  "tiles": [
+   "TS_CaveForkStairTile01F",
+   "TS_CaveForkStairTile1F",
+   "TS_CaveForkStairTile2F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    1.619
+   ],
+   [
+    1.619,
+    1.619
+   ],
+   [
+    1.619,
+    1.619
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true
+  ]
+ },
+ "802004": {
+  "name": "TS_CaveLongRampTile_Map",
+  "tiles": [
+   "TS_CaveLongRampTile01F",
+   "TS_CaveLongRampTile1F",
+   "TS_CaveLongRampTile2F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    2.429
+   ],
+   [
+    1.619,
+    2.429
+   ],
+   [
+    1.619,
+    2.429
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true
+  ]
+ },
+ "802005": {
+  "name": "TS_CaveSmallIntersectTile_Map",
+  "tiles": [
+   "TS_CaveSmallintersectTile"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802006": {
+  "name": "TS_CaveWaterTile_Map",
+  "tiles": [
+   "TS_CaveWaterTile01F",
+   "TS_CaveWaterTile1F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    1.619
+   ],
+   [
+    1.619,
+    1.619
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "802007": {
+  "name": "TS_CaveYTile_Map",
+  "tiles": [
+   "TS_CaveYTile"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    2.429
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802008": {
+  "name": "TS_CopperTree_Map",
+  "tiles": [
+   "TS_CopperTree01F",
+   "TS_CopperTree01F_1",
+   "TS_CopperTree1F",
+   "TS_CopperTree2F",
+   "TS_CopperTree3F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    4.049,
+    4.049
+   ],
+   [
+    4.049,
+    4.049
+   ],
+   [
+    4.049,
+    4.049
+   ],
+   [
+    4.049,
+    4.049
+   ],
+   [
+    4.049,
+    4.049
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "802009": {
+  "name": "TS_DeepShaftTile_Map",
+  "tiles": [
+   "TS_DeepShaftTile"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    1.619
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802010": {
+  "name": "TS_GrandCopperGate_Map",
+  "tiles": [
+   "TS_GrandCopperGate01F",
+   "TS_GrandCopperGate01F_1",
+   "TS_GrandCopperGate1F",
+   "TS_GrandCopperGate2F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    4.049,
+    5.668
+   ],
+   [
+    4.049,
+    5.668
+   ],
+   [
+    4.049,
+    5.668
+   ],
+   [
+    4.049,
+    5.668
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ "802011": {
+  "name": "TS_GrandTunnelRamp_Map",
+  "tiles": [
+   "TS_GrandTunnelRamp1F",
+   "TS_GrandTunnelRamp2F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    0.81
+   ],
+   [
+    1.619,
+    0.81
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "802012": {
+  "name": "TS_MineStartRooms02_Map",
+  "tiles": [
+   "TS_MineStartRooms02"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802013": {
+  "name": "TS_NineDragonCoffinRoom_Map",
+  "tiles": [
+   "TS_NineDragonCoffinRoom"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    2.429,
+    2.429
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802014": {
+  "name": "TS_TunnelSplit_Map",
+  "tiles": [
+   "TS_TunnelSplit"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802015": {
+  "name": "TS_TunnelSplitEndTile_Map",
+  "tiles": [
+   "TS_TunnelSplitEndTile"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802016": {
+  "name": "TS_Underwaterbig_Map",
+  "tiles": [
+   "TS_UnderWaterBig01F",
+   "TS_UnderWaterBig02F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    1.619
+   ],
+   [
+    1.619,
+    1.619
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "802017": {
+  "name": "TS_UnderWatersmalldeep_Map",
+  "tiles": [
+   "TS_UnderWaterSmallDeep"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802018": {
+  "name": "TS_UnderWatersmallshallow_Map",
+  "tiles": [
+   "TS_UnderWaterSmallShallow"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802019": {
+  "name": "TS_UnderWaterSpecial_Map",
+  "tiles": [
+   "TS_UnderWaterSpecial0F",
+   "TS_UnderWaterSpecial02F",
+   "TS_UnderWaterSpecial01F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    0.81
+   ],
+   [
+    1.619,
+    0.81
+   ],
+   [
+    1.619,
+    0.81
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true
+  ]
+ },
+ "802020": {
+  "name": "TS_GrandTunnelRampWater_Map",
+  "tiles": [
+   "TS_GrandTunnelRampWater01F",
+   "TS_GrandTunnelRampWater1F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    1.619,
+    0.81
+   ],
+   [
+    1.619,
+    0.81
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "802021": {
+  "name": "TS_MineStartRooms01_Map",
+  "tiles": [
+   "TS_TS_MineStartRoom2F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    10.526,
+    9.717
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802022": {
+  "name": "TS_MineStartRooms02A_Map",
+  "tiles": [
+   "TS_TS_MineStartRoom1F"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    3.806,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802023": {
+  "name": "昆仑秘境宝藏房间",
+  "tiles": [
+   "TS_DragonBallRoom"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    1.619
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "802024": {
+  "name": "TS_CaveSmallEndTile_Map",
+  "tiles": [
+   "TS_CaveSmallintersectTile"
+  ],
+  "family": "TS",
+  "cells": [
+   [
+    0.81,
+    0.81
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804001": {
+  "name": "QS_Chimebells_Map",
+  "tiles": [
+   "ui_img_QS_Chimebells_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804002": {
+  "name": "QS_DragonFurnace_Map",
+  "tiles": [
+   "ui_img_QS_DragonFurnace_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804003": {
+  "name": "QS_EndRoom_Map",
+  "tiles": [],
+  "family": "QS",
+  "cells": [],
+  "have": []
+ },
+ "804004": {
+  "name": "QS_FallingStone_Map",
+  "tiles": [
+   "ui_img_QS_FallingStone_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804005": {
+  "name": "QS_GreatWall_Map",
+  "tiles": [
+   "ui_img_QS_GreatWall_Map1",
+   "ui_img_QS_GreatWall_Map2"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ],
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "804006": {
+  "name": "QS_HallwayTerracotta_Map",
+  "tiles": [
+   "ui_img_QS_HallwayTerracotta_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804008": {
+  "name": "QS_LargeHallway_Map",
+  "tiles": [
+   "ui_img_QS_LargeHallway_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804009": {
+  "name": "QS_Library_Map",
+  "tiles": [
+   "ui_img_QS_Library_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804011": {
+  "name": "QS_Passage_Map",
+  "tiles": [
+   "ui_img_QS_Passage_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804012": {
+  "name": "QS_StartRoom_Map",
+  "tiles": [
+   "ui_img_QS_StartRoom_Map1",
+   "ui_img_QS_StartRoom_Map2"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    3.887,
+    3.887
+   ],
+   [
+    3.887,
+    3.887
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "804013": {
+  "name": "QS_SwordRoom_Map",
+  "tiles": [
+   "ui_img_QS_SwordRoom_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804014": {
+  "name": "QS_Terracotta_Map",
+  "tiles": [
+   "ui_img_QS_Terracotta_Map1",
+   "ui_img_QS_Terracotta_Map2"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ],
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "804017": {
+  "name": "QS_EndRoomModern_Map",
+  "tiles": [
+   "ui_img_QS_EndRoom_Map1",
+   "ui_img_QS_EndRoom_Map2"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    5.83,
+    2.915
+   ],
+   [
+    5.83,
+    2.915
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "804022": {
+  "name": "QS_LargeHallwayModern_Map",
+  "tiles": [
+   "ui_img_QS_LargeHallwayModern_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804032": {
+  "name": "秦陵龙宫长走廊",
+  "tiles": [
+   "ui_img_QS_HallwayTileTypeE_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804033": {
+  "name": "巨脸房",
+  "tiles": [
+   "ui_img_QS_BigFaceRoom_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804034": {
+  "name": "巨猫房",
+  "tiles": [
+   "ui_img_QS_BigCatRoom_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    2.915,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804035": {
+  "name": "可爱动物房",
+  "tiles": [
+   "ui_img_QS_JarRoom_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804036": {
+  "name": "QS_FallingStone02_Map",
+  "tiles": [
+   "ui_img_QS_FallingStone02_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804037": {
+  "name": "QS_LargeHallwayModern02_Map ",
+  "tiles": [
+   "ui_img_QS_LargeHallwayModern02_Map​"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804245": {
+  "name": "QS_DragonFurnace02_Map",
+  "tiles": [
+   "ui_img_QS_DragonFurnace02_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804246": {
+  "name": "QS_HallwayTerracotta02_Map",
+  "tiles": [
+   "ui_img_QS_HallwayTerracotta02_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804247": {
+  "name": "QS_LargeHallway02_Map",
+  "tiles": [
+   "ui_img_QS_LargeHallway02_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804248": {
+  "name": "QS_Passage02_Map",
+  "tiles": [
+   "ui_img_QS_Passage_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    2.915,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804249": {
+  "name": "QS_SwordRoom02_Map",
+  "tiles": [
+   "ui_img_QS_SwordRoom2_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804250": {
+  "name": "QS_Terracotta02_Map",
+  "tiles": [
+   "ui_img_QS_Terracotta2_Map1",
+   "ui_img_QS_Terracotta2_Map2"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    1.943,
+    2.915
+   ],
+   [
+    1.943,
+    2.915
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "804251": {
+  "name": "QS_LargeHallwayModern03_Map",
+  "tiles": [
+   "ui_img_QS_LargeHallway_Modern03_Map"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "804258": {
+  "name": "秦陵龙宫宝藏房间",
+  "tiles": [
+   "ui_img_QS_DragonRoom"
+  ],
+  "family": "QS",
+  "cells": [
+   [
+    0.972,
+    1.943
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "805000": {
+  "name": "演唱会-准备大厅",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805001": {
+  "name": "演唱会-花海",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805002": {
+  "name": "演唱会-海面",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805003": {
+  "name": "演唱会-悖论空间",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805004": {
+  "name": "演唱会-宇宙演绎",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805005": {
+  "name": "演唱会-宇宙",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805102": {
+  "name": "演唱会-飞行关卡",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805103": {
+  "name": "演唱会-滑行关卡",
+  "tiles": [],
+  "family": "AC",
+  "cells": [],
+  "have": []
+ },
+ "805168": {
+  "name": "演唱会-海面-道具参考",
+  "tiles": [],
+  "family": "",
+  "cells": [],
+  "have": []
+ },
+ "810167": {
+  "name": "YN_Altar_Map",
+  "tiles": [
+   "YN_AltarRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810168": {
+  "name": "YN_AncestralRoom_Map",
+  "tiles": [
+   "YN_AncestralRoom01",
+   "YN_AncestralRoom02"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "810169": {
+  "name": "YN_ARoom_Map",
+  "tiles": [
+   "YN_ARoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810170": {
+  "name": "YN_AuguryRoom_Map",
+  "tiles": [
+   "YN_AuguryRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810171": {
+  "name": "YN_BoneRoom_Map",
+  "tiles": [
+   "YN_BoneRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    4.534,
+    4.534
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810172": {
+  "name": "YN_CaveCorridor_Map",
+  "tiles": [
+   "YN_CaveCorridor"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810173": {
+  "name": "YN_CaveForkStairTile_Map",
+  "tiles": [
+   "YN_CaveForkStairTile01",
+   "YN_CaveForkStairTile02"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "810174": {
+  "name": "YN_CaveLongRoom_Map",
+  "tiles": [
+   "YN_CaveLongRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810175": {
+  "name": "YN_CaveXRoom_Map",
+  "tiles": [
+   "YN_CaveXRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810176": {
+  "name": "YN_DollRoom_Map",
+  "tiles": [
+   "YN_DollRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    3.401,
+    3.401
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810177": {
+  "name": "YN_DresserRoom_Map",
+  "tiles": [
+   "YN_DresserRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810178": {
+  "name": "YN_InterfaceRoom_Map",
+  "tiles": [
+   "YN_InterfaceRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    3.401,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810179": {
+  "name": "YN_LakeRoom_Map",
+  "tiles": [
+   "YN_LakeRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    5.668,
+    7.935
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810180": {
+  "name": "YN_LRoom_Map",
+  "tiles": [
+   "YN_LRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810181": {
+  "name": "YN_OperaHouse_Map",
+  "tiles": [
+   "YN_OperaHouse01",
+   "YN_OperaHouse02",
+   "YN_OperaHouse03"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    4.534,
+    4.534
+   ],
+   [
+    4.534,
+    4.534
+   ],
+   [
+    4.534,
+    4.534
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true
+  ]
+ },
+ "810182": {
+  "name": "YN_SealRoom_Map",
+  "tiles": [
+   "YN_SealRoom01",
+   "YN_SealRoom02"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    3.401,
+    4.534
+   ],
+   [
+    3.401,
+    4.534
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "810183": {
+  "name": "YN_Startroom_Map",
+  "tiles": [
+   "YN_Startroom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    10.202,
+    4.534
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810184": {
+  "name": "YN_TreeHouseRoom_Map",
+  "tiles": [
+   "YN_TreeHouseRoom01",
+   "YN_TreeHouseRoom02"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    3.401,
+    3.401
+   ],
+   [
+    3.401,
+    3.401
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "810185": {
+  "name": "YN_TRoom_Map",
+  "tiles": [
+   "YN_TRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810186": {
+  "name": "YN_XRoom_Map",
+  "tiles": [
+   "YN_XRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810189": {
+  "name": "YN_ARoom01_Map",
+  "tiles": [
+   "YN_ARoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810190": {
+  "name": "YN_ARoom02_Map",
+  "tiles": [
+   "YN_ARoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810191": {
+  "name": "YN_ARoom03_Map",
+  "tiles": [
+   "YN_ARoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810192": {
+  "name": "YN_Cave_Altar_Map",
+  "tiles": [
+   "YN_AltarRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810193": {
+  "name": "YN_BaGuaRoom_Map",
+  "tiles": [
+   "YN_BaGuaRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    2.267,
+    3.401
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810194": {
+  "name": "YN_CaveXRoom02_Map",
+  "tiles": [
+   "YN_CaveXRoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810195": {
+  "name": "YN_LongStairMapPre_Map",
+  "tiles": [],
+  "family": "YN",
+  "cells": [],
+  "have": []
+ },
+ "810196": {
+  "name": "YN_DollRoom02_Map",
+  "tiles": [
+   "YN_DollRoom02"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    3.401,
+    5.668
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "810319": {
+  "name": "云南虫谷天宫场景",
+  "tiles": [
+   "YN_HeavenlyPalace"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    4.534,
+    7.935
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1300002": {
+  "name": "PVP四队秦始皇Boss房",
+  "tiles": [],
+  "family": "PVP",
+  "cells": [],
+  "have": []
+ },
+ "1300003": {
+  "name": "PVP四队秦始皇起始房",
+  "tiles": [
+   "ui_img_PVP_FallingStone01 _ Scene"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1300004": {
+  "name": "PVP四队现代Boss链接房",
+  "tiles": [
+   "ui_img_QS_LargeHallwayModern02_Map​"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    0.972,
+    0.972
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1300005": {
+  "name": "PVP四队古代Boss链接房",
+  "tiles": [
+   "ui_img_PVP_FallingStone01 _ Scene"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    1,
+    1
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1300011": {
+  "name": "PVP四队内景假Boss房",
+  "tiles": [
+   "ui_img_PVP_EndRoom_Map1",
+   "ui_img_PVP_EndRoom_Map2"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1300029": {
+  "name": "PVP四队内景小假Boss房",
+  "tiles": [
+   "ui_img_PVP_EndRoom_Map1 1"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    4,
+    4
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1300031": {
+  "name": "PVP四队内景现代小假Boss房",
+  "tiles": [
+   "ui_img_PVP_EndRoom_Map1 1"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    4,
+    4
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1310001": {
+  "name": "链接房测试",
+  "tiles": [],
+  "family": "YN",
+  "cells": [],
+  "have": []
+ },
+ "1310002": {
+  "name": "树房测试",
+  "tiles": [],
+  "family": "YN",
+  "cells": [],
+  "have": []
+ },
+ "1310004": {
+  "name": "PVP四队云南虫谷Boss房",
+  "tiles": [
+   "pvp_BOSS01",
+   "pvp_BOSS02"
+  ],
+  "family": "PVP",
+  "cells": [
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1310012": {
+  "name": "PVP内景森林入口房",
+  "tiles": [
+   "YN_ARoom"
+  ],
+  "family": "YN",
+  "cells": [
+   [
+    1.134,
+    1.134
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500008": {
+  "name": "梨园-戏台房（normal）",
+  "tiles": [
+   "LY_TheaterbuildingDE1_Map01",
+   "LY_TheaterbuildingDE1_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1500016": {
+  "name": "梨园-更衣室房（normal）",
+  "tiles": [
+   "LY_ChangingRoomN3_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500022": {
+  "name": "梨园-寝室房（normal）",
+  "tiles": [
+   "LY_DormitoryN3_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500023": {
+  "name": "梨园-面具走廊房（passage）",
+  "tiles": [
+   "LY_MaskCorridorRoomP1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    0.647,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500024": {
+  "name": "梨园-起始房间",
+  "tiles": [
+   "LY_startroom-LobbyMenu_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    7.935,
+    18.138
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500035": {
+  "name": "梨园-杂物走廊房（passage）",
+  "tiles": [
+   "LY_VariaCorridorRoomP3_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500043": {
+  "name": "梨园-残次品房间（DeadEnd）",
+  "tiles": [
+   "LY_DefectiveHousingDE1_Map03",
+   "LY_DefectiveHousingDE1_Map01",
+   "LY_DefectiveHousingDE1_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true
+  ]
+ },
+ "1500044": {
+  "name": "梨园-乐器展示房（DeadEnd）",
+  "tiles": [
+   "LY_InstrumentDisplayRoomDE2_Map01",
+   "LY_InstrumentDisplayRoomDE2_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1500086": {
+  "name": "梨园撤离房",
+  "tiles": [
+   "LY_MuralEvacuationRoomE1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500102": {
+  "name": "梨园-后台房",
+  "tiles": [
+   "LY_BackStageRoomN1_Map01",
+   "LY_BackStageRoomN1_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1500103": {
+  "name": "梨园-人偶撤离房",
+  "tiles": [
+   "LY_DefectiveEvacuationRoomE1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500104": {
+  "name": "梨园-餐厅",
+  "tiles": [
+   "LY_DiningRoomN1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500105": {
+  "name": "梨园-化妆间",
+  "tiles": [
+   "LY_DressingRoomDE3_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500106": {
+  "name": "梨园-展示房",
+  "tiles": [
+   "LY_InstrumentShowroomN2_Map01",
+   "LY_InstrumentShowroomN2_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1500107": {
+  "name": "梨园-武器走廊房",
+  "tiles": [
+   "LY_WeaponCorridorRoomP2_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500119": {
+  "name": "梨园-彩蛋房",
+  "tiles": [
+   "LY_CaiDanhouse_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    6.802,
+    4.534
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500121": {
+  "name": "梨园-厨房房间C",
+  "tiles": [
+   "LY_CusineP1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500122": {
+  "name": "梨园-寝室房间B",
+  "tiles": [
+   "LY_BedroomP1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500123": {
+  "name": "梨园-裁缝房间",
+  "tiles": [
+   "LY_TailoringRoomP1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500124": {
+  "name": "梨园-更衣室房间L",
+  "tiles": [
+   "LY_LockerRoomP2_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500125": {
+  "name": "梨园-后台房间G",
+  "tiles": [
+   "LY_GreenRoomP2_Map",
+   "LY_GreenRoomP2_Map2"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1500126": {
+  "name": "梨园-面具走廊F",
+  "tiles": [
+   "LY_FaceCorridorRoomP1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500135": {
+  "name": "梨园-厨房房间K",
+  "tiles": [
+   "LY_KitchenN1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500136": {
+  "name": "梨园-餐厅房间R",
+  "tiles": [
+   "LY_RestaruantN1_Map01",
+   "LY_RestaruantN1_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1500137": {
+  "name": "梨园-寝室房间C",
+  "tiles": [
+   "LY_ChamberN2_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500138": {
+  "name": "梨园-地下室房间",
+  "tiles": [
+   "LY_BasementN3_Map03",
+   "LY_BasementN3_Map02",
+   "LY_BasementN3_Map01"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true
+  ]
+ },
+ "1500139": {
+  "name": "梨园-残次品房间S",
+  "tiles": [
+   "LY_SubstandardHousingDE2_Map03",
+   "LY_SubstandardHousingDE2_Map02",
+   "LY_SubstandardHousingDE2_Map01"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true,
+   true
+  ]
+ },
+ "1500150": {
+  "name": "梨园-人偶撤离房P",
+  "tiles": [
+   "LY_PuppetEvacuationRoomE1_Map01",
+   "LY_PuppetEvacuationRoomE1_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "1500151": {
+  "name": "梨园-人偶撤离房M",
+  "tiles": [
+   "LY_ModelEvacuationRoomE1_Map"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true
+  ]
+ },
+ "1500152": {
+  "name": "梨园-壁画撤离房F",
+  "tiles": [
+   "LY_FrescoEvacuationRoomE1_Map01",
+   "LY_FrescoEvacuationRoomE1_Map02"
+  ],
+  "family": "LY",
+  "cells": [
+   [
+    2.267,
+    2.267
+   ],
+   [
+    2.267,
+    2.267
+   ]
+  ],
+  "have": [
+   true,
+   true
+  ]
+ },
+ "16000016": {
+  "name": "躲猫猫地图-猎人房间",
+  "tiles": [],
+  "family": "HS",
+  "cells": [],
+  "have": []
+ },
+ "56000128": {
+  "name": "躲猫猫地图",
+  "tiles": [],
+  "family": "HS",
+  "cells": [],
+  "have": []
+ }
+}

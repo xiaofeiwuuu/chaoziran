@@ -1,0 +1,60 @@
+{
+ "family": "YN",
+ "map": "云南虫谷",
+ "_doc": [
+  "云南虫谷（YN 家族）房型几何。字段语义同 TS.json（size 占地 [宽, 深] 米 / off 贴图最小角相对轴心 / rot 逆时针 k*90° / levels [[dy, 贴图键]] / links 跨层通道口 / ok 核实程度）。",
+  "每米像素：贴图 20 px/m，1 格 = 280px = 14m（pitch）；层高 13m（实测 -187 / -200 / -213）。房间轴心 = 占地最小角（off 全是 0），轴心都落在 14m 网格上。",
+  "跨层顺序：f27 的贴图顺序 = 从实体标高起由低到高（01 在实体标高，02 在 +13）。",
+  "来源：90032 这局（work/layouts/90032.bin + /tmp/live_chonggu.pcap）。占地 / 轴心 = 门连接表反推（work/roomdb/calib_geom.py，32 扇门全部落在占地边上）；",
+  "      ok=trail 的房型另有玩家轨迹核对（work/roomdb/calib.py：3647 个贴近楼面的点 100% 落在地面上）。本局没出现的房型按贴图尺寸 + 上面的家族默认摆。",
+  "额外字段（YN 新加）：",
+  "  canvas=rooms  共用画幅只按主体房间占地算（不让地面入口 / 商店 / 独立区域把画幅撑大），每层底图按自己的包围盒裁。",
+  "  zones         独立区域：这些房间 prefab 不进楼层聚类，各自单独成一“层”（label）。yr = 相对实体标高的区间 [lo, hi]，玩家 / 标记落在占地内且标高在区间里就算在这层；不写 = 不看标高。",
+  "  prefabs.*.tiles  配置表（UGC2PrefabConfig）没填小地图贴图的房间 prefab，在这里补贴图键。"
+ ],
+ "canvas": "rooms",
+ "pitch": 14.0,
+ "layer_h": 13.0,
+ "outside": {
+  "anchor": 810316, "ppm": 1.74, "off": [6.5, 12.5],
+  "layers": [{"tex": "ui_img_YunNan_OutSide02", "label": "虫谷峡谷"}],
+  "note": "外景小地图：1.74 像素/米、正北朝上、贴图中心 = 外景锚点 810316 + (6.5, 12.5)。按地标定的：入口 810312 落在墓门门廊上（朝向 244.5° 与建筑朝向一致）、负重桥 810311 在桥西端（桥身方向与实体朝向一致）、载具出生点 / 无人机降落点 / 4 个创生点 / 轿子落点都落在亮色空地或小路上、轿子落点到入口那 40m 步行轨迹沿着门前小路。误差约 10m。地表其余轨迹是坐轿子直线飞过去的，不能用来核对"
+ },
+ "zones": {
+  "云南虫谷天宫场景": {"label": "天宫", "note": "天宫（奖励房）：独立场景，在 (-1000, 1500)，靠传送进出"},
+  "YN_LongStairMapPre_Map": {"label": "悬魂梯", "yr": [-10, 115], "note": "悬魂梯：在主体正下方（标高 -400 ~ -300），从 B2 的悬魂梯传送门进"}
+ },
+ "prefabs": {
+  "YN_CaveXRoom_Map":     {"size": [14, 14], "ok": "trail"},
+  "YN_CaveXRoom02_Map":   {"size": [14, 14], "ok": "trail"},
+  "YN_ARoom_Map":         {"size": [14, 14], "ok": "trail"},
+  "YN_LRoom_Map":         {"size": [14, 14], "ok": "trail"},
+  "YN_AuguryRoom_Map":    {"size": [28, 28], "ok": "trail"},
+  "YN_BaGuaRoom_Map":     {"size": [28, 42], "ok": "trail"},
+  "YN_InterfaceRoom_Map": {"size": [42, 28], "ok": "trail"},
+  "YN_Startroom_Map":     {"size": [126, 56], "ok": "trail", "note": "贴图 1024x455 是 2520x1120 压缩过的；唯一的门 (63,0)"},
+  "YN_DresserRoom_Map":   {"size": [14, 28], "ok": "door"},
+  "YN_Cave_Altar_Map":    {"size": [28, 28], "ok": "door"},
+  "YN_CaveForkStairTile_Map": {
+   "size": [28, 28], "levels": [[0, "YN_CaveForkStairTile01"], [13, "YN_CaveForkStairTile02"]], "ok": "trail",
+   "note": "门：dy=0 在 (7,28) (21,28)，dy=13 在 (0,7) (21,0)。通道口取本局两次换层（上、下各一次）离开 / 到达楼面位置的平均，两次相差约 6m",
+   "links": [{"lo": [0, 17.7, 17.1], "hi": [13, 13.6, 14.1], "kn": "坡道（CaveForkStair）", "exact": false}]
+  },
+  "YN_SealRoom_Map": {
+   "size": [42, 56], "levels": [[0, "YN_SealRoom01"], [13, "YN_SealRoom02"]], "ok": "door",
+   "note": "贴图 768x1024 是 840x1120 压缩过的。门：dy=0 在 (0,7) (21,0) (21,56)，dy=13 在 (35,0) (35,56)。没人走过"
+  },
+  "YN_AncestralRoom_Map": {
+   "size": [28, 28], "levels": [[0, "YN_AncestralRoom01"], [13, "YN_AncestralRoom02"]], "ok": "door",
+   "note": "门只在 dy=0：(0,7) (28,21)；上层那张（02）没有门位佐证，按家族默认放在 +13"
+  },
+  "云南虫谷天宫场景": {
+   "size": [91.2, 161.0], "off": [-45.6, -96.6], "ok": "guess",
+   "note": "贴图 580x1024 是压缩过的（约 6.36 px/m）。用 3 个实体定的：天宫传回祭坛 810307 (z+58.1) = 贴图顶部的祭台、点灯触发区 810334 (z-75.6) = 底部小室、开门触发区 810328 (z+14.6) = 上段与大厅之间的门；x 方向以轴心为中线（10 个奖励房宝箱生成点左右对称 ±6.5m）。没有轨迹"
+  },
+  "YN_LongStairMapPre_Map": {
+   "tiles": ["YN_LongStairMapPre_Map01"], "size": [84, 84], "rot": 1, "levels": [[0, "YN_LongStairMapPre_Map01"]], "ok": "guess",
+   "note": "配置表没填贴图（f27 为空），贴图 ui_img_Room_YN_LongStairMapPre_Map01 / 02 在 icon_minimap6.ab 里；02 是另一个状态（一段楼梯被遮住），什么时候换不知道，只画 01。占地 / 朝向是推测：悬魂梯入口 810354、出口 810355 和两块堵门片都在 x≈79~83（东侧），贴图唯一的开口在下边 -> 逆时针转 90°；占地按 6x6 格 = 84m（7 盏机关灯到环心的距离 18~31m，贴图上环形楼梯在 20.5~30.8m）。没有门连接、没有轨迹"
+  }
+ }
+}

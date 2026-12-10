@@ -1,0 +1,22 @@
+# 体量大 / 可再生 / 游戏原始资源：不进版本库
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+game-data/
+apk_extract/
+logs/
+maps_raw/
+*.pcap
+*.log
+work/live/cache/
+work/dll/cache/
+work/http/
+work/bundles_extra/
+work/**/global-metadata*.dat
+work/capture/match_frames*/
+_manifest2.txt
+manifest_files.txt
+asset_index.json
+cab_index.json
+apk_bundles.txt

@@ -1,0 +1,77 @@
+{
+ "spaceId": 90032,
+ "time": "2026-12-10 21:58:21",
+ "source": "/tmp/live_chonggu.pcap",
+ "map": "云南虫谷",
+ "family": "YN",
+ "style": "多层（按 y 聚类）",
+ "doors": 32,
+ "rooms": 33,
+ "floors": [
+  {
+   "label": "地面",
+   "y": -1.65,
+   "rooms": 0
+  },
+  {
+   "label": "B1",
+   "y": -187.0,
+   "rooms": 10
+  },
+  {
+   "label": "B2",
+   "y": -200.0,
+   "rooms": 21
+  },
+  {
+   "label": "B3",
+   "y": -213.0,
+   "rooms": 4
+  },
+  {
+   "label": "天宫",
+   "y": -200.0,
+   "rooms": 1
+  },
+  {
+   "label": "悬魂梯",
+   "y": -400.0,
+   "rooms": 1
+  }
+ ],
+ "stairs": 4,
+ "marks": {
+  "chest": 16,
+  "trap": 0,
+  "entrance": 1,
+  "mound": 4,
+  "dragon": 0,
+  "shop": 1,
+  "jar": 28,
+  "mech": 12,
+  "gate": 8
+ },
+ "room_types": {
+  "YN_CaveXRoom02_Map(810194)": 10,
+  "YN_CaveXRoom_Map(810175)": 7,
+  "YN_LRoom_Map(810180)": 2,
+  "YN_ARoom_Map(810169)": 2,
+  "YN_CaveForkStairTile_Map(810173)": 2,
+  "YN_Startroom_Map(810183)": 1,
+  "YN_InterfaceRoom_Map(810178)": 1,
+  "YN_AuguryRoom_Map(810170)": 1,
+  "YN_SealRoom_Map(810182)": 1,
+  "YN_Cave_Altar_Map(810192)": 1,
+  "YN_BaGuaRoom_Map(810193)": 1,
+  "YN_DresserRoom_Map(810177)": 1,
+  "YN_AncestralRoom_Map(810168)": 1,
+  "云南虫谷天宫场景(810319)": 1,
+  "YN_LongStairMapPre_Map(810195)": 1
+ },
+ "unknown_room_prefabs": {},
+ "warn": [
+  "几何靠推测（没有轨迹 / 门位佐证）: YN_LongStairMapPre_Map, 云南虫谷天宫场景"
+ ],
+ "entities": 1581,
+ "preview": "work/layouts/90032_preview.png"
+}

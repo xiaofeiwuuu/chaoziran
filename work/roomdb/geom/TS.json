@@ -1,0 +1,75 @@
+{
+ "family": "TS",
+ "map": "昆仑秘境",
+ "_doc": [
+  "昆仑秘境（TS 家族）房型几何。work/live/roomdb.py 读入，floors.py / basemap.py / stairs.py 按它摆贴图。",
+  "单位：米。房间本地坐标 = 实体轴心为原点、yaw=0 时 +x 向东 +z 向北（与 floors.footprint 同语义）。",
+  "size   贴图占地 [宽, 深]；off 贴图包围盒最小角相对轴心 [ox, oz]；rot 贴图额外逆时针转 k*90°。",
+  "levels [[dy, 贴图键], …]：实体标高 + dy 的那一层画哪张贴图（层高 10m）。没写的房型按默认：f27 顺序 = 从实体标高起由低到高，每层 +layer_h，",
+  "       名字是 X_0 / X_1 这种“状态变体”的贴图不占层（如 BodyRoom_0、GrandCopperGate01F_1）。",
+  "links  跨层通道口 [{lo:[dy,lx,lz], hi:[dy,lx,lz], kn, exact}]；没写的跨层房型 = 相邻两层、位置取占地中心。",
+  "ok     trail = 玩家真实轨迹核对过；door = 门连接表 + 贴图墙线缺口核对过（没人走过）；guess = 推测。",
+  "来源：62134 这局（work/layouts/62134.bin + /tmp/live.pcap 21:02–21:06），工具 work/roomdb/calib_geom.py / calib.py。"
+ ],
+ "outside": {
+  "anchor": 802000, "ppm": 1.0,
+  "layers": [{"tex": "ui_img_TS_Outside_Ground", "label": "冰湖雪原"},
+             {"tex": "ui_img_TS_Outside_Underwater", "label": "冰窟（冰面下）", "ymax": 172}],
+  "note": "外景小地图：1 像素/米、正北朝上、贴图中心 = 外景锚点 802000。用地表 66 个 AI 节点 / 滑雪区 + 冰下 26 个水下节点拟合（自由拟合中心 (386,570) vs 锚点 (383,563.8)），入口 / 侧门都落在贴图的门框 / 路尽头上；误差约 10m。没有地表轨迹核对。ymax：我的标高低于它时自动换成冰窟那张（冰面 y≈172，水下节点 y 104–170，地表节点 y≥175）"
+ },
+ "pitch": 10.0,
+ "layer_h": 10.0,
+ "walls": {
+  "810134": {"half": 3.4, "w": 1.2, "red": false},
+  "810135": {"half": 3.4, "w": 1.2, "red": false},
+  "810136": {"half": 3.4, "w": 1.2, "red": false},
+  "810147": {"half": 3.4, "w": 1.2, "red": true},
+  "810148": {"half": 3.4, "w": 1.2, "red": true}
+ },
+ "prefabs": {
+  "TS_TunnelSplit_Map":              {"size": [10, 10], "ok": "trail"},
+  "TS_TunnelSplitEndTile_Map":       {"size": [10, 10], "ok": "door"},
+  "TS_CaveSmallIntersectTile_Map":   {"size": [10, 10], "ok": "trail"},
+  "TS_CaveSmallEndTile_Map":         {"size": [10, 10], "ok": "trail"},
+  "TS_CaveCrampedIntersectTile_Map": {"size": [10, 10], "ok": "trail"},
+  "TS_UnderWatersmallshallow_Map":   {"size": [10, 10], "ok": "door"},
+  "TS_DeepShaftTile_Map":            {"size": [20, 20], "ok": "door"},
+  "TS_CaveYTile_Map":                {"size": [20, 30], "ok": "trail", "note": "贴图 341x512 是 400x600 压缩过的"},
+  "TS_NineDragonCoffinRoom_Map":     {"size": [50, 50], "ok": "trail", "note": "贴图 512x512 是 1000x1000 压缩过的（原先按 3x3 格 = 30m 画，小了）"},
+  "TS_BodyRoom_Map": {
+   "size": [30, 50], "levels": [[5, "TS_BodyRoom"], [15, "TS_BodyRoom_0"]], "ok": "trail",
+   "note2": "游戏小地图在门所在的那层（+15）也画这间（入口台阶从这层往下走，对照 logs/ingame_kunlun_1.jpg）；用同图的状态变体 _0 当这一层的贴图键",
+   "note": "实体标高比地面低 5m：门在 +15（顶边正中），进门是一段 10m 落差的台阶，地面在 +5（实测 y=-189.4）",
+   "links": [{"lo": [5, 15.0, 34.5], "hi": [15, 15.0, 51.0], "kn": "台阶（BodyRoom 入口）", "exact": true}]
+  },
+  "TS_CaveForkStairTile_Map": {
+   "size": [20, 20], "levels": [[0, "TS_CaveForkStairTile01F"], [10, "TS_CaveForkStairTile1F"], [20, "TS_CaveForkStairTile2F"]], "ok": "door",
+   "links": [{"lo": [0, 10.0, 10.0], "hi": [10, 10.0, 10.0], "kn": "跨层通道（CaveForkStair，位置取房间中心）", "exact": false},
+             {"lo": [10, 14.4, 14.3], "hi": [20, 14.4, 14.3], "kn": "竖井（CaveForkStair，位置按贴图上的井口推测）", "exact": false}]
+  },
+  "TS_CaveLongRampTile_Map": {
+   "size": [20, 30], "levels": [[0, "TS_CaveLongRampTile01F"], [10, "TS_CaveLongRampTile1F"], [20, "TS_CaveLongRampTile2F"]], "ok": "door",
+   "note": "贴图 341x512 是 400x600 压缩过的；+20 那层只有封墙实体佐证",
+   "links": [{"lo": [0, 10.0, 15.0], "hi": [10, 10.0, 15.0], "kn": "坡道（CaveLongRamp，位置取房间中心）", "exact": false},
+             {"lo": [10, 5.8, 12.7], "hi": [20, 5.8, 12.7], "kn": "竖井（CaveLongRamp，位置按贴图上的井口推测）", "exact": false}]
+  },
+  "TS_CaveWaterTile_Map":        {"size": [20, 20], "levels": [[0, "TS_CaveWaterTile01F"], [10, "TS_CaveWaterTile1F"]], "ok": "door"},
+  "TS_GrandTunnelRampWater_Map": {"size": [20, 10], "levels": [[0, "TS_GrandTunnelRampWater01F"], [10, "TS_GrandTunnelRampWater1F"]], "ok": "door",
+   "links": [{"lo": [0, 10.0, 5.0], "hi": [10, 10.0, 5.0], "kn": "水下坡道（GrandTunnelRampWater，坡道中点）", "exact": false}]},
+  "TS_Underwaterbig_Map":        {"size": [20, 20], "levels": [[0, "TS_UnderWaterBig01F"], [10, "TS_UnderWaterBig02F"]], "ok": "door"},
+  "TS_UnderWaterSpecial_Map":    {"size": [20, 10], "levels": [[0, "TS_UnderWaterSpecial0F"], [10, "TS_UnderWaterSpecial02F"], [20, "TS_UnderWaterSpecial01F"]], "ok": "door",
+   "note": "f27 顺序 0F/02F/01F 就是从低到高：02F 缺口在右 = +10 的门 (20,5)，01F 缺口在左 = +20 的门 (0,5)"},
+  "TS_GrandCopperGate_Map": {
+   "size": [50, 70], "levels": [[0, "TS_GrandCopperGate01F"], [10, "TS_GrandCopperGate1F"], [20, "TS_GrandCopperGate2F"]], "ok": "door",
+   "note": "贴图 731x1024 是 1000x1400 压缩过的。唯一的门 (15,70)@+10：四张贴图里只有 1F 在这个位置有缺口 -> 1F 在 +10，01F（水面）在 0，2F 在 +20。没人进去过"
+  },
+  "TS_MineStartRooms02A_Map": {
+   "size": [47, 10], "off": [-17, 5], "levels": [[0, "TS_TS_MineStartRoom1F"]], "ok": "guess",
+   "note": "47m 长的走廊：右端小室贴着 (30,10) 那道门，左端台阶脚在 (-5,10)（与 MineStartRooms01 的门）。没有轨迹"
+  },
+  "TS_MineStartRooms01_Map": {
+   "size": [70, 65], "off": [-17, -22.5], "levels": [[10, "TS_TS_MineStartRoom2F"]], "ok": "guess",
+   "note": "贴图 1024x951 按 1400x1300（20px/m）还原；左侧短廊对着 1F 走廊的台阶，放在上一层 (+10)。比例 / 朝向 / 层都没有数据佐证"
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "spaceId": 62134,
+ "time": "2026-12-10 21:02:25",
+ "source": "/tmp/live.pcap",
+ "map": "昆仑秘境",
+ "family": "TS",
+ "style": "多层（按 y 聚类）",
+ "doors": 115,
+ "rooms": 107,
+ "floors": [
+  {
+   "label": "地面",
+   "y": -1.65,
+   "rooms": 0
+  },
+  {
+   "label": "B1",
+   "y": -170.0,
+   "rooms": 3
+  },
+  {
+   "label": "B2",
+   "y": -180.0,
+   "rooms": 50
+  },
+  {
+   "label": "B3",
+   "y": -190.0,
+   "rooms": 44
+  },
+  {
+   "label": "B4",
+   "y": -200.0,
+   "rooms": 23
+  },
+  {
+   "label": "B5",
+   "y": -210.0,
+   "rooms": 6
+  },
+  {
+   "label": "B6",
+   "y": -220.0,
+   "rooms": 2
+  }
+ ],
+ "stairs": 21,
+ "marks": {
+  "chest": 5,
+  "trap": 4,
+  "entrance": 1,
+  "mound": 6,
+  "dragon": 0,
+  "shop": 1,
+  "jar": 40,
+  "mech": 73,
+  "gate": 8
+ },
+ "room_types": {
+  "TS_UnderWatersmallshallow_Map(802018)": 22,
+  "TS_TunnelSplit_Map(802014)": 21,
+  "TS_CaveSmallIntersectTile_Map(802005)": 20,
+  "TS_DeepShaftTile_Map(802009)": 8,
+  "TS_CaveCrampedIntersectTile_Map(802002)": 8,
+  "TS_CaveSmallEndTile_Map(802024)": 6,
+  "TS_GrandTunnelRampWater_Map(802020)": 4,
+  "TS_CaveYTile_Map(802007)": 3,
+  "TS_Underwaterbig_Map(802016)": 3,
+  "TS_CaveForkStairTile_Map(802003)": 2,
+  "TS_UnderWaterSpecial_Map(802019)": 2,
+  "TS_MineStartRooms01_Map(802021)": 1,
+  "TS_MineStartRooms02A_Map(802022)": 1,
+  "TS_CaveWaterTile_Map(802006)": 1,
+  "TS_CaveLongRampTile_Map(802004)": 1,
+  "TS_NineDragonCoffinRoom_Map(802013)": 1,
+  "TS_TunnelSplitEndTile_Map(802015)": 1,
+  "TS_GrandCopperGate_Map(802010)": 1,
+  "TS_BodyRoom_Map(802001)": 1
+ },
+ "unknown_room_prefabs": {},
+ "warn": [
+  "几何靠推测（没有轨迹 / 门位佐证）: TS_MineStartRooms01_Map, TS_MineStartRooms02A_Map"
+ ],
+ "entities": 2154,
+ "preview": null
+}

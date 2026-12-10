@@ -1,0 +1,552 @@
+{
+ "10145": {
+  "prefab": 10145,
+  "name": "古蜀宝椁",
+  "file": "古蜀宝椁",
+  "res": "DG_Treasurechests01_MD",
+  "icon": "ui_icon_minimap2_baoxiang.png",
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_treasurechests01_md.ab_u_4281682239962a122bed9a0e8edbaeeb",
+  "source": "prefab",
+  "parts": 10,
+  "untextured": 0,
+  "ppm": 120.48301858348897,
+  "pivot": [
+   256.0,
+   181.77273935259342
+  ],
+  "size_m": [
+   4.149962425231934,
+   1.6888857233472916,
+   2.9178012953527053
+  ],
+  "coverage": 0.7761793870192307,
+  "log": [
+   "root=DG_Treasurechests01_MD transforms=17 roots=1",
+   " part DG_Monuments03_MD[0] MeshRenderer v=97 tri=78 size=[0.47, 0.34, 0.63] mat=DG_Monuments01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Monuments01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Sha03_MD[0] MeshRenderer v=121 tri=200 size=[3.0, 0.24, 1.82] mat=DG_TropicalGround_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TropicalGround_D col=[0.9, 0.9, 0.9, 1.0] cut=False transp=False",
+   "  skin fail DG_Treasurechests01b_MD: cannot reshape array of size 1 into shape (66,newaxis)",
+   " part DG_Treasurechests01b_MD[0] SkinnedMeshRenderer v=66 tri=80 size=[3.79, 0.27, 2.65] mat=DG_Treasurechests01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Treasurechests01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Monuments06_MD (2)[0] MeshRenderer v=113 tri=106 size=[0.94, 0.31, 0.42] mat=DG_Monuments01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Monuments01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Monuments06_MD (3)[0] MeshRenderer v=113 tri=106 size=[0.59, 0.38, 0.72] mat=DG_Monuments01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Monuments01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Monuments06_MD (1)[0] MeshRenderer v=113 tri=106 size=[0.67, 0.36, 0.63] mat=DG_Monuments01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Monuments01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Monuments05_MD[0] MeshRenderer v=78 tri=66 size=[0.82, 0.41, 0.65] mat=DG_Monuments01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Monuments01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_Treasurechests01a_MD: cannot reshape array of size 1 into shape (1598,newaxis)",
+   " part DG_Treasurechests01a_MD[0] SkinnedMeshRenderer v=1598 tri=1550 size=[4.15, 1.44, 2.92] mat=DG_Treasurechests01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Treasurechests01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Nplate01_MD[0] MeshRenderer v=106 tri=76 size=[1.82, 0.24, 0.4] mat=DG_Nplate01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Nplate01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Monuments05_MD (2)[0] MeshRenderer v=78 tri=66 size=[0.57, 0.3, 0.46] mat=DG_Monuments01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Monuments01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "10170": {
+  "prefab": 10170,
+  "name": "陷阱地刺",
+  "file": "陷阱地刺",
+  "res": "DG_FloorThorns01_MD",
+  "icon": "icon_dicihui.png",
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_floorthorns01_md.ab_u_ce89ec873833ca271641b2559460e746",
+  "source": "prefab",
+  "parts": 4,
+  "untextured": 0,
+  "ppm": 104.12184898461331,
+  "pivot": [
+   253.45096136302053,
+   255.99999999999966
+  ],
+  "size_m": [
+   4.753103479743004,
+   2.2060961169630176,
+   4.80206608772274
+  ],
+  "coverage": 0.9534485946745562,
+  "log": [
+   "root=DG_FloorThorns01_MD transforms=50 roots=1",
+   " skip DG_FloorThorns01B_MD (inactive/disabled)",
+   " skip DG_FloorThorns01A_MD (inactive/disabled)",
+   " skip DG_FloorThorns01A_MD (inactive/disabled)",
+   "  skin fail DG_FloorThorns01A_MD: cannot reshape array of size 1 into shape (198,newaxis)",
+   " part DG_FloorThorns01A_MD[0] SkinnedMeshRenderer v=198 tri=128 size=[4.75, 0.29, 4.8] mat=DG_FloorThorns01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_FloorThorns01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip DG_FloorThorns01C_MD (inactive/disabled)",
+   " skip DG_FloorThorns01A_MD (inactive/disabled)",
+   " skip DG_FloorThorns01C_MD (inactive/disabled)",
+   " skip DG_FloorThorns01B_MD (inactive/disabled)",
+   " skip DG_FloorThorns01D_MD (inactive/disabled)",
+   "  skin fail DG_FloorThorns01B_MD: cannot reshape array of size 1 into shape (600,newaxis)",
+   " part DG_FloorThorns01B_MD[0] SkinnedMeshRenderer v=600 tri=350 size=[2.84, 2.0, 2.84] mat=DG_FloorThorns01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_FloorThorns01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip DG_FloorThorns01B_MD (inactive/disabled)",
+   " skip DG_FloorThorns01C_MD (inactive/disabled)",
+   "  skin fail DG_FloorThorns01D_MD: cannot reshape array of size 1 into shape (1473,newaxis)",
+   " part DG_FloorThorns01D_MD[0] SkinnedMeshRenderer v=1473 tri=1061 size=[3.58, 0.1, 3.58] mat=DG_FloorThorns01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_FloorThorns01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip DG_FloorThorns01D_MD (inactive/disabled)",
+   "  skin fail DG_FloorThorns01C_MD: cannot reshape array of size 1 into shape (171,newaxis)",
+   " part DG_FloorThorns01C_MD[0] SkinnedMeshRenderer v=171 tri=88 size=[3.51, 0.09, 3.19] mat=DG_FloorThorns01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_FloorThorns01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip DG_FloorThorns01D_MD (inactive/disabled)"
+  ]
+ },
+ "10171": {
+  "prefab": 10171,
+  "name": "平面地刺",
+  "file": "平面地刺",
+  "res": "DG_FloorThorns01Colider",
+  "icon": "icon_dicihui.png",
+  "ok": false,
+  "bundle": "game-data/files/bundles/data/scene/inside/prop/dg_floorthorns01colider.ab_u_5152d76eb4e06a0ee0d72840b6f84dfa",
+  "source": "prefab",
+  "error": "RuntimeError: no renderable mesh parts",
+  "log": [
+   "root=DG_FloorThorns01Colider transforms=3 roots=1",
+   " renderer fail: FileNotFoundError File unity default resources not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/prop",
+   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 72, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+  ]
+ },
+ "100025": {
+  "prefab": 100025,
+  "name": "龙珠",
+  "file": "龙珠",
+  "res": "DG_Luminous_MD",
+  "icon": "icon_longzhu_store.png",
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_luminous_md.ab_u_7fb17dab2bdc0d7bf5574bd134f70e1f",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 0,
+  "ppm": 821.129654688518,
+  "pivot": [
+   255.99686763895153,
+   256.0
+  ],
+  "size_m": [
+   0.6089096069335938,
+   0.6089248657226562,
+   0.608917236328125
+  ],
+  "coverage": 0.747802734375,
+  "log": [
+   "root=DG_Luminous_MD transforms=33 roots=1",
+   " part DG_Luminous_MD_Prop[0] MeshRenderer v=402 tri=760 size=[0.61, 0.61, 0.61] mat=DG_LightSphere2_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Luminous_MD_D col=[0.77, 0.72, 0.63, 1.0] cut=False transp=True",
+   " skip DG_Luminous_MD_CH (inactive/disabled)"
+  ]
+ },
+ "10100": {
+  "prefab": 10100,
+  "name": "遗迹入口",
+  "file": "遗迹入口_地下门框",
+  "res": "DG_Doorframe04_MD",
+  "icon": "ui_icon_minimap2_rukou.png",
+  "ok": false,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_doorframe04_md.ab_u_3ea902a12fe0e1cff3bb438710e471a6",
+  "source": "prefab",
+  "error": "RuntimeError: no renderable mesh parts",
+  "log": [
+   "root=DG_Doorframe04_MD transforms=1 roots=1",
+   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 72, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+  ]
+ },
+ "10018": {
+  "prefab": 10018,
+  "name": "遗迹入口",
+  "file": "遗迹入口_地面门",
+  "res": "LC_OutsideDoor",
+  "icon": "ui_icon_minimap2_rukou.png",
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/outside/lc_outsidedoor.ab_u_9559f198701e1588bb1071515b1cc0db",
+  "source": "prefab",
+  "parts": 3,
+  "untextured": 0,
+  "ppm": 25.95235517692531,
+  "pivot": [
+   254.43897440954072,
+   51.268628369063315
+  ],
+  "size_m": [
+   19.266074180603027,
+   13.872427634894848,
+   15.676101207733154
+  ],
+  "coverage": 0.8465375149164678,
+  "log": [
+   "root=LC_OutsideDoor transforms=3 roots=1",
+   " part LC_OutsideDoor_MD[0] MeshRenderer v=2598 tri=484 size=[13.73, 11.56, 1.01] mat=LC_OutsideDoor1_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=LC_OutsideDoor1_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part LC_OutsideDoor_MD[1] MeshRenderer v=2598 tri=1152 size=[19.27, 12.56, 3.95] mat=LC_OutsideDoor2_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=LC_OutsideDoor2_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part LC_OutsideDoor_MD[2] MeshRenderer v=2598 tri=476 size=[17.44, 12.69, 14.86] mat=LC_OutsideDoor3_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=LC_OutsideDoor3_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "10017": {
+  "prefab": 10017,
+  "name": "出生点",
+  "file": "出生点",
+  "res": "Ugc_PlaceOfBirth_MD",
+  "icon": "icon_guaiwuchushengdian.png",
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/snugcprefab/special/functional/ugc_placeofbirth_md.ab_u_aabc743642b20cea7a4ac064292589cd",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 0,
+  "ppm": 568.5966779496594,
+  "pivot": [
+   176.57901016309842,
+   335.4209898369016
+  ],
+  "size_m": [
+   0.6000000238418579,
+   1.3023035526275637,
+   0.8793579339981079
+  ],
+  "coverage": 0.593932586756374,
+  "log": [
+   "root=Ugc_PlaceOfBirth_MD transforms=1 roots=1",
+   " part Ugc_PlaceOfBirth_MD[0] MeshRenderer v=1217 tri=2032 size=[0.6, 1.3, 0.88] mat=Ugc_PlaceOfBirth_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=Ugc_PlaceOfBirth_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "800141": {
+  "prefab": 800141,
+  "name": "可疑的土堆",
+  "file": "可疑的土堆",
+  "res": "DG_Mound_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/desert_inside/desert_items/dg_mound_md.ab_u_ab2f6d432ab030f715828a753792d18d",
+  "source": "prefab",
+  "parts": 13,
+  "untextured": 0,
+  "ppm": 85.24218687994518,
+  "pivot": [
+   258.11865657367036,
+   159.41293488487304
+  ],
+  "size_m": [
+   5.8656402223021145,
+   1.0097144303712278,
+   4.3019996486065875
+  ],
+  "coverage": 0.6619238538918206,
+  "log": [
+   "root=DG_Mound_MD transforms=28 roots=1",
+   " part DG_MoundA_MD[0] MeshRenderer v=35 tri=56 size=[2.84, 0.41, 2.17] mat=DG_Mound_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Mound_D col=[1.0, 1.0, 1.0, 1.0] cut=True transp=True",
+   " part DG_TreasurePiles01A_MD (1)[0] MeshRenderer v=126 tri=134 size=[0.27, 0.14, 0.19] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TreasurePiles01B_MD (1)[0] MeshRenderer v=50 tri=44 size=[0.07, 0.06, 0.07] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TreasurePiles01B_MD (4)[0] MeshRenderer v=50 tri=44 size=[0.09, 0.05, 0.09] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TreasurePiles01B_MD (3)[0] MeshRenderer v=50 tri=44 size=[0.08, 0.05, 0.07] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TreasurePiles01B_MD (6)[0] MeshRenderer v=50 tri=44 size=[0.08, 0.03, 0.08] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Bracelet01_MD[0] MeshRenderer v=217 tri=192 size=[0.16, 0.08, 0.17] mat=DG_Bracelet01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Bracelet01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TreasurePiles01B_MD (2)[0] MeshRenderer v=50 tri=44 size=[0.08, 0.04, 0.08] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_EMoundB_MD[0] MeshRenderer v=135 tri=242 size=[5.87, 0.3, 4.3] mat=DG_Mound02_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Mound_D col=[1.0, 1.0, 1.0, 1.0] cut=True transp=True",
+   " part DG_TreasurePiles01B_MD (5)[0] MeshRenderer v=50 tri=44 size=[0.08, 0.02, 0.08] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part UN_Stone01K_MD[0] MeshRenderer v=405 tri=672 size=[3.74, 0.88, 3.04] mat=DG_Stone02F_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=UN_Stone02F_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Hairpin01_MD[0] MeshRenderer v=1102 tri=1044 size=[0.42, 0.1, 0.53] mat=DG_Hairpin01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Hairpin01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TreasurePiles01B_MD[0] MeshRenderer v=50 tri=44 size=[0.08, 0.03, 0.08] mat=UN_TreasurePiles04_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_TreasurePiles02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "10166": {
+  "prefab": 10166,
+  "name": "杂物罐",
+  "file": "杂物罐",
+  "res": "DG_Stonepots04_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_stonepots04_md.ab_u_97b2f33a264c132608c1bf78ab28ca10",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 0,
+  "ppm": 590.9681142692252,
+  "pivot": [
+   256.0,
+   256.0
+  ],
+  "size_m": [
+   0.8460693359375,
+   1.2700424194335938,
+   0.8460693359375
+  ],
+  "coverage": 0.6763458251953125,
+  "log": [
+   "root=DG_Stonepots04_MD transforms=7 roots=1",
+   " part DG_Stonepots02_MD[0] MeshRenderer v=206 tri=176 size=[0.85, 1.27, 0.85] mat=DG_Bronzechair01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Bronzechair01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip DG_Stonepots04_MD (inactive/disabled)"
+  ]
+ },
+ "10092": {
+  "prefab": 10092,
+  "name": "通风口",
+  "file": "通风口",
+  "res": "DG_Pipeopening01_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_pipeopening01_md.ab_u_7620e029681adff3fce1e53c8a5b05a6",
+  "source": "prefab",
+  "parts": 4,
+  "untextured": 0,
+  "ppm": 248.76521989987006,
+  "pivot": [
+   258.28243636069453,
+   9.610274243479966
+  ],
+  "size_m": [
+   2.009927272796631,
+   0.9991857707500458,
+   0.20830130577087402
+  ],
+  "coverage": 0.78704833984375,
+  "log": [
+   "root=DG_Pipeopening01_MD transforms=12 roots=1",
+   " skip DG_Pipeopening04_MD (inactive/disabled)",
+   " part DG_Pipeopening02_MD (1)[0] MeshRenderer v=24 tri=16 size=[0.19, 0.68, 0.06] mat=DG_Doubledoors01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Doubledoors01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip ui_img_jsqbs_tongfeng (inactive/disabled)",
+   " part DG_Pipeopening04_MD (1)[0] MeshRenderer v=24 tri=16 size=[0.18, 0.7, 0.06] mat=DG_Doubledoors01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Doubledoors01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip DG_Pipeopening01_MD (inactive/disabled)",
+   " part DG_Pipeopening03_MD (1)[0] MeshRenderer v=16 tri=8 size=[0.11, 0.77, 0.06] mat=DG_Doubledoors01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Doubledoors01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Pipeopening01_MD (1)[0] MeshRenderer v=110 tri=94 size=[2.01, 1.0, 0.21] mat=DG_Doubledoors01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Doubledoors01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " skip DG_Pipeopening03_MD (inactive/disabled)",
+   " skip DG_Pipeopening02_MD (inactive/disabled)"
+  ]
+ },
+ "10086": {
+  "prefab": 10086,
+  "name": "废品随机器",
+  "file": "废品随机器",
+  "res": "DG_Trashcan01_MD",
+  "icon": "u_icon_kele.png",
+  "ok": false,
+  "error": "FileNotFoundError: no bundle named DG_Trashcan01_MD in asset_index",
+  "log": [
+   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 69, in <module>\n    if not cands: raise FileNotFoundError(f'no bundle named {res} in asset_index')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: no bundle named DG_Trashcan01_MD in asset_index\n"
+  ]
+ },
+ "10175": {
+  "prefab": 10175,
+  "name": "商店",
+  "file": "商店",
+  "res": "DG_VendingMachine01A_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/car/dg_vendingmachine01a_md.ab_u_0ba41b078316fbb1b595ab9fc4840e0f",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 0,
+  "ppm": 915.5763969550233,
+  "pivot": [
+   248.3568609662451,
+   130.87925810943466
+  ],
+  "size_m": [
+   0.5461040735244751,
+   0.9339333772659302,
+   0.23799917101860046
+  ],
+  "coverage": 0.9171875,
+  "log": [
+   "root=DG_VendingMachine01A_MD transforms=4 roots=2",
+   " part DG_VendingMachine01A_MD[0] MeshRenderer v=4 tri=2 size=[0.55, 0.93, 0.24] mat=DG_VendingMachine01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_VendingMachine01_D col=[0.67, 0.67, 0.67, 1.0] cut=False transp=False"
+  ]
+ },
+ "10001": {
+  "prefab": 10001,
+  "name": "手电",
+  "file": "手电",
+  "res": "U_Item_Flashlight_1",
+  "icon": "u_icon_shoudian.png",
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/s_d8/d8cd80bd7bfc93931b0191fe9566e20f.ab_u_e7ebf0099e4d462b63d74d83d64ad58b",
+  "source": "loose mesh+material (no prefab bundle on device)",
+  "parts": 1,
+  "untextured": 1,
+  "ppm": 1534.7190847092372,
+  "pivot": [
+   107.9950039257091,
+   256.0
+  ],
+  "size_m": [
+   0.13291697204113007,
+   0.1329169999808073,
+   0.325792521238327
+  ],
+  "coverage": 0.6415292245370371,
+  "log": [
+   "  tex _BaseMap fail: FileNotFoundError File cab-40afdb53d95ffe0d9c0a79107887117e not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/s_d8",
+   "  tex _Mix fail: FileNotFoundError File cab-40afdb53d95ffe0d9c0a79107887117e not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/s_d8",
+   " loose mesh Mod_Item_Flashlight_1 v=839 tri=1228 mat=Mat_Item_Flashlight_1 tex=None"
+  ]
+ },
+ "10090": {
+  "prefab": 10090,
+  "name": "正式普通门",
+  "file": "普通门",
+  "res": "DG_Door02_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_door02_md.ab_u_3c59b8b89962d0ed69ca7a17d7a0678a",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 0,
+  "ppm": 202.78109889059465,
+  "pivot": [
+   256.0,
+   53.758070625836346
+  ],
+  "size_m": [
+   2.4657130409859462,
+   4.284588465889101,
+   0.45973146659662234
+  ],
+  "coverage": 0.6777157738095239,
+  "log": [
+   "root=DG_Door02_MD transforms=3 roots=1",
+   " part DG_Emergencyexit01_MD[0] MeshRenderer v=795 tri=740 size=[2.47, 4.28, 0.46] mat=DG_Emergencyexit01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Emergencyexit01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "10091": {
+  "prefab": 10091,
+  "name": "门框",
+  "file": "门框",
+  "res": "DG_DoorFrame02_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_doorframe02_md.ab_u_4eb02ddaef8ddcf96fe6656376ba780b",
+  "source": "prefab",
+  "parts": 2,
+  "untextured": 0,
+  "ppm": 110.4213299691238,
+  "pivot": [
+   259.3466543997132,
+   143.45440275967402
+  ],
+  "size_m": [
+   4.528110648004429,
+   5.555267702422952,
+   2.6027349116752703
+  ],
+  "coverage": 0.8854057796822743,
+  "log": [
+   "root=DG_DoorFrame02_MD transforms=5 roots=1",
+   " part DG_Doorframe04_MD[0] MeshRenderer v=533 tri=414 size=[4.53, 5.56, 1.34] mat=DG_Doorframe01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Doorframe01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Doorframe04_MD (1)[0] MeshRenderer v=533 tri=414 size=[4.53, 5.56, 1.34] mat=DG_Doorframe01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Doorframe01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "10177": {
+  "prefab": 10177,
+  "name": "维修台",
+  "file": "维修台",
+  "res": "DG_Repair01B_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/car/dg_repair01b_md.ab_u_584c588b5cfd78769a0585e77a639928",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 0,
+  "ppm": 812.925469545309,
+  "pivot": [
+   275.2191287130212,
+   22.769068807502403
+  ],
+  "size_m": [
+   0.6150625349205301,
+   0.6064878404140472,
+   0.051213159825693244
+  ],
+  "coverage": 0.7595486111111112,
+  "log": [
+   "root=DG_Repair01B_MD transforms=4 roots=2",
+   " part DG_Repair01B_MD[0] MeshRenderer v=68 tri=58 size=[0.62, 0.61, 0.05] mat=DG_Repair01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_Repair01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "10023": {
+  "prefab": 10023,
+  "name": "载具出生点",
+  "file": "载具",
+  "res": "DG_BrandNewCar",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/car/dg_brandnewcar.ab_u_0c938ff5758ffdb702d657da2a7265c6",
+  "source": "prefab",
+  "parts": 74,
+  "untextured": 0,
+  "ppm": 18.351254480286737,
+  "pivot": [
+   99.03315412186379,
+   123.84946236559139
+  ],
+  "size_m": [
+   14.148352146148682,
+   12.519497036933899,
+   27.24609375
+  ],
+  "coverage": 0.5967012293198529,
+  "log": [
+   "root=DG_BrandNewCar transforms=112 roots=1",
+   " part DG_BrandNewCarLamp_MD[0] MeshRenderer v=888 tri=700 size=[0.67, 1.32, 0.94] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCar03A1_MD[0] MeshRenderer v=24 tri=16 size=[4.83, 4.78, 0.76] mat=DG_BrandNewCar03A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[0.57, 0.57, 0.57, 1.0] cut=False transp=False",
+   " part DG_VendingMachine02Dis_MD[0] MeshRenderer v=4 tri=2 size=[0.14, 0.69, 0.56] mat=DG_VendingMachineDis_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_VendingMachine_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarItem01_MD[0] MeshRenderer v=372 tri=284 size=[5.24, 3.66, 4.88] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarWall01_MD[0] MeshRenderer v=94 tri=50 size=[4.99, 4.82, 17.63] mat=DG_BrandNewCarWall01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarWall01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandCarClothes01_MD (2)[0] MeshRenderer v=1683 tri=2292 size=[0.75, 1.21, 0.37] mat=DG_BrandCarClothes01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCarClothes01_D col=[0.57, 0.49, 0.45, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarWall02A_MD[0] MeshRenderer v=2193 tri=1784 size=[5.31, 2.09, 8.6] mat=DG_BrandCarBinets01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCarBinets01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TyreB_MD[0] MeshRenderer v=1643 tri=1320 size=[9.91, 2.5, 2.5] mat=DG_BrandNewCar03_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_FanA02_MD[0] MeshRenderer v=2083 tri=2124 size=[1.33, 0.24, 1.33] mat=DG_FanA_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_FanA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandCargeneratorsyi_MD[0] MeshRenderer v=980 tri=769 size=[1.05, 1.62, 1.06] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_FanA02_MD (1)[0] MeshRenderer v=2083 tri=2124 size=[1.33, 0.24, 1.33] mat=DG_FanA_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_FanA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBook02_MD (5)[0] MeshRenderer v=72 tri=44 size=[0.43, 0.52, 0.11] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Penpass01_MD[0] MeshRenderer v=714 tri=534 size=[0.25, 0.53, 0.25] mat=DG_Flowerbed01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Flowerbed01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCar03A_MD[0] MeshRenderer v=6586 tri=5590 size=[10.11, 11.83, 27.25] mat=DG_BrandNewCar03_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Repair01A_MD[0] MeshRenderer v=4675 tri=3868 size=[0.83, 2.21, 2.79] mat=DG_Repair01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_Repair01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarDisplay01B_MD[0] MeshRenderer v=1126 tri=916 size=[1.44, 2.67, 2.98] mat=DG_BrandNewCarDisplay01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarDisplay01_D col=[0.74, 0.74, 0.74, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarCarton02_MD (5)[0] MeshRenderer v=28 tri=16 size=[0.99, 0.76, 0.99] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarDisplay01A_MD[0] MeshRenderer v=472 tri=382 size=[1.31, 1.25, 0.89] mat=DG_BrandNewCarDisplay01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarDisplay01_D col=[0.74, 0.74, 0.74, 1.0] cut=False transp=False",
+   " part DG_FanA01_MD (1)[0] MeshRenderer v=695 tri=750 size=[0.84, 0.14, 0.83] mat=DG_FanA_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_FanA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Line01A_MD[0] MeshRenderer v=271 tri=228 size=[0.23, 1.36, 5.53] mat=DG_Button02_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Button02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBook02_MD (1)[0] MeshRenderer v=72 tri=44 size=[0.41, 0.53, 0.2] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper02_MD (1)[0] MeshRenderer v=32 tri=20 size=[0.08, 0.62, 0.45] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper01_MD[0] MeshRenderer v=48 tri=36 size=[0.57, 0.05, 0.41] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper01_MD (3)[0] MeshRenderer v=48 tri=36 size=[0.67, 0.05, 0.59] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarFloor01_MD[0] MeshRenderer v=56 tri=34 size=[4.99, 0.04, 17.85] mat=DG_BrandNewCarFloor01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarFloor01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TyreA01_MD[0] MeshRenderer v=799 tri=668 size=[3.26, 2.5, 2.47] mat=DG_BrandNewCar03_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCar02A_MD[0] MeshRenderer v=752 tri=566 size=[9.57, 6.14, 26.41] mat=DG_BrandNewCar02_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBookshelf02_MD[0] MeshRenderer v=56 tri=36 size=[0.64, 0.59, 0.27] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Alarm01_MD[0] MeshRenderer v=1086 tri=944 size=[0.45, 0.77, 0.77] mat=DG_VendingMachine01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_VendingMachine01_D col=[0.67, 0.67, 0.67, 1.0] cut=False transp=False",
+   " part DG_BrandNewCar02B_MD[0] MeshRenderer v=278 tri=204 size=[4.36, 2.63, 1.9] mat=DG_BrandNewCar02_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper02_MD (3)[0] MeshRenderer v=32 tri=20 size=[0.55, 0.07, 0.63] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarCart01_MD[0] MeshRenderer v=524 tri=364 size=[1.24, 1.1, 1.01] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper02_MD (5)[0] MeshRenderer v=32 tri=20 size=[0.53, 0.63, 0.11] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper02_MD[0] MeshRenderer v=32 tri=20 size=[0.66, 0.07, 0.51] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_Ammetertemp01_MD[0] MeshRenderer v=736 tri=744 size=[0.56, 0.9, 0.21] mat=DG_Oxygentemp01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_Oxygentemp01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Repair02_MD[0] MeshRenderer v=3763 tri=3171 size=[1.22, 1.7, 2.85] mat=DG_Repair02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_Repair02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_TyreA02_MD[0] MeshRenderer v=812 tri=668 size=[3.25, 2.49, 2.5] mat=DG_BrandNewCar03_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Phonetemp01_MD[0] MeshRenderer v=760 tri=686 size=[0.72, 0.34, 0.56] mat=DG_BrandCargenerators01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCargenerators01_D col=[0.91, 0.91, 0.91, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper01_MD (2)[0] MeshRenderer v=48 tri=36 size=[0.05, 0.67, 0.59] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandCarClothes01_MD[0] MeshRenderer v=1683 tri=2292 size=[0.75, 1.21, 0.36] mat=DG_BrandCarClothes01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCarClothes01_D col=[0.57, 0.49, 0.45, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper01_MD (1)[0] MeshRenderer v=48 tri=36 size=[0.67, 0.05, 0.59] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_TyreC_MD[0] MeshRenderer v=1640 tri=1320 size=[9.91, 2.5, 2.49] mat=DG_BrandNewCar03_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarCarton02_MD (6)[0] MeshRenderer v=28 tri=16 size=[1.08, 0.76, 1.08] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBookshelf01_MD (1)[0] MeshRenderer v=56 tri=36 size=[0.59, 0.59, 0.59] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Chainsaw01_MD[0] MeshRenderer v=1293 tri=1051 size=[0.59, 1.56, 0.63] mat=DG_Cupboard01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_Cupboard01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper02_MD (1)[0] MeshRenderer v=32 tri=20 size=[0.55, 0.07, 0.63] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarMap01_MD[0] MeshRenderer v=124 tri=90 size=[0.08, 1.75, 2.6] mat=DG_BrandNewCarMap01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarMap01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarCarton02_MD (4)[0] MeshRenderer v=28 tri=16 size=[0.93, 0.76, 0.93] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_VendingMachine02_MD[0] MeshRenderer v=2003 tri=1580 size=[0.92, 1.26, 1.04] mat=DG_VendingMachine02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_VendingMachine02_D col=[0.56, 0.64, 0.74, 1.0] cut=False transp=False",
+   " part DG_Line01_MD[0] MeshRenderer v=277 tri=252 size=[0.66, 1.31, 5.02] mat=DG_Button02_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Button02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_FanA01_MD[0] MeshRenderer v=695 tri=750 size=[0.84, 0.14, 0.83] mat=DG_FanA_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_FanA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part HQ_SM_Light_02[0] MeshRenderer v=45 tri=64 size=[2.15, 2.69, 2.56] mat=M_Line_11 shader=visual-fx/vfx-uber tex=_MainTexture=HQ_T_Line_29 col=[1.0, 1.0, 1.0, 1.0] cut=False transp=True",
+   " part DG_BrandNewCarWall02_MD[0] MeshRenderer v=2630 tri=1978 size=[5.3, 2.32, 6.48] mat=DG_BrandCarBinets01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCarBinets01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandCarClothes01_MD (1)[0] MeshRenderer v=1683 tri=2292 size=[0.74, 1.21, 0.4] mat=DG_BrandCarClothes01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCarClothes01_D col=[0.57, 0.49, 0.45, 1.0] cut=False transp=False",
+   " part DG_Cupboard02_MD[0] MeshRenderer v=1004 tri=600 size=[0.6, 3.28, 2.24] mat=DG_Cupboard02_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Cup01_D_low col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarCarton02_MD (3)[0] MeshRenderer v=28 tri=16 size=[0.82, 0.61, 0.82] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandCargenerators01_MD[0] MeshRenderer v=4933 tri=3782 size=[1.51, 1.37, 1.58] mat=DG_BrandCargenerators01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCargenerators01_D col=[0.91, 0.91, 0.91, 1.0] cut=False transp=False",
+   " part DG_Flowerbed01_MD[0] MeshRenderer v=780 tri=724 size=[0.29, 0.56, 0.28] mat=DG_Flowerbed01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_Flowerbed01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Cupboard01_MD[0] MeshRenderer v=2025 tri=1608 size=[0.98, 3.48, 2.46] mat=DG_Cupboard01Light_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_Cupboard01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_NewComputer01_MD[0] MeshRenderer v=3395 tri=1954 size=[1.62, 1.25, 1.75] mat=DG_NewComputer01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBook01_MD (3)[0] MeshRenderer v=72 tri=44 size=[0.43, 0.13, 0.55] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarCarton02_MD[0] MeshRenderer v=28 tri=16 size=[1.08, 0.76, 1.08] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_Audiotemp02_MD[0] MeshRenderer v=828 tri=514 size=[0.42, 0.65, 0.42] mat=DG_Audiotemp01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_Audiotemp01_D col=[0.82, 0.87, 0.92, 1.0] cut=False transp=False",
+   " part DG_BrandNewCar01_MD[0] MeshRenderer v=505 tri=464 size=[6.52, 7.61, 24.32] mat=DG_BrandNewCar01_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Oxygentemp01_MD[0] MeshRenderer v=524 tri=551 size=[0.44, 1.9, 0.44] mat=DG_BrandCargenerators01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCargenerators01_D col=[0.91, 0.91, 0.91, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarCarton02_MD (2)[0] MeshRenderer v=28 tri=16 size=[0.86, 0.61, 0.86] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBook01_MD[0] MeshRenderer v=72 tri=44 size=[0.53, 0.62, 0.17] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBook01_MD (2)[0] MeshRenderer v=72 tri=44 size=[0.39, 0.6, 0.42] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_Oxygentemp01_MD (1)[0] MeshRenderer v=524 tri=551 size=[0.44, 1.88, 0.44] mat=DG_BrandCargenerators01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCargenerators01_D col=[0.91, 0.91, 0.91, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarBookshelf01_MD[0] MeshRenderer v=56 tri=36 size=[0.64, 0.59, 0.27] mat=DG_NewComputer02_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_NewComputer02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandCarBinets01_MD[0] MeshRenderer v=1445 tri=885 size=[4.98, 2.1, 5.67] mat=DG_BrandCarBinets01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandCarBinets01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper01_MD[0] MeshRenderer v=48 tri=36 size=[0.67, 0.05, 0.59] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCarPaper02_MD (4)[0] MeshRenderer v=32 tri=20 size=[0.47, 0.54, 0.06] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
+   " part DG_BrandNewCar03B_MD[0] MeshRenderer v=120 tri=100 size=[2.46, 3.25, 1.57] mat=DG_BrandNewCar03_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ }
+}

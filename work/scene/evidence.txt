@@ -1,0 +1,1079 @@
+UpdateScript_500: types=19473 methods=164392
+PluginsInit_300 : types=1188 methods=7541
+
+====================================================================================================
+[0] 18 个热更程序集全量关键字扫描（TypeDef / TypeRef / MemberRef / #US 字符串）
+====================================================================================================
+assembly                                   types    methods  #US-str    keyword hits
+AK.Wwise.Unity.API.WwiseTypes_200          30       118      0          
+AK.Wwise.Unity.API_100                     187      2123     0          
+AK.Wwise.Unity.MonoBehaviour_300           73       428      0          
+AK.Wwise.Unity.Timeline_300                21       90       0          
+Ak.Wwise.Api.WAAPI_300                     80       154      0          
+GAMI.Runtime_400                           186      1283     0          
+HBAO.Universal.Runtime_100                 44       177      0          
+IL2CppScripts_0                            155      1263     0          
+PluginsAVProVideo_100                      87       716      0          
+PluginsBase_100                            95       592      0          
+PluginsDunGen_100                          7        3        0          
+PluginsInit_300                            1188     7541     1          TypeDef=DunGenMapItemInfo,DunGenMapItemInfoList,DunGenObjType,DunGenObjectInfo,RandomMapObject,RoomRefrence,SceneCell,SceneGrouper,SceneMapGroupData | #US=RoomRefrence
+PluginsNaughtyAttributes_100               54       141      0          
+PluginsRmAnimator_200                      74       488      0          
+PluginsUITweener_200                       40       342      0          
+PluginsZip_100                             59       294      0          
+ScriptCommonUtils_200                      108      125      0          
+UpdateScript_500                           19473    164392   1          TypeDef=RandomMapObjectNumRulesConfig,RandomMapObjectNumRulesConfigTable | TypeRef=RoomRefrence | #US=RandomMapObject
+
+DunGen 运行时生成器类型（DungeonGenerator/DungeonFlow/TileSet/RuntimeDungeon/Tile）在 18 个程序集中的出现：
+   命中数 = 0 （0 表示 DunGen 运行时生成器根本不随包发布）
+
+====================================================================================================
+[A] DunGenObjectInfo::ToMapItemInfo -> DunGenMapItemInfo / DunGenMapItemInfoList
+====================================================================================================
+TYPE DunGenObjType  (TypeDef row 266)
+   extends=System.Enum
+   F 2346    value__                      int
+   F 2347    None                         DunGenObjType
+   F 2348    RoomLight                    DunGenObjType
+   F 2349    Point                        DunGenObjType
+   F 2350    AINodeRoot                   DunGenObjType
+   F 2351    ExitDoorRoom                 DunGenObjType
+
+TYPE DunGenObjectInfo  (TypeDef row 267)
+   extends=UnityEngine.MonoBehaviour
+   F 2352    PrefabID                     uint
+   F 2353    dunGenObjType                DunGenObjType
+   F 2354    isAttach                     bool
+   F 2355    isTwoWay                     bool
+   F 2356    Size                         float
+   F 2357    attachmentsPoint             UnityEngine.GameObject
+   F 2358    linkPoints                   System.Collections.Generic.List`1<UnityEngine.GameObject>
+   F 2359    moundPoints                  System.Collections.Generic.List`1<UnityEngine.GameObject>
+   M 1847    ToMapItemInfo() -> DunGenMapItemInfo
+   M 1848    .ctor() -> void
+
+TYPE DunGenMapItemInfo  (TypeDef row 268)
+   extends=System.Object
+   F 2360    PrefabID                     uint
+   F 2361    pos                          UnityEngine.Vector3
+   F 2362    scale                        UnityEngine.Vector3
+   F 2363    rot                          UnityEngine.Vector3
+   M 1849    .ctor() -> void
+
+TYPE DunGenMapItemInfoList  (TypeDef row 269)
+   extends=System.Object
+   F 2364    dunGenMapItemInfoList        System.Collections.Generic.List`1<DunGenMapItemInfo>
+   M 1850    .ctor() -> void
+
+TYPE RandomMapObject  (TypeDef row 270)
+   extends=UnityEngine.MonoBehaviour
+   F 2365    spawnablePrefabs             System.Collections.Generic.List`1<DunGenObjectInfo>
+   F 2366    randomizePosition            bool
+   F 2367    spawnRange                   float
+   M 1851    .ctor() -> void
+
+# 反编译 DunGenObjectInfo::ToMapItemInfo() -> DunGenMapItemInfo
+# DunGenObjectInfo::ToMapItemInfo() -> DunGenMapItemInfo
+IL_000c: newobj         method DunGenMapItemInfo::.ctor() -> void
+IL_0011: dup            
+IL_0012: ldarg.0        
+IL_0013: ldfld          field DunGenObjectInfo::PrefabID
+IL_0018: stfld          field DunGenMapItemInfo::PrefabID
+IL_001d: dup            
+IL_001e: ldarg.0        
+IL_001f: call           memberref UnityEngine.Component::get_gameObject() -> UnityEngine.GameObject
+IL_0024: callvirt       memberref UnityEngine.GameObject::get_transform() -> UnityEngine.Transform
+IL_0029: callvirt       memberref UnityEngine.Transform::get_position() -> UnityEngine.Vector3
+IL_002e: stfld          field DunGenMapItemInfo::pos
+IL_0033: dup            
+IL_0034: ldarg.0        
+IL_0035: call           memberref UnityEngine.Component::get_gameObject() -> UnityEngine.GameObject
+IL_003a: callvirt       memberref UnityEngine.GameObject::get_transform() -> UnityEngine.Transform
+IL_003f: callvirt       memberref UnityEngine.Transform::get_localScale() -> UnityEngine.Vector3
+IL_0044: stfld          field DunGenMapItemInfo::scale
+IL_0049: dup            
+IL_004a: ldarg.0        
+IL_004b: call           memberref UnityEngine.Component::get_gameObject() -> UnityEngine.GameObject
+IL_0050: callvirt       memberref UnityEngine.GameObject::get_transform() -> UnityEngine.Transform
+IL_0055: callvirt       memberref UnityEngine.Transform::get_eulerAngles() -> UnityEngine.Vector3
+IL_005a: stfld          field DunGenMapItemInfo::rot
+IL_005f: ret            
+callers(PluginsInit_300, MethodDef/MethodSpec token 扫描) = []  <-- 无调用方
+
+DunGenMapItemInfoList 的构造/字段访问点：
+   M 1850    .ctor() -> void                                    callers=[]
+   F 2364    dunGenMapItemInfoList accessors=[(1850, ['stfld'])]
+
+UpdateScript_500 对这些类型的引用（按 TypeRef 名解析+MemberRef parent 检查）：
+   TypeRef 命中: {}  <-- UpdateScript 完全不引用
+   MemberRef 命中: []
+   #US 字符串命中: []
+
+RandomMapObject（随机物件刷怪/刷新组件）：
+   M 1851    .ctor() -> void                          callers=[]
+
+DunGenObjectInfo 的其它使用者：
+   RandomMapObject.spawnablePrefabs 字段类型 = List<DunGenObjectInfo>（只被 ctor 初始化，无业务读取点）
+
+====================================================================================================
+[B] SceneMapGroupData / SceneGrouper / SceneCell —— 静态场景物件的可见性分组（非布局生成）
+====================================================================================================
+TYPE SceneMapGroupData  (TypeDef row 201)
+   extends=UnityEngine.MonoBehaviour
+   F 1539    prefabs                      System.Collections.Generic.List`1<UnityEngine.GameObject>
+   F 1540    groups                       System.Collections.Generic.List`1<SceneGrouper>
+   F 1541    groupEffect                  bool
+   F 1542    cellZ                        int
+   F 1543    cellY                        int
+   F 1544    cellX                        int
+   F 1545    cellMaxSize                  int
+   M 1200    OnCheckBounds(UnityEngine.Bounds, UnityEngine.Bounds) -> void
+   M 1201    SetAllGroupShow(bool) -> void
+   M 1202    IsCanAdd(UnityEngine.GameObject) -> bool
+   M 1203    AddToSceneGroup(UnityEngine.GameObject) -> void
+   M 1204    .ctor() -> void
+
+TYPE SceneGrouper  (TypeDef row 200)
+   extends=System.Object
+   F 1531    oriBound                     UnityEngine.Bounds
+   F 1532    bounds                       UnityEngine.Bounds
+   F 1533    cells                        System.Collections.Generic.List`1<SceneCell>
+   F 1534    isShow                       bool
+   F 1535    isSetPosMin                  bool
+   F 1536    isSetPosMax                  bool
+   F 1537    posMin_                      UnityEngine.Vector3
+   F 1538    posMax_                      UnityEngine.Vector3
+   M 1194    SetShow(bool, bool) -> void
+   M 1195    OnPlayerActorBounds(UnityEngine.Vector3, UnityEngine.Vector3, UnityEngine.Vector3, UnityEngine.Vector3) -> void
+   M 1196    Init(UnityEngine.Vector3, UnityEngine.Vector3) -> void
+   M 1197    IsCanAdd(UnityEngine.GameObject) -> bool
+   M 1198    AddGameObject(UnityEngine.GameObject) -> void
+   M 1199    .ctor() -> void
+
+TYPE SceneCell  (TypeDef row 199)
+   extends=System.Object
+   F 1524    go                           UnityEngine.GameObject
+   F 1525    mr                           UnityEngine.MeshRenderer
+   F 1526    psr                          UnityEngine.ParticleSystemRenderer
+   F 1527    ps                           UnityEngine.ParticleSystem
+   F 1528    anoin                        UnityEngine.Animation
+   F 1529    anor                         UnityEngine.Animator
+   F 1530    isShow                       bool
+   M 1191    Init(UnityEngine.GameObject, UnityEngine.MeshRenderer, UnityEngine.ParticleSystemRenderer) -> void
+   M 1192    SetShow(bool, bool) -> void
+   M 1193    .ctor() -> void
+
+# SceneMapGroupData::OnCheckBounds(UnityEngine.Bounds, UnityEngine.Bounds) -> void
+# SceneMapGroupData::OnCheckBounds(UnityEngine.Bounds, UnityEngine.Bounds) -> void
+IL_000c: ldarga.s       argument(0x0001)
+IL_000e: call           memberref UnityEngine.Bounds::get_min() -> UnityEngine.Vector3
+IL_0013: stloc.0        
+IL_0014: ldarga.s       argument(0x0001)
+IL_0016: call           memberref UnityEngine.Bounds::get_max() -> UnityEngine.Vector3
+IL_001b: stloc.1        
+IL_001c: ldarga.s       argument(0x0002)
+IL_001e: call           memberref UnityEngine.Bounds::get_min() -> UnityEngine.Vector3
+IL_0023: stloc.2        
+IL_0024: ldarga.s       argument(0x0002)
+IL_0026: call           memberref UnityEngine.Bounds::get_max() -> UnityEngine.Vector3
+IL_002b: stloc.3        
+IL_002c: ldc.i4.0       
+IL_002d: stloc.s        local(0x0004)
+IL_002f: br.s           77
+IL_0031: ldarg.0        
+IL_0032: ldfld          field SceneMapGroupData::groups
+IL_0037: ldloc.s        local(0x0004)
+IL_0039: callvirt       memberref System.Collections.Generic.List`1<SceneGrouper>::get_Item(int) -> !0
+IL_003e: ldloc.0        
+IL_003f: ldloc.1        
+IL_0040: ldloc.2        
+IL_0041: ldloc.3        
+IL_0042: callvirt       method SceneGrouper::OnPlayerActorBounds(UnityEngine.Vector3, UnityEngine.Vector3, UnityEngine.Vector3, UnityEngine.Vector3) -> void
+IL_0047: ldloc.s        local(0x0004)
+IL_0049: ldc.i4.1       
+IL_004a: add            
+IL_004b: stloc.s        local(0x0004)
+IL_004d: ldloc.s        local(0x0004)
+IL_004f: ldarg.0        
+IL_0050: ldfld          field SceneMapGroupData::groups
+IL_0055: callvirt       memberref System.Collections.Generic.List`1<SceneGrouper>::get_Count() -> int
+IL_005a: blt.s          49
+IL_005c: ret            
+callers(PluginsInit_300) = []  <-- 无可读调用方
+
+# SceneMapGroupData::SetAllGroupShow(bool) -> void
+# SceneMapGroupData::SetAllGroupShow(bool) -> void
+IL_000c: ldc.i4.0       
+IL_000d: stloc.0        
+IL_000e: br.s           39
+IL_0010: ldarg.0        
+IL_0011: ldfld          field SceneMapGroupData::groups
+IL_0016: ldloc.0        
+IL_0017: callvirt       memberref System.Collections.Generic.List`1<SceneGrouper>::get_Item(int) -> !0
+IL_001c: ldarg.1        
+IL_001d: ldc.i4.1       
+IL_001e: callvirt       method SceneGrouper::SetShow(bool, bool) -> void
+IL_0023: ldloc.0        
+IL_0024: ldc.i4.1       
+IL_0025: add            
+IL_0026: stloc.0        
+IL_0027: ldloc.0        
+IL_0028: ldarg.0        
+IL_0029: ldfld          field SceneMapGroupData::groups
+IL_002e: callvirt       memberref System.Collections.Generic.List`1<SceneGrouper>::get_Count() -> int
+IL_0033: blt.s          16
+IL_0035: ret            
+callers(PluginsInit_300) = []  <-- 无可读调用方
+
+# SceneMapGroupData::IsCanAdd(UnityEngine.GameObject) -> bool
+# SceneMapGroupData::IsCanAdd(UnityEngine.GameObject) -> bool
+IL_000c: ldarg.1        
+IL_000d: callvirt       methodspec UnityEngine.GameObject::GetComponent() -> !!0<>
+IL_0012: stloc.0        
+IL_0013: ldloc.0        
+IL_0014: ldnull         
+IL_0015: call           memberref UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object) -> bool
+IL_001a: brfalse.s      94
+IL_001c: ldloc.0        
+IL_001d: callvirt       memberref UnityEngine.Renderer::get_enabled() -> bool
+IL_0022: brfalse.s      94
+IL_0024: ldloc.0        
+IL_0025: callvirt       memberref UnityEngine.Renderer::get_bounds() -> UnityEngine.Bounds
+IL_002a: stloc.1        
+IL_002b: ldloca.s       local(0x0001)
+IL_002d: call           memberref UnityEngine.Bounds::get_size() -> UnityEngine.Vector3
+IL_0032: ldfld          memberref UnityEngine.Vector3::x
+IL_0037: ldarg.0        
+IL_0038: ldfld          field SceneMapGroupData::cellMaxSize
+IL_003d: conv.r4        
+IL_003e: bge.un.s       94
+IL_0040: ldloc.0        
+IL_0041: callvirt       memberref UnityEngine.Renderer::get_bounds() -> UnityEngine.Bounds
+IL_0046: stloc.1        
+IL_0047: ldloca.s       local(0x0001)
+IL_0049: call           memberref UnityEngine.Bounds::get_size() -> UnityEngine.Vector3
+IL_004e: ldfld          memberref UnityEngine.Vector3::z
+IL_0053: ldarg.0        
+IL_0054: ldfld          field SceneMapGroupData::cellMaxSize
+IL_0059: conv.r4        
+IL_005a: bge.un.s       94
+IL_005c: ldc.i4.1       
+IL_005d: ret            
+IL_005e: ldarg.0        
+IL_005f: ldfld          field SceneMapGroupData::groupEffect
+IL_0064: brfalse.s      118
+IL_0066: ldarg.1        
+IL_0067: callvirt       methodspec UnityEngine.GameObject::GetComponent() -> !!0<>
+IL_006c: ldnull         
+IL_006d: call           memberref UnityEngine.Object::op_Inequality(UnityEngine.Object, UnityEngine.Object) -> bool
+IL_0072: brfalse.s      118
+IL_0074: ldc.i4.1       
+IL_0075: ret            
+IL_0076: ldarg.1        
+IL_0077: callvirt       methodspec UnityEngine.GameObject::GetComponent() -> !!0<>
+IL_007c: call           memberref UnityEngine.Object::op_Implicit(UnityEngine.Object) -> bool
+IL_0081: brtrue.s       144
+IL_0083: ldarg.1        
+IL_0084: callvirt       methodspec UnityEngine.GameObject::GetComponent() -> !!0<>
+IL_0089: call           memberref UnityEngine.Object::op_Implicit(UnityEngine.Object) -> bool
+IL_008e: brfalse.s      146
+IL_0090: ldc.i4.1       
+IL_0091: ret            
+IL_0092: ldc.i4.0       
+IL_0093: ret            
+callers(PluginsInit_300) = []  <-- 无可读调用方
+
+# SceneMapGroupData::AddToSceneGroup(UnityEngine.GameObject) -> void
+# SceneMapGroupData::AddToSceneGroup(UnityEngine.GameObject) -> void
+IL_000c: ldc.i4.0       
+IL_000d: stloc.0        
+IL_000e: br.s           50
+IL_0010: ldarg.0        
+IL_0011: ldfld          field SceneMapGroupData::groups
+IL_0016: ldloc.0        
+IL_0017: callvirt       memberref System.Collections.Generic.List`1<SceneGrouper>::get_Item(int) -> !0
+IL_001c: stloc.1        
+IL_001d: ldloc.1        
+IL_001e: ldarg.1        
+IL_001f: callvirt       method SceneGrouper::IsCanAdd(UnityEngine.GameObject) -> bool
+IL_0024: brfalse.s      46
+IL_0026: ldloc.1        
+IL_0027: ldarg.1        
+IL_0028: callvirt       method SceneGrouper::AddGameObject(UnityEngine.GameObject) -> void
+IL_002d: ret            
+IL_002e: ldloc.0        
+IL_002f: ldc.i4.1       
+IL_0030: add            
+IL_0031: stloc.0        
+IL_0032: ldloc.0        
+IL_0033: ldarg.0        
+IL_0034: ldfld          field SceneMapGroupData::groups
+IL_0039: callvirt       memberref System.Collections.Generic.List`1<SceneGrouper>::get_Count() -> int
+IL_003e: blt.s          16
+IL_0040: ret            
+callers(PluginsInit_300) = []  <-- 无可读调用方
+
+# SceneMapGroupData::.ctor() -> void
+# SceneMapGroupData::.ctor() -> void
+IL_000c: ldarg.0        
+IL_000d: newobj         memberref System.Collections.Generic.List`1<UnityEngine.GameObject>::.ctor() -> void
+IL_0012: stfld          field SceneMapGroupData::prefabs
+IL_0017: ldarg.0        
+IL_0018: newobj         memberref System.Collections.Generic.List`1<SceneGrouper>::.ctor() -> void
+IL_001d: stfld          field SceneMapGroupData::groups
+IL_0022: ldarg.0        
+IL_0023: ldc.i4.1       
+IL_0024: stfld          field SceneMapGroupData::groupEffect
+IL_0029: ldarg.0        
+IL_002a: ldc.i4.s       10
+IL_002c: stfld          field SceneMapGroupData::cellZ
+IL_0031: ldarg.0        
+IL_0032: ldc.i4.s       10
+IL_0034: stfld          field SceneMapGroupData::cellY
+IL_0039: ldarg.0        
+IL_003a: ldc.i4.s       10
+IL_003c: stfld          field SceneMapGroupData::cellX
+IL_0041: ldarg.0        
+IL_0042: ldc.i4.5       
+IL_0043: stfld          field SceneMapGroupData::cellMaxSize
+IL_0048: ldarg.0        
+IL_0049: call           memberref UnityEngine.MonoBehaviour::.ctor() -> void
+IL_004e: ret            
+callers(PluginsInit_300) = []  <-- 无可读调用方
+
+SceneMapGroupData 字段读写点：
+   F 1539    prefabs              accessors=[(1204, ['stfld'])]
+   F 1540    groups               accessors=[(1200, ['ldfld']), (1201, ['ldfld']), (1203, ['ldfld']), (1204, ['stfld'])]
+   F 1541    groupEffect          accessors=[(1202, ['ldfld']), (1204, ['stfld'])]
+   F 1542    cellZ                accessors=[(1204, ['stfld'])]
+   F 1543    cellY                accessors=[(1204, ['stfld'])]
+   F 1544    cellX                accessors=[(1204, ['stfld'])]
+   F 1545    cellMaxSize          accessors=[(1202, ['ldfld']), (1204, ['stfld'])]
+
+SceneMapGroupData 是否存在 Instantiate / AddComponent / AssetBundle 调用：
+    []  <-- 完全没有：它只对场景里已存在的 GameObject 做 bounds 分组与显隐
+
+====================================================================================================
+[C] 服务端场景数据 GJIPJDLMBIB -> 客户端实例化（收方向）
+====================================================================================================
+TYPE GJIPJDLMBIB  (TypeDef row 2328)
+   extends=System.Object
+   F 27779   NCJFJOMJNMB                  ulong
+   F 27780   ACOLFNGKECM                  uint
+   F 27781   LIDNMDMLHBL                  uint
+   F 27782   KNHIEEHINAN                  uint
+   F 27783   AFCKELJAAPI                  uint
+   F 27784   AOKCCILCDEE                  bool
+   F 27785   HEHEJJJEKNA                  ulong
+   F 27786   BJKIOEJICJK                  uint
+   F 27787   KEGLHFLBJIO                  uint
+   F 27788   BLNHPKNOEHF                  uint
+   F 27789   BNPBLJFBDDC                  System.Collections.Generic.List`1<GLLGNAKGMAH>
+   F 27790   NNKEMELLJFA                  System.Collections.Generic.List`1<NAOOKBDGKIH>
+   F 27791   DOKGBJCOHJM                  System.Collections.Generic.List`1<DPGCNKJJJMO>
+   F 27792   OPMHLLBJABN                  System.Collections.Generic.List`1<CDHOAEPOBDE>
+   F 27793   KMMNMELFDOI                  System.Collections.Generic.List`1<MCOEAHEDKEH>
+   F 27794   JPKNEFNHCFD                  System.Collections.Generic.List`1<MJGJAJPAJNH>
+   F 27795   EMCPPJOHCEN                  System.Collections.Generic.List`1<OPHPMBLMLIB>
+   F 27796   INKBDACLBED                  System.Collections.Generic.List`1<LINMBDGDLBP>
+   F 27797   CNGBNLHJIGP                  System.Collections.Generic.List`1<LBICJFMLGKJ>
+   F 27798   FDKLCMOMGNC                  System.Collections.Generic.List`1<FBOCJDGGIGD>
+   F 27799   HMHFOINOEJE                  System.Collections.Generic.List`1<KHONNNPPOOC>
+   F 27800   EPAIIHBFEHF                  System.Collections.Generic.List`1<PMFPLDFHBDE>
+   F 27801   ECCNGCNHLLM                  System.Collections.Generic.List`1<KKEMGGGPDLE>
+   F 27802   NIGLPBMAGHN                  System.Collections.Generic.List`1<FGMJNHNHDDD>
+   F 27803   IGCLGMOKPBL                  System.Collections.Generic.List`1<DCINLPCHLHF>
+   F 27804   AFFCCDFDCEO                  GGBGHKFCDBK
+   F 27805   AJCNICCDOOL                  System.Collections.Generic.Dictionary`2<string, HHLDKNCDDCA>
+   F 27806   KGDODOKIPCP                  bool
+   F 27807   IMBGKLAEOCN                  uint
+   F 27808   OCNCKKIPFML                  long
+   F 27809   CHHOGPCPBAO                  System.Collections.Generic.List`1<ELDLCPAKHCN>
+   F 27810   CBFOCMDKKIC                  System.Collections.Generic.List`1<GJIPJDLMBIB>
+   F 27811   POBAKKDMNIK                  System.Collections.Generic.List`1<AJOKJHNCMBN>
+   F 27812   ABLPBIIFOFG                  uint
+   F 27813   LNLLLHEJIFJ                  System.Collections.Generic.List`1<PGILPCNPCIB>
+   F 27814   CKKOOKAOBII                  System.Collections.Generic.Dictionary`2<uint, MFCGGGHPCHK>
+   F 27815   IJIPANPKGJG                  System.Collections.Generic.List`1<DLGDDEHBHIM>
+   F 27816   CPHMHCPHKIN                  System.Collections.Generic.List`1<FEOCJKHDGEA>
+   M 19909   FNMFCIKDGIO(byte[], int, int) -> int
+   M 19910   GKDEKMCHECF(byte[], int) -> int
+   M 19911   GBFMGNHMGFK() -> void
+   M 19912   .ctor() -> void
+   M 19913   HDHCHLPBICC() -> int
+
+TYPE MCOEAHEDKEH  (TypeDef row 2569)
+   extends=System.Object
+   F 30114   GBKPIAPPCME                  uint
+   F 30115   PBNJGHJGPLN                  uint
+   F 30116   CNHPDAFPOMN                  uint
+   F 30117   HOCJJPLIFDP                  DJEMNPPNBAJ
+   F 30118   FBCMHFFHEIN                  bool
+   F 30119   IKDJIBBHJEA                  DJEMNPPNBAJ
+   F 30120   PDOHCABMOBA                  DJEMNPPNBAJ
+   F 30121   IJKPAONMKCK                  FDBKEDHMFFA
+   F 30122   BFNAMEHDAAO                  uint
+   F 30123   JBOPGPJDPCN                  System.Collections.Generic.List`1<uint>
+   F 30124   OKLOLOAHHJJ                  uint
+   F 30125   CPKIDLODDCJ                  bool
+   F 30126   APCNFIAPOMN                  bool
+   F 30127   OCOMPENLLMN                  bool
+   F 30128   EHDOEHGAENH                  PNHFNKOIKKG
+   F 30129   HDLKLNCJOGG                  ulong
+   F 30130   AHDNIMPAGBP                  ODCFBDOGKEP
+   F 30131   EEEPOMNPBPJ                  string
+   F 30132   CLPFJBDCCMM                  BIMFNAFFMPO
+   F 30133   KLODOMMPEHJ                  AJOHPLIJINK
+   F 30134   PGKJJNPOFOC                  uint
+   M 22160   GKDEKMCHECF(byte[], int) -> int
+   M 22161   GBFMGNHMGFK() -> void
+   M 22162   HDHCHLPBICC() -> int
+   M 22163   FNMFCIKDGIO(byte[], int, int) -> int
+   M 22164   .ctor() -> void
+
+TYPE AJOKJHNCMBN  (TypeDef row 8444)
+   extends=System.Object
+   F 77666   PBNJGHJGPLN                  uint
+   F 77667   CNGBNLHJIGP                  System.Collections.Generic.List`1<AMNONEIIFBN>
+   M 72252   FNMFCIKDGIO(byte[], int, int) -> int
+   M 72253   .ctor() -> void
+   M 72254   HDHCHLPBICC() -> int
+   M 72255   GBFMGNHMGFK() -> void
+   M 72256   GKDEKMCHECF(byte[], int) -> int
+
+TYPE AMNONEIIFBN  (TypeDef row 1757)
+   extends=System.Object
+   F 14800   HOCJJPLIFDP                  DJEMNPPNBAJ
+   F 14801   PDOHCABMOBA                  DJEMNPPNBAJ
+   F 14802   CHFJOPHBKOF                  DJEMNPPNBAJ
+   M 15261   .ctor() -> void
+   M 15262   HDHCHLPBICC() -> int
+   M 15263   GBFMGNHMGFK() -> void
+   M 15264   FNMFCIKDGIO(byte[], int, int) -> int
+   M 15265   GKDEKMCHECF(byte[], int) -> int
+
+# C1 网络响应类 OGICIEPDONM 携带 GJIPJDLMBIB，落到 GameManager
+   OGICIEPDONM.OAHJMENDNEH : GJIPJDLMBIB (field 41111)
+      accessor M 18752   ldfld                  PNGHIHECFEC/OKCBJCJJNKF::JPNJKJODFCI(OGICIEPDONM) -> void
+      accessor M 18753   ldfld                  PNGHIHECFEC/OKCBJCJJNKF::APBCBAKHOIN(OGICIEPDONM) -> void
+      accessor M 18754   ldfld                  PNGHIHECFEC/OKCBJCJJNKF::KCFGPCGJBGG(OGICIEPDONM) -> void
+      accessor M 33444   ldfld,stfld            OGICIEPDONM::FNMFCIKDGIO(byte[], int, int) -> int
+      accessor M 33447   ldfld                  OGICIEPDONM::HDHCHLPBICC() -> int
+      accessor M 33448   ldfld                  OGICIEPDONM::GKDEKMCHECF(byte[], int) -> int
+      accessor M 94805   ldfld,stfld            DOJCPBNLOOJ/FDFDEDJFHJN::ONLKFBGJAJD(NBIGNJPAHJL, int) -> void
+      accessor M 94808   ldfld                  DOJCPBNLOOJ/HEENHMDPNEO::BEGEGHLALHN(OGICIEPDONM, int) -> void
+      accessor M 145602  ldfld                  CHJFAIMOFKF/HJDGLAJKHOP::HIEFCHOEDBG(OGICIEPDONM) -> void
+
+# 回调 CHJFAIMOFKF/HJDGLAJKHOP::HIEFCHOEDBG(OGICIEPDONM) -> void
+# CHJFAIMOFKF/HJDGLAJKHOP::HIEFCHOEDBG(OGICIEPDONM) -> void
+IL_000c: ldarg.1        
+IL_000d: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_0012: brfalse.s      60
+IL_0014: ldarg.1        
+IL_0015: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_001a: ldfld          field GJIPJDLMBIB::KEGLHFLBJIO
+IL_001f: ldc.i4         10166
+IL_0024: ble.un.s       60
+IL_0026: ldc.i4         20231
+IL_002b: ldc.i4.0       
+IL_002c: ldstr          "SecondTipUI"
+IL_0031: ldc.r4         1.2000000476837158
+IL_0036: call           method SecondTipUI::Show(uint, int, string, float) -> void
+IL_003b: ret            
+IL_003c: ldarg.0        
+IL_003d: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::<>4__this
+IL_0042: ldarg.1        
+IL_0043: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_0048: call           method CHJFAIMOFKF::FNDFEPMLBPI(GJIPJDLMBIB) -> void
+IL_004d: ldarg.0        
+IL_004e: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::<>4__this
+IL_0053: call           method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_0058: ldarg.0        
+IL_0059: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_005e: ldfld          field LOJMDJODNMI::ACOLFNGKECM
+IL_0063: stfld          field GJIPJDLMBIB::ACOLFNGKECM
+IL_0068: ldarg.0        
+IL_0069: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::needTip
+IL_006e: brfalse.s      177
+IL_0070: ldarg.0        
+IL_0071: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::<>4__this
+IL_0076: call           method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_007b: ldfld          field GJIPJDLMBIB::AFFCCDFDCEO
+IL_0080: brfalse.s      177
+IL_0082: ldc.i4         900067
+IL_0087: ldarg.0        
+IL_0088: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::<>4__this
+IL_008d: call           method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_0092: ldfld          field GJIPJDLMBIB::AFFCCDFDCEO
+IL_0097: ldfld          field GGBGHKFCDBK::EEEPOMNPBPJ
+IL_009c: call           methodspec ACFONCPAMLF::PFPBDILIMCB(uint, !!0) -> string<>
+IL_00a1: ldc.i4.0       
+IL_00a2: ldstr          "SecondTipUI"
+IL_00a7: ldc.r4         1.2000000476837158
+IL_00ac: call           method SecondTipUI::Show(string, int, string, float) -> void
+IL_00b1: ldarg.0        
+IL_00b2: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::callBack
+IL_00b7: dup            
+IL_00b8: brtrue.s       188
+IL_00ba: pop            
+IL_00bb: ret            
+IL_00bc: callvirt       memberref System.Action::Invoke() -> void
+IL_00c1: ret            
+callers: ['CHJFAIMOFKF::NAMNFODOAHI(LOJMDJODNMI, bool, System.Action) -> void']
+
+# C2 场景构建入口 NHPCAPJMHDF::HJNPLAOLDDH(GJIPJDLMBIB, Action, bool, int)
+callers: ['CHJFAIMOFKF::DMBNALDKPOF() -> void', 'CHJFAIMOFKF/EIMMCPKNEFM::OGJIGKLAIKB() -> void', 'CHJFAIMOFKF::LHFDMEEBHPD(GDDNLFNOBBP, int) -> void', 'CHJFAIMOFKF::BKLACKDMNOK() -> void']
+# NHPCAPJMHDF::HJNPLAOLDDH(GJIPJDLMBIB, System.Action, bool, int) -> void
+IL_000c: ldarg.1        
+IL_000d: brtrue.s       65
+IL_000f: ldsfld         memberref Log::mask
+IL_0014: ldc.i4.0       
+IL_0017: ldc.i4.1       
+IL_0018: newarr         typeref System.Object
+IL_001d: dup            
+IL_001e: ldc.i4.0       
+IL_001f: ldstr          "InitMap:Map==null  mapInitReason:{0}"
+IL_0024: ldarg.s        argument(0x0004)
+IL_0026: box            typeref System.Int32
+   ---
+IL_0086: ldloc.0        
+IL_0087: call           method LMPDAHGJAJH::JEFIACHHAOD() -> HDIHAJCKBAJ
+IL_008c: callvirt       method HDIHAJCKBAJ::GPHHEBNGAJK() -> ulong
+IL_0091: ldarg.s        argument(0x0004)
+IL_0093: call           method Je.Base.Net.SceneRecordManager::StartRecord(GJIPJDLMBIB, ECPJNAHBJCI, ulong, int) -> void
+IL_0098: call           memberref PuzzleBox.RenderManager::get_instance() -> PuzzleBox.RenderManager
+IL_009d: ldc.i4.1       
+   ---
+IL_00cd: ldc.i4.1       
+IL_00ce: newarr         typeref System.Object
+IL_00d3: dup            
+IL_00d4: ldc.i4.0       
+IL_00d5: ldstr          "UGC2 InitMap->CreationId:{0} MapId:{1}"
+IL_00da: ldarg.1        
+IL_00db: ldfld          field GJIPJDLMBIB::NCJFJOMJNMB
+   ---
+IL_016a: ldc.i4.0       
+IL_016b: stloc.2        
+IL_016c: ldarg.0        
+IL_016d: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+IL_0172: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+IL_0177: callvirt       memberref System.Collections.Generic.List`1<MCOEAHEDKEH>::GetEnumerator() -> Enumerator<!0>
+IL_017c: stloc.s        local(0x0005)
+   ---
+IL_04bd: ldnull         
+IL_04be: ldc.i4.1       
+IL_04bf: ldarg.0        
+IL_04c0: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+IL_04c5: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+IL_04ca: callvirt       memberref System.Collections.Generic.List`1<MCOEAHEDKEH>::get_Count() -> int
+IL_04cf: ldc.i4.2       
+   ---
+IL_050d: stsfld         field LoadingUI::GetLoadingProgress
+IL_0512: ldarg.0        
+IL_0513: call           method LMPDAHGJAJH::JEFIACHHAOD() -> HDIHAJCKBAJ
+IL_0518: callvirt       method HDIHAJCKBAJ::DJNFJIHODBG() -> uint
+IL_051d: call           method DataConfig.Map_czrConfigTable::GetById(uint) -> DataConfig.Map_czrConfig
+IL_0522: stfld          field NHPCAPJMHDF::MKLAOGOJLOF
+IL_0527: ldc.i4.1       
+   ---
+IL_0569: ldc.i4.1       
+IL_056a: newarr         typeref System.Object
+IL_056f: dup            
+IL_0570: ldc.i4.0       
+IL_0571: ldstr          "MapRoomCount:{0} isBigMap:{1}"
+IL_0576: ldloc.2        
+IL_0577: box            typeref System.Int32
+   ---
+# 后续调用链（本方法内部调用的 build/instantiate 子过程）：
+    IL_0080: call           method NHPCAPJMHDF::NHMMMLKFIDP(bool) -> void
+    IL_00ba: call           method NHPCAPJMHDF::LIEFLGNFLLM() -> UnityEngine.GameObject
+    IL_00fd: call           method NHPCAPJMHDF::BADDKFFJGMJ(GJIPJDLMBIB) -> void
+    IL_0103: call           method NHPCAPJMHDF::KKCGAABFLBA() -> void
+    IL_0111: call           method NHPCAPJMHDF::HKLJKNKPBNE() -> void
+    IL_0165: call           method NHPCAPJMHDF::BFLKHIGBMGO(DataConfig.MapPosConfig) -> void
+    IL_016d: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+    IL_0215: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+    IL_025f: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+    IL_02a9: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+    IL_02f3: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+    IL_040c: call           method NHPCAPJMHDF::FPJCALOFOPB() -> UnityEngine.Transform
+    IL_0438: call           method NHPCAPJMHDF::PNJEILIDMHI() -> void
+    IL_046b: call           method NHPCAPJMHDF::HGPIGJCEDKE(bool) -> void
+    IL_0472: call           method NHPCAPJMHDF::KMFEPJLFJBM(bool) -> void
+    IL_04c0: call           method NHPCAPJMHDF::EMMDDLNMJJA() -> GJIPJDLMBIB
+    IL_05d1: call           method NHPCAPJMHDF::HIHGCFFGBNJ(bool) -> void
+    IL_0612: call           method NHPCAPJMHDF::HMDFDEKKMPH() -> void
+    IL_0618: call           method NHPCAPJMHDF::KDNEBAIOHKP() -> void
+    IL_0621: call           method NHPCAPJMHDF::HNDIJEIGBBK(UnityEngine.Vector3, UnityEngine.Vector3) -> void
+    IL_0627: call           method NHPCAPJMHDF::OODPCHKOKPH() -> void
+    IL_062d: call           method NHPCAPJMHDF::NKOOONPIGBI() -> void
+    IL_0633: call           method NHPCAPJMHDF::OOBPDHNPHMC() -> void
+    IL_0643: call           method NHPCAPJMHDF::GNOHEFCGOPF() -> bool
+    IL_064b: call           method NHPCAPJMHDF::NHNLOCJHKDD() -> void
+    IL_0654: call           method NHPCAPJMHDF::MNFEAPDAGJD(bool) -> void
+    IL_065a: call           method NHPCAPJMHDF::LHBDLDMBFFI() -> void
+    IL_0660: call           method NHPCAPJMHDF::FFOOGADEBHA() -> void
+
+# C3 单条实体 -> GameObject，坐标/朝向/缩放全部取自服务端字段
+# HDLOBBEFGHC::OJHDHPLGOJD(uint, uint, MCOEAHEDKEH, DataConfig.UGC2PrefabConfig) -> void
+IL_0040: ldarg.0        
+IL_0041: ldfld          field HDLOBBEFGHC::DCPJLENAKFN
+IL_0046: ldfld          field DataConfig.UGC2PrefabConfig::ID
+IL_004b: call           method DataConfig.UGC2ItemConfigTable::GetByID(uint) -> DataConfig.UGC2ItemConfig
+   ---
+IL_0056: ldarg.0        
+IL_0057: ldfld          field HDLOBBEFGHC::DCPJLENAKFN
+IL_005c: call           method FBJOEFHOEAH::EEDCGBLFHPP(DataConfig.UGC2PrefabConfig) -> string
+IL_0061: stfld          field HDLOBBEFGHC::FJLDONKJPFJ
+   ---
+IL_01f9: ldfld          field HDLOBBEFGHC::IHIJAGHAPHD
+IL_01fe: callvirt       method NHPCAPJMHDF::DCBPLLCEKOG(uint) -> UnityEngine.Transform
+IL_0203: callvirt       memberref UnityEngine.Transform::SetParent(UnityEngine.Transform) -> void
+IL_0208: br.s           543
+   ---
+IL_0210: call           method NHPCAPJMHDF::DGHKEFAPAHF() -> NHPCAPJMHDF
+IL_0215: callvirt       method NHPCAPJMHDF::FPJCALOFOPB() -> UnityEngine.Transform
+IL_021a: callvirt       memberref UnityEngine.Transform::SetParent(UnityEngine.Transform) -> void
+IL_021f: ldarg.3        
+   ---
+IL_022e: ldfld          field MCOEAHEDKEH::KLODOMMPEHJ
+IL_0233: call           method DPNGBIDBMHE::BJLMBCBDLJL(AJOHPLIJINK) -> DJEMNPPNBAJ
+IL_0238: stfld          field MCOEAHEDKEH::HOCJJPLIFDP
+IL_023d: ldarg.0        
+   ---
+IL_023e: call           method HDLOBBEFGHC::AMAPPILONPJ() -> UnityEngine.Transform
+IL_0243: ldarg.3        
+IL_0244: ldfld          field MCOEAHEDKEH::HOCJJPLIFDP
+IL_0249: call           method EJHEIENMLJF::OODLEKHGLIG(DJEMNPPNBAJ) -> UnityEngine.Vector3
+   ---
+IL_0244: ldfld          field MCOEAHEDKEH::HOCJJPLIFDP
+IL_0249: call           method EJHEIENMLJF::OODLEKHGLIG(DJEMNPPNBAJ) -> UnityEngine.Vector3
+IL_024e: callvirt       memberref UnityEngine.Transform::set_localPosition(UnityEngine.Vector3) -> void
+IL_0253: ldarg.0        
+   ---
+IL_0254: call           method HDLOBBEFGHC::AMAPPILONPJ() -> UnityEngine.Transform
+IL_0259: ldarg.3        
+IL_025a: ldfld          field MCOEAHEDKEH::IKDJIBBHJEA
+IL_025f: call           method EJHEIENMLJF::OODLEKHGLIG(DJEMNPPNBAJ) -> UnityEngine.Vector3
+   ---
+IL_025a: ldfld          field MCOEAHEDKEH::IKDJIBBHJEA
+IL_025f: call           method EJHEIENMLJF::OODLEKHGLIG(DJEMNPPNBAJ) -> UnityEngine.Vector3
+IL_0264: callvirt       memberref UnityEngine.Transform::set_localEulerAngles(UnityEngine.Vector3) -> void
+IL_0269: ldarg.0        
+   ---
+IL_026a: call           method HDLOBBEFGHC::AMAPPILONPJ() -> UnityEngine.Transform
+IL_026f: ldarg.3        
+IL_0270: ldfld          field MCOEAHEDKEH::PDOHCABMOBA
+IL_0275: call           method EJHEIENMLJF::OODLEKHGLIG(DJEMNPPNBAJ) -> UnityEngine.Vector3
+   ---
+IL_0270: ldfld          field MCOEAHEDKEH::PDOHCABMOBA
+IL_0275: call           method EJHEIENMLJF::OODLEKHGLIG(DJEMNPPNBAJ) -> UnityEngine.Vector3
+IL_027a: callvirt       memberref UnityEngine.Transform::set_localScale(UnityEngine.Vector3) -> void
+IL_027f: ldarg.0        
+   ---
+
+# C4 房间 prefab 资源解析：MCOEAHEDKEH.PBNJGHJGPLN -> UGC2PrefabConfigTable::TryGetByID -> cfg.Resource -> 资源包异步加载
+# NHPCAPJMHDF::NHNLOCJHKDD() -> void
+IL_0047: ldloca.s       local(0x0003)
+IL_0049: call           memberref System.Collections.Generic.KeyValuePair`2<uint, MCOEAHEDKEH>::get_Value() -> !1
+IL_004e: ldfld          field MCOEAHEDKEH::EHDOEHGAENH
+IL_0053: ldc.i4.s       40
+IL_0055: bne.un.s       162
+   ---
+IL_0055: bne.un.s       162
+IL_0057: ldloca.s       local(0x0003)
+IL_0059: call           memberref System.Collections.Generic.KeyValuePair`2<uint, MCOEAHEDKEH>::get_Value() -> !1
+IL_005e: ldfld          field MCOEAHEDKEH::PBNJGHJGPLN
+IL_0063: stloc.s        local(0x0004)
+   ---
+IL_0063: stloc.s        local(0x0004)
+IL_0065: ldloc.s        local(0x0004)
+IL_0067: ldloca.s       local(0x0005)
+IL_0069: call           method DataConfig.UGC2PrefabConfigTable::TryGetByID(uint, byref DataConfig.UGC2PrefabConfig) -> bool
+IL_006e: pop            
+   ---
+IL_00f1: ldloca.s       local(0x0009)
+IL_00f3: call           memberref System.Collections.Generic.KeyValuePair`2<uint, int>::get_Key() -> !0
+IL_00f8: ldloca.s       local(0x000B)
+IL_00fa: call           method DataConfig.UGC2PrefabConfigTable::TryGetByID(uint, byref DataConfig.UGC2PrefabConfig) -> bool
+IL_00ff: pop            
+   ---
+IL_0151: call           method NHPCAPJMHDF::DGHKEFAPAHF() -> NHPCAPJMHDF
+IL_0156: ldfld          field NHPCAPJMHDF::LJKLNNFPDEI
+IL_015b: ldloc.s        local(0x000B)
+IL_015d: ldfld          field DataConfig.UGC2PrefabConfig::Resource
+IL_0162: ldloc.s        local(0x000A)
+   ---
+IL_0183: stloc.s        local(0x000C)
+IL_0185: stfld          field NHPCAPJMHDF/MBKLKAHFCMJ::<>9__0
+IL_018a: ldloc.s        local(0x000C)
+IL_018c: callvirt       method ENGCAGBLDCB::GBPHHACKGPB(string, int, int, System.Action) -> void
+IL_0191: ldloca.s       local(0x0008)
+   ---
+
+# C5 房间装配完成后按相邻关系处理门：RoomRefrence::CheckDoorParent / CheckBlockDoorParent
+IL_02a7: ldarg.0        
+IL_02a8: ldfld          field HDLOBBEFGHC::GCGDBNDGBLF
+IL_02ad: callvirt       memberref UnityEngine.Transform::get_position() -> UnityEngine.Vector3
+IL_02b2: call           memberref RoomRefrence::CheckBlockDoorParent(UnityEngine.Transform, UnityEngine.Vector3) -> AudioObjectWiwserPlayer
+IL_02b7: pop            
+   ---
+IL_02db: ldfld          field HDLOBBEFGHC::EHDOEHGAENH
+IL_02e0: ldc.i4.s       100
+IL_02e2: ceq            
+IL_02e4: call           memberref RoomRefrence::CheckDoorParent(UnityEngine.Transform, bool) -> AudioObjectWiwserPlayer
+IL_02e9: pop            
+   ---
+IL_0700: call           memberref Enumerator<FuncObjGroup>::get_Current() -> !0
+IL_0705: stloc.s        local(0x000B)
+IL_0707: ldloc.s        local(0x000B)
+IL_0709: ldfld          memberref FuncObjGroup::funType
+IL_070e: ldc.i4.7       
+   ---
+
+# C6 空间/房间推送回调 PNGHIHECFEC（字段：spaceId/roomId...）
+TYPE ACDLBEHHBPI  (TypeDef row 11418)
+   extends=System.Object
+   F 101560  HAPHEABLKIB                  string
+   F 101561  CLHFCHPELME                  string
+   F 101562  EJDANMHNLPN                  uint
+   F 101563  EDDKPOPHGDK                  NPKLDIODKND
+   F 101564  ANOJOEJCLOA                  uint
+   F 101565  ACOLFNGKECM                  uint
+   F 101566  LIDIPOOFLBL                  uint
+   F 101567  DBPHKCAEAGD                  System.Collections.Generic.List`1<string>
+   F 101568  PPCMDFEIOEM                  bool
+   F 101569  EBILGFKKEJC                  ulong
+   F 101570  NCJFJOMJNMB                  ulong
+   F 101571  CCBHGCAKGPN                  ulong
+   F 101572  LMLIGIPGFAF                  bool
+   F 101573  DHNCJALBGBI                  bool
+   F 101574  EBDODKKKEAA                  string
+   F 101575  PLDNACOLDJH                  System.Collections.Generic.List`1<string>
+   M 96641   GKDEKMCHECF(byte[], int) -> int
+   M 96642   GBFMGNHMGFK() -> void
+   M 96643   HDHCHLPBICC() -> int
+   M 96644   FNMFCIKDGIO(byte[], int, int) -> int
+   M 96645   .ctor() -> void
+# PNGHIHECFEC/OKCBJCJJNKF::JPNJKJODFCI(OGICIEPDONM) -> void
+# PNGHIHECFEC/OKCBJCJJNKF::JPNJKJODFCI(OGICIEPDONM) -> void
+IL_000c: ldarg.1        
+IL_000d: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_0012: brfalse.s      60
+IL_0014: ldarg.1        
+IL_0015: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_001a: ldfld          field GJIPJDLMBIB::KEGLHFLBJIO
+IL_001f: ldc.i4         10166
+IL_0024: ble.un.s       60
+IL_0026: ldc.i4         20231
+IL_002b: ldc.i4.0       
+IL_002c: ldstr          "SecondTipUI"
+IL_0031: ldc.r4         1.2000000476837158
+IL_0036: call           method SecondTipUI::Show(uint, int, string, float) -> void
+IL_003b: ret            
+IL_003c: call           method LMPDAHGJAJH::HMDNEDCANLI() -> CHJFAIMOFKF
+IL_0041: ldarg.1        
+IL_0042: ldfld          field OGICIEPDONM::OAHJMENDNEH
+IL_0047: stfld          field CHJFAIMOFKF::AOMOOCMDKPC
+IL_004c: ldarg.0        
+IL_004d: ldfld          field PNGHIHECFEC/OKCBJCJJNKF::notice
+IL_0052: ldfld          field ACDLBEHHBPI::DHNCJALBGBI
+IL_0057: brtrue.s       129
+IL_0059: call           method LMPDAHGJAJH::HMDNEDCANLI() -> CHJFAIMOFKF
+IL_005e: callvirt       method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_0063: brfalse.s      129
+IL_0065: call           method LMPDAHGJAJH::HMDNEDCANLI() -> CHJFAIMOFKF
+IL_006a: callvirt       method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_006f: ldfld          field GJIPJDLMBIB::NCJFJOMJNMB
+IL_0074: ldarg.0        
+IL_0075: ldfld          field PNGHIHECFEC/OKCBJCJJNKF::notice
+IL_007a: ldfld          field ACDLBEHHBPI::NCJFJOMJNMB
+IL_007f: beq.s          222
+IL_0081: call           method LMPDAHGJAJH::ABGMLLEIAMB() -> DOJCPBNLOOJ
+IL_0086: ldarg.0        
+IL_0087: ldfld          field PNGHIHECFEC/OKCBJCJJNKF::notice
+IL_008c: ldfld          field ACDLBEHHBPI::NCJFJOMJNMB
+IL_0091: ldarg.0        
+IL_0092: ldfld          field PNGHIHECFEC/OKCBJCJJNKF::roomId
+IL_0097: ldarg.0        
+IL_0098: ldfld          field PNGHIHECFEC/OKCBJCJJNKF::notice
+IL_009d: ldfld          field ACDLBEHHBPI::LMLIGIPGFAF
+IL_00a2: ldarg.0        
+IL_00a3: ldfld          field PNGHIHECFEC/OKCBJCJJNKF::<>9__2
+IL_00a8: dup            
+IL_00a9: brtrue.s       193
+IL_00ab: pop            
+IL_00ac: ldarg.0        
+IL_00ad: ldarg.0        
+IL_00ae: ldftn          method PNGHIHECFEC/OKCBJCJJNKF::KCFGPCGJBGG(OGICIEPDONM) -> void
+IL_00b4: newobj         memberref System.Action`1<OGICIEPDONM>::.ctor(object, native int) -> void
+IL_00b9: dup            
+IL_00ba: stloc.0        
+IL_00bb: stfld          field PNGHIHECFEC/OKCBJCJJNKF::<>9__2
+IL_00c0: ldloc.0        
+IL_00c1: ldc.i4.1       
+IL_00c2: ldarg.0        
+IL_00c3: ldfld          field PNGHIHECFEC/OKCBJCJJNKF::notice
+IL_00c8: ldfld          field ACDLBEHHBPI::LIDIPOOFLBL
+IL_00cd: ldarg.0        
+
+====================================================================================================
+[D] 反向：UGC2 编辑器在本地生成'区域盒'并上传 GJIPJDLMBIB（生成只发生在编辑器）
+====================================================================================================
+# D1 PCPOBCNNFAO::KPEFOAGMFEA(NOFKCAKOBAM) —— 把本地已摆放的 prefab 转成区域盒
+# PCPOBCNNFAO::KPEFOAGMFEA(NOFKCAKOBAM) -> void
+IL_000c: ldarg.1        
+IL_000d: callvirt       method NOFKCAKOBAM::JEHOGHIPBDH() -> DataConfig.UGC2PrefabConfig
+IL_0012: brfalse.s      47
+IL_0014: ldarg.1        
+IL_0015: callvirt       method NOFKCAKOBAM::NDFDGAHCIJE() -> UnityEngine.Transform
+IL_001a: ldnull         
+IL_001b: call           memberref UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object) -> bool
+IL_0020: brtrue.s       47
+IL_0022: ldarg.1        
+IL_0023: ldfld          field NOFKCAKOBAM::LEEGCDJKNPF
+IL_0028: call           methodspec UtilExtension::OCJAICDKBDL(System.Collections.Generic.List`1<!!0>) -> int<>
+IL_002d: brtrue.s       48
+IL_002f: ret            
+IL_0030: ldarg.0        
+IL_0031: ldfld          field PCPOBCNNFAO::IIDAIEBHBGA
+IL_0036: ldnull         
+IL_0037: call           memberref UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object) -> bool
+IL_003c: brfalse.s      78
+IL_003e: ldarg.0        
+IL_003f: ldstr          "HelperGo"
+IL_0044: newobj         memberref UnityEngine.GameObject::.ctor(string) -> void
+IL_0049: stfld          field PCPOBCNNFAO::IIDAIEBHBGA
+IL_004e: ldarg.0        
+IL_004f: ldfld          field PCPOBCNNFAO::IIDAIEBHBGA
+IL_0054: callvirt       memberref UnityEngine.GameObject::get_transform() -> UnityEngine.Transform
+IL_0059: stloc.0        
+IL_005a: ldloc.0        
+IL_005b: ldarg.1        
+IL_005c: callvirt       method NOFKCAKOBAM::NDFDGAHCIJE() -> UnityEngine.Transform
+IL_0061: callvirt       memberref UnityEngine.Transform::SetParent(UnityEngine.Transform) -> void
+IL_0066: newobj         method AJOKJHNCMBN::.ctor() -> void
+IL_006b: stloc.1        
+IL_006c: ldloc.1        
+IL_006d: ldarg.1        
+IL_006e: callvirt       method NOFKCAKOBAM::JEHOGHIPBDH() -> DataConfig.UGC2PrefabConfig
+IL_0073: ldfld          field DataConfig.UGC2PrefabConfig::ID
+IL_0078: stfld          field AJOKJHNCMBN::PBNJGHJGPLN
+IL_007d: ldarg.1        
+IL_007e: ldfld          field NOFKCAKOBAM::LEEGCDJKNPF
+IL_0083: callvirt       memberref System.Collections.Generic.List`1<UnityEngine.GameObject>::GetEnumerator() -> Enumerator<!0>
+IL_0088: stloc.2        
+IL_0089: br             354
+IL_008e: ldloca.s       local(0x0002)
+IL_0090: call           memberref Enumerator<UnityEngine.GameObject>::get_Current() -> !0
+IL_0095: stloc.3        
+IL_0096: ldloc.3        
+IL_0097: ldnull         
+IL_0098: call           memberref UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object) -> bool
+IL_009d: brtrue         354
+IL_00a2: ldloc.3        
+IL_00a3: callvirt       memberref UnityEngine.GameObject::get_transform() -> UnityEngine.Transform
+IL_00a8: callvirt       memberref UnityEngine.Transform::get_childCount() -> int
+IL_00ad: brfalse        354
+IL_00b2: ldloc.3        
+IL_00b3: callvirt       memberref UnityEngine.GameObject::get_transform() -> UnityEngine.Transform
+IL_00b8: ldc.i4.0       
+IL_00b9: callvirt       memberref UnityEngine.Transform::GetChild(int) -> UnityEngine.Transform
+IL_00be: dup            
+IL_00bf: brtrue.s       197
+IL_00c1: pop            
+IL_00c2: ldnull         
+IL_00c3: br.s           203
+IL_00c5: ldc.i4.1       
+IL_00c6: call           methodspec UnityEngine.Component::GetComponentInChildren(bool) -> !!0<>
+IL_00cb: stloc.s        local(0x0004)
+IL_00cd: ldloc.s        local(0x0004)
+IL_00cf: ldnull         
+IL_00d0: call           memberref UnityEngine.Object::op_Equality(UnityEngine.Object, UnityEngine.Object) -> bool
+IL_00d5: brtrue         354
+IL_00da: ldloc.0        
+IL_00db: ldloc.s        local(0x0004)
+IL_00dd: callvirt       memberref UnityEngine.Component::get_transform() -> UnityEngine.Transform
+IL_00e2: callvirt       memberref UnityEngine.Transform::SetParent(UnityEngine.Transform) -> void
+IL_00e7: ldloc.0        
+IL_00e8: ldloc.s        local(0x0004)
+IL_00ea: callvirt       memberref UnityEngine.BoxCollider::get_center() -> UnityEngine.Vector3
+IL_00ef: callvirt       memberref UnityEngine.Transform::set_localPosition(UnityEngine.Vector3) -> void
+IL_00f4: ldloc.0        
+IL_00f5: ldloc.s        local(0x0004)
+IL_00f7: callvirt       memberref UnityEngine.BoxCollider::get_size() -> UnityEngine.Vector3
+IL_00fc: callvirt       memberref UnityEngine.Transform::set_localScale(UnityEngine.Vector3) -> void
+IL_0101: ldloc.0        
+IL_0102: call           memberref UnityEngine.Quaternion::get_identity() -> UnityEngine.Quaternion
+IL_0107: callvirt       memberref UnityEngine.Transform::set_localRotation(UnityEngine.Quaternion) -> void
+IL_010c: ldloc.0        
+IL_010d: ldarg.1        
+IL_010e: callvirt       method NOFKCAKOBAM::NDFDGAHCIJE() -> UnityEngine.Transform
+IL_0113: callvirt       memberref UnityEngine.Transform::SetParent(UnityEngine.Transform) -> void
+IL_0118: newobj         method AMNONEIIFBN::.ctor() -> void
+IL_011d: stloc.s        local(0x0005)
+IL_011f: ldloc.s        local(0x0005)
+IL_0121: ldloc.0        
+IL_0122: callvirt       memberref UnityEngine.Transform::get_localPosition() -> UnityEngine.Vector3
+IL_0127: call           method DPNGBIDBMHE::BJLMBCBDLJL(UnityEngine.Vector3) -> DJEMNPPNBAJ
+IL_012c: stfld          field AMNONEIIFBN::HOCJJPLIFDP
+IL_0131: ldloc.s        local(0x0005)
+IL_0133: ldloc.0        
+IL_0134: callvirt       memberref UnityEngine.Transform::get_localEulerAngles() -> UnityEngine.Vector3
+IL_0139: call           method DPNGBIDBMHE::BJLMBCBDLJL(UnityEngine.Vector3) -> DJEMNPPNBAJ
+IL_013e: stfld          field AMNONEIIFBN::CHFJOPHBKOF
+IL_0143: ldloc.s        local(0x0005)
+IL_0145: ldloc.0        
+IL_0146: callvirt       memberref UnityEngine.Transform::get_localScale() -> UnityEngine.Vector3
+IL_014b: call           method DPNGBIDBMHE::BJLMBCBDLJL(UnityEngine.Vector3) -> DJEMNPPNBAJ
+IL_0150: stfld          field AMNONEIIFBN::PDOHCABMOBA
+IL_0155: ldloc.1        
+IL_0156: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+IL_015b: ldloc.s        local(0x0005)
+IL_015d: callvirt       memberref System.Collections.Generic.List`1<AMNONEIIFBN>::Add(!0) -> void
+IL_0162: ldloca.s       local(0x0002)
+IL_0164: call           memberref Enumerator<UnityEngine.GameObject>::MoveNext() -> bool
+IL_0169: brtrue         142
+IL_016e: leave.s        382
+IL_0170: ldloca.s       local(0x0002)
+IL_0172: constrained.   typespec Enumerator<UnityEngine.GameObject>
+IL_0178: callvirt       memberref System.IDisposable::Dispose() -> void
+IL_017d: endfinally     
+IL_017e: ldarg.0        
+IL_017f: call           method PCPOBCNNFAO::MMBONPLOEPO() -> GJIPJDLMBIB
+IL_0184: ldfld          field GJIPJDLMBIB::POBAKKDMNIK
+IL_0189: ldloc.1        
+IL_018a: callvirt       memberref System.Collections.Generic.List`1<AJOKJHNCMBN>::Add(!0) -> void
+IL_018f: ret            
+callers: ['PCPOBCNNFAO::JKFDPIFEHON(System.Collections.Generic.List`1<NOFKCAKOBAM>) -> void']
+
+# D2 PCPOBCNNFAO::MMBONPLOEPO() 只是取网络管理器的 GJIPJDLMBIB（不是新建）
+# PCPOBCNNFAO::MMBONPLOEPO() -> GJIPJDLMBIB
+IL_0001: call           method LMPDAHGJAJH::ABGMLLEIAMB() -> DOJCPBNLOOJ
+IL_0006: callvirt       method DOJCPBNLOOJ::HBBAHCFFJNG() -> GJIPJDLMBIB
+IL_000b: ret            
+
+# D3 上传：DOJCPBNLOOJ::ENFJEICFLEP(GJIPJDLMBIB,...) -> IOKINENDMOI(ReqChangeDraft)
+IL_002f: newarr         typeref System.Object
+IL_0034: dup            
+IL_0035: ldc.i4.0       
+IL_0036: ldstr          "[UGC2GateSystem] ReqChangeDraft"
+IL_003b: stelem.ref     
+   ---
+IL_0042: ldfld          field DOJCPBNLOOJ/LOJBFHHCNIJ::info
+IL_0047: brtrue.s       74
+IL_0049: ret            
+IL_004a: newobj         method IOKINENDMOI::.ctor() -> void
+IL_004f: dup            
+   ---
+IL_0050: ldloc.0        
+IL_0051: ldfld          field DOJCPBNLOOJ/LOJBFHHCNIJ::info
+IL_0056: ldfld          field GJIPJDLMBIB::NCJFJOMJNMB
+IL_005b: stfld          field IOKINENDMOI::MGANIJPOKGJ
+IL_0060: dup            
+   ---
+IL_0060: dup            
+IL_0061: ldloc.0        
+IL_0062: ldfld          field DOJCPBNLOOJ/LOJBFHHCNIJ::info
+IL_0067: stfld          field IOKINENDMOI::OAHJMENDNEH
+IL_006c: stloc.1        
+   ---
+IL_006c: stloc.1        
+IL_006d: ldloc.0        
+IL_006e: ldfld          field DOJCPBNLOOJ/LOJBFHHCNIJ::info
+IL_0073: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+IL_0078: callvirt       memberref System.Collections.Generic.List`1<MCOEAHEDKEH>::GetEnumerator() -> Enumerator<!0>
+   ---
+IL_00a4: ldfld          field MCOEAHEDKEH::KLODOMMPEHJ
+IL_00a9: ldloc.3        
+IL_00aa: ldfld          field MCOEAHEDKEH::HOCJJPLIFDP
+IL_00af: call           method EJHEIENMLJF::OODLEKHGLIG(DJEMNPPNBAJ) -> UnityEngine.Vector3
+IL_00b4: call           method DPNGBIDBMHE::CCAOHHLGONE(AJOHPLIJINK, UnityEngine.Vector3) -> void
+   ---
+IL_00d3: ldloc.0        
+IL_00d4: ldftn          method DOJCPBNLOOJ/LOJBFHHCNIJ::DHNHMHJGDBN(DPAFPNBJKHJ, int) -> void
+IL_00da: newobj         memberref System.Action`2<DPAFPNBJKHJ, int>::.ctor(object, native int) -> void
+IL_00df: call           method INFBPBDBHMH::JDNCLBLJJFC(IOKINENDMOI, System.Action`2<DPAFPNBJKHJ, int>) -> void
+IL_00e4: ret            
+   ---
+callers: ['UGC2EditorMainUI::Close() -> void', 'DOJCPBNLOOJ/LNAKOJIHEIB::GILMHOIADFL(string) -> void', 'UGC2EditorMainUI::OnApplicationQuit() -> void']
+
+# D4 保存/发布：CIPGMHLDBFB(OCBDPCOHLED=GJIPJDLMBIB) 由 UGC2 保存 UI 发出
+TYPE CIPGMHLDBFB  (TypeDef row 2732)
+   extends=System.Object
+   F 31507   EEEPOMNPBPJ                  string
+   F 31508   DCKIPBMCABD                  string
+   F 31509   OCBDPCOHLED                  GJIPJDLMBIB
+   M 23767   FNMFCIKDGIO(byte[], int, int) -> int
+   M 23768   .ctor() -> void
+   M 23769   GKDEKMCHECF(byte[], int) -> int
+   M 23770   GBFMGNHMGFK() -> void
+   M 23771   HDHCHLPBICC() -> int
+
+TYPE ELGOFGKNFIE  (TypeDef row 4136)
+   extends=System.Object
+   F 42821   MGANIJPOKGJ                  ulong
+   F 42822   EEEPOMNPBPJ                  string
+   F 42823   DCKIPBMCABD                  string
+   F 42824   OCBDPCOHLED                  GJIPJDLMBIB
+   F 42825   AHDNIMPAGBP                  uint
+   M 35041   GBFMGNHMGFK() -> void
+   M 35042   FNMFCIKDGIO(byte[], int, int) -> int
+   M 35043   GKDEKMCHECF(byte[], int) -> int
+   M 35044   .ctor() -> void
+   M 35045   HDHCHLPBICC() -> int
+
+TYPE IOKINENDMOI  (TypeDef row 17212)
+   extends=System.Object
+   F 148888  MGANIJPOKGJ                  ulong
+   F 148889  OAHJMENDNEH                  GJIPJDLMBIB
+   F 148890  GJDJIFEKAEF                  bool
+   M 146610  FNMFCIKDGIO(byte[], int, int) -> int
+   M 146611  GBFMGNHMGFK() -> void
+   M 146612  HDHCHLPBICC() -> int
+   M 146613  .ctor() -> void
+   M 146614  GKDEKMCHECF(byte[], int) -> int
+
+IL_0053: dup            
+IL_0054: ldloc.0        
+IL_0055: ldfld          field NILLNFHNJOF/PNMKNCCLOGO::moduleInfo
+IL_005a: stfld          field CIPGMHLDBFB::OCBDPCOHLED
+IL_005f: ldloc.0        
+   ---
+IL_005f: ldloc.0        
+IL_0060: ldftn          method NILLNFHNJOF/PNMKNCCLOGO::IKFIGNNGIEL(DPILGPNKJGH, int) -> void
+IL_0066: newobj         memberref System.Action`2<DPILGPNKJGH, int>::.ctor(object, native int) -> void
+IL_006b: call           method INFBPBDBHMH::HKGABKIHILG(CIPGMHLDBFB, System.Action`2<DPILGPNKJGH, int>) -> void
+IL_0070: ret            
+   ---
+callers: ['UGC2SaveGroupPopUI::CCPHPPMCEGG() -> void']
+
+====================================================================================================
+[E] 资源侧旁证：dungen random 预制体资源包（编辑器产物）
+====================================================================================================
+apk_bundles.txt          'dungen random/'=91  'dungen random door/'=75
+   共 91 个 dungen random 预制体资源，示例：
+      dungen random door/dg_computerroomdoor01_md
+      dungen random door/dg_computerroomdoor02_md
+      dungen random door/dg_holeroomdoor01_md
+      dungen random door/dg_holeroomdoor02_md
+      dungen random door/dg_holeroomdoor03_md
+      dungen random door/dg_holeroomdoor04_md
+      dungen random door/dg_holeroomdoor05_md
+      dungen random door/dg_holeroomdoor06_md
+      dungen random door/dg_largeforktilebbigdoor05_md
+      dungen random door/dg_largeforktilebbigdoor08_md
+      dungen random door/dg_largeforktilebbigdoor09_md
+      dungen random door/dg_largeforktilebdoor01_md
+      dungen random door/dg_largeforktilebdoor02_md
+      dungen random door/dg_largeforktilebdoor03_md
+      dungen random door/dg_largeforktilebdoor04_md
+      dungen random door/dg_largeforktilebdoor06_md
+      dungen random door/dg_largeforktilebdoor07_md
+      dungen random door/dg_nuclearbigdoor01_md
+      dungen random door/dg_nuclearbigdoor02_md
+      dungen random door/dg_nuclearbigdoor03_md
+
+====================================================================================================
+done
+====================================================================================================

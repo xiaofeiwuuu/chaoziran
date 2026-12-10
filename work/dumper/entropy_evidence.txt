@@ -1,0 +1,89 @@
+==========================================================================
+file: game-data/files/il2cpp/Metadata/global-metadata.dat
+size: 15972376 bytes = 0xf3b818
+==========================================================================
+
+[1] entropy by region
+  header 0x000-0x0FF (256 B)          entropy = 5.253
+  body   0x100-0xFFF (3840 B)         entropy = 3.440
+  file   0x000-0xFFFF (64 KiB)        entropy = 5.789
+  whole file                          entropy = 5.919
+
+  per-1MiB block entropy (raw on-disk bytes):
+    0x0000000   1048576 B  H=6.136  zero=0.068  0x66=0.026  printable=0.717
+    0x0100000   1048576 B  H=5.779  zero=0.042  0x66=0.019  printable=0.774
+    0x0200000   1048576 B  H=5.932  zero=0.123  0x66=0.040  printable=0.653
+    0x0300000   1048576 B  H=4.699  zero=0.336  0x66=0.113  printable=0.246
+    0x0400000   1048576 B  H=4.813  zero=0.304  0x66=0.102  printable=0.224
+    0x0500000   1048576 B  H=4.905  zero=0.286  0x66=0.096  printable=0.231
+    0x0600000   1048576 B  H=4.930  zero=0.290  0x66=0.096  printable=0.234
+    0x0700000   1048576 B  H=5.069  zero=0.296  0x66=0.098  printable=0.270
+    0x0800000   1048576 B  H=6.208  zero=0.196  0x66=0.066  printable=0.499
+    0x0900000   1048576 B  H=5.885  zero=0.265  0x66=0.089  printable=0.333
+    0x0a00000   1048576 B  H=5.897  zero=0.270  0x66=0.092  printable=0.312
+    0x0b00000   1048576 B  H=5.744  zero=0.260  0x66=0.086  printable=0.403
+    0x0c00000   1048576 B  H=5.184  zero=0.264  0x66=0.086  printable=0.319
+    0x0d00000   1048576 B  H=5.208  zero=0.255  0x66=0.087  printable=0.318
+    0x0e00000   1048576 B  H=6.056  zero=0.175  0x66=0.057  printable=0.533
+    0x0f00000    243736 B  H=5.739  zero=0.221  0x66=0.167  printable=0.422
+
+  tail  last 1 KiB                    entropy = 4.070
+  tail  last 4 KiB                    entropy = 4.153
+  whole-file byte histogram: zero=22.844%  0x66=7.832%  0xFF=6.475%  printable=40.468%
+
+[2] magic-recovery trials on the header
+  on-disk magic = 0x12724394  (expected 0xFAB11BAF)
+  on-disk version = 0xEC9E4B18
+  single-byte XOR key candidates (applied to all 4 bytes): []
+  required 32-bit XOR constant for magic   : 0xE8C3583B
+  required 32-bit XOR constant for version31: 0xEC9E4B07
+  required 32-bit XOR constant for version29: 0xEC9E4B05
+  -> magic/version cannot be fixed by one shared constant: they were
+     OVERWRITTEN by the protector with 0x12724394 / 0xEC9E4B18.
+  -> header words 2..63 (all offset/size fields) DO XOR back with 0x66666666:
+     words[2]  = 0x66666766 -> 0x00000100 (stringLiteralOffset = 256)
+     words[3]  = 0x666440C6 -> 0x000226A0 (stringLiteralSize  = 140960)
+     words[4]  = 0x666441C6 -> 0x000227A0 (stringLiteralDataOffset = 141216)
+     header chain from XOR-ed words: gaps=[(9, 4)] (4-byte alignment gap tolerated); last offset+size=15972376 file=15972376
+     XOR-ed version word -> 0x8AF82D7E (invalid version number, confirms overwrite)
+
+[3] 4 KiB page classification (the decisive test)
+    rules: plaintext=raw has NUL padding; XOR-ed=raw has no NULs but decoded does,
+    or decoded is printable text while raw is not, or decoded is valid UTF-8.
+    PLN:  2794 pages =  11444224 B
+    X66:  1100 pages =   4505600 B
+    RND:     6 pages =     24576 B
+    XOR-encrypted share: 28.21% of the file
+    XOR runs: 237 contiguous page ranges; sizes 4KiB x [1, 3, 4, 5, 11, 46, 118] ...
+    RND (strongly encrypted, not XOR-recoverable) pages: [(1, 7.955), (2, 7.958), (3, 7.956), (4, 7.958), (2148, 7.929), (2192, 7.992)]
+
+[4] how the page classes fall onto metadata sections
+    stringLiteral                          off=0x0000100 size=  140960  pages=  34  PLN=  24 X66=   6 RND=  4  <-- 4 strongly-encrypted page(s)  <-- 6 XOR pages (24576 B)
+    stringLiteralData                      off=0x00227a0 size=  477860  pages= 117  PLN=   1 X66= 116 RND=  0  <-- 116 XOR pages (475136 B)
+    string                                 off=0x0097244 size= 2292300  pages= 559  PLN= 419 X66= 140 RND=  0  <-- 140 XOR pages (573440 B)
+    events                                 off=0x02c6c90 size=    9216  pages=   3  PLN=   3 X66=   0 RND=  0
+    properties                             off=0x02c9090 size=  532000  pages= 129  PLN=  97 X66=  32 RND=  0  <-- 32 XOR pages (131072 B)
+    methods                                off=0x034aeb0 size= 4732164  pages=1156  PLN= 868 X66= 288 RND=  0  <-- 288 XOR pages (1179648 B)
+    parameterDefaultValues                 off=0x07ce3b4 size=   31992  pages=   8  PLN=   4 X66=   4 RND=  0  <-- 4 XOR pages (16384 B)
+    fieldDefaultValues                     off=0x07d60ac size=  282600  pages=  69  PLN=  53 X66=  16 RND=  0  <-- 16 XOR pages (65536 B)
+    fieldAndParameterDefaultValueData      off=0x081b098 size=  693196  pages= 169  PLN=  89 X66=  78 RND=  2  <-- 2 strongly-encrypted page(s)  <-- 78 XOR pages (319488 B)
+    fieldMarshaledSizes                    off=0x08c4464 size=   45936  pages=  11  PLN=  11 X66=   0 RND=  0
+    parameters                             off=0x08cf7d4 size= 1911732  pages= 467  PLN= 349 X66= 118 RND=  0  <-- 118 XOR pages (483328 B)
+    fields                                 off=0x0aa2388 size=  802524  pages= 196  PLN= 146 X66=  50 RND=  0  <-- 50 XOR pages (204800 B)
+    genericParameters                      off=0x0b66264 size=  102688  pages=  25  PLN=  21 X66=   4 RND=  0  <-- 4 XOR pages (16384 B)
+    genericParameterConstraints            off=0x0b7f384 size=   15704  pages=   4  PLN=   1 X66=   3 RND=  0  <-- 3 XOR pages (12288 B)
+    genericContainers                      off=0x0b830dc size=   63344  pages=  15  PLN=  12 X66=   3 RND=  0  <-- 3 XOR pages (12288 B)
+    nestedTypes                            off=0x0b9284c size=   18540  pages=   5  PLN=   3 X66=   2 RND=  0  <-- 2 XOR pages (8192 B)
+    interfaces                             off=0x0b970b8 size=   20580  pages=   5  PLN=   5 X66=   0 RND=  0
+    vtableMethods                          off=0x0b9c11c size=  729000  pages= 178  PLN= 134 X66=  44 RND=  0  <-- 44 XOR pages (180224 B)
+    interfaceOffsets                       off=0x0c4e0c4 size=  128048  pages=  31  PLN=  23 X66=   8 RND=  0  <-- 8 XOR pages (32768 B)
+    typeDefinitions                        off=0x0c6d4f4 size= 1317184  pages= 321  PLN= 241 X66=  80 RND=  0  <-- 80 XOR pages (327680 B)
+    images                                 off=0x0daee34 size=    3840  pages=   1  PLN=   1 X66=   0 RND=  0
+    assemblies                             off=0x0dafd34 size=    6144  pages=   2  PLN=   1 X66=   1 RND=  0  <-- 1 XOR pages (4096 B)
+    metadataUsageLists                     off=0x0db1534 size=    9880  pages=   2  PLN=   0 X66=   2 RND=  0  <-- 2 XOR pages (8192 B)
+    metadataUsagePairs                     off=0x0db3bcc size=    2004  pages=   1  PLN=   0 X66=   1 RND=  0  <-- 1 XOR pages (4096 B)
+    fieldRefs                              off=0x0db43a0 size= 1169384  pages= 285  PLN= 216 X66=  69 RND=  0  <-- 69 XOR pages (282624 B)
+    referencedAssemblies                   off=0x0ed1b88 size=  342176  pages=  84  PLN=  61 X66=  23 RND=  0  <-- 23 XOR pages (94208 B)
+    attributeData                          off=0x0f25428 size=   48184  pages=  12  PLN=  11 X66=   1 RND=  0  <-- 1 XOR pages (4096 B)
+    attributeDataRange                     off=0x0f31060 size=   30440  pages=   7  PLN=   0 X66=   7 RND=  0  <-- 7 XOR pages (28672 B)
+    windowsRuntimeTypeNames                off=0x0f38748 size=   12496  pages=   3  PLN=   0 X66=   3 RND=  0  <-- 3 XOR pages (12288 B)

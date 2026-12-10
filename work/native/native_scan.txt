@@ -1,0 +1,584 @@
+=== libAMapSDK_MAP_v9_8_2.so  size=14594880  dynsym=510
+   strings[mapgen  ] = 52
+      0x00005c32  Java_com_autonavi_base_ae_gmap_GLMapEngine_nativeSetTerrainAuth
+      0x0000731e  glGenerateMipmap
+      0x00a6eb7e  com/autonavi/base/ae/gmap/bean/NativeTextGenerate
+      0x00a6ebb0  [Lcom/autonavi/base/ae/gmap/bean/NativeTextGenerate;
+      0x00a6ebe5  com/autonavi/base/ae/gmap/bean/NativeTextGenerate$TextGenerateTextStyle
+      0x00a6ec63  com/autonavi/base/ae/gmap/bean/NativeTextGenerate$TextGeneratePOIStyleDesc
+      0x00a6ece6  com/autonavi/base/ae/gmap/bean/NativeTextGenerate$TextGenerateTextBitmap
+      0x00a6ed67  [Lcom/autonavi/base/ae/gmap/bean/NativeTextGenerate$TextGenerateTextBitmap;
+      0x00a6edb3  [Lcom/autonavi/base/ae/gmap/bean/NativeTextGenerate$TextGenerateTextStyle;
+      0x00a6edfe  [Lcom/autonavi/base/ae/gmap/bean/NativeTextGenerate$TextGeneratePOIStyleDesc;
+      0x00a6ee4c  generateTextBitmap
+      0x00a6f152  generateCallback
+      ... (+40 more)
+   symbols[mapgen  ] = 2: ['glGenerateMipmap', 'Java_com_autonavi_base_ae_gmap_GLMapEngine_nativeSetTerrainAuth']
+   strings[network ] = 119
+      0x00a802f2  http://mpsapi.amap.com/ws/mps/vmap/
+      0x00a80316  http://mpsapi.amap.com/ws/mps/rtt/
+      0x00a80339  http://mpsapi.amap.com/ws/mps/smap
+      0x00a8035c  http://m5.amap.com/ws/transfer/auth/map/indoor_maps
+      0x00a80390  http://mpsapi.amap.com/ws/mps/lyrdata/ugc/
+      0x00a803c4  http://mpsapi.amap.com/
+      0x00a803e5  http://m5.amap.com
+      0x00a85c4b  N3asl8protobuf3MapINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES8_E8InnerMapE
+      0x00a85cb0  N3asl8protobuf4hashINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEE
+      0x00a8a1a9  /root/.abtor/libraries/protobuf/open_9.1115.2.3/android/ndk21/arm64-v8a/include/google/protobuf/map_field.h
+      0x00a8a2d0  /root/.abtor/libraries/protobuf/open_9.1115.2.3/android/ndk21/arm64-v8a/include/google/protobuf/map_field_inl.h
+      0x00a8ab9d  N3asl8protobuf8internal8MapEntryIN12amap_3dtiles44AMap3DTile_FeatureTable_HeaderEntry_DoNotUseENSt6__ndk112basic_stringIcNS5_11cha
+      ... (+107 more)
+   strings[crypto  ] = 0
+=== libAVProLocal.so  size=190552  dynsym=231
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x000236f0  not enough space for format expansion (Please submit full bug report at http://gcc.gnu.org/bugs.html):
+   strings[crypto  ] = 2
+      0x00023e98  TLS init function for 
+      0x00023eb0  TLS wrapper function for 
+=== libAVProMovieCaptureNative.so  size=982888  dynsym=218
+   strings[mapgen  ] = 5
+      0x00022334  glGenerateMipmapANGLE
+      0x0002c035  glGenerateMipmapOES
+      0x0002cb82  GL_GENERATE_MIPMAP_HINT
+      0x0002d447  glGenerateMipmap
+      0x0002e677  glGenerateMipmapAPPLE
+   strings[network ] = 3
+      0x000266d7   (VideoRecorder.cpp:1162) VideoRecorder::createAudioCapture - this is usually down to permission not being granted for capturing a
+      0x000ef538  Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/l
+      0x000ef68b  Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/l
+   strings[crypto  ] = 7
+      0x000213e0  (I[B[B)Ljavax/crypto/Cipher;
+      0x00024b76   (UnpackBuffer.cpp:321) UnpackBuffer::decryptLibrary - failed to release cryptor, error: %d
+      0x00025ae3  (Ljavax/crypto/Cipher;Ljava/nio/ByteBuffer;)I
+      0x00027793   (UnpackBuffer.cpp:268) UnpackBuffer::decryptLibrary - failed to create cryptor instance, error: %d
+      0x0002878f  (Ljavax/crypto/Cipher;Ljava/nio/ByteBuffer;Ljava/nio/ByteBuffer;)I
+      0x0002b609   (UnpackBuffer.cpp:298) UnpackBuffer::decryptLibrary - failed to update cryptor, error: %d
+      0x0002dee6   (UnpackBuffer.cpp:312) UnpackBuffer::decryptLibrary - failed to finalise cryptor, error: %d
+=== libAkConvolutionReverb.so  size=1835352  dynsym=344
+   strings[mapgen  ] = 4
+      0x0000e01f  Soundbanks have been generated with convolution reverb parameters that do not match sound engine runtime conditions. No wet path w
+      0x0000f49d  Convolution reverb media type is not compatible with plug-in. Soundbanks may need to be re-generated due to plug-in version differ
+      0x000c9254  GetMmbWriteRoom
+      0x000caa03  _ZNK16AkMismatchBuffer15GetMmbWriteRoomEv
+   strings[network ] = 1
+      0x00043b10  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libAkMotion.so  size=1421496  dynsym=356
+   strings[mapgen  ] = 1
+      0x000a4b4c  m_sineGenerator
+   strings[network ] = 1
+      0x000387e8  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libAkSoundEngine.so  size=4142344  dynsym=1944
+   strings[mapgen  ] = 68
+      0x00017273  CSharp_SetRandomSeed
+      0x0001c399  CSharp_AkSpatialAudioInitSettings_uMaxEmitterRoomAuxSends_set
+      0x0001c3d7  CSharp_AkSpatialAudioInitSettings_uMaxEmitterRoomAuxSends_get
+      0x0001d2b7  CSharp_AkDiffractionPathInfo_GetRooms
+      0x0001d345  CSharp_new_AkRoomParams
+      0x0001d35d  CSharp_AkRoomParams_Front_set
+      0x0001d37b  CSharp_AkRoomParams_Front_get
+      0x0001d399  CSharp_AkRoomParams_Up_set
+      0x0001d3b4  CSharp_AkRoomParams_Up_get
+      0x0001d3cf  CSharp_AkRoomParams_ReverbAuxBus_set
+      0x0001d3f4  CSharp_AkRoomParams_ReverbAuxBus_get
+      0x0001d419  CSharp_AkRoomParams_ReverbLevel_set
+      ... (+56 more)
+   symbols[mapgen  ] = 28: ['CSharp_AkSpatialAudioInitSettings_uMaxEmitterRoomAuxSends_get', 'CSharp_AkRoomParams_ReverbAuxBus_get', 'CSharp_AkRoomParams_Front_get', 'CSharp_AkRoomParams_Up_get', 'CSharp_AkRoomParams_TransmissionLoss_set', 'CSharp_AkRoomParams_RoomGameObj_KeepRegistered_set', 'CSharp_delete_AkRoomParams', 'CSharp_UnsetGameObjectInRoom', 'CSharp_SetRandomSeed', 'CSharp_SetRoom', 'CSharp_AkRoomParams_ReverbLevel_set', 'CSharp_AkRoomParams_RoomGameObj_AuxSendLevelToSelf_set', 'CSharp_AkRoomParams_TransmissionLoss_get', 'CSharp_AkRoomParams_RoomGameObj_KeepRegistered_get', 'CSharp_AkDiffractionPathInfo_GetRooms', 'CSharp_new_AkRoomParams', 'CSharp_SetRoomPortal', 'CSharp_SetMaxEmitterRoomAuxSends', 'CSharp_AkRoomParams_RoomPriority_set', 'CSharp_AkRoomParams_ReverbLevel_get']
+   strings[network ] = 8
+      0x0002102b  socket
+      0x0006042f  Failed to connect System Audio Object to Apple Spatial Audio. Some sounds will not be audible.
+      0x00064689  %s: Portals cannot connect rooms that are in the same Reverb Zone hierarchy.
+      0x00076636  Could not connect to audio input device. Audio input callback will not be called.
+      0x0007b41e  ws://localhost:8095/
+      0x0007c8c1  AK::Comm -> StartListening() -> m_serverSocket.Bind() failed, requested port == %d (%s)
+      0x00086740  AK::Comm -> DiscoveryChannel::Init() -> m_socket.Bind() failed, requested port == %d (AkCommSettings::ports.uDiscoveryBroadcast)
+      0x003f2c90  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   symbols[network ] = 1: ['socket']
+   strings[crypto  ] = 2
+      0x00021ae2  zip_fopen_index_encrypted
+      0x00086e49  Encryption method not supported
+   symbols[crypto  ] = 1: ['zip_fopen_index_encrypted']
+=== libAkSoundSeedAir.so  size=1729296  dynsym=354
+   strings[mapgen  ] = 254
+      0x00005086  libAkSoundSeedAir.so
+      0x0000e111  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../Sources/AkSoundSeedWind/Android/../AkSoundSeedWindPara
+      0x0000e306  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../Sources/AkSoundSeedWoosh/Android/../AkSoundSeedWoosh.c
+      0x0000e9bc  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../Sources/AkSoundSeedWind/Android/../AkVelocityDelayLine
+      0x0000ec88  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../Sources/AkSoundSeedWoosh/Android/../AkSoundSeedWooshPa
+      0x0000ee41  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../Sources/AkSoundSeedWoosh/Android/../../../../AkAudioli
+      0x0000f3eb  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../Sources/AkSoundSeedWind/Android/../AkSoundSeedWind.cpp
+      0x0000f46e  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../Sources/AkSoundSeedWind/Android/../../../../AkAudiolib
+      0x000a3a6e  _ZN16CAkSoundSeedWindC2Ev
+      0x000a3ab8  _ZN23CAkSoundSeedWindProcess21ComputeSpatializationEj
+      0x000a3b87  GenerateLCG
+      0x000a3beb  CAkSoundSeedWoosh
+      ... (+242 more)
+   strings[network ] = 1
+      0x000408f8  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libAkSoundSeedGrain.so  size=1603432  dynsym=347
+   strings[mapgen  ] = 23
+      0x00004f14  libAkSoundSeedGrain.so
+      0x00095244  _ZN16CAkGranularSynth27GenerateExponentialEnvelopeEjfjjRPf
+      0x000954c3  _Z22GenerateLinearEnvelope17AkEnvelopeSegmentjPf
+      0x0009bad4  _ZN16CAkGranularSynth22GenerateCosineEnvelopeEjfjjRPf
+      0x0009d319  in_seed
+      0x0009e9bd  _Z27GenerateExponentialEnvelope17AkEnvelopeSegmentjPf
+      0x000a35b6  _ZN16CAkGranularSynth29GenerateConstantPowerEnvelopeEjfjjRPf
+      0x000a4c5b  _ZN16CAkGranularSynth22GenerateLinearEnvelopeEjfjjRPf
+      0x000a4f67  _Z29GenerateConstantPowerEnvelope17AkEnvelopeSegmentjPf
+      0x000ab23d  m_seed
+      0x000ac8f1  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/samples/DynamicLibraries/AkSoundSeedGrain/Android/../InitPlugins.cpp
+      0x000aea15  _Z22GenerateCosineEnvelope17AkEnvelopeSegmentjPf
+      ... (+11 more)
+   strings[network ] = 1
+      0x0003ea98  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libAkSynthOne.so  size=1461568  dynsym=345
+   strings[mapgen  ] = 13
+      0x0008bcfa  GenerateLCG
+      0x0008e6a0  GenerateBufferPink
+      0x00092456  _ZN3DSP13CAkWhiteNoise11GenerateLCGEv
+      0x000965f0  _ZN3DSP13CAkWhiteNoise14GenerateBufferEPfj
+      0x00097bac  GenerateBufferRed
+      0x000a762b  _ZN3DSP15CAkColoredNoise20GenerateBufferPurpleEPfj
+      0x000a883b  _ZN3DSP15CAkColoredNoise14GenerateBufferEPfj
+      0x000a9ea2  GenerateAudioSample
+      0x000ad76b  GenerateBuffer
+      0x000ad77a  _ZN3DSP13CAkWhiteNoise19GenerateAudioSampleEv
+      0x000ad86f  _ZN3DSP15CAkColoredNoise18GenerateBufferPinkEPfj
+      0x000ad8a0  GenerateBufferPurple
+      ... (+1 more)
+   strings[network ] = 1
+      0x0003ab88  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libAuro.so  size=10399328  dynsym=353
+   strings[mapgen  ] = 64
+      0x0046281b  keeSceneRoom_setReverbGain
+      0x004628a2  pRoom
+      0x0046f0f7  mRoom
+      0x0046f0fd  keeSceneRoom
+      0x0046f250  C:/Jenkins/ws/wwise_v2023.1/Wwise/SDK/source/SoundEngine/Plugins/Effects/../../../../../Partners/Auro/AuroHeadphone/SoundEnginePlu
+      0x0046f328  keeRoomReverbConfig_free
+      0x0046f410  lSurroundingRoom
+      0x0047b861  keeSceneRoom_setReverbFCut
+      0x0047b928  keeRoomReverbConfig_alloc
+      0x004884fe  mRoomReverb
+      0x00488581  keeSceneRoom_getReverbPredelay
+      0x004885a0  keeSceneRoom_getReverbFCut
+      ... (+52 more)
+   strings[network ] = 1
+      0x00320378  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libBugly.so  size=190656  dynsym=325
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== libBugly_Native.so  size=195200  dynsym=345
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x0002f1d0  Android (5220042 based on r346389c) clang version 8.0.7 (https://android.googlesource.com/toolchain/clang b55f2d4ebfd35bf643d27dbc
+   strings[crypto  ] = 1
+      0x00024ea0  opensslHandled return
+=== libCtaApiLib.so  size=939544  dynsym=2098
+   strings[mapgen  ] = 0
+   strings[network ] = 2
+      0x00048f9b  https://id6.me/gw/presdk.do
+      0x000e4d38  Android (7714059, based on r416183c1) clang version 12.0.8 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf201
+   strings[crypto  ] = 5
+      0x00048854   string paramStr%d = Xor::getXorStr(param%d , sizeof(param%d));
+      0x00048c92  cn/com/chinatelecom/account/api/encrypt/SHA_256
+      0x00048cc2  hmacHashEncryption
+      0x00048fb7   XOR len --------->  %d 
+      0x00049a4b  testEncrypt
+=== libEncryptor.so  size=75744  dynsym=18
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 2
+      0x00000588  libEncryptor.so
+      0x0000868c  ttEncrypt
+=== libEncryptorP.so  size=75744  dynsym=18
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 2
+      0x00000588  libEncryptorP.so
+      0x0000864c  ttEncrypt
+=== libFairGuard.so  size=1099600  dynsym=896
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x0000727a  getaddrinfo
+   symbols[network ] = 1: ['getaddrinfo']
+   strings[crypto  ] = 0
+=== libGNativekit.so  size=1246864  dynsym=359
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x00030030  Android (6317467 based on r365631c1) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project e0caee08e5f09b37
+   strings[crypto  ] = 0
+=== libGVoice.so  size=337800  dynsym=612
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== libGiantSDKProtocol.so  size=252032  dynsym=554
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x0003d028  Android (6454773 based on r365631c2) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project 98c855489587874b
+   strings[crypto  ] = 0
+=== libMasteringSuite.so  size=1907552  dynsym=349
+   strings[mapgen  ] = 1
+      0x000cfe5e  vConstHeadroom
+   strings[network ] = 1
+      0x00049908  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libMcDSP.so  size=1964240  dynsym=346
+   strings[mapgen  ] = 31
+      0x000bd711  GenerateLCG
+      0x000c273c  GenerateGGateTable
+      0x000c43bd  kHeadRoomDb
+      0x000c6ebd  _ZN5McDSP13CAkWhiteNoise19GenerateAudioSampleEv
+      0x000c70a0  _ZN3DSP24GenerateCompressionTableEPfldddPd
+      0x000c70cb  GenerateCompressionTable
+      0x000c8918  _ZN5McDSP13CAkWhiteNoise11GenerateLCGEv
+      0x000c89d0  _ZL23GenerateDistortionTabledd18FutzDistortionModedd22FutzDistortionChopModebPdl
+      0x000c8a21  aStartKeyFreq
+      0x000c8b62  GenerateExpTable
+      0x000ca467  _ZN5McDSP13CAkWhiteNoise14GenerateBufferEPfj
+      0x000cab1e  _ZN16LimiterUtilities16GenerateExpTableEPfldd
+      ... (+19 more)
+   strings[network ] = 1
+      0x0004e260  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libShanYCore.so  size=9920  dynsym=20
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== lib_burst_generated.so  size=796656  dynsym=662
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x0008bdf0  Android (7714059, based on r416183c1) clang version 12.0.8 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf201
+   strings[crypto  ] = 0
+=== libapminsighta.so  size=104848  dynsym=137
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== libapminsightb.so  size=129704  dynsym=173
+   strings[mapgen  ] = 2
+      0x000018de  Crc64GenerateTable
+      0x000018f1  CrcGenerateTable
+   symbols[mapgen  ] = 2: ['Crc64GenerateTable', 'CrcGenerateTable']
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== libbootstrap.so  size=940328  dynsym=2151
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x000e5108  Android (5058415 based on r339409) clang version 8.0.2 (https://android.googlesource.com/toolchain/clang 40173bab62ec746213857d083
+   strings[crypto  ] = 0
+=== libfrankie_sh_util.so  size=219416  dynsym=455
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x000350c0  Android (6454773 based on r365631c2) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project 98c855489587874b
+   strings[crypto  ] = 0
+=== libgvoice-sdk.so  size=7483784  dynsym=5710
+   strings[mapgen  ] = 74
+      0x0002c19e  Java_com_gvoice_rtc_internal_GVoiceImpl_nativeChangeRoom
+      0x0002c1d7  Java_com_gvoice_rtc_internal_GVoiceImpl_nativeChangeRoomType
+      0x0002c510  Java_com_gvoice_rtc_internal_GVoiceImpl_nativeGetRoomType
+      0x0002c6fe  Java_com_gvoice_rtc_internal_GVoiceImpl_nativeIsRoomEntered
+      0x0002c73a  Java_com_gvoice_rtc_internal_GVoiceImpl_nativeJoinRoom
+      0x0002c771  Java_com_gvoice_rtc_internal_GVoiceImpl_nativeLeaveRoom
+      0x0002d2c0  changeRoom
+      0x0002d565  isRoomEntered
+      0x0002d573  joinRoom
+      0x0002d57c  leaveRoom
+      0x0003315d  evutil_weakrand_seed_
+      0x000394e4  of_seed
+      ... (+62 more)
+   symbols[mapgen  ] = 15: ['ff_generate_avci_extradata', 'of_seed', 'isRoomEntered', 'Java_com_gvoice_rtc_internal_GVoiceImpl_nativeIsRoomEntered', 'Java_com_gvoice_rtc_internal_GVoiceImpl_nativeJoinRoom', 'leaveRoom', 'Java_com_gvoice_rtc_internal_GVoiceImpl_nativeGetRoomType', 'changeRoom', 'joinRoom', 'ff_silk_model_lcg_seed', 'evutil_weakrand_seed_', 'Java_com_gvoice_rtc_internal_GVoiceImpl_nativeChangeRoomType', 'Java_com_gvoice_rtc_internal_GVoiceImpl_nativeLeaveRoom', 'Java_com_gvoice_rtc_internal_GVoiceImpl_nativeChangeRoom', 'av_get_random_seed']
+   strings[network ] = 151
+      0x0002b948  evutil_closesocket
+      0x0002b95b  evutil_make_socket_nonblocking
+      0x0002b97a  evutil_socketpair
+      0x0002b98c  recv
+      0x0002b991  send
+      0x00033f55  evutil_ersatz_socketpair_
+      0x00033fd4  evutil_getaddrinfo
+      0x00033fe7  evutil_getaddrinfo_async_
+      0x00034001  evutil_getaddrinfo_cancel_async_
+      0x00034022  evutil_getaddrinfo_common_
+      0x00034077  evutil_make_listen_socket_reuseable
+      0x0003409b  evutil_make_listen_socket_reuseable_port
+      ... (+139 more)
+   symbols[network ] = 39: ['evutil_make_listen_socket_reuseable_port', 'evutil_getaddrinfo_common_', 'send', 'evhttp_accept_socket', 'evhttp_bound_socket_get_fd', 'bufferevent_socket_new', 'recv', 'evhttp_bound_socket_get_listener', 'getaddrinfo', 'evutil_getaddrinfo_async_', 'evutil_set_evdns_getaddrinfo_cancel_fn_', 'evutil_getaddrinfo', 'bufferevent_ops_socket', 'bufferevent_socket_connect', 'evutil_socket_finished_connecting_', 'evutil_make_socket_nonblocking', 'evhttp_bind_socket_with_handle', 'evutil_make_tcp_listen_socket_deferred', 'bufferevent_socket_connect_hostname', 'evhttp_foreach_bound_socket']
+   strings[crypto  ] = 29
+      0x0003c678  avio_handshake
+      0x0003c687  ffurl_handshake
+      0x0040da95  TLS has a JNIEnv* but not attached?
+      0x0041d6fc  urn:ietf:params:rtp-hdrext:encrypt
+      0x0041d72f  , encrypt
+      0x005ebc0e  cryptokey
+      0x005ebc18  decryption key
+      0x005ecdf3  encrypted
+      0x005ecdfd  encrypted and compressed
+      0x005ee090  https protocol not found, recompile FFmpeg with openssl, gnutls or securetransport enabled.
+      0x005ee0ed  tls:
+      0x0061bfcc  VSM4
+      ... (+17 more)
+   symbols[crypto  ] = 2: ['avio_handshake', 'ffurl_handshake']
+=== libhdiffpatch.so  size=550624  dynsym=972
+   strings[mapgen  ] = 1
+      0x00070ca5  out of room to push characters
+   strings[network ] = 1
+      0x00085e80  Android (5220042 based on r346389c) clang version 8.0.7 (https://android.googlesource.com/toolchain/clang b55f2d4ebfd35bf643d27dbc
+   strings[crypto  ] = 0
+=== libiZotope.so  size=4081040  dynsym=361
+   strings[mapgen  ] = 6
+      0x001cf576  _ZNK10shared_ptrIN3DSP11TrashShared8Dynamics8DynamicsEEdeEv
+      0x001f4c91  generatePoleCoeffs
+      0x001f5cc3  _ZN10shared_ptrIN3DSP11TrashShared8Dynamics8DynamicsEED2Ev
+      0x00206ed8  GetMmbWriteRoom
+      0x0020a1f1  _ZNK16AkMismatchBuffer15GetMmbWriteRoomEv
+      0x002133e5  _ZN3DSP11Butterworth18generatePoleCoeffsEv
+   strings[network ] = 1
+      0x00078d38  Android (8490178, based on r450784d) clang version 14.0.6 (https://android.googlesource.com/toolchain/llvm-project 4c603efb0cca074
+   strings[crypto  ] = 0
+=== libil2cpp.so  size=100293672  dynsym=2713
+   strings[mapgen  ] = 550
+      0x00f7c1cb  UnityEngine.Terrain::set_treeDistance(System.Single)
+      0x00f7c200  UnityEngine.Terrain::set_heightmapMinimumLODSimplification(System.Int32)
+      0x00f7c249  UnityEngine.Terrain::get_normalmapTexture()
+      0x00f7c275  UnityEngine.TerrainData::set_wavingGrassAmount(System.Single)
+      0x00f7c2b3  UnityEngine.Tilemaps.Tilemap::GetTileAsset_Injected(UnityEngine.Vector3Int&)
+      0x00f7c300  UnityEngine.Tilemaps.Tilemap::AddTileFlags_Injected(UnityEngine.Vector3Int&,UnityEngine.Tilemaps.TileFlags)
+      0x00f7c36c  UnityEngine.Tilemaps.Tilemap::RemoveTileFlags_Injected(UnityEngine.Vector3Int&,UnityEngine.Tilemaps.TileFlags)
+      0x00f7c3db  UnityEngine.Tilemaps.Tilemap::GetAnimationFrameCount_Injected(UnityEngine.Vector3Int&)
+      0x00f7d4af  UnityEngine.AI.NavMeshBuildSettings
+      0x00f807a3  CSharp_new_AkRoomParams
+      0x00f807bb  CSharp_AkRoomParams_TransmissionLoss_get
+      0x00f808ba  CSharp_SetRoomPortal
+      ... (+538 more)
+   strings[network ] = 73
+      0x00f5762f  CloseNLSocket
+      0x00f5763d  CreateNLSocket
+      0x00f57f8f  connect
+      0x00f57fb5  getaddrinfo
+      0x00f5805d  send
+      0x00f5808e  socket
+      0x00f5b66a  SystemNative_GetDomainSocketSizes
+      0x00f7db3e  System:System.Net.Sockets.SocketInformation
+      0x00f817c7  Unity.Baselib.LowLevel.Binding::Baselib_RegisteredNetwork_Socket_UDP_ProcessSend_Injected(Unity.Baselib.LowLevel.Binding/Baselib_R
+      0x00f8189a  Unity.Baselib.LowLevel.Binding::Baselib_Socket_UDP_Recv_Injected(Unity.Baselib.LowLevel.Binding/Baselib_Socket_Handle&,Unity.Basel
+      0x00f8198a  Unity.Baselib.LowLevel.Binding::Baselib_Socket_Close_Injected(Unity.Baselib.LowLevel.Binding/Baselib_Socket_Handle&)
+      0x00f91c6d  System.Runtime.CompilerServices.ValueTaskAwaiter`1<System:System.Net.WebSockets.ValueWebSocketReceiveResult>
+      ... (+61 more)
+   symbols[network ] = 4: ['connect', 'getaddrinfo', 'send', 'socket']
+   strings[crypto  ] = 5
+      0x00f72780  stub_decrypt_elf
+      0x00faecff  System.Collections.Generic.List`1/Enumerator<System:System.Security.Cryptography.X509Certificates.X509ChainStatus>
+      0x00fef368  System:System.Security.Cryptography.X509Certificates.X509ChainStatus
+      0x0103b71e  System.Security.Cryptography.DSAParameters
+      0x0107ece1  System.Security.Cryptography.HashAlgorithmName
+=== libipdetector.so  size=9992  dynsym=17
+   strings[mapgen  ] = 0
+   strings[network ] = 3
+      0x00000575  connect
+      0x0000057d  socket
+      0x00002000  Android (6317467 based on r365631c1) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project e0caee08e5f09b37
+   symbols[network ] = 2: ['connect', 'socket']
+   strings[crypto  ] = 0
+=== libjelib.so  size=1071320  dynsym=2705
+   strings[mapgen  ] = 1
+      0x000192fb  ZSTD_generateNxBytes
+   symbols[mapgen  ] = 1: ['ZSTD_generateNxBytes']
+   strings[network ] = 17
+      0x00017b0f  _ZN11JeUdpSocket11getsockaddrER9usockaddrPKct
+      0x00017b3d  _ZN11JeUdpSocket4bindEv
+      0x00017b55  _ZN11JeUdpSocket4recvEPcm
+      0x00017b6f  _ZN11JeUdpSocket4sendEPKcmb
+      0x00017b8b  _ZN11JeUdpSocket5closeEv
+      0x00017ba4  _ZN11JeUdpSocket6sendtoERK9usockaddrPKcm
+      0x00017bcd  _ZN11JeUdpSocket8recvfromEPcmP8sockaddrPi
+      0x00017bf7  _ZN11JeUdpSocket9updatertoEi
+      0x00017c14  _ZN11JeUdpSocketC1Ev
+      0x00017c29  _ZN11JeUdpSocketC2Ev
+      0x00017c3e  _ZN11JeUdpSocketD1Ev
+      0x00017c53  _ZN11JeUdpSocketD2Ev
+      ... (+5 more)
+   symbols[network ] = 16: ['_ZN11JeUdpSocket8recvfromEPcmP8sockaddrPi', '_ZN11JeUdpSocketC1Ev', '_ZN11JeUdpSocket11getsockaddrER9usockaddrPKct', '_ZN11JeUdpSocket6sendtoERK9usockaddrPKcm', 'getaddrinfo', '_ZN11JeUdpSocket4bindEv', '_ZN11JeUdpSocketD2Ev', '_ZN11JeUdpClient8udpParseEP11JeUdpSocketR9usockaddrRtS4_S4_R9outstreamS6_RNSt6__ndk13mapItNS7_6vectorIhNS7_9allocatorIhEEEENS7_4lessItEENSA_INS7_4pairIKtSC_EEEEEEPhi', '_ZN11JeUdpSocket4recvEPcm', '_ZN11JeUdpSocket9updatertoEi', '_ZN11JeUdpClient12SendPingFlagEP11JeUdpSocketj', '_ZN11JeUdpSocket4sendEPKcmb', '_ZN11JeUdpSocketC2Ev', '_ZN11JeUdpSocketD1Ev', 'socket', '_ZN11JeUdpSocket5closeEv']
+   strings[crypto  ] = 0
+=== libkeva.so  size=400264  dynsym=1029
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x00061330  Android (6317467 based on r365631c1) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project e0caee08e5f09b37
+   strings[crypto  ] = 0
+=== libmain.so  size=6728  dynsym=12
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x00001168  Android (7714059, based on r416183c1) clang version 12.0.8 (https://android.googlesource.com/toolchain/llvm-project c935d99d7cf201
+   strings[crypto  ] = 0
+=== libopus.so  size=366336  dynsym=353
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== libopusJNI.so  size=9912  dynsym=23
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== librecast.so  size=1116408  dynsym=2466
+   strings[mapgen  ] = 107
+      0x00013256  _Z13dtFreeNavMeshP9dtNavMesh
+      0x00013273  _Z14dtAllocNavMeshv
+      0x00013287  _ZN9dtNavMesh10removeTileEjPPhPi
+      0x000132a8  _ZN9dtNavMesh11setPolyAreaEjh
+      0x000132c6  _ZN9dtNavMesh12setPolyFlagsEjt
+      0x000132e5  _ZN9dtNavMesh14unconnectLinksEP10dtMeshTileS1_
+      0x00013314  _ZN9dtNavMesh15connectExtLinksEP10dtMeshTileS1_i
+      0x00013345  _ZN9dtNavMesh15connectIntLinksEP10dtMeshTile
+      0x00013372  _ZN9dtNavMesh16baseOffMeshLinksEP10dtMeshTile
+      0x000133a0  _ZN9dtNavMesh16restoreTileStateEP10dtMeshTilePKhi
+      0x000133d2  _ZN9dtNavMesh22connectExtOffMeshLinksEP10dtMeshTileS1_i
+      0x0001340a  _ZN9dtNavMesh4initEPK15dtNavMeshParams
+      ... (+95 more)
+   symbols[mapgen  ] = 103: ['_ZNK14dtNavMeshQuery15getEdgeMidPointEjjPf', '_ZN14dtNavMeshQuery29finalizeSlicedFindPathPartialEPKjiPjPii', '_ZNK9dtNavMesh10getTilesAtEiiPPK10dtMeshTilei', '_ZN9dtNavMeshC1Ev', '_ZNK9dtNavMesh12getTileByRefEj', '_ZNK9dtNavMesh11calcTileLocEPKfPiS2_', '_ZNK9dtNavMesh9getParamsEv', '_ZN9dtNavMesh15connectIntLinksEP10dtMeshTile', '_ZNK9dtNavMesh21findNearestPolyInTileEPK10dtMeshTilePKfS4_Pf', '_Z18dtFreeNavMeshQueryP14dtNavMeshQuery', 'libNavMeshTileGet', '_ZNK9dtNavMesh10getTilesAtEiiPP10dtMeshTilei', '_ZNK9dtNavMesh19getTileAndPolyByRefEjPPK10dtMeshTilePPK6dtPoly', '_ZN9dtNavMeshD1Ev', '_ZNK14dtNavMeshQuery14isValidPolyRefEjPK13dtQueryFilter', '_ZNK9dtNavMesh25getTileAndPolyByRefUnsafeEjPPK10dtMeshTilePPK6dtPoly', '_ZNK14dtNavMeshQuery13getPolyHeightEjPKfPf', '_ZN7NavMeshC2EPhj', '_Z25dtNavMeshHeaderSwapEndianPhi', '_ZNK14dtNavMeshQuery22findLocalNeighbourhoodEjPKffPK13dtQueryFilterPjS5_Pii']
+   strings[network ] = 1
+      0x001100d8  Android (5058415 based on r339409) clang version 8.0.2 (https://android.googlesource.com/toolchain/clang 40173bab62ec746213857d083
+   strings[crypto  ] = 0
+=== libsecsdk.so  size=349040  dynsym=353
+   strings[mapgen  ] = 0
+   strings[network ] = 0
+   strings[crypto  ] = 0
+=== libtapsdkcore.so  size=4225544  dynsym=2936
+   strings[mapgen  ] = 38
+      0x0002a3e8  _ZN5boost10wrapexceptINS_4asio22service_already_existsEED2Ev
+      0x0002a7ad  _ZN5boost10wrapexceptINS_4asio22service_already_existsEED0Ev
+      0x0002a7ea  _ZThn8_N5boost10wrapexceptINS_4asio22service_already_existsEED1Ev
+      0x0002a82c  _ZThn8_N5boost10wrapexceptINS_4asio22service_already_existsEED0Ev
+      0x0002a86e  _ZThn24_N5boost10wrapexceptINS_4asio22service_already_existsEED1Ev
+      0x0002a8b1  _ZThn24_N5boost10wrapexceptINS_4asio22service_already_existsEED0Ev
+      0x0002fc53  _ZN5boost4asio6detail11timer_queueINS1_28forwarding_posix_time_traitsEED2Ev
+      0x0002fc9f  _ZN5boost4asio6detail11timer_queueINS1_28forwarding_posix_time_traitsEED0Ev
+      0x000b686e  Generator (compressed):
+      0x000b7dd0  seed-ofb
+      0x000b825e  Generate-Delivery-Report
+      0x000b8417  DHE-DSS-SEED-SHA
+      ... (+26 more)
+   symbols[mapgen  ] = 8: ['_ZN5boost4asio6detail11timer_queueINS1_28forwarding_posix_time_traitsEED0Ev', '_ZThn8_N5boost10wrapexceptINS_4asio22service_already_existsEED1Ev', '_ZN5boost4asio6detail11timer_queueINS1_28forwarding_posix_time_traitsEED2Ev', '_ZThn24_N5boost10wrapexceptINS_4asio22service_already_existsEED0Ev', '_ZThn8_N5boost10wrapexceptINS_4asio22service_already_existsEED0Ev', '_ZN5boost10wrapexceptINS_4asio22service_already_existsEED0Ev', '_ZN5boost10wrapexceptINS_4asio22service_already_existsEED2Ev', '_ZThn24_N5boost10wrapexceptINS_4asio22service_already_existsEED1Ev']
+   strings[network ] = 87
+      0x000298c1  _ZN5boost4asio6detail28reactive_socket_service_base5closeERNS2_24base_implementation_typeERNS_6system10error_codeE
+      0x0002998c  _ZN5boost4asio6detail10socket_ops5closeEiRhbRNS_6system10error_codeE
+      0x0002b897  _ZN5boost4asio6detail30execution_context_service_baseINS1_23reactive_socket_serviceINS0_2ip3tcpEEEE2idE
+      0x0002b8ff  _ZGVN5boost4asio6detail30execution_context_service_baseINS1_23reactive_socket_serviceINS0_2ip3tcpEEEE2idE
+      0x0002d00a  _ZN5boost4asio6detail28reactive_socket_service_base11do_start_opERNS2_24base_implementation_typeEiPNS1_10reactor_opEbbbPFvPNS1_19s
+      0x0002d0a8  _ZN5boost4asio6detail10socket_ops17non_blocking_recvEiP5iovecmibRNS_6system10error_codeERm
+      0x0002d984  _ZN5boost4asio6detail10socket_ops17non_blocking_sendEiPK5iovecmiRNS_6system10error_codeERm
+      0x0002db45  getaddrinfo
+      0x0002db51  _ZN5boost4asio6detail10socket_ops24translate_addrinfo_errorEi
+      0x0002e064  _ZN5boost4asio6detail28reactive_socket_service_base7do_openERNS2_24base_implementation_typeEiiiRNS_6system10error_codeE
+      0x0002e0dc  _ZZN5boost4asio6detail23reactive_socket_serviceINS0_2ip3tcpEE4openERNS5_19implementation_typeERKS4_RNS_6system10error_codeEE3loc
+      0x0002e15d  socket
+      ... (+75 more)
+   symbols[network ] = 45: ['getaddrinfo', 'socket', 'connect', '_ZTSNSt6__ndk120__shared_ptr_pointerIPvN5boost4asio6detail10socket_ops12noop_deleterENS_9allocatorIvEEEE', '_ZTSN5boost4asio6detail30execution_context_service_baseINS1_23reactive_socket_serviceINS0_2ip3tcpEEEEE', '_ZTIN5boost4asio6detail14typeid_wrapperINS1_23reactive_socket_serviceINS0_2ip3tcpEEEEE', '_ZN5boost4asio6detail30execution_context_service_baseINS1_23reactive_socket_serviceINS0_2ip3tcpEEEE2idE', '_ZN5boost4asio6detail30execution_context_service_baseINS1_23reactive_socket_serviceINS0_2ip3tcpEEEED0Ev', '_ZTIN5boost4asio6detail23reactive_socket_serviceINS0_2ip3tcpEEE', '_ZN5boost4asio6detail28reactive_socket_service_base11do_start_opERNS2_24base_implementation_typeEiPNS1_10reactor_opEbbbPFvPNS1_19scheduler_operationEbPKvESA_', '_ZZN5boost4asio6detail23reactive_socket_serviceINS0_2ip3tcpEE4openERNS5_19implementation_typeERKS4_RNS_6system10error_codeEE3loc', '_ZN5boost4asio6detail13socket_holderD2Ev', '_ZN5boost4asio6detail28reactive_socket_service_base7do_openERNS2_24base_implementation_typeEiiiRNS_6system10error_codeE', '_ZTVNSt6__ndk120__shared_ptr_pointerIPvN5boost4asio6detail10socket_ops12noop_deleterENS_9allocatorIvEEEE', '_ZN5boost4asio6detail16service_registry6createINS1_23reactive_socket_serviceINS0_2ip3tcpEEENS0_10io_contextEEEPNS0_17execution_context7serviceEPv', '_ZTVN5boost4asio6detail20cancellation_handlerINS1_28reactive_socket_service_base23reactor_op_cancellationEEE', '_ZN5boost4asio6detail10socket_ops5closeEiRhbRNS_6system10error_codeE', '_ZTVN5boost4asio6detail23reactive_socket_serviceINS0_2ip3tcpEEE', '_ZN5boost4asio6detail10socket_ops7connectEiPKvmRNS_6system10error_codeE', '_ZN5boost4asio6detail10socket_ops9inet_ntopEiPKvPcmmRNS_6system10error_codeE']
+   strings[crypto  ] = 286
+      0x0001eedc  _ZN5boost4asio3ssl6detail12openssl_initILb1EE9instance_E
+      0x0001ef15  _ZGVN5boost4asio3ssl6detail12openssl_initILb1EE9instance_E
+      0x0001ef50  _ZN5boost4asio3ssl6detail12openssl_initILb1EEC2Ev
+      0x0001ef82  _ZN5boost4asio3ssl6detail12openssl_initILb1EED2Ev
+      0x0001efb4  _ZGVZN5boost4asio3ssl6detail17openssl_init_base8instanceEvE4init
+      0x0001eff5  _ZZN5boost4asio3ssl6detail17openssl_init_base8instanceEvE4init
+      0x00021dd1  _ZTVNSt6__ndk120__shared_ptr_pointerIPN5boost4asio3ssl6detail17openssl_init_base7do_initENS_10shared_ptrIS6_E27__shared_ptr_defaul
+      0x00021ea0  _ZTSNSt6__ndk110shared_ptrIN5boost4asio3ssl6detail17openssl_init_base7do_initEE27__shared_ptr_default_deleteIS6_S6_EE
+      0x000281af  _ZTINSt6__ndk120__shared_ptr_pointerIPN5boost4asio3ssl6detail17openssl_init_base7do_initENS_10shared_ptrIS6_E27__shared_ptr_defaul
+      0x00028258  _ZTSNSt6__ndk120__shared_ptr_pointerIPN5boost4asio3ssl6detail17openssl_init_base7do_initENS_10shared_ptrIS6_E27__shared_ptr_defaul
+      0x000b59d1  TLS_CHACHA20_POLY1305_SHA256
+      0x000b5b11  CHACHA20
+      ... (+274 more)
+   symbols[crypto  ] = 10: ['_ZTINSt6__ndk120__shared_ptr_pointerIPN5boost4asio3ssl6detail17openssl_init_base7do_initENS_10shared_ptrIS6_E27__shared_ptr_default_deleteIS6_S6_EENS_9allocatorIS6_EEEE', '_ZZN5boost4asio3ssl6detail17openssl_init_base8instanceEvE4init', '_ZTVNSt6__ndk120__shared_ptr_pointerIPN5boost4asio3ssl6detail17openssl_init_base7do_initENS_10shared_ptrIS6_E27__shared_ptr_default_deleteIS6_S6_EENS_9allocatorIS6_EEEE', '_ZTSNSt6__ndk110shared_ptrIN5boost4asio3ssl6detail17openssl_init_base7do_initEE27__shared_ptr_default_deleteIS6_S6_EE', '_ZN5boost4asio3ssl6detail12openssl_initILb1EE9instance_E', '_ZTSNSt6__ndk120__shared_ptr_pointerIPN5boost4asio3ssl6detail17openssl_init_base7do_initENS_10shared_ptrIS6_E27__shared_ptr_default_deleteIS6_S6_EENS_9allocatorIS6_EEEE', '_ZGVN5boost4asio3ssl6detail12openssl_initILb1EE9instance_E', '_ZN5boost4asio3ssl6detail12openssl_initILb1EEC2Ev', '_ZGVZN5boost4asio3ssl6detail17openssl_init_base8instanceEvE4init', '_ZN5boost4asio3ssl6detail12openssl_initILb1EED2Ev']
+=== libtersafe2.so  size=5698200  dynsym=288
+   strings[mapgen  ] = 0
+   strings[network ] = 5
+      0x000032e8  socket
+      0x000033a2  connect
+      0x000033aa  send
+      0x000033af  recv
+      0x00003874  getaddrinfo
+   symbols[network ] = 5: ['socket', 'connect', 'send', 'recv', 'getaddrinfo']
+   strings[crypto  ] = 2
+      0x00002cfa  tss_sdk_encryptpacket
+      0x00002d10  tss_sdk_decryptpacket
+   symbols[crypto  ] = 2: ['tss_sdk_encryptpacket', 'tss_sdk_decryptpacket']
+=== libthemis.so  size=853816  dynsym=96
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x000cfec9  Android (11349228, +pgo, +bolt, +lto, -mlgo, based on r487747e) clang version 17.0.2 (https://android.googlesource.com/toolchain/l
+   strings[crypto  ] = 0
+=== libtprt.so  size=1883784  dynsym=194
+   strings[mapgen  ] = 0
+   strings[network ] = 6
+      0x00002398  recv
+      0x0000239d  send
+      0x00002600  connect
+      0x00002608  socket
+      0x0000268f  getaddrinfo
+      0x001cb5b9  Android (12470979, +pgo, +bolt, +lto, +mlgo, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/l
+   symbols[network ] = 5: ['recv', 'send', 'connect', 'socket', 'getaddrinfo']
+   strings[crypto  ] = 0
+=== libunity.so  size=25216504  dynsym=677
+   strings[mapgen  ] = 769
+      0x0015b57e  UnityEngine.Rendering.CommandBuffer::Internal_DrawProceduralIndirect_Injected
+      0x0015b864  UnityEngine.Experimental.AI.NavMeshQuery::GetEdgesAndNeighbors_Injected
+      0x0015b8ac  UnityEngine.AI.NavMeshAgent::CalculatePathInternal_Injected
+      0x0015b8e8  UnityEngine.AI.NavMesh::AddNavMeshDataTransformedInternal_Injected
+      0x0015c31d  UnityEngine.AssetBundleUnloadOperation::WaitForCompletion
+      0x0015d3be  UnityEngine.PhysicsScene2D::CircleCastArray_Internal_Injected
+      0x0015d6a8  UnityEngine.Terrain::get_treeMaximumFullLODCount
+      0x0015d6d9  UnityEngine.Terrain::GetKeepUnusedCameraRenderingResources
+      0x0015d72f  UnityEngine.TerrainData::GetAdjustedSize
+      0x0015d758  UnityEngine.TerrainCollider::get_terrainData
+      0x0015d785  UnityEngine.Tilemaps.Tilemap::get_origin_Injected
+      0x0015d7b7  UnityEngine.Tilemaps.Tilemap::set_orientation
+      ... (+757 more)
+   strings[network ] = 113
+      0x00000b7d  connect
+      0x00000ba8  getaddrinfo
+      0x00000bf8  recv
+      0x00000c0d  send
+      0x00000c2d  socket
+      0x0015a56f  Unity.Baselib.LowLevel.Binding::Baselib_Socket_Poll
+      0x0015a5a3  Unity.Baselib.LowLevel.Binding::Baselib_Socket_UDP_Send_Injected
+      0x0015c3cd  A HTTP error occurred. This is a catch-all for HTTP errors not listed elsewhere. 
+      0x0016527f  UnityEngine.Connect.UnityConnectSettings::get_configUrl
+      0x00168d48  send would block, no bytes sent.
+      0x00168e07  HTTP Version Not Supported
+      0x0016b109  HTTP/1.
+      ... (+101 more)
+   symbols[network ] = 5: ['connect', 'getaddrinfo', 'recv', 'send', 'socket']
+   strings[crypto  ] = 353
+      0x00003676  stub_decrypt_elf
+      0x00169ef9  AES-128-CBC
+      0x00169f39  TLS Web Client Authentication
+      0x00169f93  HMAC-SHA-1
+      0x00169fa7  HMAC-SHA-512
+      0x00169fc2  HMAC-RIPEMD160
+      0x00169fd1  TLS-ECDHE-ECDSA-WITH-AES-256-CBC-SHA
+      0x00169ff6  TLS-DHE-RSA-WITH-AES-256-CCM
+      0x0016a02a  MBEDTLS_SSL_SERVER_CCS_AFTER_HELLO_RETRY_REQUEST
+      0x0016a23f  <= handshake wrapup: final free
+      0x0016a2e4  found encrypt then mac extension
+      0x0016dfb3  Unity.TLS.LowLevel.Binding::unitytls_client_destroy
+      ... (+341 more)
+=== libvolc_log.so  size=121544  dynsym=82
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x0001d308  Android (6454773 based on r365631c2) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project 98c855489587874b
+   strings[crypto  ] = 1
+      0x0001668d  create shared_encryptor ERROR: %d
+=== libyuv_to_rgb_jni.so  size=14240  dynsym=13
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x00003000  Android (5900059 based on r365631c) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project 207d7abc1a2abf3ef
+   strings[crypto  ] = 0
+=== libzeusflipped.so  size=10064  dynsym=21
+   strings[mapgen  ] = 0
+   strings[network ] = 1
+      0x00002000  Android (5900059 based on r365631c) clang version 9.0.8 (https://android.googlesource.com/toolchain/llvm-project 207d7abc1a2abf3ef
+   strings[crypto  ] = 0

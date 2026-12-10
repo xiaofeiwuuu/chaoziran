@@ -1,0 +1,1928 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>实时地图 v2</title>
+<style>
+/* ---- 设计变量（t17 整页重设计）：字号 13 / 12 / 11，间距 4 / 8 / 12，圆角 10（卡片）/ 7（按钮）/ 5（行、标签） ---- */
+:root{--bg:#0b0d12;--panel:rgba(12,15,21,.84);--panel2:rgba(26,30,38,.92);--line:#262d3a;--line2:#3a4150;
+  --txt:#dde1e8;--dim:#8d97a8;--ok:#5be39a;--warn:#f2c14e;--bad:#ff6b6b;--gold:#ffcf40;--purple:#c792ff;--cyan:#35e0ff;
+  --lw:clamp(240px,15vw,280px);--cw:clamp(208px,13vw,244px);--rw:clamp(264px,17vw,320px);--top:40px;--gap:8px}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);
+  font:13px/1.5 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+#cv{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:grab;touch-action:none}
+#cv.drag{cursor:grabbing}
+.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.dim{color:var(--dim)}
+/* ---- 顶部状态条 ---- */
+#top{position:fixed;top:var(--gap);left:var(--gap);right:var(--gap);height:var(--top);box-sizing:border-box;z-index:4;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 12px;white-space:nowrap}
+#top .tl,#top .tr{display:flex;align-items:center;gap:10px;min-width:0}
+#top .tl{flex:0 1 auto;overflow:hidden}#top .tr{flex:none}
+#h-map{font-size:15px;font-weight:700;letter-spacing:.5px}
+.chip{border:1px solid var(--line2);border-radius:5px;padding:0 6px;font-size:12px;line-height:20px;color:var(--dim);font-variant-numeric:tabular-nums}
+.chip.cache{color:#ffcf40;border-color:#8a6a14}
+#h-lay{font-size:13px;color:#c3cad6}#h-lay2{font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+.stat{font-size:12px;font-variant-numeric:tabular-nums}.stat i{font-style:normal;color:var(--dim);margin-right:5px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line2);background:var(--panel2);
+  font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--dim)}
+.pill i{font-style:normal;font-weight:400;color:var(--dim)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#5a6270;flex:none}
+.pill.ok{border-color:#2f8f62}.pill.ok .dot{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.pill.warn{border-color:#8a6a14}.pill.warn .dot{background:var(--warn);box-shadow:0 0 6px var(--warn)}
+.pill.bad{border-color:#a03a3a;background:rgba(90,24,24,.9)}.pill.bad .dot{background:var(--bad);box-shadow:0 0 6px var(--bad)}
+#fresh{min-width:86px}
+#top button{width:28px;height:26px;padding:0;border-radius:6px;border:1px solid transparent;background:none;color:var(--dim);font-size:15px;cursor:pointer}
+#top button:hover{background:#2a303c}#top button.on{color:var(--ok)}
+/* ---- 左右侧栏：容器不吃鼠标，卡片之间的空隙能直接拖地图 ---- */
+#left,#right{position:fixed;top:calc(var(--top) + var(--gap)*2);bottom:var(--gap);display:flex;flex-direction:column;gap:var(--gap);pointer-events:none;z-index:3}
+#left{left:var(--gap);width:var(--lw)}
+/* 右上：宝箱卡（窄）+ 物品卡（宽）并排、顶部对齐；宝箱卡下方留给操作区 */
+#right{right:var(--gap);flex-direction:row;align-items:flex-start;justify-content:flex-end}
+#right>.card{flex:none}#chest-box{width:var(--cw);max-height:calc(100% - 104px)}#loot{width:var(--rw)}
+body.noL #left,body.noR #right{display:none}
+.card{pointer-events:auto;display:flex;flex-direction:column;flex:0 1 auto;min-height:36px;overflow:hidden}
+.card>h4{flex:none;margin:0;height:34px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:500;color:var(--dim);white-space:nowrap}
+.card>h4>span:first-child{color:#e9edf3;font-weight:700;font-size:13px;flex:none}
+.card>h4 .sum{overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.card>.fbody{min-height:0;overflow-y:auto;padding:0 8px 8px;scrollbar-width:thin;scrollbar-color:#3a4150 transparent}
+h4.fold{cursor:pointer;user-select:none;-webkit-user-select:none}
+h4.fold>span:first-child::before{content:'▾';display:inline-block;width:14px;color:var(--dim);font-weight:400}
+h4.fold.off>span:first-child::before{content:'▸'}
+h4.fold.off+.fbody{display:none}
+/* 左栏：图例在上、楼层卡贴底（margin-top:auto）；放不下时图例先缩（内部滚动），楼层卡最后 */
+#legend-card{flex-shrink:12}#floors-card{flex-shrink:1;margin-top:auto}
+/* 楼层卡 */
+#floors button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;height:32px;margin-top:4px;padding:0 10px;overflow:hidden;
+  font-size:14px;font-weight:600;background:var(--panel2);color:var(--txt);border:1px solid var(--line2);border-radius:7px;cursor:pointer;white-space:nowrap}
+#floors button:first-child{margin-top:0}
+#floors button:hover{background:#2a303c}
+#floors button small{font-weight:400;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+#floors button .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--ok);opacity:.75}
+#floors button.view{border-color:var(--ok);color:var(--ok);background:rgba(40,74,58,.92)}
+#floors button.me>span::after{content:' ●';color:#5aeb96;font-size:10px;vertical-align:2px}
+#floors button.auto{height:26px;font-size:12px;font-weight:400;justify-content:center;margin-top:8px}
+#floors button.auto.on{border-color:#2f8f62;color:var(--ok)}
+#floors .fs{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;margin:3px 2px 2px;font-size:11px;color:var(--dim)}
+#floors .fs a,.opts a{cursor:pointer;border:1px solid var(--line2);border-radius:5px;padding:0 5px;line-height:18px;font-weight:600;font-size:11px;
+  background:var(--panel2);user-select:none;-webkit-user-select:none;white-space:nowrap}
+#floors .fs a:hover,.opts a:hover{background:#2a303c}
+#floors .fs a.up{color:#6cc5ff}#floors .fs a.dn{color:#ffa94d}
+/* 宝箱卡：金色描边，独立于物品 */
+.card.gold{border-color:#9a7a1c;box-shadow:0 0 0 1px rgba(255,207,64,.12),0 0 14px rgba(255,190,40,.10)}
+.card.gold>h4>span:first-child{color:var(--gold)}
+.card.gold>h4 .sum b{color:var(--gold);font-weight:700}
+#h-near{font-size:12px;color:var(--gold);white-space:normal;margin:0 2px 6px;line-height:17px;height:34px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#chest-list .it{display:flex;align-items:center;gap:6px;height:28px;padding:0 6px;border-radius:5px;cursor:pointer;white-space:nowrap}
+#chest-list .it:hover{background:#1d2330}
+#chest-list .it .st{flex:none;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px rgba(255,207,64,.9)}
+#chest-list .it.gone .st{background:none;border:1.5px solid #6b7482;box-shadow:none;box-sizing:border-box}
+#chest-list .it .n{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--gold)}
+#chest-list .it.gone{opacity:.55}#chest-list .it.gone .n{color:#aab2bf;font-weight:400}
+#chest-list .it .r{flex:none;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+#chest-list .it .fl{border:1px solid var(--line2);border-radius:4px;padding:0 4px;line-height:16px;color:#c3cad6}
+#chest-list .it .d{min-width:34px;text-align:right}#chest-list .it.gone .d{display:none}
+.duo{flex:none;color:#fff;background:#e5484d;border-radius:3px;padding:0 4px;font-size:11px;font-weight:700;line-height:16px}
+.it.gone .duo{background:#5a6270}
+.duo.hd{background:none;border:1px dashed #8d96a5;color:#aab2bf;font-weight:600}
+#chest-list .it.two{height:auto;flex-wrap:wrap;padding:5px 6px 4px;row-gap:3px}#chest-list .it .x2{flex:0 0 100%;display:flex;gap:5px;padding-left:15px}
+#nuo-row{margin:0 2px 6px;padding:5px 7px;border:1px solid #6b3f63;border-radius:6px;background:rgba(255,143,216,.07);font-size:12px;line-height:17px;cursor:pointer;white-space:normal}
+#nuo-row b{color:#ff8fd8;font-size:13px}#nuo-row .sub{color:var(--dim);font-size:11px}
+#nuo-row.full{border-color:#ff8fd8;animation:nuoblink 1s steps(2) infinite}
+#btns button.full{border-color:#ff8fd8;color:#fff;background:#7a2d63;animation:nuoblink 1s steps(2) infinite}
+@keyframes nuoblink{50%{box-shadow:0 0 0 2px #ff8fd8,0 0 14px #ff8fd8}}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
+.opts>span{display:contents}.opts .k{display:inline;margin-right:2px}
+.opts a{font-weight:400;color:var(--dim)}.opts a.on{color:var(--gold);border-color:#8a6a14}
+/* 图例卡：按类别分组，每组 = 左侧组名 + 两列条目；行高 22、组间 11（5 + 分隔线 + 5），字号统一 12 */
+#legend{font-size:12px;color:#c3cad6;padding:0 10px 8px}
+#legend .lgg{display:grid;grid-template-columns:28px 1fr 1fr;column-gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+#legend .lgg:first-child{border-top:0;padding-top:2px}
+#legend .lgg>i{grid-column:1;grid-row:1/span 3;align-self:start;font-style:normal;color:var(--dim);line-height:22px}
+#legend .lg{display:flex;align-items:center;gap:6px;height:22px;min-width:0;white-space:nowrap}
+#legend .lg b{flex:none;position:relative;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-weight:400}
+#legend .lg s{display:block;transform:rotate(45deg);text-decoration:none;box-sizing:border-box}
+#legend .lg u{display:block;text-decoration:none;box-sizing:border-box;background-position:center;background-size:contain;background-repeat:no-repeat}
+#legend .lg img{max-width:20px;max-height:20px;filter:brightness(1.7) contrast(1.1)}#legend .lg img:not([src]){display:none}#legend .lg img[src]+u{display:none}
+#legend .lg em{position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:#e5484d;color:#fff;font:800 8px/10px -apple-system,sans-serif;text-align:center}
+body:not(.multi) #legend .mf{display:none}
+/* 快捷键浮层（顶部状态条右端的 ? 按钮，或按 ?） */
+#keys{position:fixed;top:calc(var(--top) + var(--gap)*2);right:var(--gap);z-index:7;display:none;padding:10px 14px;font-size:12px;color:#c3cad6;
+  grid-template-columns:auto auto;gap:6px 12px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.6);background:rgba(12,15,21,.96)}
+#keys.on{display:grid}#keys span{white-space:nowrap}
+kbd{font:inherit;border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:#e9edf3;background:var(--panel2);margin-right:2px}
+/* ---- 右侧：只放物品 ---- */
+#loot{max-height:100%}
+#flt{flex:none;display:flex;gap:4px;padding:0 8px 8px}
+#flt label{flex:1 1 0;text-align:center;height:24px;line-height:22px;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;font-size:12px;font-weight:600;
+  cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;background:var(--panel2);opacity:.6;color:var(--txt)}
+#flt label:hover{opacity:.9}
+#flt label.on{opacity:1;border-color:currentColor;background:rgba(255,255,255,.07)}
+#flt label.on.all{color:var(--ok)}
+#flt label.lv2{color:#ffcf40}#flt label.lv1{color:#c792ff}#flt label.lv0{color:#e6ebf2}
+#flt input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+#flt-hint{display:none;color:var(--warn);font-size:12px;padding:0 10px 6px}
+#loot-sum2{color:var(--dim);font-size:12px;padding:0 10px 6px}#loot-sum2:empty{display:none}
+#loot-list{padding:0 10px 8px}
+#loot-scroll{min-height:0;overflow-y:auto;padding:0 8px 8px;scrollbar-width:thin;scrollbar-color:#3a4150 transparent}
+#loot .grp{border-top:1px solid var(--line)}
+#loot .grp h4{margin:0;height:32px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:500;color:var(--dim);white-space:nowrap;
+  position:sticky;top:0;background:rgb(14,17,23);z-index:1;padding:0 2px}
+#loot .grp h4>span:first-child{font-size:13px;font-weight:700}
+#loot .grp h4 .gs{font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+#loot .grp.g-lv2 h4>span:first-child{color:var(--gold);text-shadow:0 0 5px rgba(255,200,40,.45)}
+#loot .grp.g-lv1 h4>span:first-child{color:var(--purple)}
+#loot .grp.g-lv0 h4>span:first-child{color:#e6ebf2}
+#loot .grp .fbody{padding-bottom:6px}
+#loot .grp.empty{opacity:.45}
+#loot .grp.empty .fbody{display:none}
+#loot .it{display:flex;justify-content:space-between;gap:8px;height:24px;line-height:24px;padding:0 6px;border-radius:5px;cursor:pointer;white-space:nowrap}
+#loot .it:hover{background:#1d2330}
+#loot .it .n{overflow:hidden;text-overflow:ellipsis}
+#loot .it .v{font-variant-numeric:tabular-nums}
+#loot .it .fl{color:var(--dim);font-size:11px;margin-right:5px;font-weight:400;text-shadow:none}
+#loot .more{color:#7fb2ff;font-size:12px;text-align:center;padding:2px 0;margin-top:2px;border-radius:5px;cursor:pointer;user-select:none;-webkit-user-select:none}
+#loot .more:hover{background:#1d2330}
+/* 物品三色（地图标记 / 图例 / 筛选 / 右侧列表同一套）：<3000 白 / 3000~15000 紫 / >15000 金 */
+.lv0{color:#e6ebf2}.lv1{color:#c792ff;font-weight:600}.lv2{color:#ffcf40;font-weight:700;text-shadow:0 0 5px rgba(255,200,40,.45)}
+.gone{opacity:.42;text-decoration:line-through}
+#chest-list .gone{text-decoration:none}
+/* ---- 操作区：地图区域右下角（物品栏左侧），出口指路文字在它正上方 ---- */
+#btns{position:fixed;right:calc(var(--rw) + var(--gap)*2);bottom:var(--gap);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:3;
+  max-width:calc(100vw - var(--lw) - var(--rw) - var(--gap)*4)}
+body.noR #btns,body.noR #h-exit{right:var(--gap)}
+body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #btns{max-width:calc(100vw - var(--gap)*2)}body.noL #btns{max-width:calc(100vw - var(--rw) - var(--gap)*3)}
+#btns button{min-width:36px;height:36px;padding:0 10px;font-size:17px;background:var(--panel2);color:var(--txt);border:1px solid var(--line2);border-radius:7px;cursor:pointer;white-space:nowrap}
+#btns button:hover{background:#2a303c}
+#btns button.on{border-color:var(--ok);color:var(--ok)}
+#btns button.txt{font-size:13px}
+#btns button.ex{border-color:var(--cyan);color:var(--cyan)}
+#btns button.pg{border-color:#d9a6ff;color:#d9a6ff}
+.lg u.sg{width:17px;height:17px;border-radius:50%;border:2px solid;background:rgba(8,12,14,.92);font:700 10px/14px -apple-system,"PingFang SC",sans-serif;text-align:center;text-decoration:none;box-sizing:border-box}
+.lg.lgj{cursor:pointer}.lg.lgj:hover{filter:brightness(1.35)}
+#h-view{display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;background:var(--panel2)}
+#h-view a{height:34px;line-height:34px;padding:0 10px;font-size:13px;color:var(--dim);cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}
+#h-view a:hover{background:#2a303c}
+#h-view a.on{color:var(--ok);background:rgba(40,74,58,.92);font-weight:600}
+#h-exit{position:fixed;right:calc(var(--rw) + var(--gap)*2);bottom:calc(var(--gap) + 44px);z-index:3;max-width:min(560px,calc(100vw - var(--lw) - var(--rw) - var(--gap)*4));
+  box-sizing:border-box;padding:5px 10px;border-radius:7px;border:1px solid #1d8ea3;background:rgba(6,24,30,.9);font-size:12px;color:var(--cyan);white-space:normal;display:none}
+#tip{max-width:560px;white-space:normal;line-height:1.5;position:fixed;pointer-events:none;display:none;background:rgba(0,0,0,.86);border:1px solid var(--line2);
+  border-radius:6px;padding:4px 8px;font-size:12px;white-space:normal;width:max-content;z-index:5}
+#conn{position:fixed;left:50%;top:calc(var(--top) + var(--gap)*2);transform:translateX(-50%);display:none;color:var(--bad);padding:6px 12px;z-index:6}
+#laywarn{position:fixed;top:calc(var(--top) + var(--gap)*2);left:50%;transform:translateX(-50%);z-index:50;display:none;max-width:min(70vw,calc(100vw - var(--lw) - var(--rw) - var(--cw) - 60px));padding:9px 16px;border-radius:8px;
+  font-size:14px;font-weight:600;line-height:1.45;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.55);pointer-events:none}
+#laywarn.none{display:block;background:#7a1f1f;color:#ffe9e9;border:1px solid #ff6b6b;font-size:16px}
+#laywarn.cached{display:block;background:#6b4a00;color:#fff3cf;border:1px solid #ffcf40}
+#laywarn small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+/* 窄屏：次要信息先收起来 */
+@media (max-width:1500px){#h-lay2{display:none}}
+@media (max-width:1250px){.stat.xs{display:none}}
+@media (max-width:1050px){.stat.xs2{display:none}}
+@media (max-width:820px){#h-lay,#p-pkt i{display:none}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="laywarn"></div>
+<header id="top" class="panel">
+  <div class="tl" id="h-lay-box">
+    <b id="h-map">等待布局包…</b>
+    <span id="h-space" class="chip" style="display:none" title="spaceId"></span>
+    <span id="h-cache" class="chip cache" style="display:none" title="本次抓包里没有布局包，用的是磁盘上的缓存布局，可能不是这一局">缓存</span>
+    <span id="h-lay"></span>
+    <span id="h-lay2"></span>
+  </div>
+  <div class="tr">
+    <span class="stat xs2" title="我的世界坐标"><i>我</i><span id="h-pos">—</span></span>
+    <span class="stat xs" title="位置推送频率（最近 3 秒）"><i>推送</i><span id="h-hz">—</span></span>
+    <span class="pill" id="p-pkt" title="抓包新鲜度：绿 = 持续有新包；红 = 超过 5 秒没有新包"><s class="dot"></s><i>抓包</i><span id="h-pkt">—</span></span>
+    <span class="pill" id="p-fresh" title="坐标新鲜度：绿 &lt;1.5s · 黄 &lt;5s · 红 ≥5s"><s class="dot"></s><span id="fresh">等待坐标…</span></span>
+    <button id="b-keys" title="快捷键一览（也可以按 ?）">?</button>
+    <button id="b-left" title="显示 / 隐藏左侧栏（图例 · 楼层）。快捷键 h = 两侧一起">◧</button>
+    <button id="b-right" title="显示 / 隐藏右侧栏（宝箱 · 物品）。快捷键 h = 两侧一起">◨</button>
+  </div>
+</header>
+<aside id="left">
+  <section id="legend-card" class="card">
+    <h4 class="fold" data-k="legend" title="点击折叠 / 展开"><span>图例</span><span class="sum">地图标记</span></h4>
+    <div id="legend" class="fbody">
+      <div class="lgg"><i>宝箱</i>
+        <span class="lg" title="金边圆盘 + 呼吸光圈"><b><u style="width:18px;height:18px;border-radius:50%;border:2px solid #ffcf40;background-color:rgba(58,42,6,.94);background-image:url(/icon/ui_icon_minimap2_baoxiang.png);box-shadow:0 0 5px #ffcf40"></u></b><span style="color:#ffcf40">未开</span></span>
+        <span class="lg" title="灰边、变小，压在物品下面"><b><u style="width:16px;height:16px;border-radius:50%;border:1.5px solid #7d8695;background-color:rgba(28,31,38,.88);background-image:url(/icon/ui_icon_minimap2_baoxiang_opened.png);opacity:.8"></u></b><span>已开</span></span>
+        <span class="lg" title="双人棺：需要两个人同时才能打开（红色角标 2）"><b><u style="width:18px;height:18px;border-radius:50%;border:2px solid #ffcf40;background-color:rgba(58,42,6,.94);background-image:url(/icon/ui_icon_pvpmap_box2.png)"></u><em>2</em></b><span style="color:#ffb347">双人棺</span></span>
+      </div>
+      <div class="lgg"><i>出口</i>
+        <span class="lg" title="正门出口"><b><u style="width:17px;height:17px;border-radius:5px;border:2px solid #3ddc84;background-color:rgba(8,12,14,.92);background-image:url(/icon/ui_icon_minimap2_chukou.png)"></u></b><span style="color:#3ddc84">出口</span></span>
+        <span class="lg" title="入口（地面一侧）"><b><u style="width:17px;height:17px;border-radius:5px;border:2px solid #c9a0ff;background-color:rgba(8,12,14,.92);background-image:url(/icon/ui_icon_minimap2_rukou.png)"></u></b><span style="color:#c9a0ff">入口</span></span>
+        <span class="lg" title="侧口"><b><u style="width:17px;height:17px;border-radius:5px;border:2px solid #b7f04a;background-color:rgba(8,12,14,.92);background-image:url(/icon/ui_icon_minimap2_chukou.png)"></u></b><span style="color:#b7f04a">侧口</span></span>
+      </div>
+      <div class="lgg"><i>物品</i>
+        <span class="lg" style="grid-column:2/-1" title="金：价值 >15,000（不含 15,000）。金菱形 + 脉冲圈"><b><s style="width:10px;height:10px;background:#ffcf40;border:2px solid #fff6c2;box-shadow:0 0 6px #ffcf40"></s></b><span style="color:#ffcf40">金 &gt;15,000</span></span>
+        <span class="lg" style="grid-column:2/-1" title="紫：价值 3,000 ~ 15,000（两端都含）。紫菱形"><b><s style="width:8px;height:8px;background:#c792ff;border:1.5px solid #f1e4ff"></s></b><span style="color:#c792ff">紫 3,000–15,000</span></span>
+        <span class="lg" style="grid-column:2/-1" title="白：价值 <3,000。白色小点，不写字，悬停看名字"><b><u style="width:7px;height:7px;background:#e6ebf2;border-radius:50%"></u></b><span style="color:#e6ebf2">白 &lt;3,000</span></span>
+      </div>
+      <div class="lgg"><i>机关</i>
+        <span class="lg" title="连弩：自动转向瞄准，靠近会射箭"><b><u style="width:20px;height:20px;background-image:url(/icon/icon_lianlu.png)"></u></b><span style="color:#ff7b7b">连弩</span></span>
+        <span class="lg" title="陷阱地刺"><b><img data-sp="trap" alt=""><u style="width:10px;height:10px;border-radius:50%;background:#d73232"></u></b><span>地刺</span></span>
+        <span class="lg" title="其它机关 / 陷阱：菱形（橙 = 陷阱类，紫 = 其它），悬停看名字"><b><s style="width:10px;height:10px;background:#b48cff;border:1.5px solid #fff"></s></b><span>其它</span></span>
+      </div>
+      <div class="lgg" id="lg-site" style="display:none" title="点某一项 = 切到它所在的层并定位（有多个时再点依次切换）"><i>点位</i>
+        <span class="lg lgj" data-site="altar,mask" title="祭坛 / 祭坛面具台：面具台放傩面“激活”，然后在祭坛“传送”。点击定位"><b><u class="sg" style="border-color:#ffb84d;color:#ffb84d">祭</u></b><span style="color:#ffb84d">祭坛/面具台</span></span>
+        <span class="lg lgj" data-site="bagua" title="八卦阵触发区（阴 / 阳）。点击定位"><b><u class="sg" style="border-color:#e6e9ef;color:#e6e9ef">☯</u></b><span>八卦阵</span></span>
+        <span class="lg lgj" data-site="tp,back" title="图内传送点（传送门 / 传回点）：紫色虚线指向传送去的地方，点图标跳到对面。点击定位"><b><u class="sg" style="border-color:#b98cff;color:#b98cff">传</u></b><span style="color:#b98cff">传送点</span></span>
+        <span class="lg lgj" data-site="hid" title="疑似隐藏门：通往独立区域（悬魂梯）的传送门——游戏小地图不显示、嵌在一堵封死的门洞上。橙色虚线 + ? = 它贴着的那块堵门片。悬停看依据，点击定位"><b><u class="sg" style="border:2px dashed #ff9d4d;color:#ff9d4d">?</u></b><span style="color:#ff9d4d">疑似隐藏门</span></span>
+        <span class="lg lgj" data-site="slamp" title="悬魂梯的石灯（七星灯）：亮 = 实心黄，灭 = 灰。点击定位"><b><u class="sg" style="border-color:#ffd27a;color:#ffd27a">灯</u></b><span style="color:#ffd27a">悬魂梯灯</span></span>
+        <span class="lg lgj" data-site="back,lamp" id="lg-zone" title="祭坛传送过去的独立场景（离主体很远，单独一层）。点击切到那一层"><b><u style="width:18px;height:0;border-top:2px dashed #b98cff"></u></b><span style="color:#b98cff" id="lg-zone-n">天宫</span></span>
+      </div>
+      <div class="lgg" id="lg-ice" style="display:none"><i>昆仑</i>
+        <span class="lg" title="易碎的冰块：能打碎。游戏小地图不显示，这里额外标出"><b><u style="width:13px;height:13px;background:rgba(150,225,255,.9);border:1.5px solid #eafaff;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></u></b><span style="color:#9fe3ff">冰块</span></span>
+        <span class="lg" title="冰雕怪生成点：冻住的怪。游戏小地图不显示，这里额外标出"><b><u style="width:13px;height:13px;border-radius:50%;background:#10284a;border:2px solid #7fd4ff"></u></b><span style="color:#9fe3ff">冰雕怪</span></span>
+        <span class="lg" title="刷怪口 / 水下怪物生成点：游戏小地图上的小红点"><b><u style="width:7px;height:7px;border-radius:50%;background:#e5484d"></u></b><span>刷怪口</span></span>
+        <span class="lg" title="地面层的外景底图：冰湖雪原 / 冰窟（冰面下的水道）。在“楼层 → 地面”里看，可手动切换"><b><u style="width:16px;height:12px;border-radius:3px;background:linear-gradient(135deg,#dfeaf2 0 45%,#2b5f8f 45%)"></u></b><span style="color:#9fe3ff">冰窟外景</span></span>
+      </div>
+      <div class="lgg"><i>其他</i>
+        <span class="lg" title="土堆：挖过的变淡"><b><img data-sp="mound" alt=""><u style="width:10px;height:10px;border-radius:50%;background:#966e3c"></u></b><span>土堆</span></span>
+        <span class="lg" title="杂物罐"><b><img data-sp="jar" alt=""><u style="width:10px;height:10px;border-radius:50%;background:#aaa"></u></b><span>罐子</span></span>
+        <span class="lg" title="商店"><b><img data-sp="shop" alt=""><u style="width:10px;height:10px;border-radius:50%;background:#eb8c3c"></u></b><span>商店</span></span>
+      </div>
+      <div class="lgg"><i>导航</i>
+        <span class="lg" title="我：颜色 = 坐标新鲜度（绿 / 黄 / 红）"><b><u style="width:12px;height:12px;background:#5aeb96;border-radius:50%;border:2px solid #04301a;box-shadow:0 0 0 1px #5aeb96"></u></b><span>我</span></span>
+        <span class="lg" title="走过的轨迹：越旧越淡"><b><u style="width:18px;height:4px;border-radius:2px;background:rgba(80,220,160,.9)"></u></b><span>轨迹</span></span>
+        <span class="lg mf" title="通往上一层的楼梯口（点击跳到对面）"><b><u style="width:15px;height:15px;border-radius:50%;border:2px solid #6cc5ff"></u></b><span style="color:#6cc5ff">↑ 上楼</span></span>
+        <span class="lg mf" title="通往下一层的楼梯口（点击跳到对面）"><b><u style="width:15px;height:15px;border-radius:50%;border:2px solid #ffa94d"></u></b><span style="color:#ffa94d">↓ 下楼</span></span>
+      </div>
+    </div>
+  </section>
+  <section id="floors-card" class="card" style="display:none">
+    <h4 class="fold" data-k="floors" title="点击折叠 / 展开"><span>楼层</span><span id="h-floor" class="sum"></span></h4>
+    <div id="floors" class="fbody"></div>
+  </section>
+</aside>
+<aside id="right">
+  <section id="chest-box" class="card gold" style="display:none">
+    <h4 class="fold" data-k="chest" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>宝箱</span><span id="chest-sum" class="sum"></span></h4>
+    <div class="fbody">
+      <div id="h-near"></div>
+      <div id="nuo-row" style="display:none"></div>
+      <div id="chest-list"></div>
+      <div class="opts"><span class="k" title="从我指向宝箱的箭头；宝箱在别的层（或同层但不连通）时指向该走的楼梯。快捷键 c">指路箭头</span><span id="h-arrow"></span><span id="h-arrow2"></span></div>
+    </div>
+  </section>
+  <section id="loot" class="card">
+    <h4 title="按价值拆成三个独立列表：金 >15,000 · 紫 3,000~15,000 · 白 <3,000；筛选先生效，再分组"><span>物品</span><span id="loot-sum" class="sum"></span></h4>
+    <div id="flt" title="按颜色筛选，可多选（取并集）；地图标记和下面的列表一起筛">
+      <label class="all"><input type="checkbox" data-c="" checked>全部</label>
+      <label class="lv2"><input type="checkbox" data-c="lv2">金</label>
+      <label class="lv1"><input type="checkbox" data-c="lv1">紫</label>
+      <label class="lv0"><input type="checkbox" data-c="lv0">白</label>
+    </div>
+    <div id="flt-hint"></div>
+    <div id="loot-sum2"></div>
+    <div id="loot-list"><span class="dim">暂无</span></div>
+    <div id="loot-scroll">
+      <div class="grp g-lv2" id="grp-lv2">
+        <h4 class="fold" data-k="lv2" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>金 &gt;15k</span><span class="gs" id="gs-lv2"></span></h4>
+        <div class="fbody" id="gl-lv2"></div>
+      </div>
+      <div class="grp g-lv1" id="grp-lv1">
+        <h4 class="fold" data-k="lv1" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>紫 3k–15k</span><span class="gs" id="gs-lv1"></span></h4>
+        <div class="fbody" id="gl-lv1"></div>
+      </div>
+      <div class="grp g-lv0" id="grp-lv0">
+        <h4 class="fold" data-k="lv0" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>白 &lt;3k</span><span class="gs" id="gs-lv0"></span></h4>
+        <div class="fbody" id="gl-lv0"></div>
+      </div>
+    </div>
+  </section>
+</aside>
+<div id="conn" class="panel">⚠ 与本地服务断开，重连中…</div>
+<div id="tip"></div>
+<div id="keys" class="panel">
+  <span><kbd>o</kbd>单层 / 全层总览</span><span><kbd>[</kbd><kbd>]</kbd>上 / 下一层</span>
+  <span><kbd>x</kbd>出口指路</span><span><kbd>t</kbd>天宫 / 祭坛指路</span><span><kbd>c</kbd>宝箱指路箭头</span>
+  <span><kbd>m</kbd>迷雾</span><span><kbd>f</kbd>跟随</span>
+  <span><kbd>空格</kbd>回到我</span><span><kbd>0</kbd>适应窗口</span>
+  <span><kbd>h</kbd>收起 / 展开两侧栏</span><span><kbd>?</kbd>这张表</span>
+</div>
+<div id="h-exit"></div>
+<div id="btns">
+  <button id="b-replay" class="txt" title="重新回放" style="display:none">↻ 重播</button>
+  <button id="b-exit" class="txt" style="display:none" title="指路到出口（快捷键 x）：第一次点 = 最近的出口；有正门 + 侧口两个时再点依次切换 正门 → 侧口 → 关。
+会切到出口所在的层并画出路线（同层直指，跨层经楼梯，规则和宝箱箭头相同）。也可以直接点地图上的出口图标">出口</button>
+  <button id="b-pal" class="txt" style="display:none" title="指路到祭坛（快捷键 t）：切到祭坛所在的层，画出到“祭坛面具台”的路线和距离。
+面具台放傩面“激活”后，在旁边的祭坛“传送”进天宫；人已经在天宫里时改指“传回祭坛”。再点一次关闭">天宫</button>
+  <button id="b-fog" class="txt" title="迷雾：只点亮走过的地方（和游戏内地图一致）；关掉 = 全貌图。快捷键 m" style="display:none">迷雾：开</button>
+  <span id="h-view" style="display:none" title="单层：一次看一层（左侧楼层卡切层）
+全层总览：所有楼层排在一屏，楼梯之间连线并编号（B3-1 ↔ B2-2）；双击某层回到该层的单层视图。快捷键 o"></span>
+  <button id="b-follow" class="txt" title="镜头跟随自己（快捷键 f）">跟随</button>
+  <button id="b-me" title="回到自己（全层总览里：聚焦我所在的那一层）。快捷键 空格">⌖</button>
+  <button id="b-in" title="放大">+</button><button id="b-out" title="缩小">−</button>
+  <button id="b-fit" title="适应窗口（快捷键 0）">⤢</button>
+</div>
+<script>
+'use strict';
+// 脚本出错时直接显示在页面上，方便排查
+addEventListener('error', e => { const c = document.getElementById('conn'); c.style.display = 'block'; c.textContent = '脚本错误: ' + e.message + ' @' + e.lineno; });
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+let DPR = 1, VW = 0, VH = 0;
+// 视图：屏幕 = 图像像素 * sc + (tx,ty)
+let sc = 1, tx = 0, ty = 0, fitMode = true, follow = false;
+let L = null;                 // 布局
+let baseImg = null, baseVer = 0;
+// 多层关卡（布局带 floors 数组；单层关卡没有，下面这些都不生效）
+let baseImgs = {};
+let outImgs = {}, outSel = null;   // 地面层外景底图：url -> 图；outSel = 手动选的分层下标（null = 按我的标高自动）
+function outLayer(fl) {            // 当前该画外景的哪一张：手动优先；否则我在地面层且标高低于某层 ymax -> 那一层（冰窟），不然第 1 张
+  if (!fl || !fl.out) return -1;
+  if (outSel != null && fl.out.layers[outSel]) return outSel;
+  if (pos && myFloor === fl.i) for (let i = fl.out.layers.length - 1; i > 0; i--) { const l = fl.out.layers[i]; if (l.ymax != null && pos.y < l.ymax) return i; }
+  return 0;
+}            // 楼层下标 -> 底图
+let viewFloor = null;         // 正在看的楼层下标
+let myFloor = null;           // 自己所在楼层（服务端按 y 判，带迟滞）
+let autoFloor = true;         // 自动跟随自己所在层
+let manualUntil = 0;          // 手动切层后，在这个时刻(performance.now)之前不自动切回
+const MANUAL_HOLD = 10000;    // ms
+const multi = () => !!(L && L.floors && L.floors.length);
+// 全层总览（多层关卡才有）：OV 开着时每层画在自己的格子里，w2i 额外加上该层的平移 (OX,OY)（图像 px）；单层视图下恒为 0
+let OV = false, OX = 0, OY = 0, WANT_OV = false;
+let ovL = null;               // 总览排版 {row, s, slots: {楼层: {x,y,w,h, sx,sy, ox,oy}}, order, W, H, A}
+let views = {};               // 两种视图各记各的缩放 / 平移 {one, ov}
+let ovLinks = [], selPair = null, hoverPair = null, hovStair = null;   // 楼梯连线（每帧重算屏幕坐标）；点选 / 悬停中的那条楼梯
+// 标记 / 物品 / 轨迹点是否属于正在看的层（单层关卡、或对象没带楼层时一律显示）
+const onFloor = f => !multi() || f == null || f === viewFloor;
+const flLabel = f => multi() && L.floors[f] ? L.floors[f].label : '';
+// 迷雾（布局带 fog 键时才有；服务端维护每层的已探索掩膜，这里只负责画）
+let fogOn = true;             // 默认开，和游戏一致
+let fogL = {};                // 楼层下标 -> {mask: 已探索位图画布(1 格 = L.fog.cell 米), soft: 羽化后的, pct: 探索百分比}
+const FOG_SHADE = 'rgba(14,16,20,.78)';   // 颜色 = 底图背景色：压暗只作用在房间上，背景不变
+const fogShade = document.createElement('canvas');   // 屏幕大小的遮罩层，每帧 2 次 drawImage，不重算掩膜
+const hasFog = () => !!(multi() && L.fog);
+// 楼梯（布局带 stairs 数组时才有）+ 指向宝箱的箭头
+const STAIR_UP = '#6cc5ff', STAIR_DN = '#ffa94d';
+// on 总开关；mode all=每个宝箱都画（最近的加粗，其余半透明）/ near=只画最近的；opened 已开的宝箱也指；fog 迷雾开着时未探索处的宝箱也指
+let AR = {on: true, mode: 'all', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
+// 出口指路：on 开关；sel = 指定去哪个出口（布局实体 id），null = 自动选最近的；cur = 当前实际指向的那个
+let EX = {on: false, sel: null, cur: null};
+let exRoute = null, exTxt = null, exBtn = null;
+const EXC = '#35e0ff';
+// 机关点位（祭坛 / 面具台 / 八卦阵 / 传送点 …，旧服务端没有这类）+ 祭坛指路（天宫按钮）
+const sites = () => (L && L.marks.site) || [];
+const SITE = {altar: {c: '#ffb84d', g: '祭'}, mask: {c: '#ff8fd8', g: '面'}, bagua: {c: '#e6e9ef', g: '☯'}, tp: {c: '#b98cff', g: '传'}, back: {c: '#b98cff', g: '回'}, lamp: {c: '#ffe27a', g: '灯'}};
+SITE.slamp = {c: '#ffd27a', g: '灯'};
+const TPC = '#b98cff', PGC = '#d9a6ff', HIDC = '#ff9d4d';
+const siteIs = (s, ts) => ts.includes(s.t) || (s.hid && ts.includes('hid'));
+// 傩面进度（服务端 nuo 事件；旧服务端没有 = null）+ 被服务器移除的布局实体（隐藏门 / 没刷出的宝箱）+ 位置被停在场外的宝箱
+let NUO = null, hid = new Set(), parked = new Set(), nuoFull = false;
+const nuoNeed = m => (NUO && NUO.need) || (m && m.need) || 3;
+const nuoTxt = () => !NUO || !NUO.src ? '未检测到傩面机制数据' : `${NUO.have}/${NUO.need}`;
+const lampOn = m => !!(NUO && NUO.lamps && NUO.lamps[m.id]);
+const siteGlyph = m => m.sub || (m.hid ? '?' : m.t === 'tp' && /入口/.test(m.n) ? '入' : m.t === 'tp' && /出口/.test(m.n) ? '出' : (SITE[m.t] || SITE.tp).g);
+function setNuo(n) {
+  NUO = n || null; const full = !!(NUO && NUO.src && NUO.have >= NUO.need);
+  if (full && !nuoFull && palace() && !PG.on) {      // 集满：自动打开到祭台的指路（不抢镜头）
+    PG.on = true; if (EX.on) { EX.on = false; EX.sel = EX.cur = null; exRoute = null; renderExitBtn(); }
+  }
+  nuoFull = full; pgBtn = null; renderPalBtn(); renderNuo();
+}
+function renderNuo() {
+  const e = $('nuo-row'), p = palace(); if (!e) return;
+  if (!p || !p.mask) { e.style.display = 'none'; return; }
+  e.style.display = ''; e.classList.toggle('full', nuoFull);
+  const need = nuoNeed(p.mask);
+  if (!NUO || !NUO.src) { e.innerHTML = `<b>傩面 ?/${need}</b> <span class="sub">未检测到傩面机制数据（这份抓包 / 布局里没有傩面实体）</span>`; return; }
+  const where = it => it.st === 'placed' ? '已放上面具台（按位置推断）' : it.st === 'mine' ? '在我手里' : it.st === 'held' ? '队友 / 别人拿着' : it.st === 'cab' ? '已入柜（不能再放）' : it.st === 'gone' ? '已消失（卖掉 / 带出）'
+    : `地上 ${multi() && it.f != null ? flLabel(it.f) + ' ' : ''}${it.x != null ? `(${it.x.toFixed(0)}, ${it.z.toFixed(0)})` : ''}`;
+  let h = `<b>傩面 ${NUO.have}/${NUO.need}</b>${nuoFull ? ' <b>✓ 集满，去祭台！</b>' : ''} <span class="sub">已放 ${NUO.placed} · 手里 ${NUO.mine + NUO.held} · 地上 ${NUO.ground}` + (NUO.cab ? ` · 入柜 ${NUO.cab}` : '') + `</span>`;
+  if (!NUO.items.length) h += `<br><span class="sub">本局还没出现傩面实体（布局里有它的模板，开棺刷出来就会计数）。数量按实测口径（${NUO.need}）</span>`;
+  NUO.items.forEach((it, i) => { h += `<br><span class="sub">#${i + 1} ${where(it)}${it.from != null ? ` · 出自「${it.fromN}」` : ''}</span>`; });
+  if (NUO.face) h += `<br><span class="sub">面具台协议状态 FaceInstallation=${JSON.stringify(NUO.face)}</span>`;
+  e.innerHTML = h; e.title = '傩面进度：已放上面具台 + 手里（含队友）的个数 / 需要的个数。地上的不算。点击 = 定位到祭坛面具台';
+}
+const siteR = () => Math.max(12, 30 * sc);
+const siteTo = m => m.to ? (m.to.n || (m.to.f != null && flLabel(m.to.f)) || '别处') : '';
+const siteLb = m => m.t === 'mask' ? `祭台 · 放 ${nuoNeed(m)} 个傩面开天宫（${nuoTxt()}）` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? `${m.n} · 疑似隐藏门${hid.has(m.id) ? '（本局未现身）' : '（本局在场）'}` : m.t === 'altar' ? (m.to ? `祭坛 · 传送→${siteTo(m)}` : '祭坛') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
+let PG = {on: false}, pgRoute = null, pgBtn = null, siteChips = [], lgSeq = {};
+function palace() {            // 祭坛（能传送去别处的那个）+ 离它最近的面具台 + 对面的传回点；没有祭坛的地图返回 null
+  if (!L) return null;
+  if (L._pal === undefined) {
+    const a = sites().find(s => s.t === 'altar' && s.to), d = s => Math.hypot(s.x - a.x, s.z - a.z);
+    L._pal = a ? {a, mask: sites().filter(s => s.t === 'mask' && s.f === a.f).sort((p, q) => d(p) - d(q))[0] || null, back: sites().find(s => s.t === 'back' && s.to) || null, n: a.to.n || '传送'} : null;
+  }
+  return L._pal;
+}
+const gates = () => (L && L.marks.gate) || [];       // 旧服务端没有 gate / mech 这两类：一律当空
+const gateCn = g => g.t === 'exit' ? '出口' : g.t === 'side' ? '侧口' : '入口';
+const gateFull = g => g.t === 'exit' ? '正门出口' : g.t === 'side' ? (g.ug ? '侧口' : '侧口（地面一侧）') : '入口（地面一侧）';
+const gateCol = g => g.t === 'exit' ? '#3ddc84' : g.t === 'side' ? '#b7f04a' : '#c9a0ff';
+const gateR = () => Math.max(15, 40 * sc);
+// 出口按钮的候选：地下这一侧的 出口 + 侧口（地面上的入口 / 外景侧门不算）
+function exitList() { const gs = gates(); const a = gs.filter(g => g.ug && g.t !== 'in'); return a.length ? a : gs.filter(g => g.t === 'exit'); }
+// 宝箱尺寸：所有宝箱统一 ≈ “≥10,000”档物品标记（菱形 + 红圈 = markR(2)+4）再大一点点；双人棺（m.duo，需 2 人同时开）再大 1.35 倍。
+// “宝箱全放大”打开 = 以前的大圆盘（≥24px / 3.5m）
+const chestR = m => (AR.big ? Math.max(24, 70 * sc) : markR(1) + 5) * (m.duo ? 1.35 : 1);   // 普通宝箱 ≈ 紫色物品标记略大一点；双人棺再 ×1.35
+const chestHit = () => chestR({duo: 2}) + 4;      // 点击 / 悬停的命中半径（按最大的那种算）
+const chestState = (m, op, hd) => hd ? '隐藏 / 未刷出' : op ? '已开' : (m.duo ? `需${m.duo}人同时开启` : '未开') + (parked.has(m.id) ? '（待机关）' : '');
+let routes = [], nearTxt = null;   // 当前各宝箱的路线（近 → 远）
+let flash = null;                  // 点楼梯跳转后，在目标楼梯口闪几下 {f,x,z,until}
+let exploredCache = new Map();     // 宝箱 id -> 是否在已探索区域（迷雾更新时清空）
+const sprites = {}, icons = {};
+let items = [], opened = new Set(), autoOpened = new Set(), dug = new Set();
+let trail = [];               // [x,z,w] | null
+let samples = [];             // 插值用 {w,x,z}
+let pos = null, heading = null;
+let clockOff = null;          // performance.now() - 服务器墙钟(ms) 的最小值 ≈ 时钟差
+let stat = null, statAt = 0, connected = false;
+// 物品只按颜色分三段（地图标记 / 图例 / 筛选 / 右侧列表同一套）：v < 3000 白(lv0)，3000 ≤ v ≤ 15000 紫(lv1)，v > 15000 金(lv2)
+const LIST_TH = [3000, 15000];
+const lvN = v => (v >= LIST_TH[0]) + (v > LIST_TH[1]);              // 15000 本身算紫色，严格大于才是金
+const listLv = v => 'lv' + lvN(v);
+const LV_CN = {lv2: '金', lv1: '紫', lv0: '白'};
+// 每种颜色的标记样式，下标 = lvN。颜色是主要区分手段，尺寸只有轻微差异。r：白 = 圆点半径，紫 / 金 = 菱形半对角线（屏幕 px，fit 缩放下的基准值）
+const TS = [
+  {r: 4,  fill: '#e6ebf2'},
+  {r: 10, fill: '#c792ff', ring: '#f1e4ff', lw: 2,   font: 12, wt: 600, col: '#d5acff', pulse: 0},
+  {r: 13, fill: '#ffcf40', ring: '#fff6c2', lw: 2.5, font: 14, wt: 700, col: '#ffd95e', pulse: 12, pc: '255,207,64'},
+];
+let fltSel = new Set();               // 勾选的颜色（lv0 / lv1 / lv2）；空 = 全部。多选取并集
+const passFlt = it => !fltSel.size || fltSel.has(listLv(it.v));
+const fltCn = () => ['lv2', 'lv1', 'lv0'].filter(k => fltSel.has(k)).map(k => LV_CN[k]).join(' + ');
+let demoItems = [], demoVer = null;   // ?demo=1 时注入的演示物品（只在前端，不进服务端）
+const fmt = v => Number(v).toLocaleString('en-US');
+const INTERP_DELAY = 110;     // ms：渲染落后一点点，在两个真实坐标之间插值（20Hz 推送≈50ms 间隔）
+
+const markR = t => TS[t].r * Math.max(1, Math.min(1.5, sc / 0.6));   // 放大地图时标记略跟着变大，三色比例不变
+const w2i = (x, z) => [(x - L.X0) * L.S + OX, (L.Z1 - z) * L.S + OY];
+const i2s = (ix, iy) => [ix * sc + tx, iy * sc + ty];
+const w2s = (x, z) => { const p = w2i(x, z); return i2s(p[0], p[1]); };
+const srvNow = () => clockOff == null ? null : performance.now() - clockOff;
+
+function resize() {
+  DPR = window.devicePixelRatio || 1; VW = innerWidth; VH = innerHeight;
+  cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR);
+  mapArea(); ovL = null;
+  if (fitMode) fit();
+}
+// 地图可用区域（屏幕 px）：顶部状态条以下、两侧栏之间、操作区以上。窗口很窄（<900）时侧栏盖在地图上，不避让。
+// 所有“居中 / 适应 / 框选 / 箭头裁剪”都以它为准，面板不再压住地图主体
+let MA = {x: 0, y: 0, w: 1, h: 1, cx: 0, cy: 0}, maKey = '';
+function mapArea() {
+  const top = $('top').getBoundingClientRect().bottom + 8;
+  let l = 8, r = VW - 8, c = null;
+  if (VW >= 900) {
+    const a = $('left').getBoundingClientRect(), b = $('loot').getBoundingClientRect(); c = $('chest-box').getBoundingClientRect();
+    if (a.width) l = a.right + 8; if (b.width) r = b.left - 8;
+  }
+  const bb = $('btns').getBoundingClientRect(), bot = (bb.height ? bb.top : VH) - 8;
+  let y = top, w = Math.max(160, r - l), h = Math.max(120, bot - top);
+  // 宝箱卡只占右上角一块：两种避让方式里挑地图能画得更大的那种 —— A 让出宝箱卡整列（窄而高）/ B 从宝箱卡下沿开始（宽而矮；宝箱卡折叠后基本都是 B）。
+  // 单层视图按这层包围盒的长宽比算能放多大，总览按面积算
+  if (c && c.width) {
+    const wA = Math.max(160, c.left - 8 - l), yB = c.bottom + 8, hB = Math.max(120, bot - yB);
+    const fb = !OV && L ? fitBox() : null, score = (W, H) => fb && fb.w > 0 && fb.h > 0 ? Math.min(W / fb.w, H / fb.h) : W * H;
+    if (score(wA, h) >= score(w, hB)) w = wA; else { y = yB; h = hB; }
+  }
+  MA = {x: l, y, w, h, cx: l + w / 2, cy: y + h / 2};
+  const k = [l, y, w, h].map(Math.round).join(); if (k === maKey) return false; maKey = k; return true;
+}
+function relayout() { if (mapArea()) { ovL = null; if (fitMode) fit(); } }   // 区域变了（窗口 / 侧栏开合）：适应模式下重排
+// 单层视图“适应窗口”框的是什么：多层关卡 = 正在看的这层的包围盒（地图占满可用区域）；单层关卡 / 没有包围盒 = 整张底图
+function fitBox() {
+  const f = multi() && L.floors[viewFloor], b = f && (f.bb || (f.out && f.out.fit));
+  if (b) return {x: (b[0] - L.X0) * L.S, y: (L.Z1 - b[3]) * L.S, w: (b[1] - b[0]) * L.S, h: (b[3] - b[2]) * L.S};
+  return {x: 0, y: 0, w: L.W, h: L.H};
+}
+function fit() {
+  if (!L) return;
+  if (OV) return ovFit();
+  if (mapArea()) ovL = null;       // 换层后包围盒长宽比变了，宝箱卡的避让方式（A / B）可能跟着变
+  const b = fitBox(); sc = Math.min(MA.w / b.w, MA.h / b.h);
+  tx = MA.cx - (b.x + b.w / 2) * sc; ty = MA.cy - (b.y + b.h / 2) * sc; fitMode = true;
+}
+function zoomAt(f, cx, cy) {
+  const ns = Math.max(0.03, Math.min(12, sc * f)), k = ns / sc;
+  tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; sc = ns; fitMode = false;
+}
+function centerOn(x, z, minScale, f) {   // f：总览里这个点在哪一层（单层视图不用）
+  if (!L || (OV && !(ovL && ovL.slots[f]))) return;
+  if (minScale && sc < minScale) sc = minScale;
+  useFloor(f); const p = w2i(x, z); OX = OY = 0; tx = MA.cx - p[0] * sc; ty = MA.cy - p[1] * sc; fitMode = false;
+}
+
+// ---------------------------------------------------------------- 数据
+function loadImg(url, cb) { const im = new Image(); im.onload = () => cb(im); im.src = url; }
+// 布局提示条：没有布局 = 红色醒目提示；用的是磁盘缓存 = 黄色提示（可能不是这一局）。老版本服务端没有 cached 字段，不受影响
+function layWarn() {
+  const el = $('laywarn');
+  if (!L) {
+    el.className = 'none';
+    el.innerHTML = '尚未收到布局包：请确保抓包在进图前启动<small>布局只在进图时由服务器下发一次；已经在图里的话，下一局先开抓包再进图（或用 --layout 指定 work/layouts/&lt;spaceId&gt;.bin）</small>';
+  } else if (L.cached) {
+    el.className = 'cached';
+    el.innerHTML = `当前显示的是缓存布局（spaceId=${L.spaceId}${L.map ? '，' + L.map : ''}），可能不是你这一局<small>本次抓包里没有布局包；收到新的布局包后会自动换掉</small>`;
+  } else { el.className = ''; el.innerHTML = ''; }
+}
+function setLayout(lay) {
+  if (!lay) { layWarn(); return; }
+  const first = !L || L.ver !== lay.ver;
+  L = lay; ovL = null;
+  if (first) { views = {}; selPair = hoverPair = null; if (!multi()) OV = false; EX.on = false; EX.sel = EX.cur = null; exRoute = null; }
+  if (first) { baseImg = null; baseImgs = {}; outImgs = {}; outSel = null; fogL = {}; if (!follow && !QS.get('z')) { fitMode = true; fit(); } }
+  for (const k in lay.sprites) if (!sprites[k]) loadImg(lay.sprites[k].url, im => sprites[k] = im);
+  for (const e of document.querySelectorAll('#legend img[data-sp]')) { const sp = lay.sprites && lay.sprites[e.dataset.sp]; if (sp && e.getAttribute('src') !== sp.url) e.src = sp.url; }   // 图例里的土堆 / 罐子 / 地刺 / 商店用和地图上同一张贴图
+  document.body.classList.toggle('multi', multi());
+  if (lay.base) setBase(lay.ver, lay.base);
+  if (multi()) {
+    for (const f of lay.floors) if (f.base && !baseImgs[f.i]) setBase(lay.ver, f.base, f.i);
+    for (const f of lay.floors) if (f.out) for (const l of f.out.layers) if (!outImgs[l.url]) { outImgs[l.url] = true; loadImg(l.url, im => { outImgs[l.url] = im; if (fitMode && !OV && viewFloor === f.i) fit(); }); }
+    if (first || viewFloor == null || !lay.floors[viewFloor]) {
+      // 初始看哪层：URL ?floor=（并关掉自动）> 自己所在层 > 房间最多的一层
+      const q = QS.get('floor');
+      const byQ = q == null ? null : lay.floors.find(f => String(f.i) === q || f.label === q);
+      if (byQ) { viewFloor = byQ.i; autoFloor = false; }
+      else if (myFloor != null && lay.floors[myFloor]) viewFloor = myFloor;
+      else viewFloor = lay.floors.reduce((a, b) => b.rooms > a.rooms ? b : a).i;
+      manualUntil = 0;
+    }
+  } else { viewFloor = null; myFloor = null; }
+  ensureBB(); if (WANT_OV && multi()) { WANT_OV = false; setView(true); }
+  if (fitMode) fit();                      // 看哪层定下来之后再适应一次（单层视图按这层的包围盒放大）
+  renderViewUI(); renderFloors(); renderFogBtn();
+  if (DEMO && demoVer !== lay.ver) { demoVer = lay.ver; makeDemo(); setItems(items.filter(i => !i.demo)); }
+  const m = lay.marks;
+  if (first) { PG.on = false; pgRoute = null; lgSeq = {}; }
+  layWarn(); renderExitBtn(); renderPalBtn();
+  { const lg = $('lg-site'), ss = sites(), p = palace(); lg.style.display = ss.length ? '' : 'none';
+    for (const e of lg.querySelectorAll('.lgj')) e.style.display = ss.some(q => siteIs(q, e.dataset.site.split(','))) ? '' : 'none';
+    $('lg-zone').style.display = p && p.back ? '' : 'none'; if (p) $('lg-zone-n').textContent = p.n; }
+  // 顶部状态条：地图名 + spaceId + 房间 / 层数（+ 宽屏才显示的明细）
+  const detail = `宝箱${m.chest.length}` + (m.chest.some(q => q.duo) ? `（双人棺${m.chest.filter(q => q.duo).length}）` : '') + ` 陷阱${m.trap.length}` + (m.mech ? ` 连弩${m.mech.filter(q => q.t === 'xbow').length}` : '') + ` 土堆${m.mound.length}` + (m.gate ? ` 出口${exitList().length}` : '');
+  $('h-map').textContent = lay.map || '未知地图';
+  $('h-space').style.display = lay.spaceId != null ? '' : 'none'; $('h-space').textContent = '#' + lay.spaceId;
+  $('h-cache').style.display = lay.cached ? '' : 'none';
+  $('h-lay').textContent = `房间 ${lay.rooms}` + (multi() ? ` · ${lay.floors.length} 层` : ' · 单层');
+  $('h-lay2').textContent = detail;
+  { const lg = $('lg-ice'); if (lg) lg.style.display = (m.mech || []).some(q => q.t === 'ice' || q.t === 'icemon' || q.t === 'spawn') || (lay.floors || []).some(f => f.out) ? '' : 'none'; }
+  $('h-lay-box').title = [`${lay.map || '未知地图'} · spaceId ${lay.spaceId} · 房间${lay.rooms} ${detail}`, ...(lay.warn || [])].join('\n');
+  relayout();
+}
+function setBase(ver, url, f) {
+  loadImg(url, im => {
+    if (!L || L.ver !== ver) return;
+    if (f == null) { baseImg = im; baseVer = ver; } else { baseImgs[f] = im; ensureBB(); }
+  });
+}
+// ---------------------------------------------------------------- 楼层
+function renderFloors() {
+  const box = $('floors'), card = $('floors-card');
+  card.style.display = multi() ? '' : 'none';
+  if (!multi()) return;
+  box.textContent = '';
+  for (const f of L.floors) {
+    const b = document.createElement('button'); b.dataset.f = f.i;
+    b.className = (f.i === viewFloor ? 'view ' : '') + (f.i === myFloor ? 'me' : '');
+    b.title = `y≈${f.y}` + (f.out ? '（外景小地图：' + f.out.layers.map(l => l.n).join(' / ') + '）' : f.ground ? '（布局里没有房间实体，只显示标记和轨迹）' : `，${f.rooms} 张房间贴图`) + (f.zone ? `\n${f.note || '独立区域'}（没有迷雾 / 选路）` : '') + (f.i === myFloor ? ' · 我在这层' : '');
+    const n = document.createElement('span'); n.textContent = f.label;
+    const c = document.createElement('small'); c.textContent = f.ground ? (f.out ? '外景' : '无房间') : f.zone ? '独立区域' : f.rooms + '间' + (hasFog() ? ` · 探索${Math.floor(fogL[f.i] ? fogL[f.i].pct : 0)}%` : '');
+    b.append(n, c);
+    if (hasFog() && !f.ground && !f.zone) { const bar = document.createElement('i'); bar.className = 'bar'; bar.style.width = Math.min(100, fogL[f.i] ? fogL[f.i].pct : 0) + '%'; b.append(bar); }   // 底边细条 = 探索进度
+    b.onclick = () => { if (OV && f.zone) setView(false); pickFloor(f.i); if (OV && ovFocus(f.i)) { follow = false; $('b-follow').classList.remove('on'); } }; box.append(b);
+    if (f.out && f.out.layers.length > 1) {      // 外景分层（冰湖雪原 / 冰窟）：点一下切到地面层并手动选这一张；再点同一张 = 恢复自动
+      const d = document.createElement('div'); d.className = 'fs';
+      const s = document.createElement('span'); s.textContent = '外景'; d.append(s);
+      const cur = outLayer(f);
+      f.out.layers.forEach((l, i) => {
+        const a = document.createElement('a'); a.className = i === cur ? 'up' : ''; a.textContent = l.n + (i === cur && outSel == null ? '·自动' : '');
+        a.title = (l.ymax != null ? `我的标高低于 ${l.ymax} 时自动显示这张。` : '') + '点击：切到地面层看这张（再点一次恢复自动）\n' + (f.out.note || '');
+        a.onclick = () => { outSel = outSel === i ? null : i; pickFloor(f.i); renderFloors(); }; d.append(a);
+      });
+      box.append(d);
+    }
+    // 这层的楼梯：每个一枚小标签（↑B1 / ↓B3），点一下切到这层并定位到那个楼梯口
+    const ends = stairEnds().filter(e => e.f === f.i).sort((a, b) => a.o.f - b.o.f);
+    if (ends.length) {
+      const d = document.createElement('div'); d.className = 'fs';
+      const s = document.createElement('span'); s.textContent = `楼梯${ends.length}`; d.append(s);
+      for (const e of ends) {
+        const a = document.createElement('a'), up = e.o.f < e.f; a.className = up ? 'up' : 'dn';
+        a.textContent = (up ? '↑' : '↓') + flLabel(e.o.f); a.title = stairTip(e) + '\n点击：切到 ' + flLabel(e.f) + ' 并定位到这个楼梯口';
+        a.onclick = () => { if (OV) selPair = e.stair; jumpTo(e.f, e.x, e.z); }; d.append(a);
+      }
+      box.append(d);
+    }
+  }
+  const a = document.createElement('button'); a.className = 'auto' + (autoFloor ? ' on' : '');
+  a.textContent = autoFloor ? '自动跟随我的楼层 ✓' : '已锁定楼层（点击恢复自动跟随）'; a.title = '开：我换层时自动切过去；手动切层后保持 10 秒（或直到我再次换层）';
+  a.onclick = () => { autoFloor = !autoFloor; manualUntil = 0; tickFloor(); renderFloors(); };
+  box.append(a);
+}
+function showFloor(f) { if (f !== viewFloor) { viewFloor = f; $('tip').style.display = 'none'; if (fitMode && !OV) fit(); renderFloors(); renderLoot(); renderChests(); } }
+function pickFloor(f) {        // 手动切层：短暂优先手动
+  manualUntil = f === myFloor ? 0 : performance.now() + MANUAL_HOLD; showFloor(f);
+}
+function setMyFloor(f) {       // 自己换层：立即跟过去（手动保持也到此为止）
+  if (f == null || f === myFloor) return;
+  myFloor = f; if (multi() && autoFloor) { manualUntil = 0; viewFloor = null; showFloor(f); } else renderFloors();
+}
+function tickFloor() {         // 手动保持到期 -> 切回自己所在层
+  if (multi() && autoFloor && myFloor != null && viewFloor !== myFloor && performance.now() >= manualUntil) showFloor(myFloor);
+}
+// ---------------------------------------------------------------- 楼梯 / 指向宝箱
+// 楼梯口列表：每条楼梯两个口（下层口 k=0 / 上层口 k=1）。o = 对面那个口的原始数据，oe = 对面那个口的节点
+function stairEnds() {
+  if (!L || !L.stairs) return [];
+  if (!L._ends) {
+    const out = [];
+    L.stairs.forEach((st, si) => st.ends.forEach((e, k) => out.push({stair: st, si, key: 's' + si + ':' + k, k, f: e.f, x: e.x, z: e.z, c: e.c, n: e.n, tag: e.tag, o: st.ends[1 - k]})));
+    for (const e of out) e.oe = out.find(q => q.stair === e.stair && q.k !== e.k);
+    // 编号（B3-1…）：服务端带了就用；旧服务端没带时按同一规则在本地算 —— 每层独立，从北到南（z 大→小）、再从西到东（x 小→大）
+    if (out.some(e => e.tag == null)) {
+      const by = {}; for (const e of out) (by[e.f] = by[e.f] || []).push(e);
+      for (const k in by) by[k].sort((a, b) => (b.z - a.z) || (a.x - b.x) || (a.stair.id - b.stair.id)).forEach((e, i) => { e.n = i + 1; e.tag = flLabel(e.f) + '-' + (i + 1); });
+    }
+    L._ends = out;
+  }
+  return L._ends;
+}
+const stairTip = e => `${e.stair.kn} · ${e.tag} (${e.x.toFixed(1)}, ${e.z.toFixed(1)}) ${e.o.f < e.f ? '↑' : '↓'} ${e.oe.tag} (${e.o.x.toFixed(1)}, ${e.o.z.toFixed(1)})`;
+function jumpTo(f, x, z) {     // 切到 f 层并把 (x,z) 放到屏幕中央，闪几下
+  follow = false; $('b-follow').classList.remove('on');
+  if (!OV && multi() && f != null && f !== viewFloor) pickFloor(f);
+  centerOn(x, z, 0.6, f); flash = {f, x, z, until: performance.now() + 3200};
+}
+function explored(m) {         // 宝箱是否在已探索区域（看它周围 5×5 格的迷雾掩膜）
+  if (exploredCache.has(m.id)) return exploredCache.get(m.id);
+  let v = false; const o = fogL[m.f];
+  if (o && L.fog) {
+    const i = Math.floor((m.x - L.X0) / L.fog.cell), j = Math.floor((L.Z1 - m.z) / L.fog.cell);
+    const d = o.mask.getContext('2d').getImageData(i - 2, j - 2, 5, 5).data;
+    for (let k = 3; k < d.length; k += 4) if (d[k]) { v = true; break; }
+  }
+  exploredCache.set(m.id, v); return v;
+}
+// 选路（Dijkstra；节点 = 我 + 所有楼梯口 + 目标，最多十几个）：
+//   同层两点之间可直达（路程 = 直线距离）的条件：strict 时还要求同一个连通分区（c 相同；缺 c 的当通配）
+//   一条楼梯的两个口之间：固定折算 L.stairCost 米
+// 所以：同层同分区 -> 直指；跨层 / 同层不连通 -> 自动找“总路程最短”的楼梯组合（可连续走多段楼梯）
+const fOf = o => multi() ? o.f : 0;
+function findRoute(src, dst, strict) {
+  const N = [src, ...stairEnds(), dst], n = N.length, D = new Array(n).fill(Infinity), P = new Array(n).fill(-1), done = new Array(n).fill(false);
+  const cost = L.stairCost || 12;
+  const w = (a, b) => {
+    if (a.oe && a.oe === b) return cost;
+    if (fOf(a) == null || fOf(a) !== fOf(b)) return Infinity;
+    if (strict && a.c != null && b.c != null && a.c !== b.c) return Infinity;
+    return Math.hypot(a.x - b.x, a.z - b.z);
+  };
+  D[0] = 0;
+  for (;;) {
+    let u = -1; for (let i = 0; i < n; i++) if (!done[i] && (u < 0 || D[i] < D[u])) u = i;
+    if (u < 0 || D[u] === Infinity || u === n - 1) break;
+    done[u] = true;
+    for (let v = 0; v < n; v++) if (!done[v]) { const d = D[u] + w(N[u], N[v]); if (d < D[v]) { D[v] = d; P[v] = u; } }
+  }
+  if (D[n - 1] === Infinity) return null;
+  const path = []; for (let i = n - 1; i >= 0; i = P[i]) path.unshift(N[i]);
+  return {d: D[n - 1], path};
+}
+function buildRoutes(me) {
+  routes = []; let txt = '';
+  if (!AR.on || !L || !me) { setNear(''); return; }
+  const src = {me: true, key: 'me', f: myFloor, x: me.x, z: me.z, c: pos ? pos.c : null};
+  let hiddenFog = 0, noRoute = 0, closed = 0;
+  for (const m of L.marks.chest) {
+    if (hid.has(m.id) && !opened.has(m.id)) continue;      // 隐藏 / 没刷出的：不指路
+    const op = opened.has(m.id); if (!op) closed++;
+    if (op && !AR.opened) continue;
+    if (!AR.fog && fogOn && hasFog() && !explored(m)) { hiddenFog++; continue; }
+    const dst = {chest: m, key: 'c' + m.id, f: m.f, x: m.x, z: m.z, c: m.c};
+    let r = findRoute(src, dst, true), unsure = false;
+    if (!r) { r = findRoute(src, dst, false); unsure = !!r; }   // 按连通分区走不通：退回“只看楼层”，并标成连通未知
+    if (!r) { if (!op) noRoute++; continue; }
+    r.dst = dst; r.op = op; r.unsure = unsure; r.via = r.path.filter(q => q.oe && r.path[r.path.indexOf(q) + 1] === q.oe); routes.push(r);
+  }
+  routes.sort((a, b) => (a.op - b.op) || (a.d - b.d));
+  const best = routes[0] && !routes[0].op ? routes[0] : null;
+  if (best) {
+    txt = `最近宝箱：${routeDesc(best)} · ${best.via.length ? '全程≈' : ''}${best.d.toFixed(0)}m` + (best.unsure ? '（连通未知）' : '') + (best.dst.chest.duo ? ` · 双人棺需${best.dst.chest.duo}人` : '');
+  } else if (!L.marks.chest.length) txt = '';
+  else if (!closed) txt = `宝箱已全开（${L.marks.chest.length} 个）`;
+  else if (hiddenFog && !noRoute) txt = `${hiddenFog} 个未开宝箱在未探索区域（已设为不指）`;
+  else txt = `有 ${closed} 个未开宝箱，` + (multi() && myFloor == null ? '等待我的坐标' : multi() && !L.stairs ? '在别的层（服务端没带楼梯数据，重启服务后才能跨层指路）'
+    : `从${multi() ? flLabel(myFloor) : '当前位置'}没有楼梯可达`);
+  setNear(txt);
+  if (AR.mode === 'near') routes = routes.slice(0, 1);
+}
+// “同层直达” / “经 B2楼梯↓ → B3宝箱” / “同层不连通，经 B2楼梯↓B3 绕行”
+function routeDesc(r) {
+  const tf = multi() ? flLabel(r.dst.f) : '';
+  if (!r.via.length) return multi() ? `${tf} 同层直达` : '直达';
+  const e = r.via[0], dir = e.o.f < e.f ? '↑' : '↓', hop = `经 ${flLabel(e.f)}楼梯${dir}` + (e.o.f === r.dst.f && r.via.length === 1 ? '' : flLabel(e.o.f));
+  return (r.dst.f === myFloor ? '同层不连通，' : '') + `${hop}${r.via.length > 1 ? `（共 ${r.via.length} 段楼梯）` : ''} → ${tf}${r.dst.gate ? gateCn(r.dst.gate) : r.dst.site ? r.dst.site.n : '宝箱'}`;
+}
+// ---------------------------------------------------------------- 出口指路
+function setExit(t) { if (t !== exTxt) { exTxt = t; $('h-exit').textContent = t; $('h-exit').style.display = t ? 'block' : 'none'; } }
+function renderExitBtn() {
+  const b = $('b-exit'), list = exitList(); b.style.display = list.length ? '' : 'none';
+  const short = g => g.t === 'exit' ? '正门' : '侧口';
+  const t = !EX.on ? '出口' : '出口：' + (EX.sel == null ? '最近' + (EX.cur && list.length > 1 ? '·' + short(EX.cur) : '') : EX.cur ? short(EX.cur) : '');
+  if (t !== exBtn) { exBtn = t; b.textContent = t; b.classList.toggle('ex', EX.on); }
+}
+// 和宝箱同一套选路（findRoute）：先按连通分区严格找，找不到退回“只看楼层”并标“连通未知”
+function buildExit(me) {
+  exRoute = null;
+  const list = exitList();
+  if (!EX.on || !list.length) { if (!PG.on) setExit(''); return; }
+  const onGround = multi() ? (myFloor != null && L.floors[myFloor] && L.floors[myFloor].ground) : !!(pos && pos.y > -50);
+  const src = me && !onGround ? {me: true, key: 'me', f: myFloor, x: me.x, z: me.z, c: pos ? pos.c : null} : null;
+  const cs = list.map(g => {
+    const dst = {gate: g, key: 'g' + g.id, f: g.f, x: g.x, z: g.z, c: g.c};
+    let r = src && findRoute(src, dst, true), unsure = false;
+    if (src && !r) { r = findRoute(src, dst, false); unsure = !!r; }
+    if (r) { r.dst = dst; r.ex = true; r.op = false; r.unsure = unsure; r.via = r.path.filter(q => q.oe && r.path[r.path.indexOf(q) + 1] === q.oe); }
+    return {g, r: r || null};
+  });
+  let pick = EX.sel != null ? cs.find(c => c.g.id === EX.sel) : null;
+  if (!pick) pick = cs.filter(c => c.r).sort((a, b) => a.r.d - b.r.d)[0] || cs[0];
+  EX.cur = pick.g; renderExitBtn();
+  const g = pick.g, where = `${multi() ? flLabel(g.f) + ' ' : ''}(${g.x.toFixed(0)}, ${g.z.toFixed(0)})`;
+  const dist = c => c.r ? `${c.r.via.length ? '全程≈' : ''}${c.r.d.toFixed(0)}m` + (c.r.unsure ? '（连通未知）' : '') : '不可达';
+  let txt;
+  if (pick.r) { exRoute = pick.r; txt = `去${gateFull(g)}${EX.sel == null && list.length > 1 ? '（最近）' : ''}：${routeDesc(pick.r)} · ${dist(pick)}`; }
+  else txt = `${gateFull(g)}在 ${where}：` + (!me ? '等待我的坐标' : onGround ? '我在地面（地面 ↔ 地下靠入口传送，没有可画的路线）'
+    : multi() && myFloor == null ? '等待我的楼层' : multi() && !L.stairs ? '在别的层（服务端没带楼梯数据）' : '从我这里找不到可达路径（没有楼梯连得上）');
+  const others = cs.filter(c => c !== pick);
+  if (others.length && src) txt += ' ｜ ' + others.map(c => `${gateFull(c.g)} ${dist(c)}`).join('，');
+  setExit(txt);
+}
+// ---------------------------------------------------------------- 祭坛指路（天宫按钮）：和出口指路同一套选路，二者互斥（共用一行说明文字）
+function renderPalBtn() {
+  const b = $('b-pal'), p = palace(); b.style.display = p ? '' : 'none';
+  const t = p ? p.n + (p.mask && NUO && NUO.src ? ` ${NUO.have}/${NUO.need}` : '') + (PG.on ? '：指路中' : nuoFull ? ' ✓' : '') : '';
+  if (t !== pgBtn) { pgBtn = t; b.textContent = t; b.classList.toggle('pg', PG.on); b.classList.toggle('full', nuoFull); }
+}
+function palTarget() {         // 人在天宫里 -> 传回点；否则 -> 面具台（没有就祭坛）
+  const p = palace(); if (!p) return null;
+  return p.back && myFloor != null && myFloor === p.back.f ? p.back : (p.mask || p.a);
+}
+function buildPalace(me) {
+  pgRoute = null; const p = palace();
+  if (!PG.on || !p) return;
+  const g = palTarget(), inside = g === p.back;
+  const onGround = multi() ? (myFloor != null && L.floors[myFloor] && L.floors[myFloor].ground) : !!(pos && pos.y > -50);
+  const src = me && !onGround ? {me: true, key: 'me', f: myFloor, x: me.x, z: me.z, c: pos ? pos.c : null} : null;
+  const dst = {site: g, key: 's' + g.id, f: g.f, x: g.x, z: g.z, c: g.c};
+  let r = src && findRoute(src, dst, true), unsure = false;
+  if (src && !r) { r = findRoute(src, dst, false); unsure = !!r; }
+  if (r) { r.dst = dst; r.ex = true; r.pg = true; r.op = false; r.unsure = unsure; r.via = r.path.filter(q => q.oe && r.path[r.path.indexOf(q) + 1] === q.oe); pgRoute = r; }
+  const where = `${multi() ? flLabel(g.f) + ' ' : ''}(${g.x.toFixed(0)}, ${g.z.toFixed(0)})`;
+  const dist = r ? `${routeDesc(r)} · ${r.via.length ? '全程≈' : ''}${r.d.toFixed(0)}m` + (unsure ? '（连通未知）' : '')
+    : !me ? '等待我的坐标' : onGround ? '我在地面，先从入口下去' : '从我这里找不到可达路径';
+  let txt = inside ? `回程：到“${g.n}”${g.act || '传回'} → ${siteTo(g)}（${where}）：${dist}`
+    : `去${p.n}：① ${g.n} ${where} 放 ${nuoNeed(g)} 个傩面“${g.act || '激活'}”` + (p.mask ? ` ② 旁边的祭坛“${p.a.act || '传送'}”` : '') + `：${dist}`;
+  if (!inside) {               // 傩面本局在哪（它是带价值的物品，出现了就在物品列表里）
+    const nm = items.filter(i => i.n === '傩面');
+    if (NUO && NUO.items.length) txt += ` ｜ 傩面 ${nuoTxt()}${nuoFull ? ' ✓ 集满，去放' : `（已放 ${NUO.placed} · 手里 ${NUO.mine + NUO.held} · 地上 ${NUO.ground}）`}`;
+    else txt += ` ｜ 傩面 ${nuoTxt()}：` + (!nm.length ? '本局还没见到' : nm.map(i => i.st === 0 ? `${multi() && i.f != null ? flLabel(i.f) + ' ' : ''}地上 (${i.x.toFixed(0)}, ${i.z.toFixed(0)})` : i.mine ? '在我手里' : i.st === 1 ? '被人拿着' : '已入柜').join('、'));
+  }
+  setExit(txt);
+}
+function palShow() {
+  const g = palTarget(); if (!g) return;
+  const me = renderPos();
+  if (me && pgRoute && (!multi() || g.f === myFloor)) {
+    follow = false; $('b-follow').classList.remove('on');
+    if (!OV && multi() && g.f !== viewFloor) pickFloor(g.f);
+    const p = palace(); frame([me, g, ...(g === p.mask ? [p.a] : [])], g.f); flash = {f: g.f, x: g.x, z: g.z, until: performance.now() + 3200};
+  } else jumpTo(g.f, g.x, g.z);
+}
+function palClick() {
+  if (!palace()) return;
+  PG.on = !PG.on;
+  if (PG.on && EX.on) { EX.on = false; EX.sel = EX.cur = null; exRoute = null; renderExitBtn(); }
+  if (!PG.on) { pgRoute = null; setExit(''); renderPalBtn(); return; }
+  buildPalace(renderPos()); renderPalBtn(); palShow();
+}
+// 图例里点“祭坛 / 八卦阵 / 传送点 / 天宫”：定位到这类点位（多个时依次切换）
+function siteJump(types) {
+  const ts = types.split(','), list = sites().filter(s => siteIs(s, ts)); if (!list.length) return;
+  const i = lgSeq[types] = ((lgSeq[types] == null ? -1 : lgSeq[types]) + 1) % list.length, m = list[i];
+  if (OV) setView(false);
+  jumpTo(m.f, m.x, m.z);
+}
+// 把几个点框进可视区域（避开两侧面板）
+function frame(pts, f) {
+  if (!L || !pts.length || (OV && !(ovL && ovL.slots[f]))) return;
+  useFloor(f); const P = pts.map(p => w2i(p.x, p.z)); OX = OY = 0;
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const ax = MA.x + 20, aw = Math.max(100, MA.w - 40), ay = MA.y + 30, ah = Math.max(100, MA.h - 70);
+  sc = Math.max(0.05, Math.min(1.0, 0.8 * aw / Math.max(x1 - x0, 1), 0.8 * ah / Math.max(y1 - y0, 1)));
+  tx = ax + aw / 2 - (x0 + x1) / 2 * sc; ty = ay + ah / 2 - (y0 + y1) / 2 * sc; fitMode = false;
+}
+function exitShow() {          // 切到出口所在层；同层就把“我 + 出口”一起框进画面，跨层就定位到出口
+  const g = EX.cur; if (!g) return;
+  const me = renderPos();
+  if (me && exRoute && (!multi() || g.f === myFloor)) {
+    follow = false; $('b-follow').classList.remove('on');
+    if (!OV && multi() && g.f !== viewFloor) pickFloor(g.f);
+    frame([me, g], g.f); flash = {f: g.f, x: g.x, z: g.z, until: performance.now() + 3200};
+  } else jumpTo(g.f, g.x, g.z);
+}
+function exitClick(id) {       // 按钮 / 快捷键 x：关 → 最近 → 依次指定每个出口 → 关；点地图上的出口图标 = 直接指定它
+  const list = exitList(); if (!list.length) return;
+  if (PG.on) { PG.on = false; pgRoute = null; renderPalBtn(); }
+  if (id != null) { if (EX.on && EX.sel === id) { EX.on = false; EX.sel = null; } else { EX.on = true; EX.sel = id; } }
+  else if (!EX.on) { EX.on = true; EX.sel = null; }
+  else if (list.length > 1) {
+    const order = [null, ...list.map(g => g.id)], i = order.indexOf(EX.sel);
+    if (i >= 0 && i + 1 < order.length) EX.sel = order[i + 1]; else { EX.on = false; EX.sel = null; }
+  } else EX.on = false;
+  if (!EX.on) { EX.cur = null; exRoute = null; setExit(''); renderExitBtn(); return; }
+  buildExit(renderPos()); renderExitBtn(); if (id == null) exitShow();
+}
+function setNear(t) { if (t !== nearTxt) { nearTxt = t; const e = $('h-near'); e.textContent = e.title = t || ''; e.style.display = t ? '' : 'none'; } }
+const setCls = (id, c) => { const e = $(id); if (e.dataset.c !== c) { e.dataset.c = c; e.className = 'pill ' + c; } };
+// 线段裁剪到视口（Liang–Barsky）：目标在屏幕外时，箭头画到屏幕边
+function clipSeg(x0, y0, x1, y1, m) {
+  let t0 = 0, t1 = 1; const dx = x1 - x0, dy = y1 - y0;
+  for (const [p, q] of [[-dx, x0 - (MA.x + m)], [dx, MA.x + MA.w - m - x0], [-dy, y0 - (MA.y + m)], [dy, MA.y + MA.h - m - y0]]) {
+    if (p === 0) { if (q < 0) return null; continue; }
+    const r = q / p;
+    if (p < 0) { if (r > t1) return null; if (r > t0) t0 = r; } else { if (r < t0) return null; if (r < t1) t1 = r; }
+  }
+  return [x0 + dx * t0, y0 + dy * t0, x0 + dx * t1, y0 + dy * t1, t1 < 1];
+}
+let panelRects = [], panelAt = -1e9;
+function panels() {            // 各面板的屏幕矩形（箭头文字避开它们）；400ms 取一次
+  const t = performance.now();
+  if (t - panelAt > 400) { panelAt = t; panelRects = [...document.querySelectorAll('#top, .card, #btns, #h-exit')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0); }
+  return panelRects;
+}
+const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+function drawArrows(me) {
+  buildRoutes(me); buildExit(me); buildPalace(me);
+  if ((!routes.length && !exRoute && !pgRoute) || !me) return [];
+  // 路线拆成“每层一段”；只画正在看的这层上的段。多个宝箱共用同一段（都要先走到同一个楼梯）时合并成一条
+  const legs = new Map();
+  const addLegs = (r, ri) => {
+    for (let i = 0; i + 1 < r.path.length; i++) {
+      const a = r.path[i], b = r.path[i + 1];
+      if (a.oe === b || (multi() && a.f !== viewFloor)) continue;
+      const key = (r.pg ? 'p' : r.ex ? 'x' : '') + a.key + '>' + b.key; let g = legs.get(key);
+      if (!g) legs.set(key, g = {a, b, rs: [], ri, ex: !!r.ex, pg: !!r.pg, d: Math.hypot(a.x - b.x, a.z - b.z)});
+      g.rs.push(r);
+    }
+  };
+  routes.forEach(addLegs);
+  if (exRoute) addLegs(exRoute, -1);          // 出口路线：单独一组（青色），最后画 = 在最上面
+  if (pgRoute) addLegs(pgRoute, -1);          // 祭坛路线：淡紫色
+  const pad = n => n.me ? 15 : n.chest ? chestR(n.chest) + 5 : n.gate ? gateR() + 5 : n.site ? siteR() + 5 : 15;
+  const placed = panels().map(r => ({x: r.left - 4, y: r.top - 4, w: r.width + 8, h: r.height + 8}));
+  // 文字还要避开：我、楼梯口图标（含下面的 ↑B2 字）、宝箱、有文字的物品标记
+  const ob = (x, z, hw, up, dn) => { const q = w2s(x, z); placed.push({x: q[0] - hw, y: q[1] - up, w: hw * 2, h: up + dn}); };
+  if (!multi() || myFloor === viewFloor) ob(me.x, me.z, 22, 22, 22);
+  for (const e of stairEnds()) if (!multi() || e.f === viewFloor) ob(e.x, e.z, 20, 14, 32);
+  for (const m of L.marks.chest) if (onFloor(m.f)) { const r = Math.max(14, chestR(m)); ob(m.x, m.z, r, r, r + 20); }
+  for (const m of gates()) if (onFloor(m.f)) { const r = gateR(); ob(m.x, m.z, r, r, r + 18); }
+  for (const m of sites()) if (onFloor(m.f)) { const r = siteR(); ob(m.x, m.z, r, r, r + 18); }
+  for (const it of items) if (visItem(it) && onFloor(it.f) && lvN(it.v) > 0) { const r = markR(lvN(it.v)) + 4; ob(it.x, it.z, Math.max(r, 40), r, r + 20); }
+  const texts = [], boxes = [];
+  for (const g of [...legs.values()].sort((p, q) => q.ri - p.ri)) {      // 远的先画，最近的最后画（在最上面）
+    const r = g.rs[0], prim = g.ex || (g.ri === 0 && !r.op), A = w2s(g.a.x, g.a.z), B = w2s(g.b.x, g.b.z);
+    const len = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / (len || 1), uy = (B[1] - A[1]) / (len || 1);
+    const pa = pad(g.a), pb = pad(g.b);
+    let txt, col = g.pg ? PGC : g.ex ? EXC : r.op ? '#aab2bf' : '#ffcf40';
+    const dm = `${g.d.toFixed(0)}m`;
+    if (g.b.site) {
+      const nm = g.b.site.n;
+      txt = g.a.me ? `${nm} ${dm}` : `自 ${flLabel(g.a.o.f)} 楼梯 → ${nm} ${dm}`;
+    } else if (g.b.gate) {
+      const nm = gateCn(g.b.gate);
+      txt = g.a.me ? `${nm} ${dm}` : `自 ${flLabel(g.a.o.f)} 楼梯 → ${nm} ${dm}`;
+    } else if (g.b.chest) {
+      const st = r.op ? '已开' : '未开';
+      txt = g.a.me ? (prim ? `宝箱·${st} ${dm}` : (r.op ? '已开 ' : '') + dm) : `自 ${flLabel(g.a.o.f)} 楼梯 → 宝箱·${st} ${dm}`;
+    } else {
+      const n = g.rs.length;
+      txt = (g.a.me ? routeDesc(r) : `→ ${flLabel(g.b.f)}楼梯${g.b.o.f < g.b.f ? '↑' : '↓'}${flLabel(g.b.o.f)}`) + (n > 1 ? ` 等${n}个` : '') +
+        (prim || !g.a.me ? ` · ${dm}` + (g.a.me ? ` / 全程≈${r.d.toFixed(0)}m` : '') : '');
+    }
+    if (r.unsure) txt += '（连通未知）';
+    if (len > pa + pb + 10) {
+      const seg = clipSeg(A[0] + ux * pa, A[1] + uy * pa, B[0] - ux * pb, B[1] - uy * pb, 6);
+      if (!seg) continue;
+      const [x0, y0, x1, y1] = seg, hs = g.ex ? 14 : prim ? 12 : 9, lw = g.ex ? 4 : prim ? 3 : 2;
+      ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = prim ? 0.95 : r.op ? 0.4 : 0.5;
+      if (r.unsure || r.op || !g.a.me) ctx.setLineDash(prim ? [10, 7] : [6, 6]);
+      for (const [c, w] of [['rgba(0,0,0,.6)', lw + 3], [col, lw]]) {
+        ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * hs * 0.7, y1 - uy * hs * 0.7); ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.fillStyle = col; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * hs - uy * hs * 0.5, y1 - uy * hs + ux * hs * 0.5);
+      ctx.lineTo(x1 - ux * hs + uy * hs * 0.5, y1 - uy * hs - ux * hs * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+      texts.push({txt, col, prim, x0, y0, x1, y1, alpha: prim ? 1 : 0.8});
+    } else if (prim) texts.push({txt, col, prim, x0: B[0], y0: B[1] - pb - 16, x1: B[0], y1: B[1] - pb - 16, alpha: 1});   // 已经贴着目标：只留文字
+  }
+  // 文字：沿箭头找一个不压面板、不压别的文字的位置（最近的那条先占位）
+  for (const t of texts.reverse()) {
+    const fs = t.prim ? 13 : 11; ctx.font = `${t.prim ? 700 : 500} ${fs}px -apple-system,"PingFang SC",sans-serif`;
+    const w = ctx.measureText(t.txt).width + 12, h = fs + 8; let box = null;
+    for (const k of [0.5, 0.36, 0.64, 0.24, 0.76, 0.12, 0.88]) {
+      const cx = Math.max(MA.x + w / 2 + 4, Math.min(MA.x + MA.w - w / 2 - 4, t.x0 + (t.x1 - t.x0) * k)), cy = Math.max(MA.y + h / 2 + 4, Math.min(MA.y + MA.h - h / 2 - 4, t.y0 + (t.y1 - t.y0) * k));
+      const b = {x: cx - w / 2, y: cy - h / 2, w, h};
+      if (!placed.some(p => hit(p, b))) { box = b; break; }
+    }
+    if (!box) { if (!t.prim) continue; const cx = (t.x0 + t.x1) / 2, cy = (t.y0 + t.y1) / 2; box = {x: cx - w / 2, y: cy - h / 2, w, h}; }
+    placed.push(box); boxes.push(box);
+    ctx.globalAlpha = t.alpha; ctx.fillStyle = 'rgba(8,10,14,.82)'; ctx.strokeStyle = t.col; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(box.x, box.y, w, h, 5) : ctx.rect(box.x, box.y, w, h); ctx.fill(); if (t.prim) ctx.stroke();
+    ctx.fillStyle = t.col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t.txt, box.x + w / 2, box.y + h / 2 + 0.5); ctx.globalAlpha = 1;
+  }
+  return boxes;
+}
+function drawStairs(ts) {      // 楼梯口图标 + “↑B2 / ↓B3”；不受迷雾影响
+  for (const e of stairEnds()) {
+    if (multi() && e.f !== viewFloor) continue;
+    const [sx, sy] = w2s(e.x, e.z), up = e.o.f < e.f, col = up ? STAIR_UP : STAIR_DN, r = 11;
+    ctx.fillStyle = 'rgba(8,10,14,.9)'; ctx.strokeStyle = col; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 1.8; ctx.lineJoin = 'miter'; ctx.beginPath();          // 台阶
+    ctx.moveTo(sx - 6, sy + 5); ctx.lineTo(sx - 2, sy + 5); ctx.lineTo(sx - 2, sy + 1); ctx.lineTo(sx + 2, sy + 1); ctx.lineTo(sx + 2, sy - 3); ctx.lineTo(sx + 6, sy - 3); ctx.stroke();
+    if (OV) label(e.tag + (up ? '↑' : '↓'), sx, sy + r + 2, PAIR_COL[e.si % PAIR_COL.length], 13, true);   // 总览：自己的编号，颜色 = 这条楼梯连线的颜色
+    else label((up ? '↑' : '↓') + flLabel(e.o.f), sx, sy + r + 2, col, 13, true);
+  }
+  if (flash) {
+    const left = flash.until - performance.now();
+    if (left <= 0) flash = null;
+    else if (!multi() || flash.f === viewFloor) {
+      const [sx, sy] = w2s(flash.x, flash.z), ph = (ts / 500) % 1;
+      ctx.strokeStyle = `rgba(255,255,255,${0.9 - 0.8 * ph})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, 14 + ph * 26, 0, 6.283); ctx.stroke();
+    }
+  }
+}
+function nearestStair(cx, cy) {
+  let best = null, bd = 16;
+  for (const e of stairEnds()) { if (multi() && e.f !== viewFloor) continue; const s = w2s(e.x, e.z), d = Math.hypot(s[0] - cx, s[1] - cy); if (d < bd) { bd = d; best = e; } }
+  return best;
+}
+function renderArrowUI() {
+  const mk = (box, txt, on, title, fn) => { const a = document.createElement('a'); a.textContent = txt; a.title = title; if (on) a.className = 'on'; a.onclick = fn; box.append(a); };
+  const set = (k, v) => { AR[k] = v; try { localStorage.setItem('lm_arrow', JSON.stringify(AR)); } catch (e) {} exploredCache.clear(); renderArrowUI(); };
+  const a = $('h-arrow'), b = $('h-arrow2'); a.textContent = ''; b.textContent = '';
+  mk(a, AR.on ? '开' : '关', AR.on, '指向宝箱的箭头 开 / 关（快捷键 c）', () => set('on', !AR.on));
+  mk(b, '宝箱全放大', AR.big, '关（默认）：宝箱和“≥10,000”档物品标记差不多大，双人棺略大\n开：所有宝箱都用放大的金色大圆盘', () => set('big', !AR.big));
+  if (!AR.on) return;
+  mk(a, AR.mode === 'all' ? '全部' : '仅最近', true, '全部：每个宝箱都画（最近的加粗，其余半透明）\n仅最近：只画最近的一个', () => set('mode', AR.mode === 'all' ? 'near' : 'all'));
+  mk(b, '含已开', AR.opened, '已开的宝箱也画箭头（灰色虚线）', () => set('opened', !AR.opened));
+  mk(b, '未探索也指', AR.fog, '迷雾开着时，还没探索到的地方的宝箱也画箭头（默认是：这张图就是用来找东西的）', () => set('fog', !AR.fog));
+}
+
+// ---------------------------------------------------------------- 迷雾
+// 服务端发来的是“某层某个矩形的当前已探索位图”（按行打包的位，base64）。贴进该层的 mask 画布，再整张羽化一次（353×526 的小图，≤5 次/秒）
+function fogLayer(f) {
+  let o = fogL[f];
+  if (!o) {
+    o = fogL[f] = {pct: 0};
+    for (const k of ['mask', 'soft']) { const c = document.createElement('canvas'); c.width = L.fog.gw; c.height = L.fog.gh; o[k] = c; }
+  }
+  return o;
+}
+function applyFog(patches, ver) {
+  if (!patches || !hasFog() || (ver != null && ver !== L.ver)) return;
+  let pctChanged = false;
+  for (const p of patches) {
+    const o = fogLayer(p.f), bin = atob(p.d), stride = (p.w + 7) >> 3, im = new ImageData(p.w, p.h), d = im.data;
+    for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++)
+      if (bin.charCodeAt(y * stride + (x >> 3)) & (128 >> (x & 7))) { const i = (y * p.w + x) * 4; d[i] = d[i + 1] = d[i + 2] = d[i + 3] = 255; }
+    o.mask.getContext('2d').putImageData(im, p.x, p.y);
+    // 羽化：5×5 盒式模糊（'lighter' 叠 25 次，各 1/25）；不用 ctx.filter（Safari 不支持）
+    const c = o.soft.getContext('2d'); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, o.soft.width, o.soft.height);
+    c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 / 25;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) c.drawImage(o.mask, dx, dy);
+    if (Math.floor(p.pct) !== Math.floor(o.pct)) pctChanged = true;
+    o.pct = p.pct;
+  }
+  exploredCache.clear();
+  if (pctChanged) renderFloors();
+}
+function drawFog() {           // 画在底图之上、标记之下：未探索的房间压暗（轮廓仍隐约可见），已探索的保持原样
+  if (fogShade.width !== cv.width || fogShade.height !== cv.height) { fogShade.width = cv.width; fogShade.height = cv.height; }
+  const c = fogShade.getContext('2d'), w = L.W * sc, h = L.H * sc;
+  c.setTransform(DPR, 0, 0, DPR, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, VW, VH);
+  c.fillStyle = FOG_SHADE; c.fillRect(tx, ty, w, h);
+  const o = fogL[viewFloor];
+  if (o) {
+    const k = L.fog.cell * L.S * sc;      // 1 格 = 多少屏幕 px
+    c.globalCompositeOperation = 'destination-out'; c.imageSmoothingEnabled = true;
+    for (let i = 0; i < 2; i++) c.drawImage(o.soft, tx, ty, L.fog.gw * k, L.fog.gh * k);   // 挖两遍：羽化边缘更陡，墙线不发灰
+  }
+  ctx.drawImage(fogShade, 0, 0, VW, VH);
+}
+function renderFogBtn() {
+  const b = $('b-fog'); b.style.display = hasFog() ? '' : 'none';
+  b.textContent = '迷雾：' + (fogOn ? '开' : '关'); b.classList.toggle('on', fogOn);
+}
+function setFog(on) { fogOn = on; try { localStorage.setItem('lm_fog', on ? '1' : '0'); } catch (e) {} renderFogBtn(); }
+for (const n of ['ui_icon_minimap2_rukou', 'ui_icon_minimap2_baoxiang_opened', 'ui_icon_minimap2_baoxiang', 'ui_icon_minimap2_chukou', 'icon_lianlu', 'icon_guaiwuchushengdian', 'ui_icon_pvpmap_box2', 'ui_icon_pvpmap_box2_opened'])
+  loadImg('/icon/' + n + '.png', im => icons[n] = im);
+
+// ---------------------------------------------------------------- 全层总览
+// 所有带房间的楼层从高到低排成一排（或一列），每层按自己的包围盒裁出来，只沿排布方向平移：
+// 另一个方向仍是同一条世界坐标轴，所以上下层同一位置的东西在屏幕上对齐，楼梯连线近似水平（竖排时近似竖直）。
+const PAIR_COL = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#60a5fa', '#f87171', '#2dd4bf', '#e879f9'];
+const OV_GAP = 132, OV_GAP_COL = 84, OV_HEAD = 30;   // 层间距（“适应窗口”缩放下的屏幕 px：横排要放得下“B3-1 ↔ B2-2”）；层标题占的高度
+const FONT = '-apple-system,"PingFang SC",sans-serif';
+function useFloor(f) { const s = OV && ovL && ovL.slots[f]; OX = s ? s.ox : 0; OY = s ? s.oy : 0; }
+function withFloor(f, fn) {    // 总览里：临时把“正在看的层”换成 f（坐标平移也换），现有的单层绘制 / 命中代码原样复用
+  const vf = viewFloor; viewFloor = f; useFloor(f);
+  try { return fn(); } finally { viewFloor = vf; OX = OY = 0; }
+}
+function imgBB(im) {           // 旧服务端没给每层包围盒：从底图里找（缩到 1/8，比背景亮的像素算内容）
+  const k = 8, w = Math.ceil(im.width / k), h = Math.ceil(im.height / k), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
+  let x0 = w, x1 = -1, y0 = h, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4;
+    if (Math.max(d[i], d[i + 1], d[i + 2]) > 48) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0) return null;
+  const m = k * L.W / im.width / L.S, pad = 3;         // 1 个缩略像素 = 多少米
+  return [Math.max(L.X0, L.X0 + x0 * m - pad), Math.min(L.X1, L.X0 + (x1 + 1) * m + pad), Math.max(L.Z0, L.Z1 - (y1 + 1) * m - pad), Math.min(L.Z1, L.Z1 - y0 * m + pad)];
+}
+function ensureBB() {
+  if (!multi()) return;
+  for (const f of L.floors) if (!f.bb && f.rooms && baseImgs[f.i]) { try { f.bb = imgBB(baseImgs[f.i]); } catch (e) {} ovL = null; if (fitMode && !OV && f.i === viewFloor) fit(); }
+}
+function ovArea() {            // 总览可用的屏幕区域：避开左边的 HUD / 楼层面板和右边的物品面板（窗口窄时不避）
+  return {x: MA.x + 6, y: MA.y + OV_HEAD, w: Math.max(160, MA.w - 12), h: Math.max(120, MA.h - OV_HEAD - 4)};
+}
+function ovBuild() {           // 排版：横排 / 竖排各算一次“适应窗口”的缩放，取大的（相差 5% 以内取横排）
+  ovL = null; if (!multi()) return;
+  const R = L.floors.filter(f => f.bb && !f.zone).map(f => ({f: f.i, sx: (f.bb[0] - L.X0) * L.S, sy: (L.Z1 - f.bb[3]) * L.S, w: (f.bb[1] - f.bb[0]) * L.S, h: (f.bb[3] - f.bb[2]) * L.S}));
+  const n = R.length; if (!n) return;
+  const A = ovArea();
+  const cand = row => {
+    const m = row ? 'w' : 'h', c = row ? 'h' : 'w', c0 = row ? 'sy' : 'sx', am = row ? A.w : A.h, ac = row ? A.h : A.w, g = row ? OV_GAP : OV_GAP_COL;
+    const sum = R.reduce((t, r) => t + r[m], 0), lo = Math.min(...R.map(r => r[c0])), hi = Math.max(...R.map(r => r[c0] + r[c]));
+    const s = Math.max(0.01, Math.min((am - (n - 1) * g) / sum, ac / (hi - lo)));
+    // 间距：至少 g 屏幕 px；受另一个方向限制（排布方向有富余）时把富余分给间距，最多 2 倍
+    const gap = n > 1 ? Math.max(g / s, Math.min((am / s - sum) / (n - 1), 2 * g / s)) : 0;
+    return {row, s, lo, hi, gap};
+  };
+  const a = cand(true), b = cand(false), best = b.s > a.s * 1.05 ? b : a;
+  const slots = {}, order = []; let p = 0;
+  for (const r of R) {
+    const x = best.row ? p : r.sx - best.lo, y = best.row ? r.sy - best.lo : p;
+    slots[r.f] = {f: r.f, x, y, w: r.w, h: r.h, sx: r.sx, sy: r.sy, ox: x - r.sx, oy: y - r.sy};
+    order.push(r.f); p += (best.row ? r.w : r.h) + best.gap;
+  }
+  ovL = {row: best.row, s: best.s, slots, order, A, W: best.row ? p - best.gap : best.hi - best.lo, H: best.row ? best.hi - best.lo : p - best.gap};
+}
+function ovFit() {
+  ovBuild(); fitMode = true; if (!ovL) return;
+  const A = ovL.A; sc = ovL.s; tx = A.x + (A.w - ovL.W * sc) / 2; ty = A.y + (A.h - ovL.H * sc) / 2;
+}
+function ovFocus(f) {          // 把某一层放大到占满可用区域（两边留一点，看得到邻层的边）
+  const s = ovL && ovL.slots[f]; if (!s) return false;
+  const A = ovArea(); sc = Math.max(0.03, Math.min(12, A.w / (s.w * 1.12), A.h / (s.h * 1.06)));
+  tx = A.x + A.w / 2 - (s.x + s.w / 2) * sc; ty = A.y + A.h / 2 - (s.y + s.h / 2) * sc; fitMode = false; return true;
+}
+function setView(ov) {         // 单层 <-> 全层总览：两种视图各记各的缩放 / 平移；不重载页面、不重连
+  ov = !!ov && multi(); if (ov === OV) return;
+  views[OV ? 'ov' : 'one'] = {sc, tx, ty, fitMode};
+  OV = ov; OX = OY = 0; hoverPair = null; $('tip').style.display = 'none';
+  const v = views[OV ? 'ov' : 'one'];
+  if (v) { sc = v.sc; tx = v.tx; ty = v.ty; fitMode = v.fitMode; } else fitMode = true;
+  if (OV && !ovL) ovBuild();
+  if (fitMode) fit();
+  renderViewUI(); renderFloors(); renderLoot(); renderChests();
+}
+function renderViewUI() {
+  $('h-view').style.display = multi() ? '' : 'none';
+  const box = $('h-view'); box.textContent = '';
+  for (const [ov, txt, tt] of [[false, '单层', '一次看一层（左侧楼层卡切层 / 自动跟随我的楼层）'], [true, '全层总览', '所有楼层排在一屏，楼梯之间连线并编号。快捷键 o']]) {
+    const a = document.createElement('a'); a.textContent = txt; a.title = tt; if (ov === OV) a.className = 'on'; a.onclick = () => setView(ov); box.append(a);
+  }
+}
+function ovFloorAt(cx, cy) {   // 光标算在哪一层：离哪个格子最近
+  let best = null, bd = 1e9;
+  for (const f of ovL.order) {
+    const s = ovL.slots[f], x = s.x * sc + tx, y = s.y * sc + ty;
+    const d = Math.hypot(Math.max(x - cx, 0, cx - x - s.w * sc), Math.max(y - cy, 0, cy - y - s.h * sc));
+    if (d < bd) { bd = d; best = f; }
+  }
+  return best;
+}
+function ovFog() {             // 每层各用各的已探索掩膜，裁在自己的格子里；整屏只合成一次
+  if (fogShade.width !== cv.width || fogShade.height !== cv.height) { fogShade.width = cv.width; fogShade.height = cv.height; }
+  const c = fogShade.getContext('2d'), k = L.fog.cell * L.S * sc;
+  c.setTransform(DPR, 0, 0, DPR, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, VW, VH); c.fillStyle = FOG_SHADE;
+  for (const f of ovL.order) { const s = ovL.slots[f]; c.fillRect(s.x * sc + tx, s.y * sc + ty, s.w * sc, s.h * sc); }
+  c.imageSmoothingEnabled = true;
+  for (const f of ovL.order) {
+    const o = fogL[f], s = ovL.slots[f]; if (!o) continue;
+    c.save(); c.beginPath(); c.rect(s.x * sc + tx, s.y * sc + ty, s.w * sc, s.h * sc); c.clip(); c.globalCompositeOperation = 'destination-out';
+    for (let i = 0; i < 2; i++) c.drawImage(o.soft, s.ox * sc + tx, s.oy * sc + ty, L.fog.gw * k, L.fog.gh * k);
+    c.restore();
+  }
+  ctx.drawImage(fogShade, 0, 0, VW, VH);
+}
+// 楼梯连线：上层口 -> 下层口的贝塞尔线；标签“B2-1 ↔ B3-2”放在两层之间的空隙里，同一空隙里的几条互相让开
+function ovLinkGeom() {
+  ovLinks = []; if (!L.stairs) return;
+  const ends = stairEnds(), row = ovL.row, ax = row ? 0 : 1;
+  const P = e => { const s = ovL.slots[e.f]; return s ? [((e.x - L.X0) * L.S + s.ox) * sc + tx, ((L.Z1 - e.z) * L.S + s.oy) * sc + ty] : null; };
+  for (const lo of ends) {
+    if (lo.k !== 0) continue;
+    const hi = lo.oe, A = P(hi), B = P(lo); if (!A || !B) continue;
+    const sa = ovL.slots[hi.f], sb = ovL.slots[lo.f], d = (B[ax] - A[ax]) * 0.5;
+    const C1 = row ? [A[0] + d, A[1]] : [A[0], A[1] + d], C2 = row ? [B[0] - d, B[1]] : [B[0], B[1] - d], pts = [];
+    for (let i = 0; i <= 32; i++) {
+      const t = i / 32, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
+      pts.push([a * A[0] + b * C1[0] + c * C2[0] + e * B[0], a * A[1] + b * C1[1] + c * C2[1] + e * B[1]]);
+    }
+    const g = row ? ((sa.x + sa.w + sb.x) / 2) * sc + tx : ((sa.y + sa.h + sb.y) / 2) * sc + ty;   // 空隙正中
+    let m = pts[16]; for (const q of pts) if (Math.abs(q[ax] - g) < Math.abs(m[ax] - g)) m = q;
+    ovLinks.push({st: lo.stair, hi, lo, A, B, C1, C2, pts, col: PAIR_COL[lo.si % PAIR_COL.length], txt: `${hi.tag} ↔ ${lo.tag}`, lx: row ? g : m[0], ly: row ? m[1] : g, lh: 20, gk: hi.f + '>' + lo.f});
+  }
+  ctx.font = `700 12px ${FONT}`;
+  const groups = {};
+  for (const k of ovLinks) { k.lw = ctx.measureText(k.txt).width + 14; (groups[k.gk] = groups[k.gk] || []).push(k); }
+  const key = row ? 'ly' : 'lx', size = k => (row ? k.lh : k.lw) + 4;
+  for (const g of Object.values(groups)) {
+    g.sort((a, b) => a[key] - b[key]);
+    for (let i = 1; i < g.length; i++) { const min = g[i - 1][key] + (size(g[i - 1]) + size(g[i])) / 2; if (g[i][key] < min) g[i][key] = min; }
+  }
+}
+function ovDrawLinks() {       // 线画在底图之上、标记之下
+  const act = hoverPair || selPair;
+  for (const k of ovLinks) {
+    const on = act === k.st;
+    ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = on ? 1 : act ? 0.22 : 0.8;
+    for (const [c, w] of [['rgba(0,0,0,.65)', on ? 8 : 5], [k.col, on ? 4 : 2.2]]) {
+      ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(k.A[0], k.A[1]); ctx.bezierCurveTo(k.C1[0], k.C1[1], k.C2[0], k.C2[1], k.B[0], k.B[1]); ctx.stroke();
+    }
+    ctx.restore();
+  }
+}
+function ovDrawLinkLabels(ts) {   // 标签和高亮圈画在最上面
+  const act = hoverPair || selPair, ph = (ts / 700) % 1;
+  for (const k of ovLinks) {
+    const on = act === k.st, x = k.lx - k.lw / 2, y = k.ly - k.lh / 2;
+    ctx.globalAlpha = on ? 1 : act ? 0.4 : 0.95;
+    ctx.fillStyle = on ? k.col : 'rgba(8,10,14,.9)'; ctx.strokeStyle = k.col; ctx.lineWidth = on ? 2 : 1.2;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, k.lw, k.lh, 5) : ctx.rect(x, y, k.lw, k.lh); ctx.fill(); ctx.stroke();
+    ctx.font = `700 12px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = on ? '#0b0d12' : k.col; ctx.fillText(k.txt, k.lx, k.ly + 0.5);
+    ctx.globalAlpha = 1;
+    if (on) for (const q of [k.A, k.B]) {
+      ctx.strokeStyle = k.col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(q[0], q[1], 16, 0, 6.283); ctx.stroke();
+      ctx.globalAlpha = 0.9 - 0.85 * ph; ctx.beginPath(); ctx.arc(q[0], q[1], 16 + ph * 22, 0, 6.283); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+  }
+}
+function ovLinkAt(cx, cy, labelOnly) {
+  for (const k of ovLinks) if (Math.abs(cx - k.lx) <= k.lw / 2 + 2 && Math.abs(cy - k.ly) <= k.lh / 2 + 2) return k;
+  if (labelOnly) return null;
+  let best = null, bd = 7;
+  for (const k of ovLinks) for (let i = 1; i < k.pts.length; i++) {
+    const a = k.pts[i - 1], b = k.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((cx - a[0]) * dx + (cy - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+    const d = Math.hypot(a[0] + dx * t - cx, a[1] + dy * t - cy); if (d < bd) { bd = d; best = k; }
+  }
+  return best;
+}
+const linkTip = k => `${k.st.kn} · ${k.hi.tag} (${k.hi.x.toFixed(1)}, ${k.hi.z.toFixed(1)}) ↔ ${k.lo.tag} (${k.lo.x.toFixed(1)}, ${k.lo.z.toFixed(1)}) · 点击${selPair === k.st ? '取消高亮' : '高亮两端'}`;
+function drawOverview(ts, me) {
+  if (!ovL) {
+    ctx.font = `14px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#5c6677';
+    ctx.fillText('全层总览：等待楼层底图…', MA.cx, MA.cy); return;
+  }
+  const R = f => { const s = ovL.slots[f]; return [s.x * sc + tx, s.y * sc + ty, s.w * sc, s.h * sc, s]; };
+  ctx.imageSmoothingQuality = 'high';
+  for (const f of ovL.order) {                // 底图：每层只画自己包围盒那一块
+    const [x, y, w, h, s] = R(f), im = baseImgs[f];
+    ctx.fillStyle = '#0e1014'; ctx.fillRect(x, y, w, h);
+    const ib = L.floors[f].ib, bb = L.floors[f].bb;
+    if (im && ib) { const kx = im.width / (ib[1] - ib[0]), ky = im.height / (ib[3] - ib[2]); ctx.drawImage(im, (bb[0] - ib[0]) * kx, (ib[3] - bb[3]) * ky, (bb[1] - bb[0]) * kx, (bb[3] - bb[2]) * ky, x, y, w, h); }
+    else if (im) { const k = im.width / L.W; ctx.drawImage(im, s.sx * k, s.sy * k, s.w * k, s.h * k, x, y, w, h); }
+  }
+  if (fogOn && hasFog()) ovFog();
+  for (const f of ovL.order) {                // 边框 + 层标题（我所在的层：绿色）
+    const [x, y, w, h] = R(f), fl = L.floors[f], mine = f === myFloor;
+    ctx.strokeStyle = mine ? '#5be39a' : '#2a3140'; ctx.lineWidth = mine ? 2 : 1; ctx.strokeRect(x, y, w, h);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = `700 17px ${FONT}`; ctx.fillStyle = mine ? '#5be39a' : '#dde1e8'; ctx.fillText(fl.label, x + 1, y - 5);
+    const tw = ctx.measureText(fl.label).width;
+    ctx.font = `12px ${FONT}`; ctx.fillStyle = mine ? '#5be39a' : '#8d97a8';
+    ctx.fillText((baseImgs[f] ? `${fl.rooms}间` : '底图生成中…') + (hasFog() && !fl.zone ? ` · 探索${Math.floor(fogL[f] ? fogL[f].pct : 0)}%` : '') + (mine ? ' · 我在这层' : ''), x + tw + 9, y - 7);
+  }
+  ovLinkGeom(); ovDrawLinks();
+  const vf = viewFloor;
+  try { for (const f of ovL.order) { viewFloor = f; useFloor(f); drawLayer(ts, me); } }
+  finally { viewFloor = vf; OX = OY = 0; }
+  ovDrawLinkLabels(ts);
+}
+
+function addPoint(pt) {
+  if (pt === null) { trail.push(null); samples = []; return; }
+  trail.push(pt);
+  const off = performance.now() - pt[2];
+  // 取最小偏移 = 传输延迟最小的那次；回放积压时旧点的偏移大，不会污染
+  if (clockOff == null || off < clockOff) clockOff = off; else clockOff += (off - clockOff) * 0.002;
+  samples.push({w: pt[2], x: pt[0], z: pt[1]});
+  if (samples.length > 300) samples.splice(0, 100);
+  if (trail.length > 8000) trail.splice(0, 2000);
+}
+function setChest(c) { opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); renderChests(); }
+function setItems(list) { items = demoItems.length ? list.concat(demoItems) : list; renderLoot(); }
+// 演示物品：在地图中央横排 6 个，正好压在两条分界线两侧（2,999 白 / 3,000 紫 / 15,000 紫 / 15,001 金 / 20,000 金 / 150,000 金）
+function makeDemo() {
+  const cx = L.X0 + L.W / L.S / 2, cz = L.Z1 - L.H / L.S / 2, step = L.W / L.S / 12;
+  demoItems = [2999, 3000, 15000, 15001, 20000, 150000].map((v, i) => (
+    {id: 'demo' + i, n: '演示', v, x: cx + (i - 2.5) * step, z: cz, st: 0, demo: true}));
+}
+function reset() { trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
+
+function connect() {
+  const es = new EventSource('/events');
+  const on = (name, fn) => es.addEventListener(name, e => fn(JSON.parse(e.data)));
+  on('hello', d => {
+    connected = true; $('conn').style.display = 'none';
+    reset(); if (d.pos && d.pos.f != null) myFloor = d.pos.f;
+    setLayout(d.layout);
+    // 历史轨迹的时间戳是旧的，不参与时钟估计
+    trail = d.trail || []; pos = d.pos; heading = pos ? pos.hd : null;
+    if (pos) samples = [{w: pos.w, x: pos.x, z: pos.z}];
+    setItems(d.items || []); setChest(d.chest); setNuo(d.nuo); setStat(d.stat); applyFog(d.fog);
+    if (d.stat) clockOff = performance.now() - d.stat.now;
+  });
+  on('layout', setLayout);
+  // 多层关卡的 base 事件带楼层下标 f：必须存进 baseImgs[f]。以前漏传 f，图被存成单层的 baseImg，
+  // 结果“页面开着时进了新的一局”楼层底图永远不出现（一直显示“底图生成中…”），要刷新页面才有 —— 这就是“地图加载慢”的真因。
+  on('base', d => {
+    if (L && L.ver === d.ver && d.f != null && L.floors && L.floors[d.f]) L.floors[d.f].base = d.url;
+    setBase(d.ver, d.url, d.f);
+  });
+  on('pos', d => { for (const pt of d.pts) addPoint(pt); pos = d.p; if (pos && pos.hd != null) heading = pos.hd; if (pos) setMyFloor(pos.f); });
+  on('items', setItems);
+  on('chest', setChest);
+  on('nuo', setNuo);
+  on('fog', d => applyFog(d.p, d.ver));
+  on('stat', setStat);
+  on('reset', reset);
+  es.onerror = () => { connected = false; $('conn').style.display = 'block'; };
+  es.onopen = () => { connected = true; $('conn').style.display = 'none'; };
+}
+function setStat(s) {
+  if (!s) return; stat = s; statAt = performance.now();
+  const off = performance.now() - s.now;
+  if (clockOff == null || off < clockOff) clockOff = off;
+  $('b-replay').style.display = s.mode === 'replay' ? '' : 'none';
+}
+
+// 插值：在 srvNow-INTERP_DELAY 这个时刻，取前后两个真实坐标线性过渡
+function renderPos() {
+  if (!samples.length) return pos ? {x: pos.x, z: pos.z} : null;
+  const now = srvNow(); if (now == null) return samples[samples.length - 1];
+  const t = now - INTERP_DELAY;
+  let i = samples.length - 1;
+  if (t >= samples[i].w) return samples[i];
+  while (i > 0 && samples[i - 1].w > t) i--;
+  if (i === 0) return samples[0];
+  const a = samples[i - 1], b = samples[i];
+  let span = b.w - a.w, t0 = a.w;
+  if (span > 400) { t0 = b.w - 200; span = 200; }      // 长时间静止后才动：只在最后 200ms 内过渡
+  const k = Math.max(0, Math.min(1, (t - t0) / span));
+  return {x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k};
+}
+
+// ---------------------------------------------------------------- 绘制
+function drawSprite(kind, m, alpha) {
+  const im = sprites[kind], sp = L.sprites[kind];
+  const [sx, sy] = w2s(m.x, m.z);
+  if (!im || !sp) {
+    const col = {chest: '#e8bc3e', trap: '#d73232', mound: '#966e3c', dragon: '#f0cd3c', shop: '#eb8c3c', jar: '#aaaaaa'}[kind];
+    ctx.globalAlpha = alpha; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(sx, sy, Math.max(4, 12 * sc), 0, 6.283); ctx.fill();
+    ctx.globalAlpha = 1; return;
+  }
+  const k = (L.S / sp.ppm) * sp.k * sc;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(sx, sy); ctx.rotate((m.yaw || 0) * Math.PI / 180); ctx.scale(k, k);
+  ctx.drawImage(im, -sp.piv[0], -sp.piv[1]); ctx.restore();
+}
+function drawIcon(name, x, z, size) {
+  const im = icons[name]; if (!im) return false;
+  const [sx, sy] = w2s(x, z); const s = Math.max(16, size * sc) / Math.max(im.width, im.height);
+  ctx.drawImage(im, sx - im.width * s / 2, sy - im.height * s / 2, im.width * s, im.height * s); return true;
+}
+function label(txt, sx, sy, color, size, bold) {
+  ctx.font = `${bold === true ? 700 : bold || 400} ${size}px -apple-system,"PingFang SC",sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(txt, sx, sy);
+  ctx.fillStyle = color; ctx.fillText(txt, sx, sy);
+}
+const visItem = it => it.st === 0 && passFlt(it);
+
+function draw(ts) {
+  requestAnimationFrame(draw);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#0b0d12'; ctx.fillRect(0, 0, VW, VH);
+  updateHud();
+  if (!L) return;
+  tickFloor(); siteChips = [];
+  const me = renderPos();
+  if (OV && !ovL) { ovBuild(); if (ovL && fitMode) ovFit(); }
+  if (follow && me && (!OV || (ovL && ovL.slots[myFloor]))) { useFloor(myFloor); const p = w2i(me.x, me.z); OX = OY = 0; tx = MA.cx - p[0] * sc; ty = MA.cy - p[1] * sc; }
+  if (OV) return drawOverview(ts, me);
+
+  // 底图
+  const bimg = multi() ? baseImgs[viewFloor] : (baseImg && baseVer === L.ver ? baseImg : null);
+  if (bimg) {
+    ctx.imageSmoothingQuality = 'high';
+    const bf = multi() ? L.floors[viewFloor] : null;
+    if (bf && bf.ib) {             // 这层的底图只覆盖自己的包围盒 ib（世界坐标 x0,x1,z0,z1），不是铺满共用画幅：云南虫谷 / 独立区域（天宫、悬魂梯）
+      const p0 = w2s(bf.ib[0], bf.ib[3]), p1 = w2s(bf.ib[1], bf.ib[2]); ctx.drawImage(bimg, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]);
+    } else ctx.drawImage(bimg, tx, ty, L.W * sc, L.H * sc);
+    if (fogOn && hasFog() && !(bf && bf.zone)) drawFog();
+  } else {
+    ctx.strokeStyle = '#2a3140'; ctx.strokeRect(tx, ty, L.W * sc, L.H * sc);
+    const fl = multi() ? L.floors[viewFloor] : null;
+    const oi = outLayer(fl), ol = oi >= 0 ? fl.out.layers[oi] : null, oim = ol && outImgs[ol.url];
+    if (oim && oim !== true) {     // 地面层：外景小地图（原始贴图按世界坐标摆，中心 = 外景锚点）
+      const o = fl.out.bb, p0 = w2s(o[0], o[3]), p1 = w2s(o[1], o[2]);
+      ctx.imageSmoothingQuality = 'high'; ctx.drawImage(oim, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]);
+      ctx.font = '13px -apple-system,"PingFang SC",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = '#9fe3ff';
+      ctx.fillText(`外景：${ol.n}` + (fl.out.layers.length > 1 ? (outSel == null ? '（自动）' : '（手动）') : ''), MA.x + 10, MA.y + 8);
+    } else if (fl) {                 // 这层没有底图：地面层（无房间实体）或还在生成
+      ctx.font = '14px -apple-system,"PingFang SC",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = '#5c6677';
+      ctx.fillText(fl.rooms ? `${fl.label} 底图生成中…` : `${fl.label}层：布局里没有房间实体，只显示标记和轨迹`, tx + L.W * sc / 2, ty + 14);
+    }
+  }
+  drawLayer(ts, me);
+}
+// 一层的全部内容（标记 / 轨迹 / 箭头 / 楼梯口 / 物品 / 我）。单层视图画 viewFloor；总览里每层调一次（viewFloor、OX/OY 已换成那一层）
+function drawLayer(ts, me) {
+  // 静态标记（多层关卡只画正在看的这层）
+  const held = new Set(items.filter(i => i.st !== 0).map(i => i.id));
+  const mk = {}; for (const k in L.marks) mk[k] = multi() ? L.marks[k].filter(m => onFloor(m.f)) : L.marks[k];
+  for (const m of mk.mound) drawSprite('mound', m, dug.has(m.id) ? 0.3 : 1);
+  for (const kind of ['jar', 'trap', 'shop']) for (const m of mk[kind]) drawSprite(kind, m, 1);
+  for (const m of mk.dragon) if (!held.has(m.id)) drawSprite('dragon', m, 1);
+  if (!mk.gate) for (const m of mk.entrance) {     // 旧服务端：只有不分出 / 入的 entrance
+    if (!drawIcon('ui_icon_minimap2_rukou', m.x, m.z, 46)) {
+      const [sx, sy] = w2s(m.x, m.z); ctx.fillStyle = '#50bee1'; ctx.fillRect(sx - 8, sy - 8, 16, 16);
+    }
+  }
+  for (const m of mk.mech || []) {                 // 机关：连弩 = 游戏小地图的红色连弩图标；其它 = 紫色菱形
+    const [sx, sy] = w2s(m.x, m.z);
+    if (m.t === 'xbow') {
+      const s = Math.max(28, 56 * sc), im = icons.icon_lianlu;
+      if (im) ctx.drawImage(im, sx - s / 2, sy - s / 2, s, s);
+      else { ctx.fillStyle = '#ff4d4d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy - s / 2); ctx.lineTo(sx + s / 2, sy + s / 2.4); ctx.lineTo(sx - s / 2, sy + s / 2.4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+      label('连弩', sx, sy + s / 2 - 2, '#ff7b7b', 11, true);
+    } else if (m.t === 'ice') {                    // 易碎的冰块：浅蓝六边形（冰晶）
+      const r = Math.max(5, 16 * sc); ctx.fillStyle = 'rgba(150,225,255,.88)'; ctx.strokeStyle = '#eafaff'; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; ctx[i ? 'lineTo' : 'moveTo'](sx + r * Math.cos(a), sy + r * Math.sin(a)); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(40,110,160,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx - r * .45, sy - r * .1); ctx.lineTo(sx, sy + r * .35); ctx.lineTo(sx + r * .4, sy - r * .4); ctx.stroke();
+    } else if (m.t === 'icemon') {                 // 冰雕怪生成点：蓝边深色圆 + 白色“怪”字感叹
+      const r = Math.max(5, 15 * sc); ctx.fillStyle = 'rgba(16,40,70,.92)'; ctx.strokeStyle = '#7fd4ff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#d8f3ff'; ctx.font = `700 ${Math.round(r * 1.3)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', sx, sy + 1);
+    } else if (m.t === 'spawn') {                  // 刷怪口：游戏小地图上的小红点
+      const r = Math.max(2.5, 7 * sc); ctx.fillStyle = '#e5484d'; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill(); ctx.stroke();
+    } else {
+      const r = Math.max(6, 14 * sc); ctx.fillStyle = m.t === 'trap' ? '#ff7a45' : '#b48cff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx + r, sy); ctx.lineTo(sx, sy + r); ctx.lineTo(sx - r, sy); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+  }
+  // 轨迹：越旧越淡（保留一点底色，方便看走过哪里）
+  const now = srvNow() || 0;
+  ctx.lineWidth = Math.max(2, 5 * sc); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  let prev = null, bucket = -1;
+  ctx.beginPath();
+  for (const p of trail) {
+    if (p === null || !onFloor(p[3])) { prev = null; continue; }   // 别的楼层的轨迹不画，并在换层处断开
+    const s = w2s(p[0], p[1]);
+    if (!prev) { ctx.moveTo(s[0], s[1]); prev = s; continue; }      // 断点（传送/换层）后另起一段
+    const age = (now - p[2]) / 1000;
+    const b = age < 5 ? 0 : age < 20 ? 1 : age < 60 ? 2 : 3;
+    if (b !== bucket) {
+      if (bucket >= 0) ctx.stroke();
+      ctx.beginPath(); ctx.strokeStyle = `rgba(80,220,160,${[0.9, 0.6, 0.38, 0.2][b]})`; bucket = b;
+      ctx.moveTo(prev[0], prev[1]);
+    }
+    ctx.lineTo(s[0], s[1]); prev = s;
+  }
+  if (bucket >= 0) ctx.stroke();
+  // ---- 信息层级（下 → 上）：土堆 / 罐子 / 陷阱（上面已画）→ 轨迹 → 白色物品（<3,000 小白点）→ 指路箭头 / 楼梯口 → 已开宝箱
+  //      → 紫 / 金物品（价值低的先画）→ 出口 → 未开宝箱 → 文字标签（统一避让后再画）→ 我
+  const LB = [];                                   // 待放置的文字标签 {txt, sx, sy, r, gap, col, size, bold, must, pr}
+  const pulse = 0.5 + 0.5 * Math.sin(ts / 260);
+  const vis = items.filter(visItem).filter(i => onFloor(i.f)).sort((a, b) => a.v - b.v);
+  for (const it of vis) {                          // 白（<3000）：小白点，不画文字（悬停看名字）
+    if (lvN(it.v) !== 0) continue;
+    const [sx, sy] = w2s(it.x, it.z);
+    ctx.fillStyle = TS[0].fill; ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(sx, sy, markR(0), 0, 6.283); ctx.fill(); ctx.stroke();
+  }
+  const arrowBoxes = drawArrows(me) || []; drawStairs(ts);
+  const chestDisc = m => {                         // 宝箱：金边圆盘 + 图标 + 名字 / 状态；双人棺用 box2 图标 + 右上角红色“2”角标
+    const [sx, sy] = w2s(m.x, m.z), hd = hid.has(m.id) && !opened.has(m.id), op = opened.has(m.id) || hd, big = AR.big, R = chestR(m) * (op ? 0.8 : 1);
+    if (!op) for (const ph of big ? [(ts / 1400) % 1, (ts / 1400 + 0.5) % 1] : [(ts / 1400) % 1]) {   // 未开：细的呼吸光圈（默认只外扩 7px，不挡地图）
+      ctx.strokeStyle = `rgba(255,207,64,${0.8 * (1 - ph)})`; ctx.lineWidth = big ? 3 : 2; ctx.beginPath(); ctx.arc(sx, sy, R + 2 + ph * (big ? R * 0.9 : 7), 0, 6.283); ctx.stroke();
+    }
+    ctx.save(); if (!op) { ctx.shadowColor = '#ffcf40'; ctx.shadowBlur = big ? 20 : 8; }
+    ctx.fillStyle = op ? 'rgba(28,31,38,.88)' : 'rgba(58,42,6,.94)'; ctx.strokeStyle = op ? '#7d8695' : '#ffcf40'; ctx.lineWidth = op ? 1.5 : big ? 4 : m.duo ? 3 : 2.5;
+    ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
+    const base = m.ic || 'ui_icon_minimap2_baoxiang', im = (op && icons[base + '_opened']) || icons[base] || icons.ui_icon_minimap2_baoxiang;
+    if (im) { ctx.globalAlpha = op ? 0.7 : 1; ctx.drawImage(im, sx - R * 0.92, sy - R * 0.92, R * 1.84, R * 1.84); ctx.globalAlpha = 1; }
+    if (m.duo) {
+      const br = Math.max(7, R * 0.36), bx = sx + R * 0.74, by = sy - R * 0.74;
+      ctx.fillStyle = op ? '#5a6270' : '#e5484d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.font = `800 ${Math.round(br * 1.5)}px -apple-system,"PingFang SC",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText(String(m.duo), bx, by + 0.5);
+    }
+    LB.push({txt: `${m.n || '宝箱'} · ${chestState(m, op, hd)}`, sx, sy, r: R, gap: op ? 3 : 5, col: op ? '#aab2bf' : m.duo ? '#ffb347' : '#ffcf40', size: op ? 11 : AR.big ? 14 : 12, bold: !op, must: !op, pr: op ? -1 : 3e9});
+  };
+  for (const m of mk.chest) if (opened.has(m.id) || hid.has(m.id)) chestDisc(m);
+  for (const it of vis) {
+    const [sx, sy] = w2s(it.x, it.z), t = lvN(it.v), st = TS[t], r = markR(t);
+    if (t === 0) continue;
+    if (st.pulse) {           // 金：一圈脉冲
+      ctx.lineWidth = 2; ctx.strokeStyle = `rgba(${st.pc},${0.85 - 0.7 * pulse})`;
+      ctx.beginPath(); ctx.arc(sx, sy, r + 4 + pulse * st.pulse, 0, 6.283); ctx.stroke();
+    }
+    ctx.save();
+    if (t === 2) { ctx.shadowColor = st.fill; ctx.shadowBlur = 12; }
+    ctx.fillStyle = st.fill; ctx.strokeStyle = st.ring; ctx.lineWidth = st.lw;
+    ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx + r, sy); ctx.lineTo(sx, sy + r); ctx.lineTo(sx - r, sy); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+    LB.push({txt: `${it.n} ${fmt(it.v)}`, sx, sy, r, gap: 4, col: st.col, size: st.font, bold: st.wt, must: t === 2, pr: it.v});   // 金的名牌必画；紫的挤不下就让位（价值高的先占位）
+  }
+  for (const m of mk.gate || []) {                 // 出口 / 侧口 / 入口：圆角方块 + 图标 + 中文标签；正在指路的那个加青色脉冲圈。压在所有物品之上
+    const [sx, sy] = w2s(m.x, m.z), R = gateR(), col = gateCol(m), tgt = EX.on && EX.cur === m;
+    if (tgt) { const ph = (ts / 900) % 1; ctx.strokeStyle = `rgba(53,224,255,${0.9 - 0.8 * ph})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, R * 1.35 + ph * 18, 0, 6.283); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(8,12,14,.92)'; ctx.strokeStyle = col; ctx.lineWidth = tgt ? 3.5 : 2.5;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(sx - R, sy - R, R * 2, R * 2, R * 0.3) : ctx.rect(sx - R, sy - R, R * 2, R * 2); ctx.fill(); ctx.stroke();
+    const im = icons[m.t === 'in' ? 'ui_icon_minimap2_rukou' : 'ui_icon_minimap2_chukou'];
+    if (im) ctx.drawImage(im, sx - R * 0.9, sy - R * 0.9, R * 1.8, R * 1.8);
+    LB.push({txt: gateCn(m), sx, sy, r: R, gap: 2, col, size: 13, bold: true, must: true, pr: 2e9});
+  }
+  // 机关点位：圆形字标（祭 / 面 / ☯ / 传 / 回 / 灯）+ 名字。带 to 的（祭坛 ↔ 天宫、传送门）画紫色虚线：
+  //   对面在正在看的这层 -> 直接连到对面；不在（天宫在 1km 外的另一层）-> 朝真实方向画一小段，末端一个可点的标签“传送：天宫 ≈2.0km”
+  const pgT = PG.on ? palTarget() : null;
+  for (const m of mk.site || []) {
+    const lamp = m.t === 'slamp', lit = lamp && lampOn(m), away = m.hid && hid.has(m.id);
+    const [sx, sy] = w2s(m.x, m.z), R = siteR() * (lamp ? 0.72 : 1), S0 = m.hid ? {c: HIDC} : lamp && !lit ? {c: '#8d96a5'} : SITE[m.t] || SITE.tp, tgt = m === pgT;
+    if (m.wall) {                // 疑似隐藏门贴着的那块堵门片：橙色虚线 + ?（普通封墙是底图上的实线）
+      const w = m.wall, t = w.yaw * Math.PI / 180, tx = Math.cos(t), tz = -Math.sin(t), h = w.h || 3.35;
+      const [ax, ay] = w2s(w.x - tx * h, w.z - tz * h), [bx2, by2] = w2s(w.x + tx * h, w.z + tz * h), [wx, wy] = w2s(w.x, w.z);
+      ctx.save(); ctx.lineCap = 'butt';
+      ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx2, by2); ctx.stroke();
+      ctx.setLineDash([6, 5]); ctx.lineDashOffset = -(ts / 80) % 11; ctx.strokeStyle = HIDC; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx2, by2); ctx.stroke();
+      ctx.restore();
+      const qy = wy + (wy >= sy ? 13 : -13);
+      ctx.fillStyle = 'rgba(8,12,14,.93)'; ctx.strokeStyle = HIDC; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(wx, qy, 8, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = HIDC; ctx.font = `800 12px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', wx, qy + 0.5);
+    }
+    if (m.t === 'mask' && nuoFull) {   // 傩面集满：面具台高亮闪烁
+      const ph = (ts / 500) % 1, on = Math.floor(ts / 350) % 2;
+      ctx.save(); ctx.strokeStyle = `rgba(255,143,216,${1 - ph})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(sx, sy, R * 1.2 + ph * 26, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = on ? 'rgba(255,143,216,.45)' : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(sx, sy, R * 1.55, 0, 6.283); ctx.fill(); ctx.restore();
+    }
+    if (m.to) {
+      const same = !multi() || (m.to.f != null && m.to.f === viewFloor);
+      let bx, by;
+      if (same) [bx, by] = w2s(m.to.x, m.to.z);
+      else {
+        let ux = m.to.x - m.x, uy = -(m.to.z - m.z); const d = Math.hypot(ux, uy);
+        if (d < 3) { ux = 0.6; uy = -0.8; } else { ux /= d; uy /= d; }
+        const len = Math.max(74, 16 * L.S * sc); bx = sx + ux * len; by = sy + uy * len;
+      }
+      const dl = Math.hypot(bx - sx, by - sy) || 1, ux = (bx - sx) / dl, uy = (by - sy) / dl;
+      ctx.save(); ctx.setLineDash([7, 6]); ctx.lineDashOffset = -(ts / 60) % 13; ctx.lineCap = 'round';
+      for (const [c, w] of [['rgba(0,0,0,.6)', 5], [TPC, 2.5]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(sx + ux * R, sy + uy * R); ctx.lineTo(bx, by); ctx.stroke(); }
+      ctx.restore();
+      if (same) { ctx.strokeStyle = TPC; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(bx, by, 6, 0, 6.283); ctx.stroke(); }
+      else {
+        const km = m.to.y != null && m.y != null ? Math.hypot(m.to.x - m.x, m.to.z - m.z, m.to.y - m.y) : null;
+        const t = `${m.act === '传回' ? '传回' : '传送'}：${siteTo(m)}` + (km == null ? '' : km >= 1000 ? ` ≈${(km / 1000).toFixed(1)}km` : ` ≈${km.toFixed(0)}m`) + ' ⇢';
+        ctx.font = `700 12px ${FONT}`; const w = ctx.measureText(t).width + 14, h = 22, cx = bx + ux * (w / 2 + 2), cy = by + uy * (h / 2 + 2);
+        ctx.fillStyle = 'rgba(22,12,36,.92)'; ctx.strokeStyle = TPC; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 6) : ctx.rect(cx - w / 2, cy - h / 2, w, h); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e3d0ff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, cx, cy + 0.5);
+        siteChips.push({m, x: cx - w / 2, y: cy - h / 2, w, h, f: viewFloor});
+      }
+    }
+    if (tgt) { const ph = (ts / 900) % 1; ctx.strokeStyle = `rgba(217,166,255,${0.9 - 0.8 * ph})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, R * 1.35 + ph * 18, 0, 6.283); ctx.stroke(); }
+    ctx.save(); if (m.t === 'altar' || m.t === 'mask' || lit) { ctx.shadowColor = S0.c; ctx.shadowBlur = lit ? 14 : 9; }
+    if (m.hid) ctx.setLineDash([5, 4]);
+    ctx.fillStyle = lit ? 'rgba(92,66,8,.96)' : away ? 'rgba(8,12,14,.6)' : 'rgba(8,12,14,.93)'; ctx.strokeStyle = S0.c; ctx.lineWidth = tgt ? 3.5 : 2.5; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = S0.c; ctx.font = `700 ${Math.round(R * 1.05)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(siteGlyph(m), sx, sy + 1);
+    LB.push({txt: siteLb(m), sx, sy, r: R, gap: 2, col: S0.c, size: lamp ? 11 : 12, bold: !lamp, must: !lamp && (m.t !== 'bagua' || m.sub !== '阳'), pr: lamp ? 1e9 : 1.9e9});
+  }
+  for (const m of mk.chest) if (!opened.has(m.id) && !hid.has(m.id)) chestDisc(m);
+  // 文字标签：先把所有图标（宝箱 / 出口 / 楼梯口连同它的字 / 有字的物品 / 箭头文字）登记成障碍，再按 宝箱 > 出口 > 物品价值高 → 低 的顺序依次找位置：
+  // 下 → 上 → 右 → 左，第一个不压任何东西的位置；都压：must（宝箱、出口、≥10,000 的物品）仍画在下方，其余（≥5,000 的物品、已开宝箱）这一帧不写字（悬停 / 列表里仍看得到）
+  const obs = arrowBoxes.slice();
+  for (const e of stairEnds()) if (!multi() || e.f === viewFloor) { const q = w2s(e.x, e.z); obs.push({x: q[0] - 20, y: q[1] - 12, w: 40, h: 42}); }
+  for (const l of LB) obs.push({x: l.sx - l.r, y: l.sy - l.r, w: l.r * 2, h: l.r * 2});
+  for (const l of LB.sort((a, b) => b.pr - a.pr)) {
+    ctx.font = `${l.bold === true ? 700 : l.bold || 400} ${l.size}px ${FONT}`;
+    const w = ctx.measureText(l.txt).width + 4, h = l.size + 3, d = l.r + l.gap; let box = null;
+    const cands = [[l.sx, l.sy + d], [l.sx, l.sy - d - h], [l.sx + d + w / 2 + 2, l.sy - h / 2], [l.sx - d - w / 2 - 2, l.sy - h / 2]];
+    const inA = l.sx > MA.x && l.sx < MA.x + MA.w;        // 图标在地图区域里：字也不许伸到侧栏底下
+    for (const [cx, top] of cands) { const b = {x: cx - w / 2, y: top, w, h, cx}; if (inA && (b.x < MA.x || b.x + w > MA.x + MA.w)) continue; if (!obs.some(p => hit(p, b))) { box = b; break; } }
+    if (!box) { if (!l.must) continue; box = {x: l.sx - w / 2, y: l.sy + d, w, h, cx: l.sx}; }
+    obs.push(box); label(l.txt, box.cx, box.y, l.col, l.size, l.bold);
+  }
+  // 自己（总览里只画在我所在的那一层）
+  if (me && !(OV && myFloor !== viewFloor)) {
+    const [sx, sy] = w2s(me.x, me.z);
+    const age = pos && now ? (now - pos.w) / 1000 : 0;
+    const col = age < 1.5 ? '#5aeb96' : age < 5 ? '#f2c14e' : '#ff6b6b';
+    if (multi() && myFloor != null && myFloor !== viewFloor) {
+      // 我不在正在看的这层：只画一个虚线空心圈 + “我在 B2 ↑/↓”，不画实心点和朝向
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.globalAlpha = 0.9;
+      ctx.beginPath(); ctx.arc(sx, sy, 11, 0, 6.283); ctx.stroke(); ctx.restore();
+      label(`我在 ${flLabel(myFloor)} ${myFloor < viewFloor ? '↑' : '↓'}`, sx, sy + 15, col, 12, true);
+      return;
+    }
+    if (heading != null) {
+      ctx.save(); ctx.translate(sx, sy); ctx.rotate(heading);
+      ctx.fillStyle = 'rgba(90,235,150,.22)'; ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 46, -Math.PI / 2 - 0.45, -Math.PI / 2 + 0.45); ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+    ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx - 20, sy); ctx.lineTo(sx + 20, sy); ctx.moveTo(sx, sy - 20); ctx.lineTo(sx, sy + 20); ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = col; ctx.strokeStyle = '#04301a'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(sx, sy, 8, 0, 6.283); ctx.fill(); ctx.stroke();
+  }
+}
+
+// HUD 由 rAF 和定时器双重驱动（标签页在后台时 rAF 会停，新鲜度数字仍要走），100ms 节流
+let lastHud = -1e9, lastMA = -1e9;
+function updateHud() {
+  const t = performance.now(); if (t - lastHud < 95) return; lastHud = t;
+  tickChests(); tickLoot();
+  const now = srvNow(), f = $('fresh');
+  if (pos && now != null) {
+    const age = Math.max(0, (now - pos.w) / 1000);
+    f.textContent = `坐标 ${age < 10 ? age.toFixed(1) : age.toFixed(0)}s 前`;
+    f.className = age < 1.5 ? 'ok' : age < 5 ? 'warn' : 'bad';
+    $('h-pos').textContent = `(${pos.x.toFixed(1)}, ${pos.z.toFixed(1)}) ` + (multi() ? `y ${pos.y.toFixed(1)}` : pos.y < -100 ? '地下' : '地面');
+  } else { f.textContent = '等待坐标…'; f.className = 'dim'; }
+  setCls('p-fresh', f.className === 'dim' ? '' : f.className);
+  if (t - lastMA > 500) { lastMA = t; relayout(); }
+  if (multi()) {
+    tickFloor();
+    const hold = autoFloor && myFloor != null && viewFloor !== myFloor ? Math.max(0, (manualUntil - t) / 1000) : 0;
+    const e = $('h-floor');
+    if (OV) { e.textContent = `我在 ${myFloor == null ? '—' : flLabel(myFloor)} · 全层总览`; e.className = 'sum ok'; }
+    else e.textContent = `我在 ${myFloor == null ? '—' : flLabel(myFloor)} · 看 ${flLabel(viewFloor)}` +
+      (myFloor != null && viewFloor !== myFloor ? (autoFloor ? `（手动 ${hold.toFixed(0)}s）` : '（已锁定）') : autoFloor ? '（自动）' : '（已锁定）');
+    if (!OV) e.className = 'sum ' + (myFloor != null && viewFloor !== myFloor ? 'warn' : 'ok');
+  }
+  if (stat) {
+    const pa = stat.pkt_age < 0 ? -1 : stat.pkt_age + (t - statAt) / 1000;
+    $('h-hz').textContent = `${stat.hz.toFixed(1)}/s`; $('h-hz').parentNode.title = `位置推送 ${stat.hz.toFixed(1)} 次/秒（累计 ${stat.n_pos}）`;
+    const e = $('h-pkt');
+    if (stat.done) { e.textContent = `回放结束 ${stat.cap}`; e.className = 'dim'; }
+    else if (pa < 0) { e.textContent = '还没有收到包'; e.className = 'bad'; }
+    else if (pa > 5) { e.textContent = `⚠ ${pa.toFixed(0)}s 没有新包`; e.className = 'bad'; }
+    else { e.textContent = `${stat.mode === 'replay' ? '回放' : '实时'} ${stat.cap}`; e.className = 'ok'; }
+    setCls('p-pkt', e.className === 'dim' ? '' : e.className);
+  }
+}
+// 宝箱列表（独立一栏）：未开在前、近的在前；每行 = 楼层 名字 [需2人] …… 距离 状态
+// 距离和地图上的指路箭头同一套算法（findRoute：同层直线，跨层 = 走楼梯的总路程，前面加 ≈）；我的坐标还没到 / 走不到 = “—”
+function chestDist(m, me) {
+  if (!me || !L || (multi() && myFloor == null)) return null;
+  const src = {me: true, key: 'me', f: myFloor, x: me.x, z: me.z, c: pos ? pos.c : null}, dst = {key: 'c' + m.id, f: m.f, x: m.x, z: m.z, c: m.c};
+  const r = findRoute(src, dst, true) || findRoute(src, dst, false);
+  return r ? {d: r.d, far: r.path.length > 2} : null;
+}
+const distTxt = q => q ? (q.far ? '≈' : '') + q.d.toFixed(0) + 'm' : '—';
+let chestOrder = '';
+function chestRows() {
+  const me = renderPos();
+  return ((L && L.marks.chest) || []).map((m, i) => ({m, i, hd: hid.has(m.id) && !opened.has(m.id), op: opened.has(m.id) || hid.has(m.id), q: chestDist(m, me)}))
+    .sort((a, b) => (a.op - b.op) || (b.hd - a.hd) || ((a.q ? a.q.d : 1e9) - (b.q ? b.q.d : 1e9)) || (a.i - b.i));
+}
+function renderChests() {
+  const rows = chestRows(), box = $('chest-list'); renderNuo();
+  $('chest-box').style.display = rows.length ? '' : 'none'; if (!rows.length) { chestOrder = ''; return; }
+  const nOpen = rows.filter(r => r.op).length, nDuo = rows.filter(r => r.m.duo).length;
+  const nHid = rows.filter(r => r.hd).length;
+  $('chest-sum').innerHTML = `未开 <b>${rows.length - nOpen}</b> / 共 ${rows.length}` + (nHid ? ` · 隐藏 ${nHid}` : '') + (nDuo ? ` · 双人棺 ${nDuo}` : '') + (NUO && NUO.src ? ` · <span style="color:#ff8fd8">傩面 ${NUO.have}/${NUO.need}</span>` : '');
+  box.textContent = ''; chestOrder = rows.map(r => r.m.id).join();
+  // 每行：状态点（金 = 未开 / 空心灰 = 已开）· 名字 · 需2人红标 ……  楼层 · 距离
+  for (const {m, op, hd, q} of rows) {
+    const d = document.createElement('div'); d.className = 'it' + (op ? ' gone' : ''); d.dataset.id = m.id;
+    d.title = `${m.n || '宝箱'} · ${chestState(m, op, hd)}` + (hd ? '（开场被服务器移除：等机关触发才出现，或本局不刷）' : parked.has(m.id) ? '（实体位置被停在场外：疑似要先激活机关才现身）' : '') + (multi() && m.f != null ? ` · ${flLabel(m.f)}` : '') + ' · 点击定位';
+    const st = document.createElement('span'); st.className = 'st';
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = m.n || '宝箱';
+    d.append(st, n);
+    if (m.duo) { const t = document.createElement('span'); t.className = 'duo'; t.textContent = `需${m.duo}人`; t.title = '双人棺：需要两个人同时才能打开'; d.append(t); }
+    const r = document.createElement('span'); r.className = 'r';
+    const x2 = document.createElement('div'); x2.className = 'x2';
+    if (!op && parked.has(m.id)) { const t = document.createElement('span'); t.className = 'duo hd'; t.textContent = '未现身 · 待机关'; x2.append(t); }
+    const nf = NUO ? NUO.items.filter(it => it.from === m.id).length : 0;
+    if (nf) { const t = document.createElement('span'); t.className = 'duo'; t.style.background = '#b0479a'; t.textContent = `出傩面 ×${nf}`; t.title = '这口棺材开出过傩面（按出现位置 / 时间推断）'; x2.append(t); }
+    if (op) { const v = document.createElement('span'); v.className = 'v'; v.textContent = hd ? '隐藏' : '已开'; r.append(v); }
+    if (multi() && m.f != null) { const fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = flLabel(m.f); r.append(fl); }
+    const ds = document.createElement('span'); ds.className = 'd'; ds.textContent = distTxt(q); ds.title = '距我的路程（跨层按走楼梯算）';
+    r.append(ds);
+    d.append(r); if (x2.childNodes.length) { d.classList.add('two'); d.append(x2); }
+    d.onclick = () => {
+      follow = false; $('b-follow').classList.remove('on');
+      if (!OV && multi() && m.f != null && m.f !== viewFloor) pickFloor(m.f);
+      centerOn(m.x, m.z, 0.6, m.f); flash = {f: m.f, x: m.x, z: m.z, until: performance.now() + 2400};
+    };
+    box.append(d);
+  }
+}
+// 距离每 0.5s 原地刷新；只有顺序变了才重建 DOM（免得正要点的那行跳走）
+let lastChestTick = -1e9;
+function tickChests() {
+  const t = performance.now(); if (t - lastChestTick < 500 || !chestOrder) return; lastChestTick = t;
+  const rows = chestRows();
+  if (rows.map(r => r.m.id).join() !== chestOrder) { if (!$('chest-list').matches(':hover')) renderChests(); return; }
+  const els = $('chest-list').children;
+  rows.forEach((r, i) => { const e = els[i] && els[i].querySelector('.d'), s = distTxt(r.q); if (e && e.textContent !== s) e.textContent = s; });
+}
+// 宝箱 / 金 / 紫 / 白 四个列表各自可折叠（记在 localStorage：lm_fold_chest / lm_fold_lv2 / lm_fold_lv1 / lm_fold_lv0）
+// 楼层 / 宝箱 / 图例 三张卡同理（lm_fold_floors / lm_fold_legend）；图例默认展开（放不下时卡片内部滚动）。折叠 / 展开后马上重算地图可用区域
+for (const h of document.querySelectorAll('h4.fold')) {
+  const k = 'lm_fold_' + h.dataset.k; let v = null;
+  try { v = localStorage.getItem(k); } catch (e) {}
+  if (v === '1') h.classList.add('off');
+  h.onclick = () => { const off = h.classList.toggle('off'); try { localStorage.setItem(k, off ? '1' : '0'); } catch (e) {} if (VW) relayout(); };
+}
+// 两侧栏整体显示 / 隐藏（顶部状态条右端的两个按钮，快捷键 h = 两侧一起）：记在 lm_side；窄窗口（<900px）第一次打开默认都收起
+let SIDE = {l: innerWidth >= 900, r: innerWidth >= 900}; try { Object.assign(SIDE, JSON.parse(localStorage.getItem('lm_side') || '{}')); } catch (e) {}
+function setSide(l, r) {
+  SIDE = {l: !!l, r: !!r}; try { localStorage.setItem('lm_side', JSON.stringify(SIDE)); } catch (e) {}
+  document.body.classList.toggle('noL', !SIDE.l); document.body.classList.toggle('noR', !SIDE.r);
+  $('b-left').classList.toggle('on', SIDE.l); $('b-right').classList.toggle('on', SIDE.r);
+  if (VW) relayout();
+}
+$('b-left').onclick = () => setSide(!SIDE.l, SIDE.r);
+$('b-keys').onclick = e => { e.stopPropagation(); $('keys').classList.toggle('on'); };
+addEventListener('pointerdown', e => { if (!e.target.closest('#keys, #b-keys')) $('keys').classList.remove('on'); }, true);
+$('b-right').onclick = () => setSide(SIDE.l, !SIDE.r);
+document.body.classList.toggle('noL', !SIDE.l); document.body.classList.toggle('noR', !SIDE.r);
+$('b-left').classList.toggle('on', SIDE.l); $('b-right').classList.toggle('on', SIDE.r);
+// 物品：先过颜色筛选（fltSel），再按 listLv 拆成 金 / 紫 / 白 三个独立列表；每个列表内 价值降序，同价值近的在前
+const GRPS = ['lv2', 'lv1', 'lv0'], GRP_CAP = {lv0: 8};      // 白色件数多：默认只显示前 8 行，点“展开全部”
+let grpMore = {}; try { grpMore = JSON.parse(localStorage.getItem('lm_more') || '{}') || {}; } catch (e) {}
+let lootOrder = '';
+function lootGroups() {
+  const me = renderPos(), dc = new Map();
+  const dist = it => { let d = dc.get(it); if (d === undefined) { const q = chestDist({id: 'i' + it.id, f: it.f, x: it.x, z: it.z}, me); dc.set(it, d = q ? q.d : 1e9); } return d; };
+  const g = {lv2: [], lv1: [], lv0: []};
+  items.forEach((it, i) => { if (passFlt(it)) { it._i = i; g[listLv(it.v)].push(it); } });
+  for (const k of GRPS) g[k].sort((a, b) => (b.v - a.v) || (dist(a) - dist(b)) || (a._i - b._i));
+  return g;
+}
+const lootKey = g => GRPS.map(k => g[k].map(i => i.id).join()).join('|');
+function lootRow(it) {
+  const d = document.createElement('div'); d.className = 'it' + (it.st ? ' gone' : '');
+  const n = document.createElement('span'); n.className = 'n ' + listLv(it.v);
+  n.textContent = it.n + (it.st === 2 ? '（已入柜）' : it.st === 1 ? (it.mine ? '（我拿着）' : '（被拿走）') : '');
+  if (multi() && it.f != null) {      // 多层：列表里列出所有层的物品，前面标楼层；不在正在看的这层的变淡
+    const fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = flLabel(it.f); n.prepend(fl);
+    if (!OV && it.f !== viewFloor && !it.st) d.style.opacity = .6;
+  }
+  const v = document.createElement('span'); v.className = 'v ' + listLv(it.v); v.textContent = fmt(it.v);
+  d.append(n, v); d.onclick = () => {
+    follow = false; $('b-follow').classList.remove('on');
+    if (!OV && multi() && it.f != null && it.f !== viewFloor) pickFloor(it.f);   // 物品在别的层：先切过去（总览里不用切，直接移过去）
+    centerOn(it.x, it.z, 0.6, it.f);
+  };
+  return d;
+}
+function renderLoot() {
+  const box = $('loot-list');
+  const ground = items.filter(i => i.st === 0), sum = l => fmt(l.reduce((s, i) => s + i.v, 0));
+  const shown = items.filter(passFlt), gShown = shown.filter(i => i.st === 0);
+  // 合计口径：标题行 = 当前筛选下地上的件数/价值；筛选生效时第二行再给出未筛选的全量，避免误读
+  $('loot-sum').textContent = items.length ? `地上 ${gShown.length} 件 / ${sum(gShown)}` : '';
+  $('loot-sum2').textContent = fltSel.size && items.length ? `只看 ${fltCn()} · 全部地上 ${ground.length} 件 / ${sum(ground)}` : '';
+  box.style.display = shown.length ? 'none' : '';
+  if (!items.length) box.innerHTML = '<span class="dim">暂无（物品进入视野/开箱后出现）</span>';
+  else if (!shown.length) box.innerHTML = `<span class="dim">没有${fltCn()}色物品</span>`;
+  const g = lootGroups(); lootOrder = lootKey(g);
+  for (const k of GRPS) {
+    const l = g[k], gnd = l.filter(i => i.st === 0), el = $('gl-' + k), grp = $('grp-' + k);
+    // 每组标题右侧：地上的件数 / 合计价值（已被拿走 / 入柜的行还留在列表里划掉，但不计入）
+    $('gs-' + k).textContent = `${gnd.length} 件` + (gnd.length ? ` / ¥${sum(gnd)}` : '') + (l.length > gnd.length ? ` · 已拿 ${l.length - gnd.length}` : '');
+    grp.classList.toggle('empty', !l.length);
+    grp.title = l.length ? '' : fltSel.size && !fltSel.has(k) && items.some(i => listLv(i.v) === k) ? `${LV_CN[k]}色被上方筛选（只看 ${fltCn()}）滤掉了` : `暂时没有${LV_CN[k]}色物品`;
+    el.textContent = '';
+    const cap = GRP_CAP[k], cut = cap && !grpMore[k] && l.length > cap + 2;      // 只多出一两行就不折了
+    for (const it of cut ? l.slice(0, cap) : l) el.append(lootRow(it));
+    if (cap && l.length > cap + 2) {
+      const m = document.createElement('div'); m.className = 'more';
+      m.textContent = cut ? `展开全部（还有 ${l.length - cap} 件）▾` : '收起 ▴';
+      m.onclick = () => { grpMore[k] = !grpMore[k]; try { localStorage.setItem('lm_more', JSON.stringify(grpMore)); } catch (e) {} renderLoot(); };
+      el.append(m);
+    }
+  }
+}
+// 同价值的先后跟着我的位置变：每 1s 看一次顺序，变了才重建（鼠标停在物品列表上时不重排）
+let lastLootTick = -1e9;
+function tickLoot() {
+  const t = performance.now(); if (t - lastLootTick < 1000 || !items.length) return; lastLootTick = t;
+  if (lootKey(lootGroups()) !== lootOrder && !document.querySelector('#loot .grp:hover')) renderLoot();
+}
+// 筛选：sel = 勾选的颜色数组（lv0 / lv1 / lv2）；空数组 = 全部。三种全勾 = 全部
+let hintTimer = 0;
+function setFilter(sel, hint) {
+  fltSel = new Set(sel.filter(t => LV_CN[t])); if (fltSel.size === 3) fltSel.clear();
+  for (const cb of document.querySelectorAll('#flt input')) { const t = cb.dataset.c; cb.checked = t ? fltSel.has(t) : !fltSel.size; cb.parentNode.classList.toggle('on', cb.checked); }
+  try { localStorage.setItem('lm_flt', [...fltSel].join(',')); } catch (e) {}
+  const h = $('flt-hint'); clearTimeout(hintTimer);
+  h.style.display = hint ? 'block' : 'none'; h.textContent = hint || '';
+  if (hint) hintTimer = setTimeout(() => h.style.display = 'none', 2500);
+  renderLoot();
+}
+for (const cb of document.querySelectorAll('#flt input')) cb.onchange = () => {
+  const t = cb.dataset.c;
+  if (!t) return setFilter([], cb.checked ? '' : '至少保留一项：未勾任何颜色时显示全部');   // 点“全部”= 清空颜色
+  const sel = new Set(fltSel); if (cb.checked) sel.add(t); else sel.delete(t);            // 勾颜色 = 自动取消“全部”
+  setFilter([...sel], sel.size === 3 ? '三种颜色都勾了 = 全部' : sel.size ? '' : '颜色全部取消，已回落到“全部”');
+};
+
+// ---------------------------------------------------------------- 交互
+let drag = null;
+cv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0022), e.clientX, e.clientY); }, {passive: false});
+cv.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false}; cv.setPointerCapture(e.pointerId); cv.classList.add('drag'); });
+cv.addEventListener('pointermove', e => {
+  if (drag) {
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true;
+    if (drag.moved) {
+      tx += e.clientX - drag.x; ty += e.clientY - drag.y; fitMode = false;
+      if (follow) { follow = false; $('b-follow').classList.remove('on'); }
+    }
+    drag.x = e.clientX; drag.y = e.clientY; return;
+  }
+  hover(e.clientX, e.clientY);
+});
+cv.addEventListener('pointerup', e => {
+  cv.classList.remove('drag');
+  const d = drag; drag = null;
+  if (d && !d.moved) click(e.clientX, e.clientY);
+});
+cv.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; hoverPair = null; });
+cv.addEventListener('dblclick', e => {      // 总览里双击某层：回到单层视图看这一层
+  if (!OV || !ovL || ovLinkAt(e.clientX, e.clientY)) return;
+  const f = ovFloorAt(e.clientX, e.clientY); setView(false); if (f != null) pickFloor(f);
+});
+function nearest(list, cx, cy, maxPx) {
+  let best = null, bd = maxPx;
+  for (const m of list) { if (!onFloor(m.f)) continue; const s = w2s(m.x, m.z), dd = Math.hypot(s[0] - cx, s[1] - cy); if (dd < bd) { bd = dd; best = m; } }
+  return best;
+}
+function nearestItem(cx, cy) {     // 命中半径跟着颜色标记大小走；重叠时高价值优先
+  let best = null;
+  for (const it of items) {
+    if (!visItem(it) || !onFloor(it.f)) continue;
+    const s = w2s(it.x, it.z);
+    if (Math.hypot(s[0] - cx, s[1] - cy) <= Math.max(12, markR(lvN(it.v)) + 4) && (!best || it.v > best.v)) best = it;
+  }
+  return best;
+}
+function click(cx, cy) {
+  if (!L) return;
+  if (!OV) return click1(cx, cy);
+  if (!ovL) return;
+  // 总览：点连线标签 / 楼梯口 / 连线 = 高亮这条楼梯的两端（再点一次或点空白处取消）；点宝箱照旧
+  let k = ovLinkAt(cx, cy, true);
+  if (!k) { if (withFloor(ovFloorAt(cx, cy), () => click1(cx, cy))) return; k = ovLinkAt(cx, cy); }
+  selPair = k && selPair !== k.st ? k.st : null;
+}
+function click1(cx, cy) {        // 一层之内的点击；返回 true = 已处理
+  const st = nearestStair(cx, cy);
+  if (st) {
+    if (OV) selPair = selPair === st.stair ? null : st.stair;
+    else jumpTo(st.o.f, st.o.x, st.o.z);    // 单层：切到对面那层并定位到对面的楼梯口
+    return true;
+  }
+  const c = nearest(L.marks.chest, cx, cy, chestHit());
+  if (c) {
+    if (opened.has(c.id)) opened.delete(c.id); else opened.add(c.id);   // 先本地生效，服务端随后广播确认
+    renderChests();
+    fetch('/toggle?id=' + c.id).catch(() => {});
+    return true;
+  }
+  const g = nearest(exitList(), cx, cy, gateR() + 4);
+  if (g) { exitClick(g.id); return true; }
+  const chip = siteChips.find(c => c.f === viewFloor && cx >= c.x && cx <= c.x + c.w && cy >= c.y && cy <= c.y + c.h);
+  const sm = chip ? chip.m : nearest(sites(), cx, cy, siteR() + 4);
+  if (sm && sm.to && (!multi() || sm.to.f != null)) { if (OV) setView(false); jumpTo(sm.to.f, sm.to.x, sm.to.z); return true; }   // 点传送点 / 虚线末端的标签：跳到对面
+  return false;
+}
+function hover(cx, cy) {
+  const tip = $('tip'); if (!L) return;
+  let txt = null; hoverPair = null; hovStair = null;
+  if (!OV) txt = hoverTxt(cx, cy);
+  else if (ovL) {                // 总览：连线标签 > 这一层里的东西（物品 / 楼梯口 / 宝箱…）> 连线
+    let k = ovLinkAt(cx, cy, true);
+    if (!k) { txt = withFloor(ovFloorAt(cx, cy), () => hoverTxt(cx, cy)); if (hovStair) hoverPair = hovStair.stair; else if (!txt) k = ovLinkAt(cx, cy); }
+    if (k) { hoverPair = k.st; txt = linkTip(k); }
+  }
+  if (!txt) { tip.style.display = 'none'; return; }
+  tip.textContent = txt; tip.style.display = 'block';
+  tip.style.left = Math.max(6, Math.min(cx + 14, VW - tip.offsetWidth - 6)) + 'px'; tip.style.top = Math.min(cy + 14, VH - tip.offsetHeight - 6) + 'px';
+}
+function hoverTxt(cx, cy) {      // 一层之内的悬停提示文字
+  let txt = null;
+  const it = nearestItem(cx, cy);
+  let st = null;
+  if (it) txt = `${it.n}　价值 ${fmt(it.v)}` + (it.src === 'cfg' ? '（配置表）' : '');
+  else if ((st = nearestStair(cx, cy))) { hovStair = st; txt = stairTip(st) + (OV ? ' · 点击高亮这条楼梯的两端' : ` · 点击切到 ${flLabel(st.o.f)} 并定位到对面楼梯口`); }
+  else {
+    const c = nearest(L.marks.chest, cx, cy, chestHit());
+    let q;
+    if (c) {
+      const r = routes.find(r => r.dst.chest === c);
+      txt = (c.n || '古蜀宝椁') + (c.duo ? `（双人棺：需${c.duo}人同时开启）` : '') + ' · ' + (opened.has(c.id) ? (autoOpened.has(c.id) ? '已开（协议判定）' : '已开（手动）') : hid.has(c.id) ? '隐藏 / 未刷出（开场被服务器移除：等机关触发才出现，或本局不刷）' : parked.has(c.id) ? '未开（实体位置被停在场外：疑似要先激活机关才现身）' : '未开') +
+        (r ? ` · ${routeDesc(r)} ${r.via.length ? '全程≈' : ''}${r.d.toFixed(0)}m` : '') + ' · 点击切换';
+    }
+    else if ((q = nearest(gates(), cx, cy, gateR() + 4))) txt = `${q.n} · ${gateFull(q)}` + (exitList().includes(q) ? ' · 点击：指路到这个出口（再点取消）' : '');
+    else if ((q = (siteChips.find(c => c.f === viewFloor && cx >= c.x && cx <= c.x + c.w && cy >= c.y && cy <= c.y + c.h) || {}).m || nearest(sites(), cx, cy, siteR() + 4)))
+      txt = (q.sub ? `${q.n}（${q.sub}）` : q.n) + (q.act ? ` ·「${q.act}」` : '') + (q.tip ? ' · ' + q.tip : '') +
+        (q.t === 'mask' ? ` · 进度 ${nuoTxt()}` + (NUO && NUO.src ? `（已放 ${NUO.placed} · 手里 ${NUO.mine + NUO.held} · 地上 ${NUO.ground}）` : '') : '') +
+        (q.t === 'slamp' ? ` · 现在${lampOn(q) ? '亮着' : '灭着'}（协议 LightState）` + (NUO && NUO.loop && NUO.loop.includes(q.id) ? ' · 在本局 GhostLoopInfo 点名的灯里' : '') : '') +
+        (q.hid ? ' · 【疑似隐藏门】依据：' + q.ev.map((e, i) => `${'①②③④'[i]}${e}`).join('；') + (hid.has(q.id) ? '；另：本局开场服务器就把这扇门的实体移除了（LifeState=4）→ 本局未现身：要么这局不开放，要么等触发（游戏文案“磁场异动，隐域显现”），没实测' : '；另：本局这扇门的实体在场（有的对局开场就被服务器移除）→ 可以直接去找') : '') + (q.to ? ` · 传送到 ${siteTo(q)}` + (q.to.f != null ? `（${flLabel(q.to.f)} ${q.to.x.toFixed(0)}, ${q.to.z.toFixed(0)}）· 点击跳到对面` : '') : '');
+    else if ((q = nearest(L.marks.mech || [], cx, cy, Math.max(16, 30 * sc)))) txt = q.n + ({xbow: '（机关：自动转向瞄准，靠近会射箭）', ice: '（能打碎的冰块；游戏小地图不显示）', icemon: '（游戏小地图不显示）', spawn: '（怪物从这里刷出来）'}[q.t] || '（机关 / 陷阱）');
+    else {
+      const m = nearest(L.marks.mound, cx, cy, Math.max(16, 40 * sc));
+      if (m) txt = (m.n || '可疑的土堆') + (dug.has(m.id) ? '（已挖）' : '');
+      else if (nearest(L.marks.trap, cx, cy, Math.max(16, 40 * sc))) txt = '陷阱地刺';
+      else if (nearest(L.marks.jar, cx, cy, 14)) txt = '杂物罐';
+    }
+  }
+  return txt;
+}
+$('b-in').onclick = () => zoomAt(1.3, MA.cx, MA.cy);
+$('b-out').onclick = () => zoomAt(1 / 1.3, MA.cx, MA.cy);
+$('b-fit').onclick = () => { follow = false; $('b-follow').classList.remove('on'); fit(); };
+$('b-me').onclick = () => { if (OV) { if (!ovL) ovBuild(); ovFocus(myFloor); return; } const p = renderPos(); if (p) centerOn(p.x, p.z, 0.45); };   // 总览：聚焦我所在的那一层
+$('b-follow').onclick = () => {
+  follow = !follow; $('b-follow').classList.toggle('on', follow);
+  if (follow) { fitMode = false; if (sc < 0.45) sc = 0.6; }
+};
+$('b-replay').onclick = () => fetch('/restart').catch(() => {});
+$('b-fog').onclick = () => setFog(!fogOn);
+$('b-exit').onclick = () => exitClick();
+$('b-pal').onclick = () => palClick();
+$('nuo-row').onclick = () => { const p = palace(); if (p && p.mask) { if (OV) setView(false); jumpTo(p.mask.f, p.mask.x, p.mask.z); } };
+for (const e of document.querySelectorAll('#legend .lgj')) e.onclick = () => siteJump(e.dataset.site);
+addEventListener('resize', resize);
+addEventListener('keydown', e => {
+  if (e.key === ' ') { $('b-me').click(); e.preventDefault(); }
+  else if (e.key === 'f') $('b-follow').click();
+  else if (e.key === '0') $('b-fit').click();
+  else if (e.key === 'm' && hasFog()) $('b-fog').click();
+  else if (e.key === 'c') $('h-arrow').firstChild.click();
+  else if (e.key === 'x') exitClick();
+  else if (e.key === 't') palClick();
+  else if (e.key === 'o' && multi()) setView(!OV);
+  else if (e.key === 'h') { const on = !(SIDE.l || SIDE.r); setSide(on, on); }
+  else if (e.key === '?') $('keys').classList.toggle('on');
+  else if (e.key === 'Escape') $('keys').classList.remove('on');
+  else if (multi() && (e.key === 'PageUp' || e.key === 'PageDown' || e.key === '[' || e.key === ']')) {   // 上 / 下一层
+    const n = viewFloor + (e.key === 'PageUp' || e.key === '[' ? -1 : 1);
+    if (L.floors[n]) pickFloor(n); e.preventDefault();
+  }
+});
+// ?fog=0|1 迷雾关 / 开（优先于上次的选择；默认开）
+// URL 参数：?floor=B3（或楼层下标）固定看某层并关闭自动跟随层；?follow=1 进页面就跟随；?z=0.8 初始缩放；?flt=gold,purple,white（或 金,紫,白）初始勾选颜色（all=全部；旧的数字阈值 5000/10000… 已废弃，按“全部”处理）；?demo=1 注入压在分界线上的演示物品
+// ?view=all 进页面就是全层总览（默认单层；不记到 localStorage）
+const QS = new URLSearchParams(location.search), DEMO = !!QS.get('demo');
+WANT_OV = ['all', 'ov', '1'].includes(QS.get('view'));
+resize();
+if (QS.get('z')) { sc = +QS.get('z') || sc; fitMode = false; }
+if (QS.get('follow')) { follow = true; fitMode = false; if (!QS.get('z')) sc = 0.6; $('b-follow').classList.add('on'); }
+{ // 初始筛选：URL 优先，其次上次的选择
+  let f = QS.get('flt'); if (f == null) { try { f = localStorage.getItem('lm_flt'); } catch (e) {} }
+  setFilter((f || '').split(',').map(x => ({gold: 'lv2', purple: 'lv1', white: 'lv0', 金: 'lv2', 紫: 'lv1', 白: 'lv0'})[x.trim()] || x.trim()));
+}
+{ let f = QS.get('fog'); if (f == null) { try { f = localStorage.getItem('lm_fog'); } catch (e) {} } fogOn = !(f === '0' || f === 'off'); renderFogBtn(); }
+// 指向宝箱：上次的选择（localStorage lm_arrow）< URL ?arrow=0|1 ?amode=all|near ?aopen=0|1 ?afog=0|1
+{ try { Object.assign(AR, JSON.parse(localStorage.getItem('lm_arrow') || '{}')); } catch (e) {}
+  const b = k => QS.get(k) == null ? null : !(QS.get(k) === '0' || QS.get(k) === 'off');
+  if (b('arrow') != null) AR.on = b('arrow'); if (b('aopen') != null) AR.opened = b('aopen'); if (b('afog') != null) AR.fog = b('afog');
+  if (b('bigchest') != null) AR.big = b('bigchest');
+  if (QS.get('amode')) AR.mode = QS.get('amode') === 'near' ? 'near' : 'all';
+  renderArrowUI(); }
+// ?pick=B3：页面打开 1.5s 后模拟一次手动点楼层（自测“手动优先 10 秒再自动切回”用）
+if (QS.get('pick')) setTimeout(() => { const f = multi() && L.floors.find(f => f.label === QS.get('pick') || String(f.i) === QS.get('pick')); if (f) pickFloor(f.i); }, 1500);
+connect(); requestAnimationFrame(draw); setInterval(updateHud, 100);
+</script>
+</body>
+</html>

@@ -1,0 +1,3481 @@
+{
+ "version": 31,
+ "images": [
+  {
+   "index": 0,
+   "name": "mscorlib.dll",
+   "assemblyIndex": 0,
+   "typeStart": 0,
+   "typeCount": 2944,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 0,
+   "customAttributeCount": 3951
+  },
+  {
+   "index": 1,
+   "name": "System.dll",
+   "assemblyIndex": 1,
+   "typeStart": 2944,
+   "typeCount": 1898,
+   "exportedTypeStart": 0,
+   "exportedTypeCount": 6,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 3951,
+   "customAttributeCount": 2379
+  },
+  {
+   "index": 2,
+   "name": "UnityEngine.UIElementsModule.dll",
+   "assemblyIndex": 2,
+   "typeStart": 4842,
+   "typeCount": 1240,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 6330,
+   "customAttributeCount": 2483
+  },
+  {
+   "index": 3,
+   "name": "UnityEngine.CoreModule.dll",
+   "assemblyIndex": 3,
+   "typeStart": 6082,
+   "typeCount": 1238,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 8813,
+   "customAttributeCount": 5592
+  },
+  {
+   "index": 4,
+   "name": "System.Xml.dll",
+   "assemblyIndex": 4,
+   "typeStart": 7320,
+   "typeCount": 830,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 14405,
+   "customAttributeCount": 880
+  },
+  {
+   "index": 5,
+   "name": "Unity.RenderPipelines.Universal.Runtime_30.dll",
+   "assemblyIndex": 5,
+   "typeStart": 8150,
+   "typeCount": 568,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 15285,
+   "customAttributeCount": 1211
+  },
+  {
+   "index": 6,
+   "name": "Unity.Mathematics.dll",
+   "assemblyIndex": 6,
+   "typeStart": 8718,
+   "typeCount": 103,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 16496,
+   "customAttributeCount": 2968
+  },
+  {
+   "index": 7,
+   "name": "ScritpsStart.dll",
+   "assemblyIndex": 7,
+   "typeStart": 8821,
+   "typeCount": 413,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 19464,
+   "customAttributeCount": 1583
+  },
+  {
+   "index": 8,
+   "name": "Unity.RenderPipelines.Core.Runtime_10.dll",
+   "assemblyIndex": 8,
+   "typeStart": 9234,
+   "typeCount": 514,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 21047,
+   "customAttributeCount": 929
+  },
+  {
+   "index": 9,
+   "name": "System.Core.dll",
+   "assemblyIndex": 9,
+   "typeStart": 9748,
+   "typeCount": 702,
+   "exportedTypeStart": 6,
+   "exportedTypeCount": 18,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 21976,
+   "customAttributeCount": 931
+  },
+  {
+   "index": 10,
+   "name": "Unity.Collections.dll",
+   "assemblyIndex": 10,
+   "typeStart": 10450,
+   "typeCount": 341,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 22907,
+   "customAttributeCount": 2617
+  },
+  {
+   "index": 11,
+   "name": "Sentry.dll",
+   "assemblyIndex": 11,
+   "typeStart": 10791,
+   "typeCount": 397,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 25524,
+   "customAttributeCount": 3322
+  },
+  {
+   "index": 12,
+   "name": "Unity.TextMeshPro.dll",
+   "assemblyIndex": 12,
+   "typeStart": 11188,
+   "typeCount": 177,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 28846,
+   "customAttributeCount": 368
+  },
+  {
+   "index": 13,
+   "name": "zxing.unity.dll",
+   "assemblyIndex": 13,
+   "typeStart": 11365,
+   "typeCount": 278,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 29214,
+   "customAttributeCount": 304
+  },
+  {
+   "index": 14,
+   "name": "com.unity.cinemachine_40.dll",
+   "assemblyIndex": 14,
+   "typeStart": 11643,
+   "typeCount": 245,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 29518,
+   "customAttributeCount": 689
+  },
+  {
+   "index": 15,
+   "name": "Unity.Burst.dll",
+   "assemblyIndex": 15,
+   "typeStart": 11888,
+   "typeCount": 100,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 30207,
+   "customAttributeCount": 3388
+  },
+  {
+   "index": 16,
+   "name": "Sentry.System.Text.Json.dll",
+   "assemblyIndex": 16,
+   "typeStart": 11988,
+   "typeCount": 244,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 33595,
+   "customAttributeCount": 687
+  },
+  {
+   "index": 17,
+   "name": "UnityEngine.UI.dll",
+   "assemblyIndex": 17,
+   "typeStart": 12232,
+   "typeCount": 213,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 34282,
+   "customAttributeCount": 520
+  },
+  {
+   "index": 18,
+   "name": "UnityEngine.TextCoreTextEngineModule.dll",
+   "assemblyIndex": 18,
+   "typeStart": 12445,
+   "typeCount": 68,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 34802,
+   "customAttributeCount": 97
+  },
+  {
+   "index": 19,
+   "name": "UnityEngine.IMGUIModule.dll",
+   "assemblyIndex": 19,
+   "typeStart": 12513,
+   "typeCount": 71,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 34899,
+   "customAttributeCount": 375
+  },
+  {
+   "index": 20,
+   "name": "UnityEngine.AnimationModule.dll",
+   "assemblyIndex": 20,
+   "typeStart": 12584,
+   "typeCount": 108,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 35274,
+   "customAttributeCount": 668
+  },
+  {
+   "index": 21,
+   "name": "DOTween.dll",
+   "assemblyIndex": 21,
+   "typeStart": 12692,
+   "typeCount": 186,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 35942,
+   "customAttributeCount": 371
+  },
+  {
+   "index": 22,
+   "name": "UnityEngine.ParticleSystemModule.dll",
+   "assemblyIndex": 22,
+   "typeStart": 12878,
+   "typeCount": 115,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 36313,
+   "customAttributeCount": 635
+  },
+  {
+   "index": 23,
+   "name": "Mono.Security.dll",
+   "assemblyIndex": 23,
+   "typeStart": 12993,
+   "typeCount": 119,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 36948,
+   "customAttributeCount": 77
+  },
+  {
+   "index": 24,
+   "name": "UnityEngine.Physics2DModule.dll",
+   "assemblyIndex": 24,
+   "typeStart": 13112,
+   "typeCount": 63,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 37025,
+   "customAttributeCount": 686
+  },
+  {
+   "index": 25,
+   "name": "UnityEngine.PhysicsModule.dll",
+   "assemblyIndex": 25,
+   "typeStart": 13175,
+   "typeCount": 74,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 37711,
+   "customAttributeCount": 636
+  },
+  {
+   "index": 26,
+   "name": "Unity.Timeline.dll",
+   "assemblyIndex": 26,
+   "typeStart": 13249,
+   "typeCount": 126,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 38347,
+   "customAttributeCount": 276
+  },
+  {
+   "index": 27,
+   "name": "System.IO.Compression.dll",
+   "assemblyIndex": 27,
+   "typeStart": 13375,
+   "typeCount": 77,
+   "exportedTypeStart": 24,
+   "exportedTypeCount": 4,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 38623,
+   "customAttributeCount": 58
+  },
+  {
+   "index": 28,
+   "name": "Sentry.System.Reflection.Metadata.dll",
+   "assemblyIndex": 28,
+   "typeStart": 13452,
+   "typeCount": 164,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 38681,
+   "customAttributeCount": 331
+  },
+  {
+   "index": 29,
+   "name": "Sentry.Unity.dll",
+   "assemblyIndex": 29,
+   "typeStart": 13616,
+   "typeCount": 88,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 39012,
+   "customAttributeCount": 790
+  },
+  {
+   "index": 30,
+   "name": "UnityEngine.dll",
+   "assemblyIndex": 30,
+   "typeStart": 13704,
+   "typeCount": 1,
+   "exportedTypeStart": 28,
+   "exportedTypeCount": 3096,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 39802,
+   "customAttributeCount": 1
+  },
+  {
+   "index": 31,
+   "name": "UnityEngine.TerrainModule.dll",
+   "assemblyIndex": 31,
+   "typeStart": 13705,
+   "typeCount": 48,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 39803,
+   "customAttributeCount": 238
+  },
+  {
+   "index": 32,
+   "name": "UnityEngine.AndroidJNIModule.dll",
+   "assemblyIndex": 32,
+   "typeStart": 13753,
+   "typeCount": 34,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 40041,
+   "customAttributeCount": 247
+  },
+  {
+   "index": 33,
+   "name": "System.Net.Http.dll",
+   "assemblyIndex": 33,
+   "typeStart": 13787,
+   "typeCount": 85,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 40288,
+   "customAttributeCount": 183
+  },
+  {
+   "index": 34,
+   "name": "Sentry.System.Memory.dll",
+   "assemblyIndex": 34,
+   "typeStart": 13872,
+   "typeCount": 61,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 40471,
+   "customAttributeCount": 80
+  },
+  {
+   "index": 35,
+   "name": "Unity.2D.Animation.Runtime.dll",
+   "assemblyIndex": 35,
+   "typeStart": 13933,
+   "typeCount": 76,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 40551,
+   "customAttributeCount": 142
+  },
+  {
+   "index": 36,
+   "name": "Ionic.Zlib.CF.dll",
+   "assemblyIndex": 36,
+   "typeStart": 14009,
+   "typeCount": 42,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 40693,
+   "customAttributeCount": 4
+  },
+  {
+   "index": 37,
+   "name": "Sentry.System.Collections.Immutable.dll",
+   "assemblyIndex": 37,
+   "typeStart": 14051,
+   "typeCount": 68,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 40697,
+   "customAttributeCount": 246
+  },
+  {
+   "index": 38,
+   "name": "UnityEngine.AudioModule.dll",
+   "assemblyIndex": 38,
+   "typeStart": 14119,
+   "typeCount": 53,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 40943,
+   "customAttributeCount": 232
+  },
+  {
+   "index": 39,
+   "name": "zlib.net.dll",
+   "assemblyIndex": 39,
+   "typeStart": 14172,
+   "typeCount": 34,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41175,
+   "customAttributeCount": 1
+  },
+  {
+   "index": 40,
+   "name": "ICSharpCode.SharpZipLib.dll",
+   "assemblyIndex": 40,
+   "typeStart": 14206,
+   "typeCount": 38,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41176,
+   "customAttributeCount": 10
+  },
+  {
+   "index": 41,
+   "name": "UnityEngine.AIModule.dll",
+   "assemblyIndex": 41,
+   "typeStart": 14244,
+   "typeCount": 33,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41186,
+   "customAttributeCount": 131
+  },
+  {
+   "index": 42,
+   "name": "UnityEngine.UnityWebRequestModule.dll",
+   "assemblyIndex": 42,
+   "typeStart": 14277,
+   "typeCount": 20,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41317,
+   "customAttributeCount": 71
+  },
+  {
+   "index": 43,
+   "name": "UnityEngine.PropertiesModule.dll",
+   "assemblyIndex": 43,
+   "typeStart": 14297,
+   "typeCount": 105,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41388,
+   "customAttributeCount": 73
+  },
+  {
+   "index": 44,
+   "name": "Sentry.System.Text.Encodings.Web.dll",
+   "assemblyIndex": 44,
+   "typeStart": 14402,
+   "typeCount": 40,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41461,
+   "customAttributeCount": 63
+  },
+  {
+   "index": 45,
+   "name": "UnityEngine.TilemapModule.dll",
+   "assemblyIndex": 45,
+   "typeStart": 14442,
+   "typeCount": 25,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41524,
+   "customAttributeCount": 80
+  },
+  {
+   "index": 46,
+   "name": "Sentry.System.Numerics.Vectors.dll",
+   "assemblyIndex": 46,
+   "typeStart": 14467,
+   "typeCount": 10,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41604,
+   "customAttributeCount": 18
+  },
+  {
+   "index": 47,
+   "name": "UnityEngine.VideoModule.dll",
+   "assemblyIndex": 47,
+   "typeStart": 14477,
+   "typeCount": 25,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41622,
+   "customAttributeCount": 95
+  },
+  {
+   "index": 48,
+   "name": "System.Numerics.dll",
+   "assemblyIndex": 48,
+   "typeStart": 14502,
+   "typeCount": 10,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41717,
+   "customAttributeCount": 4
+  },
+  {
+   "index": 49,
+   "name": "UnityEngine.TextCoreFontEngineModule.dll",
+   "assemblyIndex": 49,
+   "typeStart": 14512,
+   "typeCount": 24,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41721,
+   "customAttributeCount": 104
+  },
+  {
+   "index": 50,
+   "name": "UnityEngine.InputLegacyModule.dll",
+   "assemblyIndex": 50,
+   "typeStart": 14536,
+   "typeCount": 23,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41825,
+   "customAttributeCount": 93
+  },
+  {
+   "index": 51,
+   "name": "UnityEngine.TextRenderingModule.dll",
+   "assemblyIndex": 51,
+   "typeStart": 14559,
+   "typeCount": 17,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41918,
+   "customAttributeCount": 58
+  },
+  {
+   "index": 52,
+   "name": "Sentry.Unity.Android.dll",
+   "assemblyIndex": 52,
+   "typeStart": 14576,
+   "typeCount": 26,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 41976,
+   "customAttributeCount": 81
+  },
+  {
+   "index": 53,
+   "name": "UnityEngine.UIModule.dll",
+   "assemblyIndex": 53,
+   "typeStart": 14602,
+   "typeCount": 12,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42057,
+   "customAttributeCount": 50
+  },
+  {
+   "index": 54,
+   "name": "UnityEngine.XRModule.dll",
+   "assemblyIndex": 54,
+   "typeStart": 14614,
+   "typeCount": 31,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42107,
+   "customAttributeCount": 71
+  },
+  {
+   "index": 55,
+   "name": "UnityEngine.AssetBundleModule.dll",
+   "assemblyIndex": 55,
+   "typeStart": 14645,
+   "typeCount": 10,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42178,
+   "customAttributeCount": 56
+  },
+  {
+   "index": 56,
+   "name": "Unity.AI.Navigation.dll",
+   "assemblyIndex": 56,
+   "typeStart": 14655,
+   "typeCount": 13,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42234,
+   "customAttributeCount": 48
+  },
+  {
+   "index": 57,
+   "name": "UnityEngine.UnityWebRequestWWWModule.dll",
+   "assemblyIndex": 57,
+   "typeStart": 14668,
+   "typeCount": 4,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42282,
+   "customAttributeCount": 19
+  },
+  {
+   "index": 58,
+   "name": "Assembly-CSharp-firstpass.dll",
+   "assemblyIndex": 58,
+   "typeStart": 14672,
+   "typeCount": 20,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42301,
+   "customAttributeCount": 29
+  },
+  {
+   "index": 59,
+   "name": "UnityEngine.SharedInternalsModule.dll",
+   "assemblyIndex": 59,
+   "typeStart": 14692,
+   "typeCount": 31,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42330,
+   "customAttributeCount": 91
+  },
+  {
+   "index": 60,
+   "name": "HybridCLR.Runtime.dll",
+   "assemblyIndex": 60,
+   "typeStart": 14723,
+   "typeCount": 22,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42421,
+   "customAttributeCount": 20
+  },
+  {
+   "index": 61,
+   "name": "UnityEngine.VFXModule.dll",
+   "assemblyIndex": 61,
+   "typeStart": 14745,
+   "typeCount": 14,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42441,
+   "customAttributeCount": 23
+  },
+  {
+   "index": 62,
+   "name": "DOTweenPro.dll",
+   "assemblyIndex": 62,
+   "typeStart": 14759,
+   "typeCount": 13,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42464,
+   "customAttributeCount": 8
+  },
+  {
+   "index": 63,
+   "name": "UnityEngine.ClothModule.dll",
+   "assemblyIndex": 63,
+   "typeStart": 14772,
+   "typeCount": 4,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42472,
+   "customAttributeCount": 33
+  },
+  {
+   "index": 64,
+   "name": "UnityEngine.DirectorModule.dll",
+   "assemblyIndex": 64,
+   "typeStart": 14776,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42505,
+   "customAttributeCount": 25
+  },
+  {
+   "index": 65,
+   "name": "UnityEngine.SubsystemsModule.dll",
+   "assemblyIndex": 65,
+   "typeStart": 14778,
+   "typeCount": 15,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42530,
+   "customAttributeCount": 22
+  },
+  {
+   "index": 66,
+   "name": "Sentry.System.Threading.Tasks.Extensions.dll",
+   "assemblyIndex": 66,
+   "typeStart": 14793,
+   "typeCount": 24,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42552,
+   "customAttributeCount": 22
+  },
+  {
+   "index": 67,
+   "name": "UnityEngine.ImageConversionModule.dll",
+   "assemblyIndex": 67,
+   "typeStart": 14817,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42574,
+   "customAttributeCount": 21
+  },
+  {
+   "index": 68,
+   "name": "UnityEngine.VehiclesModule.dll",
+   "assemblyIndex": 68,
+   "typeStart": 14819,
+   "typeCount": 3,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42595,
+   "customAttributeCount": 12
+  },
+  {
+   "index": 69,
+   "name": "io.sentry.unity.runtime.dll",
+   "assemblyIndex": 69,
+   "typeStart": 14822,
+   "typeCount": 13,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42607,
+   "customAttributeCount": 19
+  },
+  {
+   "index": 70,
+   "name": "UnityEngine.UnityAnalyticsModule.dll",
+   "assemblyIndex": 70,
+   "typeStart": 14835,
+   "typeCount": 11,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42626,
+   "customAttributeCount": 20
+  },
+  {
+   "index": 71,
+   "name": "UnityEngine.UnityWebRequestAssetBundleModule.dll",
+   "assemblyIndex": 71,
+   "typeStart": 14846,
+   "typeCount": 3,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42646,
+   "customAttributeCount": 3
+  },
+  {
+   "index": 72,
+   "name": "UnityEngine.InputModule.dll",
+   "assemblyIndex": 72,
+   "typeStart": 14849,
+   "typeCount": 5,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42649,
+   "customAttributeCount": 7
+  },
+  {
+   "index": 73,
+   "name": "UnityEngine.JSONSerializeModule.dll",
+   "assemblyIndex": 73,
+   "typeStart": 14854,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42656,
+   "customAttributeCount": 5
+  },
+  {
+   "index": 74,
+   "name": "UnityEngine.VRModule.dll",
+   "assemblyIndex": 74,
+   "typeStart": 14856,
+   "typeCount": 4,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42661,
+   "customAttributeCount": 14
+  },
+  {
+   "index": 75,
+   "name": "Sentry.System.Buffers.dll",
+   "assemblyIndex": 75,
+   "typeStart": 14860,
+   "typeCount": 9,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42675,
+   "customAttributeCount": 7
+  },
+  {
+   "index": 76,
+   "name": "UnityEngine.GridModule.dll",
+   "assemblyIndex": 76,
+   "typeStart": 14869,
+   "typeCount": 4,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42682,
+   "customAttributeCount": 6
+  },
+  {
+   "index": 77,
+   "name": "UnityEngine.SpriteMaskModule.dll",
+   "assemblyIndex": 77,
+   "typeStart": 14873,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42688,
+   "customAttributeCount": 4
+  },
+  {
+   "index": 78,
+   "name": "UnityEngine.UnityWebRequestTextureModule.dll",
+   "assemblyIndex": 78,
+   "typeStart": 14875,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42692,
+   "customAttributeCount": 3
+  },
+  {
+   "index": 79,
+   "name": "UnityEngine.ScreenCaptureModule.dll",
+   "assemblyIndex": 79,
+   "typeStart": 14877,
+   "typeCount": 3,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42695,
+   "customAttributeCount": 4
+  },
+  {
+   "index": 80,
+   "name": "UnityEngine.StreamingModule.dll",
+   "assemblyIndex": 80,
+   "typeStart": 14880,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42699,
+   "customAttributeCount": 2
+  },
+  {
+   "index": 81,
+   "name": "UnityEngine.WindModule.dll",
+   "assemblyIndex": 81,
+   "typeStart": 14882,
+   "typeCount": 3,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42701,
+   "customAttributeCount": 2
+  },
+  {
+   "index": 82,
+   "name": "UnityEngine.SpriteShapeModule.dll",
+   "assemblyIndex": 82,
+   "typeStart": 14885,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42703,
+   "customAttributeCount": 2
+  },
+  {
+   "index": 83,
+   "name": "OverdrawForURP_40.dll",
+   "assemblyIndex": 83,
+   "typeStart": 14887,
+   "typeCount": 8,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42705,
+   "customAttributeCount": 3
+  },
+  {
+   "index": 84,
+   "name": "Sentry.Microsoft.Bcl.AsyncInterfaces.dll",
+   "assemblyIndex": 84,
+   "typeStart": 14895,
+   "typeCount": 8,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42708,
+   "customAttributeCount": 6
+  },
+  {
+   "index": 85,
+   "name": "Sentry.System.Runtime.CompilerServices.Unsafe.dll",
+   "assemblyIndex": 85,
+   "typeStart": 14903,
+   "typeCount": 3,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42714,
+   "customAttributeCount": 18
+  },
+  {
+   "index": 86,
+   "name": "System.Configuration.dll",
+   "assemblyIndex": 86,
+   "typeStart": 14906,
+   "typeCount": 15,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42732,
+   "customAttributeCount": 6
+  },
+  {
+   "index": 87,
+   "name": "Unity.RenderPipelines.Universal.ShaderLibrary_20.dll",
+   "assemblyIndex": 87,
+   "typeStart": 14921,
+   "typeCount": 16,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42738,
+   "customAttributeCount": 16
+  },
+  {
+   "index": 88,
+   "name": "Assembly-CSharp.dll",
+   "assemblyIndex": 88,
+   "typeStart": 14937,
+   "typeCount": 7,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42754,
+   "customAttributeCount": 3
+  },
+  {
+   "index": 89,
+   "name": "System.Runtime.Serialization.dll",
+   "assemblyIndex": 89,
+   "typeStart": 14944,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42757,
+   "customAttributeCount": 2
+  },
+  {
+   "index": 90,
+   "name": "Unity.PlayerPrefsEditor.Samples.SampleScene.dll",
+   "assemblyIndex": 90,
+   "typeStart": 14946,
+   "typeCount": 7,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42759,
+   "customAttributeCount": 3
+  },
+  {
+   "index": 91,
+   "name": "Unity.InternalAPIEngineBridge.001.dll",
+   "assemblyIndex": 91,
+   "typeStart": 14953,
+   "typeCount": 3,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42762,
+   "customAttributeCount": 1
+  },
+  {
+   "index": 92,
+   "name": "Debuger.dll",
+   "assemblyIndex": 92,
+   "typeStart": 14956,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42763,
+   "customAttributeCount": 1
+  },
+  {
+   "index": 93,
+   "name": "Unity.Collections.LowLevel.ILSupport.dll",
+   "assemblyIndex": 93,
+   "typeStart": 14958,
+   "typeCount": 2,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42764,
+   "customAttributeCount": 3
+  },
+  {
+   "index": 94,
+   "name": "Unity.Burst.Unsafe.dll",
+   "assemblyIndex": 94,
+   "typeStart": 14960,
+   "typeCount": 3,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 1,
+   "customAttributeStart": 42767,
+   "customAttributeCount": 4
+  },
+  {
+   "index": 95,
+   "name": "__Generated",
+   "assemblyIndex": 95,
+   "typeStart": 14963,
+   "typeCount": 5,
+   "exportedTypeStart": 4294967295,
+   "exportedTypeCount": 0,
+   "entryPointIndex": 4294967295,
+   "token": 0,
+   "customAttributeStart": 42771,
+   "customAttributeCount": 0
+  }
+ ],
+ "assemblies": [
+  {
+   "index": 0,
+   "imageIndex": 0,
+   "token": 536870913,
+   "referencedAssemblyStart": 4294967295,
+   "referencedAssemblyCount": 0,
+   "name": "mscorlib",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 1,
+   "imageIndex": 1,
+   "token": 536870913,
+   "referencedAssemblyStart": 0,
+   "referencedAssemblyCount": 6,
+   "name": "System",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 2,
+   "imageIndex": 2,
+   "token": 536870913,
+   "referencedAssemblyStart": 6,
+   "referencedAssemblyCount": 12,
+   "name": "UnityEngine.UIElementsModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 3,
+   "imageIndex": 3,
+   "token": 536870913,
+   "referencedAssemblyStart": 18,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.CoreModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 4,
+   "imageIndex": 4,
+   "token": 536870913,
+   "referencedAssemblyStart": 22,
+   "referencedAssemblyCount": 3,
+   "name": "System.Xml",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 5,
+   "imageIndex": 5,
+   "token": 536870913,
+   "referencedAssemblyStart": 25,
+   "referencedAssemblyCount": 13,
+   "name": "Unity.RenderPipelines.Universal.Runtime_30",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 6,
+   "imageIndex": 6,
+   "token": 536870913,
+   "referencedAssemblyStart": 38,
+   "referencedAssemblyCount": 3,
+   "name": "Unity.Mathematics",
+   "major": 1,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 7,
+   "imageIndex": 7,
+   "token": 536870913,
+   "referencedAssemblyStart": 41,
+   "referencedAssemblyCount": 20,
+   "name": "ScritpsStart",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 8,
+   "imageIndex": 8,
+   "token": 536870913,
+   "referencedAssemblyStart": 61,
+   "referencedAssemblyCount": 11,
+   "name": "Unity.RenderPipelines.Core.Runtime_10",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 9,
+   "imageIndex": 9,
+   "token": 536870913,
+   "referencedAssemblyStart": 72,
+   "referencedAssemblyCount": 2,
+   "name": "System.Core",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 10,
+   "imageIndex": 10,
+   "token": 536870913,
+   "referencedAssemblyStart": 74,
+   "referencedAssemblyCount": 7,
+   "name": "Unity.Collections",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 11,
+   "imageIndex": 11,
+   "token": 536870913,
+   "referencedAssemblyStart": 81,
+   "referencedAssemblyCount": 13,
+   "name": "Sentry",
+   "major": 5,
+   "minor": 1,
+   "build": 1,
+   "revision": 0
+  },
+  {
+   "index": 12,
+   "imageIndex": 12,
+   "token": 536870913,
+   "referencedAssemblyStart": 94,
+   "referencedAssemblyCount": 10,
+   "name": "Unity.TextMeshPro",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 13,
+   "imageIndex": 13,
+   "token": 536870913,
+   "referencedAssemblyStart": 104,
+   "referencedAssemblyCount": 5,
+   "name": "zxing.unity",
+   "major": 0,
+   "minor": 16,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 14,
+   "imageIndex": 14,
+   "token": 536870913,
+   "referencedAssemblyStart": 109,
+   "referencedAssemblyCount": 15,
+   "name": "com.unity.cinemachine_40",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 15,
+   "imageIndex": 15,
+   "token": 536870913,
+   "referencedAssemblyStart": 124,
+   "referencedAssemblyCount": 5,
+   "name": "Unity.Burst",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 16,
+   "imageIndex": 16,
+   "token": 536870913,
+   "referencedAssemblyStart": 129,
+   "referencedAssemblyCount": 10,
+   "name": "Sentry.System.Text.Json",
+   "major": 6,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 17,
+   "imageIndex": 17,
+   "token": 536870913,
+   "referencedAssemblyStart": 139,
+   "referencedAssemblyCount": 14,
+   "name": "UnityEngine.UI",
+   "major": 1,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 18,
+   "imageIndex": 18,
+   "token": 536870913,
+   "referencedAssemblyStart": 153,
+   "referencedAssemblyCount": 7,
+   "name": "UnityEngine.TextCoreTextEngineModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 19,
+   "imageIndex": 19,
+   "token": 536870913,
+   "referencedAssemblyStart": 160,
+   "referencedAssemblyCount": 7,
+   "name": "UnityEngine.IMGUIModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 20,
+   "imageIndex": 20,
+   "token": 536870913,
+   "referencedAssemblyStart": 167,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.AnimationModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 21,
+   "imageIndex": 21,
+   "token": 536870913,
+   "referencedAssemblyStart": 171,
+   "referencedAssemblyCount": 5,
+   "name": "DOTween",
+   "major": 1,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 22,
+   "imageIndex": 22,
+   "token": 536870913,
+   "referencedAssemblyStart": 176,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.ParticleSystemModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 23,
+   "imageIndex": 23,
+   "token": 536870913,
+   "referencedAssemblyStart": 179,
+   "referencedAssemblyCount": 2,
+   "name": "Mono.Security",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 24,
+   "imageIndex": 24,
+   "token": 536870913,
+   "referencedAssemblyStart": 181,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.Physics2DModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 25,
+   "imageIndex": 25,
+   "token": 536870913,
+   "referencedAssemblyStart": 185,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.PhysicsModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 26,
+   "imageIndex": 26,
+   "token": 536870913,
+   "referencedAssemblyStart": 189,
+   "referencedAssemblyCount": 9,
+   "name": "Unity.Timeline",
+   "major": 1,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 27,
+   "imageIndex": 27,
+   "token": 536870913,
+   "referencedAssemblyStart": 198,
+   "referencedAssemblyCount": 2,
+   "name": "System.IO.Compression",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 28,
+   "imageIndex": 28,
+   "token": 536870913,
+   "referencedAssemblyStart": 200,
+   "referencedAssemblyCount": 4,
+   "name": "Sentry.System.Reflection.Metadata",
+   "major": 5,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 29,
+   "imageIndex": 29,
+   "token": 536870913,
+   "referencedAssemblyStart": 204,
+   "referencedAssemblyCount": 14,
+   "name": "Sentry.Unity",
+   "major": 3,
+   "minor": 0,
+   "build": 1,
+   "revision": 0
+  },
+  {
+   "index": 30,
+   "imageIndex": 30,
+   "token": 536870913,
+   "referencedAssemblyStart": 218,
+   "referencedAssemblyCount": 43,
+   "name": "UnityEngine",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 31,
+   "imageIndex": 31,
+   "token": 536870913,
+   "referencedAssemblyStart": 261,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.TerrainModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 32,
+   "imageIndex": 32,
+   "token": 536870913,
+   "referencedAssemblyStart": 265,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.AndroidJNIModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 33,
+   "imageIndex": 33,
+   "token": 536870913,
+   "referencedAssemblyStart": 269,
+   "referencedAssemblyCount": 4,
+   "name": "System.Net.Http",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 34,
+   "imageIndex": 34,
+   "token": 536870913,
+   "referencedAssemblyStart": 273,
+   "referencedAssemblyCount": 5,
+   "name": "Sentry.System.Memory",
+   "major": 4,
+   "minor": 0,
+   "build": 1,
+   "revision": 1
+  },
+  {
+   "index": 35,
+   "imageIndex": 35,
+   "token": 536870913,
+   "referencedAssemblyStart": 278,
+   "referencedAssemblyCount": 10,
+   "name": "Unity.2D.Animation.Runtime",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 36,
+   "imageIndex": 36,
+   "token": 536870913,
+   "referencedAssemblyStart": 288,
+   "referencedAssemblyCount": 1,
+   "name": "Ionic.Zlib.CF",
+   "major": 1,
+   "minor": 9,
+   "build": 1,
+   "revision": 8
+  },
+  {
+   "index": 37,
+   "imageIndex": 37,
+   "token": 536870913,
+   "referencedAssemblyStart": 289,
+   "referencedAssemblyCount": 4,
+   "name": "Sentry.System.Collections.Immutable",
+   "major": 5,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 38,
+   "imageIndex": 38,
+   "token": 536870913,
+   "referencedAssemblyStart": 293,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.AudioModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 39,
+   "imageIndex": 39,
+   "token": 536870913,
+   "referencedAssemblyStart": 297,
+   "referencedAssemblyCount": 1,
+   "name": "zlib.net",
+   "major": 1,
+   "minor": 0,
+   "build": 3,
+   "revision": 0
+  },
+  {
+   "index": 40,
+   "imageIndex": 40,
+   "token": 536870913,
+   "referencedAssemblyStart": 298,
+   "referencedAssemblyCount": 3,
+   "name": "ICSharpCode.SharpZipLib",
+   "major": 1,
+   "minor": 1,
+   "build": 0,
+   "revision": 145
+  },
+  {
+   "index": 41,
+   "imageIndex": 41,
+   "token": 536870913,
+   "referencedAssemblyStart": 301,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.AIModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 42,
+   "imageIndex": 42,
+   "token": 536870913,
+   "referencedAssemblyStart": 304,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.UnityWebRequestModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 43,
+   "imageIndex": 43,
+   "token": 536870913,
+   "referencedAssemblyStart": 308,
+   "referencedAssemblyCount": 5,
+   "name": "UnityEngine.PropertiesModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 44,
+   "imageIndex": 44,
+   "token": 536870913,
+   "referencedAssemblyStart": 313,
+   "referencedAssemblyCount": 6,
+   "name": "Sentry.System.Text.Encodings.Web",
+   "major": 6,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 45,
+   "imageIndex": 45,
+   "token": 536870913,
+   "referencedAssemblyStart": 319,
+   "referencedAssemblyCount": 5,
+   "name": "UnityEngine.TilemapModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 46,
+   "imageIndex": 46,
+   "token": 536870913,
+   "referencedAssemblyStart": 324,
+   "referencedAssemblyCount": 1,
+   "name": "Sentry.System.Numerics.Vectors",
+   "major": 4,
+   "minor": 1,
+   "build": 4,
+   "revision": 0
+  },
+  {
+   "index": 47,
+   "imageIndex": 47,
+   "token": 536870913,
+   "referencedAssemblyStart": 325,
+   "referencedAssemblyCount": 5,
+   "name": "UnityEngine.VideoModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 48,
+   "imageIndex": 48,
+   "token": 536870913,
+   "referencedAssemblyStart": 330,
+   "referencedAssemblyCount": 1,
+   "name": "System.Numerics",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 49,
+   "imageIndex": 49,
+   "token": 536870913,
+   "referencedAssemblyStart": 331,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.TextCoreFontEngineModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 50,
+   "imageIndex": 50,
+   "token": 536870913,
+   "referencedAssemblyStart": 335,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.InputLegacyModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 51,
+   "imageIndex": 51,
+   "token": 536870913,
+   "referencedAssemblyStart": 338,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.TextRenderingModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 52,
+   "imageIndex": 52,
+   "token": 536870913,
+   "referencedAssemblyStart": 342,
+   "referencedAssemblyCount": 8,
+   "name": "Sentry.Unity.Android",
+   "major": 3,
+   "minor": 0,
+   "build": 1,
+   "revision": 0
+  },
+  {
+   "index": 53,
+   "imageIndex": 53,
+   "token": 536870913,
+   "referencedAssemblyStart": 350,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.UIModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 54,
+   "imageIndex": 54,
+   "token": 536870913,
+   "referencedAssemblyStart": 354,
+   "referencedAssemblyCount": 5,
+   "name": "UnityEngine.XRModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 55,
+   "imageIndex": 55,
+   "token": 536870913,
+   "referencedAssemblyStart": 359,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.AssetBundleModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 56,
+   "imageIndex": 56,
+   "token": 536870913,
+   "referencedAssemblyStart": 363,
+   "referencedAssemblyCount": 5,
+   "name": "Unity.AI.Navigation",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 57,
+   "imageIndex": 57,
+   "token": 536870913,
+   "referencedAssemblyStart": 368,
+   "referencedAssemblyCount": 9,
+   "name": "UnityEngine.UnityWebRequestWWWModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 58,
+   "imageIndex": 58,
+   "token": 536870913,
+   "referencedAssemblyStart": 377,
+   "referencedAssemblyCount": 4,
+   "name": "Assembly-CSharp-firstpass",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 59,
+   "imageIndex": 59,
+   "token": 536870913,
+   "referencedAssemblyStart": 381,
+   "referencedAssemblyCount": 1,
+   "name": "UnityEngine.SharedInternalsModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 60,
+   "imageIndex": 60,
+   "token": 536870913,
+   "referencedAssemblyStart": 382,
+   "referencedAssemblyCount": 5,
+   "name": "HybridCLR.Runtime",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 61,
+   "imageIndex": 61,
+   "token": 536870913,
+   "referencedAssemblyStart": 387,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.VFXModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 62,
+   "imageIndex": 62,
+   "token": 536870913,
+   "referencedAssemblyStart": 391,
+   "referencedAssemblyCount": 4,
+   "name": "DOTweenPro",
+   "major": 1,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 63,
+   "imageIndex": 63,
+   "token": 536870913,
+   "referencedAssemblyStart": 395,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.ClothModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 64,
+   "imageIndex": 64,
+   "token": 536870913,
+   "referencedAssemblyStart": 399,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.DirectorModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 65,
+   "imageIndex": 65,
+   "token": 536870913,
+   "referencedAssemblyStart": 402,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.SubsystemsModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 66,
+   "imageIndex": 66,
+   "token": 536870913,
+   "referencedAssemblyStart": 405,
+   "referencedAssemblyCount": 2,
+   "name": "Sentry.System.Threading.Tasks.Extensions",
+   "major": 4,
+   "minor": 2,
+   "build": 0,
+   "revision": 1
+  },
+  {
+   "index": 67,
+   "imageIndex": 67,
+   "token": 536870913,
+   "referencedAssemblyStart": 407,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.ImageConversionModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 68,
+   "imageIndex": 68,
+   "token": 536870913,
+   "referencedAssemblyStart": 410,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.VehiclesModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 69,
+   "imageIndex": 69,
+   "token": 536870913,
+   "referencedAssemblyStart": 414,
+   "referencedAssemblyCount": 6,
+   "name": "io.sentry.unity.runtime",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 70,
+   "imageIndex": 70,
+   "token": 536870913,
+   "referencedAssemblyStart": 420,
+   "referencedAssemblyCount": 4,
+   "name": "UnityEngine.UnityAnalyticsModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 71,
+   "imageIndex": 71,
+   "token": 536870913,
+   "referencedAssemblyStart": 424,
+   "referencedAssemblyCount": 6,
+   "name": "UnityEngine.UnityWebRequestAssetBundleModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 72,
+   "imageIndex": 72,
+   "token": 536870913,
+   "referencedAssemblyStart": 430,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.InputModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 73,
+   "imageIndex": 73,
+   "token": 536870913,
+   "referencedAssemblyStart": 433,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.JSONSerializeModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 74,
+   "imageIndex": 74,
+   "token": 536870913,
+   "referencedAssemblyStart": 436,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.VRModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 75,
+   "imageIndex": 75,
+   "token": 536870913,
+   "referencedAssemblyStart": 439,
+   "referencedAssemblyCount": 1,
+   "name": "Sentry.System.Buffers",
+   "major": 4,
+   "minor": 0,
+   "build": 3,
+   "revision": 0
+  },
+  {
+   "index": 76,
+   "imageIndex": 76,
+   "token": 536870913,
+   "referencedAssemblyStart": 440,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.GridModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 77,
+   "imageIndex": 77,
+   "token": 536870913,
+   "referencedAssemblyStart": 443,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.SpriteMaskModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 78,
+   "imageIndex": 78,
+   "token": 536870913,
+   "referencedAssemblyStart": 446,
+   "referencedAssemblyCount": 5,
+   "name": "UnityEngine.UnityWebRequestTextureModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 79,
+   "imageIndex": 79,
+   "token": 536870913,
+   "referencedAssemblyStart": 451,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.ScreenCaptureModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 80,
+   "imageIndex": 80,
+   "token": 536870913,
+   "referencedAssemblyStart": 454,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.StreamingModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 81,
+   "imageIndex": 81,
+   "token": 536870913,
+   "referencedAssemblyStart": 457,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.WindModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 82,
+   "imageIndex": 82,
+   "token": 536870913,
+   "referencedAssemblyStart": 460,
+   "referencedAssemblyCount": 3,
+   "name": "UnityEngine.SpriteShapeModule",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 83,
+   "imageIndex": 83,
+   "token": 536870913,
+   "referencedAssemblyStart": 463,
+   "referencedAssemblyCount": 5,
+   "name": "OverdrawForURP_40",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 84,
+   "imageIndex": 84,
+   "token": 536870913,
+   "referencedAssemblyStart": 468,
+   "referencedAssemblyCount": 2,
+   "name": "Sentry.Microsoft.Bcl.AsyncInterfaces",
+   "major": 6,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 85,
+   "imageIndex": 85,
+   "token": 536870913,
+   "referencedAssemblyStart": 470,
+   "referencedAssemblyCount": 1,
+   "name": "Sentry.System.Runtime.CompilerServices.Unsafe",
+   "major": 6,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 86,
+   "imageIndex": 86,
+   "token": 536870913,
+   "referencedAssemblyStart": 471,
+   "referencedAssemblyCount": 3,
+   "name": "System.Configuration",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 87,
+   "imageIndex": 87,
+   "token": 536870913,
+   "referencedAssemblyStart": 474,
+   "referencedAssemblyCount": 4,
+   "name": "Unity.RenderPipelines.Universal.ShaderLibrary_20",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 88,
+   "imageIndex": 88,
+   "token": 536870913,
+   "referencedAssemblyStart": 478,
+   "referencedAssemblyCount": 3,
+   "name": "Assembly-CSharp",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 89,
+   "imageIndex": 89,
+   "token": 536870913,
+   "referencedAssemblyStart": 481,
+   "referencedAssemblyCount": 5,
+   "name": "System.Runtime.Serialization",
+   "major": 4,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 90,
+   "imageIndex": 90,
+   "token": 536870913,
+   "referencedAssemblyStart": 486,
+   "referencedAssemblyCount": 3,
+   "name": "Unity.PlayerPrefsEditor.Samples.SampleScene",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 91,
+   "imageIndex": 91,
+   "token": 536870913,
+   "referencedAssemblyStart": 489,
+   "referencedAssemblyCount": 5,
+   "name": "Unity.InternalAPIEngineBridge.001",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 92,
+   "imageIndex": 92,
+   "token": 536870913,
+   "referencedAssemblyStart": 494,
+   "referencedAssemblyCount": 3,
+   "name": "Debuger",
+   "major": 1,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 93,
+   "imageIndex": 93,
+   "token": 536870913,
+   "referencedAssemblyStart": 497,
+   "referencedAssemblyCount": 2,
+   "name": "Unity.Collections.LowLevel.ILSupport",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  },
+  {
+   "index": 94,
+   "imageIndex": 94,
+   "token": 536870913,
+   "referencedAssemblyStart": 499,
+   "referencedAssemblyCount": 1,
+   "name": "Unity.Burst.Unsafe",
+   "major": 4,
+   "minor": 0,
+   "build": 5,
+   "revision": 0
+  },
+  {
+   "index": 95,
+   "imageIndex": 95,
+   "token": 536870912,
+   "referencedAssemblyStart": 500,
+   "referencedAssemblyCount": 1,
+   "name": "__Generated",
+   "major": 0,
+   "minor": 0,
+   "build": 0,
+   "revision": 0
+  }
+ ],
+ "keyword_types": [
+  {
+   "index": 77,
+   "full": "Mono.Globalization.Unicode.Level2Map",
+   "name": "Level2Map",
+   "namespace": "Mono.Globalization.Unicode",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 170,
+   "full": "ProbabilisticMap",
+   "name": "ProbabilisticMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 617,
+   "full": "System.Threading.IAsyncLocalValueMap",
+   "name": "IAsyncLocalValueMap",
+   "namespace": "System.Threading",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 618,
+   "full": "EmptyAsyncLocalValueMap",
+   "name": "EmptyAsyncLocalValueMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 619,
+   "full": "OneElementAsyncLocalValueMap",
+   "name": "OneElementAsyncLocalValueMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 620,
+   "full": "TwoElementAsyncLocalValueMap",
+   "name": "TwoElementAsyncLocalValueMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 621,
+   "full": "ThreeElementAsyncLocalValueMap",
+   "name": "ThreeElementAsyncLocalValueMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 622,
+   "full": "MultiElementAsyncLocalValueMap",
+   "name": "MultiElementAsyncLocalValueMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 623,
+   "full": "ManyElementAsyncLocalValueMap",
+   "name": "ManyElementAsyncLocalValueMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 624,
+   "full": "System.Threading.AsyncLocalValueMap",
+   "name": "AsyncLocalValueMap",
+   "namespace": "System.Threading",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 632,
+   "full": "System.Threading.SemaphoreFullException",
+   "name": "SemaphoreFullException",
+   "namespace": "System.Threading",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 666,
+   "full": "System.Threading.SemaphoreSlim",
+   "name": "SemaphoreSlim",
+   "namespace": "System.Threading",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 1219,
+   "full": "System.Security.Principal.IdentityNotMappedException",
+   "name": "IdentityNotMappedException",
+   "namespace": "System.Security.Principal",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 1654,
+   "full": "System.Runtime.Serialization.Formatters.Binary.BinaryCrossAppDomainMap",
+   "name": "BinaryCrossAppDomainMap",
+   "namespace": "System.Runtime.Serialization.Formatters.Binary",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 1656,
+   "full": "System.Runtime.Serialization.Formatters.Binary.BinaryObjectWithMap",
+   "name": "BinaryObjectWithMap",
+   "namespace": "System.Runtime.Serialization.Formatters.Binary",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 1657,
+   "full": "System.Runtime.Serialization.Formatters.Binary.BinaryObjectWithMapTyped",
+   "name": "BinaryObjectWithMapTyped",
+   "namespace": "System.Runtime.Serialization.Formatters.Binary",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 1663,
+   "full": "System.Runtime.Serialization.Formatters.Binary.ObjectMap",
+   "name": "ObjectMap",
+   "namespace": "System.Runtime.Serialization.Formatters.Binary",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 1668,
+   "full": "System.Runtime.Serialization.Formatters.Binary.ObjectMapInfo",
+   "name": "ObjectMapInfo",
+   "namespace": "System.Runtime.Serialization.Formatters.Binary",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 1766,
+   "full": "System.Runtime.InteropServices.BestFitMappingAttribute",
+   "name": "BestFitMappingAttribute",
+   "namespace": "System.Runtime.InteropServices",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 2127,
+   "full": "System.Reflection.InterfaceMapping",
+   "name": "InterfaceMapping",
+   "namespace": "System.Reflection",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 2453,
+   "full": "EphemerisCorrectionAlgorithmMap",
+   "name": "EphemerisCorrectionAlgorithmMap",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 2480,
+   "full": "DateMapping",
+   "name": "DateMapping",
+   "namespace": "",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 2495,
+   "full": "System.Globalization.IdnMapping",
+   "name": "IdnMapping",
+   "namespace": "System.Globalization",
+   "image": "mscorlib.dll"
+  },
+  {
+   "index": 3145,
+   "full": "System.Threading.Semaphore",
+   "name": "Semaphore",
+   "namespace": "System.Threading",
+   "image": "System.dll"
+  },
+  {
+   "index": 3188,
+   "full": "LowerCaseMapping",
+   "name": "LowerCaseMapping",
+   "namespace": "",
+   "image": "System.dll"
+  },
+  {
+   "index": 3266,
+   "full": "System.Security.AccessControl.SemaphoreAccessRule",
+   "name": "SemaphoreAccessRule",
+   "namespace": "System.Security.AccessControl",
+   "image": "System.dll"
+  },
+  {
+   "index": 3267,
+   "full": "System.Security.AccessControl.SemaphoreAuditRule",
+   "name": "SemaphoreAuditRule",
+   "namespace": "System.Security.AccessControl",
+   "image": "System.dll"
+  },
+  {
+   "index": 3268,
+   "full": "System.Security.AccessControl.SemaphoreRights",
+   "name": "SemaphoreRights",
+   "namespace": "System.Security.AccessControl",
+   "image": "System.dll"
+  },
+  {
+   "index": 3269,
+   "full": "System.Security.AccessControl.SemaphoreSecurity",
+   "name": "SemaphoreSecurity",
+   "namespace": "System.Security.AccessControl",
+   "image": "System.dll"
+  },
+  {
+   "index": 3397,
+   "full": "CultureInfoMapper",
+   "name": "CultureInfoMapper",
+   "namespace": "",
+   "image": "System.dll"
+  },
+  {
+   "index": 3796,
+   "full": "ContextFlagMapping",
+   "name": "ContextFlagMapping",
+   "namespace": "",
+   "image": "System.dll"
+  },
+  {
+   "index": 3965,
+   "full": "System.Net.WebExceptionMapping",
+   "name": "WebExceptionMapping",
+   "namespace": "System.Net",
+   "image": "System.dll"
+  },
+  {
+   "index": 4015,
+   "full": "System.Net.Semaphore",
+   "name": "Semaphore",
+   "namespace": "System.Net",
+   "image": "System.dll"
+  },
+  {
+   "index": 5954,
+   "full": "UnityEngine.UIElements.UIR.BitmapAllocator32",
+   "name": "BitmapAllocator32",
+   "namespace": "UnityEngine.UIElements.UIR",
+   "image": "UnityEngine.UIElementsModule.dll"
+  },
+  {
+   "index": 5960,
+   "full": "UnityEngine.UIElements.UIR.GradientRemapPool",
+   "name": "GradientRemapPool",
+   "namespace": "UnityEngine.UIElements.UIR",
+   "image": "UnityEngine.UIElementsModule.dll"
+  },
+  {
+   "index": 5961,
+   "full": "UnityEngine.UIElements.UIR.GradientRemap",
+   "name": "GradientRemap",
+   "namespace": "UnityEngine.UIElements.UIR",
+   "image": "UnityEngine.UIElementsModule.dll"
+  },
+  {
+   "index": 6093,
+   "full": "UnityEngineInternal.LightmapType",
+   "name": "LightmapType",
+   "namespace": "UnityEngineInternal",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6417,
+   "full": "UnityEngine.LightmapData",
+   "name": "LightmapData",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6418,
+   "full": "UnityEngine.LightmapSettings",
+   "name": "LightmapSettings",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6435,
+   "full": "UnityEngine.LightmapsModeLegacy",
+   "name": "LightmapsModeLegacy",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6470,
+   "full": "UnityEngine.LightmapBakeType",
+   "name": "LightmapBakeType",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6473,
+   "full": "UnityEngine.LightmapCompression",
+   "name": "LightmapCompression",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6499,
+   "full": "UnityEngine.CubemapFace",
+   "name": "CubemapFace",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6507,
+   "full": "UnityEngine.LightmapsMode",
+   "name": "LightmapsMode",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6523,
+   "full": "UnityEngine.TextureMipmapLimitBiasMode",
+   "name": "TextureMipmapLimitBiasMode",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6525,
+   "full": "UnityEngine.TextureMipmapLimitSettings",
+   "name": "TextureMipmapLimitSettings",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6526,
+   "full": "UnityEngine.TextureMipmapLimitGroups",
+   "name": "TextureMipmapLimitGroups",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6546,
+   "full": "UnityEngine.Cubemap",
+   "name": "Cubemap",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 6549,
+   "full": "UnityEngine.CubemapArray",
+   "name": "CubemapArray",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 7063,
+   "full": "UnityEngine.Rendering.ReflectionCubemapCompression",
+   "name": "ReflectionCubemapCompression",
+   "namespace": "UnityEngine.Rendering",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 7067,
+   "full": "UnityEngine.Rendering.ShadowMapPass",
+   "name": "ShadowMapPass",
+   "namespace": "UnityEngine.Rendering",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 7170,
+   "full": "LightmapMixedBakeModes",
+   "name": "LightmapMixedBakeModes",
+   "namespace": "",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 7266,
+   "full": "UnityEngine.Experimental.GlobalIllumination.LightmapperUtils",
+   "name": "LightmapperUtils",
+   "namespace": "UnityEngine.Experimental.GlobalIllumination",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 7269,
+   "full": "UnityEngine.Experimental.GlobalIllumination.Lightmapping",
+   "name": "Lightmapping",
+   "namespace": "UnityEngine.Experimental.GlobalIllumination",
+   "image": "UnityEngine.CoreModule.dll"
+  },
+  {
+   "index": 7607,
+   "full": "System.Xml.XmlNamedNodeMap",
+   "name": "XmlNamedNodeMap",
+   "namespace": "System.Xml",
+   "image": "System.Xml.dll"
+  },
+  {
+   "index": 7797,
+   "full": "SchemaDatatypeMap",
+   "name": "SchemaDatatypeMap",
+   "namespace": "",
+   "image": "System.Xml.dll"
+  },
+  {
+   "index": 7863,
+   "full": "Map",
+   "name": "Map",
+   "namespace": "",
+   "image": "System.Xml.dll"
+  },
+  {
+   "index": 7957,
+   "full": "System.Xml.Schema.XmlSchemaPatternFacet",
+   "name": "XmlSchemaPatternFacet",
+   "namespace": "System.Xml.Schema",
+   "image": "System.Xml.dll"
+  },
+  {
+   "index": 7989,
+   "full": "System.Xml.Schema.XmlSchemaParticle",
+   "name": "XmlSchemaParticle",
+   "namespace": "System.Xml.Schema",
+   "image": "System.Xml.dll"
+  },
+  {
+   "index": 8203,
+   "full": "NormalMapQuality",
+   "name": "NormalMapQuality",
+   "namespace": "",
+   "image": "Unity.RenderPipelines.Universal.Runtime_30.dll"
+  },
+  {
+   "index": 8406,
+   "full": "LightCookieMapping",
+   "name": "LightCookieMapping",
+   "namespace": "",
+   "image": "Unity.RenderPipelines.Universal.Runtime_30.dll"
+  },
+  {
+   "index": 8441,
+   "full": "UnityEngine.Rendering.Universal.TonemappingMode",
+   "name": "TonemappingMode",
+   "namespace": "UnityEngine.Rendering.Universal",
+   "image": "Unity.RenderPipelines.Universal.Runtime_30.dll"
+  },
+  {
+   "index": 8444,
+   "full": "UnityEngine.Rendering.Universal.Tonemapping",
+   "name": "Tonemapping",
+   "namespace": "UnityEngine.Rendering.Universal",
+   "image": "Unity.RenderPipelines.Universal.Runtime_30.dll"
+  },
+  {
+   "index": 8445,
+   "full": "UnityEngine.Rendering.Universal.TonemappingModeParameter",
+   "name": "TonemappingModeParameter",
+   "namespace": "UnityEngine.Rendering.Universal",
+   "image": "Unity.RenderPipelines.Universal.Runtime_30.dll"
+  },
+  {
+   "index": 8878,
+   "full": "PaintMapData",
+   "name": "PaintMapData",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 8965,
+   "full": "CreateGridMapJob",
+   "name": "CreateGridMapJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9039,
+   "full": "MappingData",
+   "name": "MappingData",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9098,
+   "full": "MagicaCloth2.GridMap`1",
+   "name": "GridMap`1",
+   "namespace": "MagicaCloth2",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9114,
+   "full": "ConvertArrayToMapJob`1",
+   "name": "ConvertArrayToMapJob`1",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9141,
+   "full": "SetParallelMultiHashMapJob`2",
+   "name": "SetParallelMultiHashMapJob`2",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9142,
+   "full": "MagicaCloth2.NativeMultiHashMapExtensions",
+   "name": "NativeMultiHashMapExtensions",
+   "namespace": "MagicaCloth2",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9143,
+   "full": "MagicaCloth2.NativeParallelHashMap",
+   "name": "NativeParallelHashMap",
+   "namespace": "MagicaCloth2",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9159,
+   "full": "MappingWorkData",
+   "name": "MappingWorkData",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9160,
+   "full": "Mapping_DirectConnectionVertexDataJob",
+   "name": "Mapping_DirectConnectionVertexDataJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9161,
+   "full": "Mapping_CalcDirectWeightJob",
+   "name": "Mapping_CalcDirectWeightJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9162,
+   "full": "Mapping_CalcConnectionVertexDataJob",
+   "name": "Mapping_CalcConnectionVertexDataJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9163,
+   "full": "Mapping_CalcWeightJob",
+   "name": "Mapping_CalcWeightJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9189,
+   "full": "Organize_RemapVertexJob",
+   "name": "Organize_RemapVertexJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9192,
+   "full": "Organize_RemapBoneWeightJob",
+   "name": "Organize_RemapBoneWeightJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9193,
+   "full": "Organize_RemapLinkPointArrayJob",
+   "name": "Organize_RemapLinkPointArrayJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9201,
+   "full": "Work_AddVertexIndexGirdMapJob",
+   "name": "Work_AddVertexIndexGirdMapJob",
+   "namespace": "",
+   "image": "ScritpsStart.dll"
+  },
+  {
+   "index": 9684,
+   "full": "UnityEngine.Rendering.CubemapParameter",
+   "name": "CubemapParameter",
+   "namespace": "UnityEngine.Rendering",
+   "image": "Unity.RenderPipelines.Core.Runtime_10.dll"
+  },
+  {
+   "index": 9685,
+   "full": "UnityEngine.Rendering.NoInterpCubemapParameter",
+   "name": "NoInterpCubemapParameter",
+   "namespace": "UnityEngine.Rendering",
+   "image": "Unity.RenderPipelines.Core.Runtime_10.dll"
+  },
+  {
+   "index": 9750,
+   "full": "Microsoft.Win32.SafeHandles.SafeMemoryMappedFileHandle",
+   "name": "SafeMemoryMappedFileHandle",
+   "namespace": "Microsoft.Win32.SafeHandles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 9751,
+   "full": "Microsoft.Win32.SafeHandles.SafeMemoryMappedViewHandle",
+   "name": "SafeMemoryMappedViewHandle",
+   "namespace": "Microsoft.Win32.SafeHandles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10424,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedFileAccess",
+   "name": "MemoryMappedFileAccess",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10425,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedFileOptions",
+   "name": "MemoryMappedFileOptions",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10426,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedFileRights",
+   "name": "MemoryMappedFileRights",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10427,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedFileSecurity",
+   "name": "MemoryMappedFileSecurity",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10428,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedViewAccessor",
+   "name": "MemoryMappedViewAccessor",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10429,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedViewStream",
+   "name": "MemoryMappedViewStream",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10430,
+   "full": "System.IO.MemoryMappedFiles.MemoryMapImpl",
+   "name": "MemoryMapImpl",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10431,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedFile",
+   "name": "MemoryMappedFile",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10432,
+   "full": "System.IO.MemoryMappedFiles.MemoryMappedView",
+   "name": "MemoryMappedView",
+   "namespace": "System.IO.MemoryMappedFiles",
+   "image": "System.Core.dll"
+  },
+  {
+   "index": 10590,
+   "full": "Unity.Collections.NativeHashMapDispose",
+   "name": "NativeHashMapDispose",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10591,
+   "full": "Unity.Collections.NativeHashMapDisposeJob",
+   "name": "NativeHashMapDisposeJob",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10595,
+   "full": "Unity.Collections.NativeHashMap`2",
+   "name": "NativeHashMap`2",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10596,
+   "full": "Unity.Collections.NativeHashMapDebuggerTypeProxy`2",
+   "name": "NativeHashMapDebuggerTypeProxy`2",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10613,
+   "full": "Unity.Collections.NativeParallelHashMap`2",
+   "name": "NativeParallelHashMap`2",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10614,
+   "full": "Unity.Collections.NativeParallelHashMapDebuggerTypeProxy`2",
+   "name": "NativeParallelHashMapDebuggerTypeProxy`2",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10615,
+   "full": "Unity.Collections.NativeParallelHashMapExtensions",
+   "name": "NativeParallelHashMapExtensions",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10622,
+   "full": "Unity.Collections.NativeParallelMultiHashMapIterator`1",
+   "name": "NativeParallelMultiHashMapIterator`1",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10627,
+   "full": "Unity.Collections.NativeParallelMultiHashMap`2",
+   "name": "NativeParallelMultiHashMap`2",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10628,
+   "full": "Unity.Collections.NativeParallelMultiHashMapDebuggerTypeProxy`2",
+   "name": "NativeParallelMultiHashMapDebuggerTypeProxy`2",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10629,
+   "full": "Unity.Collections.NativeParallelMultiHashMapExtensions",
+   "name": "NativeParallelMultiHashMapExtensions",
+   "namespace": "Unity.Collections",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10715,
+   "full": "Unity.Collections.LowLevel.Unsafe.HashMapHelper`1",
+   "name": "HashMapHelper`1",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10718,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeHashMap`2",
+   "name": "UnsafeHashMap`2",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10719,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeHashMapDebuggerTypeProxy`2",
+   "name": "UnsafeHashMapDebuggerTypeProxy`2",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10739,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapBucketData",
+   "name": "UnsafeParallelHashMapBucketData",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10740,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapData",
+   "name": "UnsafeParallelHashMapData",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10741,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapDataDispose",
+   "name": "UnsafeParallelHashMapDataDispose",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10742,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapDataDisposeJob",
+   "name": "UnsafeParallelHashMapDataDisposeJob",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10743,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapBase`2",
+   "name": "UnsafeParallelHashMapBase`2",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10745,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapDataEnumerator",
+   "name": "UnsafeParallelHashMapDataEnumerator",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10749,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMap`2",
+   "name": "UnsafeParallelHashMap`2",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10750,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapDisposeJob",
+   "name": "UnsafeParallelHashMapDisposeJob",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10751,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelHashMapDebuggerTypeProxy`2",
+   "name": "UnsafeParallelHashMapDebuggerTypeProxy`2",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10752,
+   "full": "Unity.Collections.LowLevel.Unsafe.UntypedUnsafeParallelHashMap",
+   "name": "UntypedUnsafeParallelHashMap",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10763,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelMultiHashMap`2",
+   "name": "UnsafeParallelMultiHashMap`2",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 10764,
+   "full": "Unity.Collections.LowLevel.Unsafe.UnsafeParallelMultiHashMapDebuggerTypeProxy`2",
+   "name": "UnsafeParallelMultiHashMapDebuggerTypeProxy`2",
+   "namespace": "Unity.Collections.LowLevel.Unsafe",
+   "image": "Unity.Collections.dll"
+  },
+  {
+   "index": 11331,
+   "full": "TMPro.TextureMappingOptions",
+   "name": "TextureMappingOptions",
+   "namespace": "TMPro",
+   "image": "Unity.TextMeshPro.dll"
+  },
+  {
+   "index": 11379,
+   "full": "ZXing.BinaryBitmap",
+   "name": "BinaryBitmap",
+   "namespace": "ZXing",
+   "image": "zxing.unity.dll"
+  },
+  {
+   "index": 11397,
+   "full": "BitmapFormat",
+   "name": "BitmapFormat",
+   "namespace": "",
+   "image": "zxing.unity.dll"
+  },
+  {
+   "index": 11646,
+   "full": "CinemachineTouchInputMapper",
+   "name": "CinemachineTouchInputMapper",
+   "namespace": "",
+   "image": "com.unity.cinemachine_40.dll"
+  },
+  {
+   "index": 12177,
+   "full": "System.Text.Json.Serialization.Converters.FSharpMapConverter`3",
+   "name": "FSharpMapConverter`3",
+   "namespace": "System.Text.Json.Serialization.Converters",
+   "image": "Sentry.System.Text.Json.dll"
+  },
+  {
+   "index": 12483,
+   "full": "UnityEngine.TextCore.Text.TextureMapping",
+   "name": "TextureMapping",
+   "namespace": "UnityEngine.TextCore.Text",
+   "image": "UnityEngine.TextCoreTextEngineModule.dll"
+  },
+  {
+   "index": 12506,
+   "full": "FontReferenceMap",
+   "name": "FontReferenceMap",
+   "namespace": "",
+   "image": "UnityEngine.TextCoreTextEngineModule.dll"
+  },
+  {
+   "index": 13545,
+   "full": "System.Reflection.Metadata.Ecma335.EventMapTableReader",
+   "name": "EventMapTableReader",
+   "namespace": "System.Reflection.Metadata.Ecma335",
+   "image": "Sentry.System.Reflection.Metadata.dll"
+  },
+  {
+   "index": 13548,
+   "full": "System.Reflection.Metadata.Ecma335.PropertyMapTableReader",
+   "name": "PropertyMapTableReader",
+   "namespace": "System.Reflection.Metadata.Ecma335",
+   "image": "Sentry.System.Reflection.Metadata.dll"
+  },
+  {
+   "index": 13555,
+   "full": "System.Reflection.Metadata.Ecma335.ImplMapTableReader",
+   "name": "ImplMapTableReader",
+   "namespace": "System.Reflection.Metadata.Ecma335",
+   "image": "Sentry.System.Reflection.Metadata.dll"
+  },
+  {
+   "index": 13558,
+   "full": "System.Reflection.Metadata.Ecma335.EnCMapTableReader",
+   "name": "EnCMapTableReader",
+   "namespace": "System.Reflection.Metadata.Ecma335",
+   "image": "Sentry.System.Reflection.Metadata.dll"
+  },
+  {
+   "index": 13586,
+   "full": "System.Reflection.Internal.MemoryMappedFileBlock",
+   "name": "MemoryMappedFileBlock",
+   "namespace": "System.Reflection.Internal",
+   "image": "Sentry.System.Reflection.Metadata.dll"
+  },
+  {
+   "index": 13604,
+   "full": "System.Reflection.Internal.MemoryMapLightUp",
+   "name": "MemoryMapLightUp",
+   "namespace": "System.Reflection.Internal",
+   "image": "Sentry.System.Reflection.Metadata.dll"
+  },
+  {
+   "index": 13713,
+   "full": "HeightmapChangedCallback",
+   "name": "HeightmapChangedCallback",
+   "namespace": "",
+   "image": "UnityEngine.TerrainModule.dll"
+  },
+  {
+   "index": 13726,
+   "full": "UnityEngine.TerrainHeightmapSyncControl",
+   "name": "TerrainHeightmapSyncControl",
+   "namespace": "UnityEngine",
+   "image": "UnityEngine.TerrainModule.dll"
+  },
+  {
+   "index": 13729,
+   "full": "UnityEngine.TerrainUtils.TerrainMapStatusCode",
+   "name": "TerrainMapStatusCode",
+   "namespace": "UnityEngine.TerrainUtils",
+   "image": "UnityEngine.TerrainModule.dll"
+  },
+  {
+   "index": 13733,
+   "full": "UnityEngine.TerrainUtils.TerrainMap",
+   "name": "TerrainMap",
+   "namespace": "UnityEngine.TerrainUtils",
+   "image": "UnityEngine.TerrainModule.dll"
+  },
+  {
+   "index": 13740,
+   "full": "SplatmapUserData",
+   "name": "SplatmapUserData",
+   "namespace": "",
+   "image": "UnityEngine.TerrainModule.dll"
+  },
+  {
+   "index": 14422,
+   "full": "System.Text.Encodings.Web.AsciiByteMap",
+   "name": "AsciiByteMap",
+   "namespace": "System.Text.Encodings.Web",
+   "image": "Sentry.System.Text.Encodings.Web.dll"
+  },
+  {
+   "index": 14423,
+   "full": "<Bitmap>e__FixedBuffer",
+   "name": "<Bitmap>e__FixedBuffer",
+   "namespace": "",
+   "image": "Sentry.System.Text.Encodings.Web.dll"
+  },
+  {
+   "index": 14424,
+   "full": "System.Text.Encodings.Web.AllowedBmpCodePointsBitmap",
+   "name": "AllowedBmpCodePointsBitmap",
+   "namespace": "System.Text.Encodings.Web",
+   "image": "Sentry.System.Text.Encodings.Web.dll"
+  },
+  {
+   "index": 14448,
+   "full": "UnityEngine.Tilemaps.ITilemap",
+   "name": "ITilemap",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14450,
+   "full": "UnityEngine.Tilemaps.Tile",
+   "name": "Tile",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14451,
+   "full": "UnityEngine.Tilemaps.TileBase",
+   "name": "TileBase",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14455,
+   "full": "UnityEngine.Tilemaps.Tilemap",
+   "name": "Tilemap",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14456,
+   "full": "UnityEngine.Tilemaps.TileFlags",
+   "name": "TileFlags",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14457,
+   "full": "UnityEngine.Tilemaps.TileAnimationFlags",
+   "name": "TileAnimationFlags",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14461,
+   "full": "UnityEngine.Tilemaps.TilemapRenderer",
+   "name": "TilemapRenderer",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14462,
+   "full": "UnityEngine.Tilemaps.TileData",
+   "name": "TileData",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14463,
+   "full": "UnityEngine.Tilemaps.TileDataNative",
+   "name": "TileDataNative",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14464,
+   "full": "UnityEngine.Tilemaps.TileChangeData",
+   "name": "TileChangeData",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14465,
+   "full": "UnityEngine.Tilemaps.TileAnimationData",
+   "name": "TileAnimationData",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  },
+  {
+   "index": 14466,
+   "full": "UnityEngine.Tilemaps.TilemapCollider2D",
+   "name": "TilemapCollider2D",
+   "namespace": "UnityEngine.Tilemaps",
+   "image": "UnityEngine.TilemapModule.dll"
+  }
+ ],
+ "typeDefsCount": 14968
+}

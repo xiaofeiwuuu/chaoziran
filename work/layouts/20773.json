@@ -1,0 +1,63 @@
+{
+ "spaceId": 20773,
+ "time": "2026-12-10 15:57:31",
+ "source": "work/capture/layout_20773.bin",
+ "map": "古蜀遗迹",
+ "family": "DG",
+ "style": "多层（按 y 聚类）",
+ "doors": 0,
+ "rooms": 44,
+ "floors": [
+  {
+   "label": "地面",
+   "y": -1.65,
+   "rooms": 0
+  },
+  {
+   "label": "B1",
+   "y": -91.88,
+   "rooms": 1
+  },
+  {
+   "label": "B2",
+   "y": -100.0,
+   "rooms": 38
+  },
+  {
+   "label": "B3",
+   "y": -108.12,
+   "rooms": 10
+  }
+ ],
+ "stairs": 5,
+ "marks": {
+  "chest": 10,
+  "trap": 2,
+  "entrance": 2,
+  "mound": 9,
+  "dragon": 1,
+  "shop": 0,
+  "jar": 30
+ },
+ "room_types": {
+  "DG_PassageD(800009)": 9,
+  "DG_PassageE(800010)": 7,
+  "DG_PassageF(800011)": 4,
+  "DG_PassageA(800006)": 4,
+  "DG_PassageB(800007)": 4,
+  "DG_plateCRoom(800012)": 4,
+  "DG_PassageC(800008)": 4,
+  "DG_Stash(800015)": 2,
+  "DG_StoreroomB(800016)": 2,
+  "DG_MainRoom(800004)": 1,
+  "DG_Nuclear(800005)": 1,
+  "DG_HoleRoom(800002)": 1,
+  "DG_ComputerRoom(800001)": 1
+ },
+ "unknown_room_prefabs": {},
+ "warn": [
+  "占地靠推测: Nuclear=scaled (2, 3)"
+ ],
+ "entities": 1677,
+ "preview": "work/layouts/20773_preview.png"
+}

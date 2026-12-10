@@ -1,0 +1,7176 @@
+{
+ "AK.Wwise.Unity.API.WwiseTypes_200.dll": {
+  "size": 15872,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 7868,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    },
+    {
+     "off": 8780,
+     "str": "FormerlySerializedAsAttribute",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 11540,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [],
+   "pvp": []
+  }
+ },
+ "AK.Wwise.Unity.API_100.dll": {
+  "size": 301568,
+  "mz": true,
+  "hits": {
+   "socket": [
+    {
+     "off": 282699,
+     "str": "The maximum number of game-defined auxiliary sends that can originate from a single emitter. An emitter can send to its own Room and to all adjacent Rooms if the emitter and listener are in the same R",
+     "pat": "\\bsend\\b"
+    }
+   ],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 178198,
+     "str": "CSharp_AkSerializedCallbackHeader_GetData",
+     "pat": "Serialize"
+    },
+    {
+     "off": 178730,
+     "str": "CSharp_AkCallbackSerializer_AudioSourceChangeCallbackFunc",
+     "pat": "Serialize"
+    },
+    {
+     "off": 182385,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    },
+    {
+     "off": 191741,
+     "str": "FormerlySerializedAsAttribute",
+     "pat": "Serialize"
+    },
+    {
+     "off": 193660,
+     "str": "CSharp_AkChannelConfig_Serialize",
+     "pat": "Serialize"
+    },
+    {
+     "off": 193693,
+     "str": "CSharp_AkChannelConfig_Deserialize",
+     "pat": "Deserialize"
+    },
+    {
+     "off": 198231,
+     "str": "CSharp_AkCallbackSerializer_Lock",
+     "pat": "Serialize"
+    },
+    {
+     "off": 198264,
+     "str": "CSharp_AkCallbackSerializer_Unlock",
+     "pat": "Serialize"
+    },
+    {
+     "off": 198946,
+     "str": "Marshal",
+     "pat": "\\bMarshal\\b"
+    },
+    {
+     "off": 200634,
+     "str": "CSharp_AkCallbackSerializer_Term",
+     "pat": "Serialize"
+    },
+    {
+     "off": 207533,
+     "str": "CSharp_delete_AkSerializedCallbackHeader",
+     "pat": "Serialize"
+    },
+    {
+     "off": 207574,
+     "str": "CSharp_new_AkSerializedCallbackHeader",
+     "pat": "Serialize"
+    },
+    {
+     "off": 209416,
+     "str": "CSharp_delete_AkCallbackSerializer",
+     "pat": "Serialize"
+    },
+    {
+     "off": 209451,
+     "str": "CSharp_new_AkCallbackSerializer",
+     "pat": "Serialize"
+    },
+    {
+     "off": 223223,
+     "str": "CSharp_AkSerializedCallbackHeader_pPackage_get",
+     "pat": "Serialize"
+    },
+    {
+     "off": 224551,
+     "str": "CSharp_AkSerializedCallbackHeader_eType_get",
+     "pat": "Serialize"
+    },
+    {
+     "off": 233438,
+     "str": "CSharp_AkSerializedCallbackHeader_pNext_get",
+     "pat": "Serialize"
+    },
+    {
+     "off": 245660,
+     "str": "CSharp_AkCallbackSerializer_Init",
+     "pat": "Serialize"
+    },
+    {
+     "off": 249061,
+     "str": "CSharp_AkCallbackSerializer_SetLocalOutput",
+     "pat": "Serialize"
+    },
+    {
+     "off": 290105,
+     "str": "B\\Assets\\Wwise\\API\\Runtime\\Generated\\Common\\AkCallbackSerializer.cs",
+     "pat": "Serialize"
+    },
+    {
+     "off": 292839,
+     "str": "H\\Assets\\Wwise\\API\\Runtime\\Generated\\Common\\AkSerializedCallbackHeader.cs",
+     "pat": "Serialize"
+    },
+    {
+     "off": 296901,
+     "str": "|AkCallbackSerializer",
+     "pat": "Serialize"
+    },
+    {
+     "off": 298027,
+     "str": "|AkSerializedCallbackHeader",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 288681,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 181440,
+     "str": "AkGlobalCallbackLocation_PostMessagesProcessed",
+     "pat": "Message"
+    },
+    {
+     "off": 183004,
+     "str": "ConnectionType_GameDefSend",
+     "pat": "Connection"
+    },
+    {
+     "off": 183031,
+     "str": "ConnectionType_UserDefSend",
+     "pat": "Connection"
+    },
+    {
+     "off": 183058,
+     "str": "ConnectionType_ReflectionsSend",
+     "pat": "Connection"
+    },
+    {
+     "off": 184854,
+     "str": "m_AudioSessionMode",
+     "pat": "Session"
+    },
+    {
+     "off": 185195,
+     "str": "ErrorCode_XboxACPMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 185220,
+     "str": "ErrorLevel_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 185239,
+     "str": "ErrorCode_GameMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 185261,
+     "str": "ParseCallbackInfoMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 185286,
+     "str": "ErrorCode_TestMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 185308,
+     "str": "ErrorCode_ReplayMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 189935,
+     "str": "AkConnectionType",
+     "pat": "Connection"
+    },
+    {
+     "off": 207722,
+     "str": "AkGlobalCallbackLocation_PreProcessMessageQueueForRender",
+     "pat": "Message"
+    },
+    {
+     "off": 216500,
+     "str": "m_AudioSessionCategoryOptions",
+     "pat": "Session"
+    },
+    {
+     "off": 219258,
+     "str": "ConnectionType_Direct",
+     "pat": "Connection"
+    },
+    {
+     "off": 250975,
+     "str": "m_AudioSessionCategory",
+     "pat": "Session"
+    },
+    {
+     "off": 286785,
+     "str": "sThe IDs of the iOS audio session categories, useful for defining app-level audio behaviours such as inter-app audio mixing policies and audio routing behaviours.These IDs are functionally equivalent ",
+     "pat": "Session"
+    },
+    {
+     "off": 287164,
+     "str": "EThe IDs of the iOS audio session category options, used for customizing the audio session category features. These IDs are functionally equivalent to the corresponding constants defined by the iOS au",
+     "pat": "Session"
+    },
+    {
+     "off": 287557,
+     "str": ">The IDs of the iOS audio session modes, used for customizing the audio session for typical app types. These IDs are functionally equivalent to the corresponding constants defined by the iOS audio ses",
+     "pat": "Session"
+    }
+   ],
+   "pvp": [
+    {
+     "off": 282699,
+     "str": "The maximum number of game-defined auxiliary sends that can originate from a single emitter. An emitter can send to its own Room and to all adjacent Rooms if the emitter and listener are in the same R",
+     "pat": "\\bRoom\\b"
+    }
+   ]
+  }
+ },
+ "AK.Wwise.Unity.MonoBehaviour_300.dll": {
+  "size": 75264,
+  "mz": true,
+  "hits": {
+   "socket": [
+    {
+     "off": 62234,
+     "str": "The early reflections send volume for all sounds playing on this particular game object. It is combined with the early reflections volume specified in the authoring tool.",
+     "pat": "\\bsend\\b"
+    },
+    {
+     "off": 64216,
+     "str": "Send level for sounds that are posted on the room game object; adds reverb to ambience and room tones. Valid range: (0.f-1.f). A value of 0 disables the aux send.",
+     "pat": "\\bsend\\b"
+    },
+    {
+     "off": 64724,
+     "str": "(DEPRECATED) As of 2019.2, the early reflections send volume can be set per sound, in the Authoring tool, or for all sunds playing on a game object, with the AkEarlyReflections component.",
+     "pat": "\\bsend\\b"
+    },
+    {
+     "off": 65375,
+     "str": "-The mesh to send to Spatial Audio as a Geometry Set. If this GameObject has a MeshFilter component, you can leave this parameter to None to use the same mesh for Spatial Audio. Otherwise, this parame",
+     "pat": "\\bsend\\b"
+    }
+   ],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 41993,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    },
+    {
+     "off": 44799,
+     "str": "FormerlySerializedAsAttribute",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 68591,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 42823,
+     "str": "SendMessage",
+     "pat": "Message"
+    }
+   ],
+   "pvp": [
+    {
+     "off": 63299,
+     "str": "Set this Room as a Reverb Zone. Sound propagates between the Reverb Zone and its parent Room as if it were the same Room without the need for a connecting Portal. This is automatically populated by th",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 63559,
+     "str": "Set this Room as the parent of the Reverb Zone. Sound propagates between the Reverb Zone and its parent Room as if it were the same Room without the need for a connecting Portal. A parent Room can hav",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 65036,
+     "str": "(DEPRECATED) As of 2019.2, the Room Reverb Aux Bus Gain is set by the Game-Defined Auxiliary Sends Volume in the Sound Property Editor in the Authoring tool.",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 66400,
+     "str": "M(Deprecated) Associate this AkSurfaceReflector component with a Room. This property is deprecated and will be removed in a future version. We recommend not using it by leaving it set to None. Associa",
+     "pat": "\\bRoom\\b"
+    }
+   ]
+  }
+ },
+ "AK.Wwise.Unity.Timeline_300.dll": {
+  "size": 20992,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 12200,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 17982,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [],
+   "pvp": []
+  }
+ },
+ "Ak.Wwise.Api.WAAPI_300.dll": {
+  "size": 48128,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [
+    {
+     "off": 24996,
+     "str": "get_WebSocketErrorCode",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 25488,
+     "str": "WebSocketMessageType",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 25742,
+     "str": "WebSocketState",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 27000,
+     "str": "WebSocketException",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 27505,
+     "str": "WebSocketError",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 28390,
+     "str": "System.Net.WebSockets",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 28459,
+     "str": "WebSocketCloseStatus",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 28666,
+     "str": "ClientWebSocket",
+     "pat": "WebSocket"
+    },
+    {
+     "off": 28746,
+     "str": "WebSocketReceiveResult",
+     "pat": "WebSocket"
+    }
+   ],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 24819,
+     "str": "<Json>k__BackingField",
+     "pat": "\\bJson\\b"
+    },
+    {
+     "off": 25257,
+     "str": "UnityEngine.JSONSerializeModule",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 44733,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 22054,
+     "str": "<ReceiveMessage>b__24_0",
+     "pat": "Message"
+    },
+    {
+     "off": 22440,
+     "str": "<ReceiveMessage>d__24",
+     "pat": "Message"
+    },
+    {
+     "off": 23820,
+     "str": "get_MessageId",
+     "pat": "Message"
+    },
+    {
+     "off": 23834,
+     "str": "set_MessageId",
+     "pat": "Message"
+    },
+    {
+     "off": 24671,
+     "str": "<MessageId>k__BackingField",
+     "pat": "Message"
+    },
+    {
+     "off": 25040,
+     "str": "ReceiveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 25055,
+     "str": "get_EndOfMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 25072,
+     "str": "ErrorMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 25488,
+     "str": "WebSocketMessageType",
+     "pat": "Message"
+    },
+    {
+     "off": 27724,
+     "str": "Messages",
+     "pat": "Message"
+    },
+    {
+     "off": 28480,
+     "str": "getConnectionStatus",
+     "pat": "Connection"
+    },
+    {
+     "off": 44234,
+     "str": "Wamp+<ReceiveMessage>d__24",
+     "pat": "Message"
+    },
+    {
+     "off": 45388,
+     "str": "|ErrorMessage",
+     "pat": "Message"
+    }
+   ],
+   "pvp": [
+    {
+     "off": 26300,
+     "str": "Match",
+     "pat": "\\bMatch\\b"
+    }
+   ]
+  }
+ },
+ "GAMI.Runtime_400.dll": {
+  "size": 258048,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 160089,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    },
+    {
+     "off": 174702,
+     "str": "Marshal",
+     "pat": "\\bMarshal\\b"
+    },
+    {
+     "off": 181486,
+     "str": "BinaryReader",
+     "pat": "BinaryReader"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 245203,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 157386,
+     "str": "get_AudioEventMessageDic",
+     "pat": "Message"
+    },
+    {
+     "off": 157411,
+     "str": "_audioEventMessageDic",
+     "pat": "Message"
+    },
+    {
+     "off": 162998,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 163010,
+     "str": "AudioEventMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 254840,
+     "str": "GAMI|AudioEventMessage",
+     "pat": "Message"
+    }
+   ],
+   "pvp": []
+  }
+ },
+ "HBAO.Universal.Runtime_100.dll": {
+  "size": 39936,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 22225,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 35928,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [],
+   "pvp": []
+  }
+ },
+ "IL2CppScripts_0.dll": {
+  "size": 225792,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 145708,
+     "str": "UnityEngine.JSONSerializeModule",
+     "pat": "Serialize"
+    },
+    {
+     "off": 153946,
+     "str": "Marshal",
+     "pat": "\\bMarshal\\b"
+    },
+    {
+     "off": 154767,
+     "str": "Effect_MemoryStream",
+     "pat": "MemoryStream"
+    },
+    {
+     "off": 159506,
+     "str": "BinaryReader",
+     "pat": "BinaryReader"
+    },
+    {
+     "off": 219924,
+     "str": "@\\Assets\\IL2CPPScripts\\Init\\Loader\\Configs\\Effect_MemoryStream.cs",
+     "pat": "MemoryStream"
+    },
+    {
+     "off": 222722,
+     "str": "|Effect_MemoryStream",
+     "pat": "MemoryStream"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 217938,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 136464,
+     "str": "<SpeedHeartbeat>b__0",
+     "pat": "Heartbeat"
+    },
+    {
+     "off": 142176,
+     "str": "add_logMessageReceived",
+     "pat": "Message"
+    },
+    {
+     "off": 142199,
+     "str": "remove_logMessageReceived",
+     "pat": "Message"
+    },
+    {
+     "off": 144229,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 146253,
+     "str": "set_ConnectionGroupName",
+     "pat": "Connection"
+    },
+    {
+     "off": 164665,
+     "str": "PumpSpeedHeartbeat",
+     "pat": "Heartbeat"
+    },
+    {
+     "off": 165438,
+     "str": "set_DefaultConnectionLimit",
+     "pat": "Connection"
+    }
+   ],
+   "pvp": [
+    {
+     "off": 151805,
+     "str": "Match",
+     "pat": "\\bMatch\\b"
+    }
+   ]
+  }
+ },
+ "PluginsAVProVideo_100.dll": {
+  "size": 111616,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 73450,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 105912,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 74528,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 74540,
+     "str": "GetErrorMessage",
+     "pat": "Message"
+    }
+   ],
+   "pvp": []
+  }
+ },
+ "PluginsBase_100.dll": {
+  "size": 102912,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 66167,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    },
+    {
+     "off": 70096,
+     "str": "UnityEngine.ISerializationCallbackReceiver.OnBeforeSerialize",
+     "pat": "Serialize"
+    },
+    {
+     "off": 70157,
+     "str": "UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize",
+     "pat": "Deserialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 94766,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 75924,
+     "str": "s_lastHeartbeatMs",
+     "pat": "Heartbeat"
+    },
+    {
+     "off": 77646,
+     "str": "Heartbeat",
+     "pat": "Heartbeat"
+    }
+   ],
+   "pvp": []
+  }
+ },
+ "PluginsDunGen_100.dll": {
+  "size": 5120,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [],
+   "crypto": [
+    {
+     "off": 3260,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [],
+   "pvp": []
+  }
+ },
+ "PluginsInit_300.dll": {
+  "size": 2203136,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 1125407,
+     "str": "get_SerializeData",
+     "pat": "Serialize"
+    },
+    {
+     "off": 1125425,
+     "str": "ClothSerializeData",
+     "pat": "Serialize"
+    },
+    {
+     "off": 1138151,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    },
+    {
+     "off": 1177495,
+     "str": "FormerlySerializedAsAttribute",
+     "pat": "Serialize"
+    },
+    {
+     "off": 1181922,
+     "str": "Serialize",
+     "pat": "Serialize"
+    },
+    {
+     "off": 1181932,
+     "str": "Deserialize",
+     "pat": "Deserialize"
+    },
+    {
+     "off": 1194623,
+     "str": "Marshal",
+     "pat": "\\bMarshal\\b"
+    },
+    {
+     "off": 1199797,
+     "str": "MemoryStream",
+     "pat": "MemoryStream"
+    },
+    {
+     "off": 1218800,
+     "str": "BinaryReader",
+     "pat": "BinaryReader"
+    },
+    {
+     "off": 1227915,
+     "str": "BinaryWriter",
+     "pat": "BinaryWriter"
+    },
+    {
+     "off": 2107494,
+     "str": "\"\\Assets\\Plugins\\Json\\SimpleJSON.cs",
+     "pat": "\\bJson\\b"
+    },
+    {
+     "off": 2127551,
+     "str": "2\\Assets\\Plugins\\Spine\\Runtime\\spine-csharp\\Json.cs",
+     "pat": "\\bJson\\b"
+    },
+    {
+     "off": 2194855,
+     "str": "Spine|Json",
+     "pat": "\\bJson\\b"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 1487922,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 1138733,
+     "str": "<errorMessage>k__BackingField",
+     "pat": "Message"
+    },
+    {
+     "off": 1152934,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 1152946,
+     "str": "SendMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 1152958,
+     "str": "add_OnImmediateMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 1152981,
+     "str": "remove_OnImmediateMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 1153007,
+     "str": "get_errorMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 1153024,
+     "str": "set_errorMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 1191709,
+     "str": "onAthenaMessageCallback",
+     "pat": "Message"
+    },
+    {
+     "off": 1191733,
+     "str": "onMessageCallback",
+     "pat": "Message"
+    },
+    {
+     "off": 1205227,
+     "str": "PaintingSession",
+     "pat": "Session"
+    },
+    {
+     "off": 1223631,
+     "str": "ImmediateMessageHandler",
+     "pat": "Message"
+    },
+    {
+     "off": 1240285,
+     "str": "DebugMessages",
+     "pat": "Message"
+    },
+    {
+     "off": 1251289,
+     "str": "SendMessageOptions",
+     "pat": "Message"
+    },
+    {
+     "off": 1297182,
+     "str": "SendMessageToUnity",
+     "pat": "Message"
+    },
+    {
+     "off": 2111907,
+     "str": "S\\Assets\\Plugins\\puzzle-box.render-feature\\ChameleonPaint\\Scripts\\PaintingSession.cs",
+     "pat": "Session"
+    },
+    {
+     "off": 2181517,
+     "str": "|PaintingSession",
+     "pat": "Session"
+    }
+   ],
+   "pvp": [
+    {
+     "off": 1278075,
+     "str": "BattleEnumEvent",
+     "pat": "Battle"
+    },
+    {
+     "off": 1458769,
+     "str": " Z-Fighting",
+     "pat": "Fight"
+    },
+    {
+     "off": 2173997,
+     "str": "EventG|BattleEnumEvent",
+     "pat": "Battle"
+    }
+   ]
+  }
+ },
+ "PluginsNaughtyAttributes_100.dll": {
+  "size": 23040,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 11571,
+     "str": "ShowNonSerializedFieldAttribute",
+     "pat": "Serialize"
+    },
+    {
+     "off": 17208,
+     "str": "n\\Assets\\Plugins\\NaughtyAttributes\\Scripts\\Core\\DrawerAttributes_SpecialCase\\ShowNonSerializedFieldAttribute.cs",
+     "pat": "Serialize"
+    },
+    {
+     "off": 20153,
+     "str": "1NaughtyAttributes|ShowNonSerializedFieldAttribute",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 15159,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 10255,
+     "str": "<Message>k__BackingField",
+     "pat": "Message"
+    },
+    {
+     "off": 10865,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 10877,
+     "str": "set_Message",
+     "pat": "Message"
+    }
+   ],
+   "pvp": []
+  }
+ },
+ "PluginsRmAnimator_200.dll": {
+  "size": 78336,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 55407,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 71072,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [],
+   "pvp": []
+  }
+ },
+ "PluginsUITweener_200.dll": {
+  "size": 56832,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 39256,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 52491,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 39755,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 39767,
+     "str": "SendMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 44246,
+     "str": "SendMessageOptions",
+     "pat": "Message"
+    }
+   ],
+   "pvp": []
+  }
+ },
+ "PluginsZip_100.dll": {
+  "size": 58368,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 43378,
+     "str": "MemoryStream",
+     "pat": "MemoryStream"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 52945,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 40922,
+     "str": "get_Message",
+     "pat": "Message"
+    }
+   ],
+   "pvp": []
+  }
+ },
+ "ScriptCommonUtils_200.dll": {
+  "size": 200192,
+  "mz": true,
+  "hits": {
+   "socket": [],
+   "ws": [],
+   "kcp": [],
+   "serialize": [
+    {
+     "off": 77173,
+     "str": "SerializeExtensionRT",
+     "pat": "Serialize"
+    },
+    {
+     "off": 87744,
+     "str": "UnityEngine.JSONSerializeModule",
+     "pat": "Serialize"
+    },
+    {
+     "off": 94103,
+     "str": "Serialize",
+     "pat": "Serialize"
+    },
+    {
+     "off": 94113,
+     "str": "Deserialize",
+     "pat": "Deserialize"
+    },
+    {
+     "off": 196989,
+     "str": "|SerializeExtensionRT",
+     "pat": "Serialize"
+    },
+    {
+     "off": 198185,
+     "str": "3\\Assets\\Script\\Common\\Utils\\SerializeExtensionRT.cs",
+     "pat": "Serialize"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 196416,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    }
+   ],
+   "netname": [
+    {
+     "off": 83705,
+     "str": "UI_FX_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 83719,
+     "str": "Vote_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 83732,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 83744,
+     "str": "AddCustomBarrageMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 83768,
+     "str": "OnRefreshNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 84077,
+     "str": "OnClubNewMessageChange",
+     "pat": "Message"
+    },
+    {
+     "off": 86130,
+     "str": "ClubMessageEnable",
+     "pat": "Message"
+    },
+    {
+     "off": 89856,
+     "str": "DefaultMessageType",
+     "pat": "Message"
+    },
+    {
+     "off": 91964,
+     "str": "ClubRedPacketMainUpdate",
+     "pat": "Packet"
+    },
+    {
+     "off": 92015,
+     "str": "ClubRedPacketUpdate",
+     "pat": "Packet"
+    },
+    {
+     "off": 93051,
+     "str": "MessageBoardSettingComplete",
+     "pat": "Message"
+    },
+    {
+     "off": 111898,
+     "str": "PlatformSessionErr",
+     "pat": "Session"
+    },
+    {
+     "off": 112548,
+     "str": "ClubMessageTimes",
+     "pat": "Message"
+    },
+    {
+     "off": 115699,
+     "str": "FarmTownReconnect",
+     "pat": "Reconnect"
+    },
+    {
+     "off": 123294,
+     "str": "OnGiftMessageReady",
+     "pat": "Message"
+    }
+   ],
+   "pvp": [
+    {
+     "off": 76070,
+     "str": "BattleRoyaleMainUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 76112,
+     "str": "CommonBattlePassMainUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 76496,
+     "str": "HorRelaxaFightUI",
+     "pat": "Fight"
+    },
+    {
+     "off": 80847,
+     "str": "BattleRoyale_End",
+     "pat": "Battle"
+    },
+    {
+     "off": 86079,
+     "str": "BattleRoyale",
+     "pat": "Battle"
+    },
+    {
+     "off": 87664,
+     "str": "SpearPermanentBattle",
+     "pat": "Battle"
+    },
+    {
+     "off": 94598,
+     "str": "Climbing",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 99150,
+     "str": "CommonBattlePassLevel",
+     "pat": "Battle"
+    },
+    {
+     "off": 101550,
+     "str": "CommonBattlePassFirstIn",
+     "pat": "Battle"
+    },
+    {
+     "off": 107593,
+     "str": "BattleRoyaleEquip",
+     "pat": "Battle"
+    },
+    {
+     "off": 107700,
+     "str": "BattleRoyaleRuleUIAutoPop",
+     "pat": "Battle"
+    },
+    {
+     "off": 124128,
+     "str": "BattleRoyale_Entry",
+     "pat": "Battle"
+    }
+   ]
+  }
+ },
+ "UpdateScript_500.dll": {
+  "size": 30062592,
+  "mz": true,
+  "hits": {
+   "socket": [
+    {
+     "off": 27461474,
+     "str": "System.Net.Sockets",
+     "pat": "System\\.Net\\.Sockets"
+    },
+    {
+     "off": 27495556,
+     "str": "TcpClient",
+     "pat": "\\bTcpClient\\b"
+    },
+    {
+     "off": 27500726,
+     "str": "IPEndPoint",
+     "pat": "\\bIPEndPoint\\b"
+    }
+   ],
+   "ws": [],
+   "kcp": [
+    {
+     "off": 16147703,
+     "str": ")\\Assets\\Script\\Base\\Net\\Kcp\\ByteBuffer.cs",
+     "pat": "\\bKcp\\b"
+    },
+    {
+     "off": 16147752,
+     "str": "\"\\Assets\\Script\\Base\\Net\\Kcp\\Kcp.cs",
+     "pat": "\\bKcp\\b"
+    },
+    {
+     "off": 16147794,
+     "str": ")\\Assets\\Script\\Base\\Net\\Kcp\\UDPSession.cs",
+     "pat": "\\bKcp\\b"
+    },
+    {
+     "off": 16769171,
+     "str": "Kcp|ByteBuffer",
+     "pat": "\\bKcp\\b"
+    },
+    {
+     "off": 16769190,
+     "str": "Kcp|KCP",
+     "pat": "\\bKCP\\b"
+    },
+    {
+     "off": 16769202,
+     "str": "Kcp.KCP|Segment",
+     "pat": "\\bKCP\\b"
+    },
+    {
+     "off": 16769222,
+     "str": "Kcp.KCP|ackItem",
+     "pat": "\\bKCP\\b"
+    },
+    {
+     "off": 16769242,
+     "str": "Kcp|UDPSession",
+     "pat": "\\bKcp\\b"
+    }
+   ],
+   "serialize": [
+    {
+     "off": 16766851,
+     "str": "Douyin.Game|Json",
+     "pat": "\\bJson\\b"
+    },
+    {
+     "off": 16766872,
+     "str": "Douyin.Game.Json|Parser",
+     "pat": "\\bJson\\b"
+    },
+    {
+     "off": 16766900,
+     "str": "Douyin.Game.Json|Serializer",
+     "pat": "\\bJson\\b"
+    },
+    {
+     "off": 25339001,
+     "str": "GJIPJDLMBIB",
+     "pat": "GJIPJDLMBIB"
+    },
+    {
+     "off": 26991242,
+     "str": "SerializeExtensionRT",
+     "pat": "Serialize"
+    },
+    {
+     "off": 26999686,
+     "str": "get_SerializeData",
+     "pat": "Serialize"
+    },
+    {
+     "off": 26999704,
+     "str": "ClothSerializeData",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27036436,
+     "str": "SerializeField",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27156036,
+     "str": "UnityEngine.JSONSerializeModule",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27206907,
+     "str": "NonSerializedAttribute",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27207493,
+     "str": "FormerlySerializedAsAttribute",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27208605,
+     "str": "SerializeValue",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27216511,
+     "str": "UnityEngine.ISerializationCallbackReceiver.OnBeforeSerialize",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27216572,
+     "str": "UnityEngine.ISerializationCallbackReceiver.OnAfterDeserialize",
+     "pat": "Deserialize"
+    },
+    {
+     "off": 27258695,
+     "str": "SerializeString",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27286395,
+     "str": "Marshal",
+     "pat": "\\bMarshal\\b"
+    },
+    {
+     "off": 27286403,
+     "str": "Unmarshal",
+     "pat": "Unmarshal"
+    },
+    {
+     "off": 27303132,
+     "str": "Effect_MemoryStream",
+     "pat": "MemoryStream"
+    },
+    {
+     "off": 27374745,
+     "str": "MarshalTo",
+     "pat": "Marshal"
+    },
+    {
+     "off": 27402195,
+     "str": "SerializeOther",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27414496,
+     "str": "Serializer",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27472472,
+     "str": "SerializeObject",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27542195,
+     "str": "SerializeArray",
+     "pat": "Serialize"
+    },
+    {
+     "off": 27545884,
+     "str": "UnmarshalIdOnly",
+     "pat": "Unmarshal"
+    }
+   ],
+   "crypto": [
+    {
+     "off": 25166741,
+     "str": "SHA256",
+     "pat": "\\bSHA256\\b"
+    },
+    {
+     "off": 27106634,
+     "str": "CryptoStreamMode",
+     "pat": "CryptoStream"
+    },
+    {
+     "off": 27303008,
+     "str": "CryptoStream",
+     "pat": "CryptoStream"
+    }
+   ],
+   "netname": [
+    {
+     "off": 16147794,
+     "str": ")\\Assets\\Script\\Base\\Net\\Kcp\\UDPSession.cs",
+     "pat": "Session"
+    },
+    {
+     "off": 16147884,
+     "str": "%\\Assets\\Script\\Base\\Net\\NetManager.cs",
+     "pat": "NetManager"
+    },
+    {
+     "off": 16162064,
+     "str": "/\\Assets\\Script\\Config\\BattleRoyaleSession.pb.cs",
+     "pat": "Session"
+    },
+    {
+     "off": 16162739,
+     "str": "3\\Assets\\Script\\Config\\CommonQualifyingSession.pb.cs",
+     "pat": "Session"
+    },
+    {
+     "off": 16170790,
+     "str": "-\\Assets\\Script\\Config\\QualifyingSession.pb.cs",
+     "pat": "Session"
+    },
+    {
+     "off": 16172013,
+     "str": "1\\Assets\\Script\\Config\\SpecialMissionSession.pb.cs",
+     "pat": "Session"
+    },
+    {
+     "off": 16174346,
+     "str": "!\\Assets\\Script\\Message\\base.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174387,
+     "str": " \\Assets\\Script\\Message\\bbs.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174427,
+     "str": "!\\Assets\\Script\\Message\\chat.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174468,
+     "str": "*\\Assets\\Script\\Message\\chatNetHandle.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174518,
+     "str": "&\\Assets\\Script\\Message\\clientuse.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174564,
+     "str": "%\\Assets\\Script\\Message\\climbing.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174609,
+     "str": "$\\Assets\\Script\\Message\\control.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174653,
+     "str": "!\\Assets\\Script\\Message\\cook.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174694,
+     "str": "!\\Assets\\Script\\Message\\farm.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174735,
+     "str": "!\\Assets\\Script\\Message\\gate.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174776,
+     "str": "!\\Assets\\Script\\Message\\home.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174817,
+     "str": "\"\\Assets\\Script\\Message\\logic.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174859,
+     "str": "+\\Assets\\Script\\Message\\logicNetHandle.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174910,
+     "str": "$\\Assets\\Script\\Message\\logic_2.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16174954,
+     "str": "+\\Assets\\Script\\Message\\logic_activity.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175005,
+     "str": "(\\Assets\\Script\\Message\\logic_gacha.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175053,
+     "str": "&\\Assets\\Script\\Message\\logic_pet.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175099,
+     "str": "\"\\Assets\\Script\\Message\\login.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175141,
+     "str": "!\\Assets\\Script\\Message\\push.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175182,
+     "str": "\"\\Assets\\Script\\Message\\scene.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175224,
+     "str": "\"\\Assets\\Script\\Message\\space.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175266,
+     "str": "!\\Assets\\Script\\Message\\team.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175307,
+     "str": "*\\Assets\\Script\\Message\\teamNetHandle.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16175357,
+     "str": " \\Assets\\Script\\Message\\ugc.pb.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16290347,
+     "str": "b\\Assets\\Script\\Modules\\AAA_UGC2.0\\Game\\InGame\\UI\\UGC2InGameUI\\Node\\UGC2BroadcastMessageItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16298694,
+     "str": "Y\\Assets\\Script\\Modules\\AAA_UGC2.0\\Game\\InGame\\UI\\UGC2InGameUI\\UGC2BroadcastMessageItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16456387,
+     "str": "9\\Assets\\Script\\Modules\\AdditionalModule\\CzrProtocol2UI.cs",
+     "pat": "Protocol"
+    },
+    {
+     "off": 16456452,
+     "str": "8\\Assets\\Script\\Modules\\AdditionalModule\\CzrProtocolUI.cs",
+     "pat": "Protocol"
+    },
+    {
+     "off": 16460119,
+     "str": "B\\Assets\\Script\\Modules\\AdditionalModule\\Node\\CzrProtocol2UINode.cs",
+     "pat": "Protocol"
+    },
+    {
+     "off": 16460193,
+     "str": "A\\Assets\\Script\\Modules\\AdditionalModule\\Node\\CzrProtocolUINode.cs",
+     "pat": "Protocol"
+    },
+    {
+     "off": 16472688,
+     "str": "G\\Assets\\Script\\Modules\\Band\\UI\\BandSongManagerUI\\BandSongMessageItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16472853,
+     "str": "P\\Assets\\Script\\Modules\\Band\\UI\\BandSongManagerUI\\Node\\BandSongMessageItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16502648,
+     "str": "B\\Assets\\Script\\Modules\\Club\\ClubHallChatUI\\ClubRedPacketMsgItem.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16503240,
+     "str": "K\\Assets\\Script\\Modules\\Club\\ClubHallChatUI\\Node\\ClubRedPacketMsgItemNode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504016,
+     "str": "A\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketGetUI.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504089,
+     "str": "@\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketItem.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504161,
+     "str": "D\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketRankItem.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504237,
+     "str": "B\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketRankUI.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504311,
+     "str": "F\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketRecordItem.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504389,
+     "str": "D\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketRecordUI.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504465,
+     "str": "B\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketTipsUI.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504539,
+     "str": ">\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\ClubRedPacketUI.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504609,
+     "str": "J\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketGetUINode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504691,
+     "str": "I\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketItemNode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504772,
+     "str": "M\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketRankItemNode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504857,
+     "str": "K\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketRankUINode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16504940,
+     "str": "O\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketRecordItemNode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16505027,
+     "str": "M\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketRecordUINode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16505112,
+     "str": "K\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketTipsUINode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16505195,
+     "str": "G\\Assets\\Script\\Modules\\Club\\ClubRedPacketUI\\Node\\ClubRedPacketUINode.cs",
+     "pat": "Packet"
+    },
+    {
+     "off": 16507157,
+     "str": "2\\Assets\\Script\\Modules\\Club\\Message\\ClubMessage.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16507215,
+     "str": "4\\Assets\\Script\\Modules\\Club\\Message\\ClubMessageOp.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16507275,
+     "str": "8\\Assets\\Script\\Modules\\Club\\Message\\ClubMessageSystem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16507339,
+     "str": "4\\Assets\\Script\\Modules\\Club\\Message\\ClubMessageVM.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16509249,
+     "str": "5\\Assets\\Script\\Modules\\Club\\UI\\HorClubMessageTipUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16509310,
+     "str": "9\\Assets\\Script\\Modules\\Club\\UI\\HorClubMessageTipUINode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16512105,
+     "str": "1\\Assets\\Script\\Modules\\Club\\UI\\ItemMessageClub.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16512162,
+     "str": "5\\Assets\\Script\\Modules\\Club\\UI\\ItemMessageClubNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16547963,
+     "str": "G\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\BoardTipsItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548042,
+     "str": "I\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\ChatMessageItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548123,
+     "str": "F\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\ChildMsgItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548201,
+     "str": "P\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\FarmTownMessageBoardUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548289,
+     "str": "W\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\FarmTownMessageBoardUI_GiftUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548384,
+     "str": "Z\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\FarmTownMessageBoardUI_MessageUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548482,
+     "str": "[\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\FarmTownMessageBoardUI_WishWordUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548581,
+     "str": "I\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\GiftSettingItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548662,
+     "str": "O\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\MessageBoardSettingUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548749,
+     "str": "L\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\MessageSettingItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548833,
+     "str": "H\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\MessageTabItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548913,
+     "str": "L\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\MsgBoardSetTabItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16548997,
+     "str": "P\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\BoardTipsItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549085,
+     "str": "R\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\ChatMessageItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549175,
+     "str": "O\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\ChildMsgItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549262,
+     "str": "Y\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\FarmTownMessageBoardUINode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549359,
+     "str": "R\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\GiftSettingItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549449,
+     "str": "X\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\MessageBoardSettingUINode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549545,
+     "str": "U\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\MessageSettingItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549638,
+     "str": "Q\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\MessageTabItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549727,
+     "str": "U\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\MsgBoardSetTabItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549820,
+     "str": "S\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\ProtecteTimeItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549911,
+     "str": "O\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\TownGiftItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16549998,
+     "str": "R\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\Node\\TownMesNameItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16550088,
+     "str": "J\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\ProtecteTimeItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16550170,
+     "str": "F\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\TownGiftItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16550248,
+     "str": "I\\Assets\\Script\\Modules\\FarmTown\\FarmTownMessageBoardUI\\TownMesNameItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16601151,
+     "str": "E\\Assets\\Script\\Modules\\Intimate\\IntimateUI\\IntimateOnlyMessageItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16601513,
+     "str": "N\\Assets\\Script\\Modules\\Intimate\\IntimateUI\\Node\\IntimateOnlyMessageItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16609694,
+     "str": ".\\Assets\\Script\\Modules\\MessageCenter\\ChatOp.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16609748,
+     "str": "8\\Assets\\Script\\Modules\\MessageCenter\\ChatSoundPlaying.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16609812,
+     "str": "7\\Assets\\Script\\Modules\\MessageCenter\\Data\\ChatDefine.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16609875,
+     "str": "<\\Assets\\Script\\Modules\\MessageCenter\\Data\\ChatListRowBase.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16609943,
+     "str": "6\\Assets\\Script\\Modules\\MessageCenter\\Data\\ChatUtils.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610005,
+     "str": "3\\Assets\\Script\\Modules\\MessageCenter\\Data\\ChatVM.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610064,
+     "str": "=\\Assets\\Script\\Modules\\MessageCenter\\Data\\HomeMsgLocalData.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610133,
+     "str": "C\\Assets\\Script\\Modules\\MessageCenter\\Data\\InGameTeamMsgLocalData.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610208,
+     "str": "?\\Assets\\Script\\Modules\\MessageCenter\\Data\\MsgPrivateInfoPool.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610279,
+     "str": "@\\Assets\\Script\\Modules\\MessageCenter\\Data\\PreviewMsgLocalData.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610351,
+     "str": ">\\Assets\\Script\\Modules\\MessageCenter\\Data\\WorldMsgLocalData.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610421,
+     "str": "G\\Assets\\Script\\Modules\\MessageCenter\\EmojiMenuItem\\ChatEmojiIconItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610500,
+     "str": "K\\Assets\\Script\\Modules\\MessageCenter\\EmojiMenuItem\\ChatEmojiIconItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610583,
+     "str": "G\\Assets\\Script\\Modules\\MessageCenter\\EmojiMenuItem\\ChatEmojiMenuItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610662,
+     "str": "K\\Assets\\Script\\Modules\\MessageCenter\\EmojiMenuItem\\ChatEmojiMenuItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610745,
+     "str": "G\\Assets\\Script\\Modules\\MessageCenter\\EmojiMenuItem\\ChatEmojiTypeItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610824,
+     "str": "K\\Assets\\Script\\Modules\\MessageCenter\\EmojiMenuItem\\ChatEmojiTypeItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610907,
+     "str": "S\\Assets\\Script\\Modules\\MessageCenter\\FriendChatSelectAreaItem\\FriendChatAreaItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16610998,
+     "str": "Y\\Assets\\Script\\Modules\\MessageCenter\\FriendChatSelectAreaItem\\FriendChatSelectAreaItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611095,
+     "str": "\\\\Assets\\Script\\Modules\\MessageCenter\\FriendChatSelectAreaItem\\Node\\FriendChatAreaItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611195,
+     "str": "b\\Assets\\Script\\Modules\\MessageCenter\\FriendChatSelectAreaItem\\Node\\FriendChatSelectAreaItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611301,
+     "str": "K\\Assets\\Script\\Modules\\MessageCenter\\FriendChatTabItem\\FriendChatTabItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611384,
+     "str": "O\\Assets\\Script\\Modules\\MessageCenter\\FriendChatTabItem\\FriendChatTabItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611471,
+     "str": "7\\Assets\\Script\\Modules\\MessageCenter\\HorFriendChatUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611534,
+     "str": ">\\Assets\\Script\\Modules\\MessageCenter\\HorFriendChatUI_Friend.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611604,
+     "str": "<\\Assets\\Script\\Modules\\MessageCenter\\HorFriendChatUI_Home.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611672,
+     "str": "B\\Assets\\Script\\Modules\\MessageCenter\\HorFriendChatUI_InGameTeam.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611746,
+     "str": "?\\Assets\\Script\\Modules\\MessageCenter\\HorFriendChatUI_Setting.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611817,
+     "str": "<\\Assets\\Script\\Modules\\MessageCenter\\HorFriendChatUI_Team.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611885,
+     "str": "=\\Assets\\Script\\Modules\\MessageCenter\\HorFriendChatUI_World.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16611954,
+     "str": "?\\Assets\\Script\\Modules\\MessageCenter\\Item\\ChatNameLayoutItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612025,
+     "str": "C\\Assets\\Script\\Modules\\MessageCenter\\Item\\ChatNameLayoutItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612100,
+     "str": ";\\Assets\\Script\\Modules\\MessageCenter\\MassageCenterSystem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612167,
+     "str": "@\\Assets\\Script\\Modules\\MessageCenter\\MassageCenterSystem_Data.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612239,
+     "str": "?\\Assets\\Script\\Modules\\MessageCenter\\MassageCenterSystem_Net.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612310,
+     "str": "<\\Assets\\Script\\Modules\\MessageCenter\\MassageCenterVisitor.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612378,
+     "str": "8\\Assets\\Script\\Modules\\MessageCenter\\MassageLocalData.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612442,
+     "str": "P\\Assets\\Script\\Modules\\MessageCenter\\PreviewChatItem\\Node\\PreviewChatItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612530,
+     "str": "S\\Assets\\Script\\Modules\\MessageCenter\\PreviewChatItem\\Node\\PreviewChatMsgItemNode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612621,
+     "str": "G\\Assets\\Script\\Modules\\MessageCenter\\PreviewChatItem\\PreviewChatItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612700,
+     "str": "J\\Assets\\Script\\Modules\\MessageCenter\\PreviewChatItem\\PreviewChatMsgItem.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16612782,
+     "str": "G\\Assets\\Script\\Modules\\MessageCenter\\TargetBtnMaskUI\\TargetBtnMaskUI.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16658928,
+     "str": "B\\Assets\\Script\\Modules\\Redpoint\\RedPointCtr\\ClubMessageRedPoint.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16733164,
+     "str": "9\\Assets\\Script\\Modules\\TechnologyBrand\\TBMessageDialog.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756176,
+     "str": "1\\Assets\\Script\\NativeMessage\\INativeMsgReceive.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756233,
+     "str": ".\\Assets\\Script\\NativeMessage\\INativeMsgSend.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756287,
+     "str": "4\\Assets\\Script\\NativeMessage\\INativeMsgSend_China.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756347,
+     "str": "4\\Assets\\Script\\NativeMessage\\INativeMsgSend_World.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756407,
+     "str": ",\\Assets\\Script\\NativeMessage\\NativeDefine.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756459,
+     "str": "1\\Assets\\Script\\NativeMessage\\NativeDefine_Test.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756516,
+     "str": "/\\Assets\\Script\\NativeMessage\\NativeErrorCode.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756571,
+     "str": "6\\Assets\\Script\\NativeMessage\\NativeErrorCode_MobAds.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756633,
+     "str": ";\\Assets\\Script\\NativeMessage\\NativeHelprs\\LocationHelper.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756700,
+     "str": "7\\Assets\\Script\\NativeMessage\\NativeHelprs\\PushHelper.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756763,
+     "str": "0\\Assets\\Script\\NativeMessage\\NativeMsgManager.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756819,
+     "str": "+\\Assets\\Script\\NativeMessage\\NativeMsgPC.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756870,
+     "str": "1\\Assets\\Script\\NativeMessage\\NativeMsgReceiver.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756927,
+     "str": "6\\Assets\\Script\\NativeMessage\\NativeMsgSenderAndroid.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16756989,
+     "str": "3\\Assets\\Script\\NativeMessage\\NativeMsgSenderNull.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757048,
+     "str": "B\\Assets\\Script\\NativeMessage\\NativeReport\\AppsFlyerEventsReport.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757122,
+     "str": "A\\Assets\\Script\\NativeMessage\\NativeReport\\FacebookEventsReport.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757195,
+     "str": "=\\Assets\\Script\\NativeMessage\\NativeReport\\KuaishouAdDefine.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757264,
+     "str": "=\\Assets\\Script\\NativeMessage\\NativeReport\\KuaishouAdReport.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757333,
+     "str": "<\\Assets\\Script\\NativeMessage\\NativeReport\\NativeReportMgr.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757401,
+     "str": "9\\Assets\\Script\\NativeMessage\\SdkInit\\GiantSDKInitiator.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757466,
+     "str": "9\\Assets\\Script\\NativeMessage\\SdkInit\\PermissionRequest.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16757531,
+     "str": "4\\Assets\\Script\\NativeMessage\\SdkInit\\SdkInitiator.cs",
+     "pat": "Message"
+    },
+    {
+     "off": 16768156,
+     "str": "!Je.Base.NavMesh|OffMeshConnection",
+     "pat": "Connection"
+    },
+    {
+     "off": 16768234,
+     "str": "%Je.Base.NavMesh|OffMeshConnectionList",
+     "pat": "Connection"
+    },
+    {
+     "off": 16769242,
+     "str": "Kcp|UDPSession",
+     "pat": "Session"
+    },
+    {
+     "off": 16769295,
+     "str": "Je.Base.Net|NetManager",
+     "pat": "NetManager"
+    },
+    {
+     "off": 16797219,
+     "str": "DataConfig|MessageTypeConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16797251,
+     "str": "!DataConfig|MessageTypeConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16797290,
+     "str": "DataConfig|CustomMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16797324,
+     "str": "#DataConfig|CustomMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16797365,
+     "str": "DataConfig|WheelMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16797398,
+     "str": "\"DataConfig|WheelMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16797503,
+     "str": "DataConfig|SystemMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16797537,
+     "str": "#DataConfig|SystemMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16797578,
+     "str": "DataConfig|DefaultMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16797613,
+     "str": "$DataConfig|DefaultMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16849760,
+     "str": "!DataConfig|RoomQuickMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16849798,
+     "str": "&DataConfig|RoomQuickMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16856816,
+     "str": "DataConfig|TownMessageTabConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16856851,
+     "str": "$DataConfig|TownMessageTabConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16859522,
+     "str": "'DataConfig|TownMessageBoardUISkinConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 16859566,
+     "str": ",DataConfig|TownMessageBoardUISkinConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 16885635,
+     "str": "cmdmsg|ReqGetMessageRecord",
+     "pat": "Message"
+    },
+    {
+     "off": 16885666,
+     "str": "cmdmsg|RetGetMessageRecord",
+     "pat": "Message"
+    },
+    {
+     "off": 16885755,
+     "str": "cmdmsg|ReqNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16885780,
+     "str": "cmdmsg|RetNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16885805,
+     "str": "cmdmsg|MsgMessageDetail",
+     "pat": "Message"
+    },
+    {
+     "off": 16887228,
+     "str": "cmdmsg|ReqGetGloryTitleMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16887263,
+     "str": "cmdmsg|RetGetGloryTitleMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16893822,
+     "str": "cmdmsg|ReqReadNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16893851,
+     "str": "cmdmsg|RetReadNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16898659,
+     "str": "cmdmsg|ReqUpdateLoginSession",
+     "pat": "Session"
+    },
+    {
+     "off": 16898692,
+     "str": "cmdmsg|RetUpdateLoginSession",
+     "pat": "Session"
+    },
+    {
+     "off": 16902131,
+     "str": "cmdmsg|ReqGetQuickMessageInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 16902165,
+     "str": "cmdmsg|RetGetQuickMessageInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 16902199,
+     "str": "cmdmsg|ReqSetQuickMessageInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 16902233,
+     "str": "cmdmsg|RetSetQuickMessageInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 16951349,
+     "str": "cmdmsg|ReqGetFarmMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16951378,
+     "str": "cmdmsg|RetGetFarmMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16973851,
+     "str": "cmdmsg|ReqCustomBulletMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16973885,
+     "str": "cmdmsg|MsgCustomBulletMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16984713,
+     "str": "cmdmsg|ReqClearReconnectState",
+     "pat": "Reconnect"
+    },
+    {
+     "off": 16984747,
+     "str": "cmdmsg|RetClearReconnectState",
+     "pat": "Reconnect"
+    },
+    {
+     "off": 16986919,
+     "str": "cmdmsg|MsgUGC2ControlMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 16987043,
+     "str": "cmdmsg|MsgUGC2MessageParam",
+     "pat": "Message"
+    },
+    {
+     "off": 16987074,
+     "str": "cmdmsg|MsgUGC2MessageInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 17020071,
+     "str": "&CzrMultiDanceSystem|DanceVisualSession",
+     "pat": "Session"
+    },
+    {
+     "off": 17029133,
+     "str": "|UGC2BroadcastMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 17087216,
+     "str": "|CzrProtocol2UI",
+     "pat": "Protocol"
+    },
+    {
+     "off": 17087236,
+     "str": "|CzrProtocolUI",
+     "pat": "Protocol"
+    },
+    {
+     "off": 17093298,
+     "str": "|BandSongMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 17106604,
+     "str": "|ClubRedPacketMsgItem",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107048,
+     "str": "|ClubRedPacketGetUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107072,
+     "str": "|ClubRedPacketItem",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107095,
+     "str": "ClubRedPacketItem|ItemInputData",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107131,
+     "str": "|ClubRedPacketRankItem",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107158,
+     "str": "|ClubRedPacketRankUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107183,
+     "str": "|ClubRedPacketRecordItem",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107212,
+     "str": "|ClubRedPacketRecordUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107239,
+     "str": "|ClubRedPacketTipsUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 17107264,
+     "str": "|ClubRedPacketUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 17108038,
+     "str": "|ClubMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 17108055,
+     "str": "|ClubMessageOp",
+     "pat": "Message"
+    },
+    {
+     "off": 17108087,
+     "str": "|MessageEnableInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 17108110,
+     "str": "|MessagePushInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 17108131,
+     "str": "|ClubMessageSystem",
+     "pat": "Message"
+    },
+    {
+     "off": 17108154,
+     "str": "|ClubMessageVM",
+     "pat": "Message"
+    },
+    {
+     "off": 17108887,
+     "str": "|HorClubMessageTipUI",
+     "pat": "Message"
+    },
+    {
+     "off": 17109941,
+     "str": "|ItemMessageClub",
+     "pat": "Message"
+    },
+    {
+     "off": 17123595,
+     "str": "|ChatMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 17123634,
+     "str": "|FarmTownMessageBoardUI",
+     "pat": "Message"
+    },
+    {
+     "off": 17123767,
+     "str": "|MessageBoardSettingUI",
+     "pat": "Message"
+    },
+    {
+     "off": 17123794,
+     "str": "|MessageSettingItem",
+     "pat": "Message"
+    },
+    {
+     "off": 17123818,
+     "str": "|MessageTabItem",
+     "pat": "Message"
+    },
+    {
+     "off": 17143529,
+     "str": "|IntimateOnlyMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 17147935,
+     "str": "HorFriendChatUI|MessageItemUI",
+     "pat": "Message"
+    },
+    {
+     "off": 17148327,
+     "str": "|MyChatMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 17165125,
+     "str": "|ClubMessageRedPoint",
+     "pat": "Message"
+    },
+    {
+     "off": 17185331,
+     "str": "|SpaceMeetingMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 17186706,
+     "str": "|MessageData",
+     "pat": "Message"
+    },
+    {
+     "off": 17186723,
+     "str": "|TextMessageData",
+     "pat": "Message"
+    },
+    {
+     "off": 17186744,
+     "str": "|ImageMessageData",
+     "pat": "Message"
+    },
+    {
+     "off": 17186766,
+     "str": "|SpaceVoteMessageData",
+     "pat": "Message"
+    },
+    {
+     "off": 17190721,
+     "str": "|SpaceVoteTipsMessageData",
+     "pat": "Message"
+    },
+    {
+     "off": 17191553,
+     "str": "|SpaceVoteEndMessageData",
+     "pat": "Message"
+    },
+    {
+     "off": 17197088,
+     "str": "|TBMessageDialog",
+     "pat": "Message"
+    },
+    {
+     "off": 17203530,
+     "str": "HorPlayerInfoUI|LeaveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 17203562,
+     "str": "!HorPlayerInfoUI|FirstLeaveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 17203600,
+     "str": "\"HorPlayerInfoUI|SecondLeaveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 17203640,
+     "str": "HorPlayerInfoUI|FoldMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 25148368,
+     "str": "ReloadPrimaryMessageBoardFromClearedSlotPage0",
+     "pat": "Message"
+    },
+    {
+     "off": 25571122,
+     "str": "MessageID",
+     "pat": "Message"
+    },
+    {
+     "off": 26183307,
+     "str": "CzrProtocol2UI",
+     "pat": "Protocol"
+    },
+    {
+     "off": 26185519,
+     "str": "FarmTownMessageBoardUI",
+     "pat": "Message"
+    },
+    {
+     "off": 26186012,
+     "str": "ClubRedPacketRecordUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 26190476,
+     "str": "MessageBoardSettingUI",
+     "pat": "Message"
+    },
+    {
+     "off": 26191973,
+     "str": "ClubRedPacketRankUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 26194010,
+     "str": "CzrProtocolUI",
+     "pat": "Protocol"
+    },
+    {
+     "off": 26194287,
+     "str": "MessageItemUI",
+     "pat": "Message"
+    },
+    {
+     "off": 26198722,
+     "str": "HorClubMessageTipUI",
+     "pat": "Message"
+    },
+    {
+     "off": 26202737,
+     "str": "ClubRedPacketTipsUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 26204196,
+     "str": "ClubRedPacketGetUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 26204523,
+     "str": "ClubRedPacketUI",
+     "pat": "Packet"
+    },
+    {
+     "off": 26424330,
+     "str": "OnThirdLoginWithSessionTokenOK",
+     "pat": "Session"
+    },
+    {
+     "off": 26993010,
+     "str": "GameRecord_MessageImg_ScaleX",
+     "pat": "Message"
+    },
+    {
+     "off": 27000512,
+     "str": "AddSecondMessageCellData",
+     "pat": "Message"
+    },
+    {
+     "off": 27000537,
+     "str": "RemoveSecondMessageCellData",
+     "pat": "Message"
+    },
+    {
+     "off": 27002361,
+     "str": "GetRedPacketData",
+     "pat": "Packet"
+    },
+    {
+     "off": 27006263,
+     "str": "ItemMessageClub",
+     "pat": "Message"
+    },
+    {
+     "off": 27014441,
+     "str": "DefaultMessageId",
+     "pat": "Message"
+    },
+    {
+     "off": 27029716,
+     "str": "NotifyMessageRowHeightChanged",
+     "pat": "Message"
+    },
+    {
+     "off": 27034506,
+     "str": "add_logMessageReceived",
+     "pat": "Message"
+    },
+    {
+     "off": 27034529,
+     "str": "remove_logMessageReceived",
+     "pat": "Message"
+    },
+    {
+     "off": 27079174,
+     "str": "<Message>k__BackingField",
+     "pat": "Message"
+    },
+    {
+     "off": 27087867,
+     "str": "Callback_BecomeWithSessionTokenInBackground",
+     "pat": "Session"
+    },
+    {
+     "off": 27090188,
+     "str": "TBTMessageBoard",
+     "pat": "Message"
+    },
+    {
+     "off": 27093625,
+     "str": "GetMessageRecord",
+     "pat": "Message"
+    },
+    {
+     "off": 27094686,
+     "str": "ChatMessageItem_zd",
+     "pat": "Message"
+    },
+    {
+     "off": 27111079,
+     "str": "LoadMessageBoardSkinImage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111154,
+     "str": "ChatMessageItem_TopImage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111179,
+     "str": "ChatMessageItem_notTopImage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111768,
+     "str": "get_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 27111780,
+     "str": "set_Message",
+     "pat": "Message"
+    },
+    {
+     "off": 27111792,
+     "str": "pClubMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111805,
+     "str": "SetClubMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111820,
+     "str": "SendMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111832,
+     "str": "GetSecondLeaveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111854,
+     "str": "BlackLeaveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111872,
+     "str": "newLeaveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111888,
+     "str": "ReplyLeaveMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111906,
+     "str": "OnSpaceGetMeetingMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111931,
+     "str": "ShowDialogMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111949,
+     "str": "QuickMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111962,
+     "str": "quickMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111975,
+     "str": "PlayNewSystemMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27111996,
+     "str": "GetFarmMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112011,
+     "str": "OnShareAppMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112029,
+     "str": "CallBack_shareAppMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112054,
+     "str": "ShareTeamAppMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112074,
+     "str": "errorMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112087,
+     "str": "ClubChatMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112103,
+     "str": "getMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112114,
+     "str": "CustomBulletMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112134,
+     "str": "ConvertMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112149,
+     "str": "BroadcastMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112166,
+     "str": "ReadNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112181,
+     "str": "CheckChatNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112201,
+     "str": "retNewMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27112215,
+     "str": "newReplyMessage",
+     "pat": "Message"
+    },
+    {
+     "off": 27119259,
+     "str": "MessageBoard3DUIScale",
+     "pat": "Message"
+    },
+    {
+     "off": 27121246,
+     "str": "Intimate_NoMessage_scale",
+     "pat": "Message"
+    },
+    {
+     "off": 27122209,
+     "str": "TownMessageTabConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27126317,
+     "str": "RoomQuickMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27126345,
+     "str": "WheelMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27126369,
+     "str": "SystemMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27126394,
+     "str": "CustomMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27126419,
+     "str": "DefaultMessageConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27128194,
+     "str": "MessageTypeConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27136350,
+     "str": "TownMessageBoardUISkinConfigTable",
+     "pat": "Message"
+    },
+    {
+     "off": 27148850,
+     "str": "ClubMessageEnable",
+     "pat": "Message"
+    },
+    {
+     "off": 27158240,
+     "str": "MessageTabName",
+     "pat": "Message"
+    },
+    {
+     "off": 27160521,
+     "str": "ShanYanProtocolName",
+     "pat": "Protocol"
+    },
+    {
+     "off": 27161375,
+     "str": "set_ConnectionGroupName",
+     "pat": "Connection"
+    },
+    {
+     "off": 27176164,
+     "str": "OnLightFeaturePacketReceivedRoutine",
+     "pat": "Packet"
+    },
+    {
+     "off": 27176200,
+     "str": "OnPacketReceivedRoutine",
+     "pat": "Packet"
+    },
+    {
+     "off": 27176237,
+     "str": "GetLightFeaturePacketRoutine",
+     "pat": "Packet"
+    },
+    {
+     "off": 27176266,
+     "str": "GetPacketRoutine",
+     "pat": "Packet"
+    },
+    {
+     "off": 27180075,
+     "str": "DefaultMessageType",
+     "pat": "Message"
+    },
+    {
+     "off": 27181915,
+     "str": "ProtocolType",
+     "pat": "Protocol"
+    },
+    {
+     "off": 27203495,
+     "str": "ClearReconnectState",
+     "pat": "Reconnect"
+    },
+    {
+     "off": 27216181,
+     "str": "DefaultMessageFontSize",
+     "pat": "Message"
+    },
+    {
+     "off": 27218996,
+     "str": "SkinDisplay_MessageBg",
+     "pat": "Message"
+    },
+    {
+     "off": 27224599,
+     "str": "get_MessageBoardSkinCfg",
+     "pat": "Message"
+    },
+    {
+     "off": 27226428,
+     "str": "TownMessageTabConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27230157,
+     "str": "RoomQuickMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27230180,
+     "str": "WheelMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27230199,
+     "str": "SystemMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27230219,
+     "str": "CustomMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27230239,
+     "str": "DefaultMessageConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27231813,
+     "str": "MessageTypeConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27239246,
+     "str": "TownMessageBoardUISkinConfig",
+     "pat": "Message"
+    },
+    {
+     "off": 27253693,
+     "str": "Record_MessageBg_img",
+     "pat": "Message"
+    },
+    {
+     "off": 27253714,
+     "str": "Intimate_MessageBg_img",
+     "pat": "Message"
+    },
+    {
+     "off": 27253830,
+     "str": "Record_MessageItemResultBg_img",
+     "pat": "Message"
+    },
+    {
+     "off": 27255390,
+     "str": "MessageBoardLoopRowSpacing",
+     "pat": "Message"
+    },
+    {
+     "off": 27262564,
+     "str": "TBMessageDialog",
+     "pat": "Message"
+    },
+    {
+     "off": 27266410,
+     "str": "RebuildMessageBoardHeightsAndRefresh",
+     "pat": "Message"
+    },
+    {
+     "off": 27289267,
+     "str": "MessageInterval",
+     "pat": "Message"
+    },
+    {
+     "off": 27301472,
+     "str": "ShanYanProtocolUrl",
+     "pat": "Protocol"
+    },
+    {
+     "off": 27305149,
+     "str": "MessageTabItem",
+     "pat": "Message"
+    },
+    {
+     "off": 27308940,
+     "str": "ClubRedPacketRecordItem",
+     "pat": "Packet"
+    },
+    {
+     "off": 27309674,
+     "str": "BandSongMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 27309694,
+     "str": "ChatMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 27309710,
+     "str": "UGC2BroadcastMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 27309735,
+     "str": "IntimateOnlyMessageItem",
+     "pat": "Message"
+    },
+    {
+     "off": 27312934,
+     "str": "MessageSettingItem",
+     "pat": "Message"
+    },
+    {
+     "off": 27314660,
+     "str": "ClubRedPacketRankItem",
+     "pat": "Packet"
+    },
+    {
+     "off": 27324655,
+     "str": "ClubRedPacketItem",
+     "pat": "Packet"
+    },
+    {
+     "off": 27334439,
+     "str": "RefreashLeaveMessageNum",
+     "pat": "Message"
+    },
+    {
+     "off": 27340389,
+     "str": "thirdLoginTypeWithSessionToken",
+     "pat": "Session"
+    },
+    {
+     "off": 27340420,
+     "str": "OnThirdLoginWithSessionToken",
+     "pat": "Session"
+    },
+    {
+     "off": 27340449,
+     "str": "OnCNTapTapLoginWithSessionToken",
+     "pat": "Session"
+    },
+    {
+     "off": 27348707,
+     "str": "MessageBoardSetBtnIcon",
+     "pat": "Message"
+    },
+    {
+     "off": 27351846,
+     "str": "PaintingSession",
+     "pat": "Session"
+    },
+    {
+     "off": 27351862,
+     "str": "visualSession",
+     "pat": "Session"
+    },
+    {
+     "off": 27351876,
+     "str": "get_IsSelfInSession",
+     "pat": "Session"
+    },
+    {
+     "off": 27351896,
+     "str": "UpdateLoginSession",
+     "pat": "Session"
+    },
+    {
+     "off": 27351915,
+     "str": "flySession",
+     "pat": "Session"
+    },
+    {
+     "off": 27377261,
+     "str": "GetQuickMessageInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 27377281,
+     "str": "SetQuickMessageInfo",
+     "pat": "Message"
+    },
+    {
+     "off": 27389926,
+     "str": "ClubRedPacketTip",
+     "pat": "Packet"
+    },
+    {
+     "off": 27391334,
+     "str": "get_MessageBoardPrimaryOnlyStamp",
+     "pat": "Message"
+    },
+    {
+     "off": 27415710,
+     "str": "Message3DUIColor",
+     "pat": "Message"
+    },
+    {
+     "off": 27423165,
+     "str": "Intimate_NoMessageTxt_color",
+     "pat": "Message"
+    },
+    {
+     "off": 27423193,
+     "str": "Record_MessageItemTxt_color",
+     "pat": "Message"
+    },
+    {
+     "off": 27433432,
+     "str": "get_logMessages",
+     "pat": "Message"
+    },
+    {
+     "off": 27435504,
+     "str": "ClubMessageTimes",
+     "pat": "Message"
+    },
+    {
+     "off": 27446922,
+     "str": "CheckForSlideConnections",
+     "pat": "Connection"
+    },
+    {
+     "off": 27447280,
+     "str": "SendMessageOptions",
+     "pat": "Message"
+    },
+    {
+     "off": 27447853,
+     "str": "MessageBoard3DUIPos",
+     "pat": "Message"
+    },
+    {
+     "off": 27447873,
+     "str": "MessageBoard_RedUIPos",
+     "pat": "Message"
+    },
+    {
+     "off": 27449142,
+     "str": "MessageBoardLeftTabPos",
+     "pat": "Message"
+    },
+    {
+     "off": 27451013,
+     "str": "MessageBoardWordBtnGoPos",
+     "pat": "Message"
+    },
+    {
+     "off": 27453083,
+     "str": "Intimate_NoMessage_pos",
+     "pat": "Message"
+    },
+    {
+     "off": 27453312,
+     "str": "Record_MessageBg_pos",
+     "pat": "Message"
+    },
+    {
+     "off": 27453333,
+     "str": "Intimate_MessageBg_pos",
+     "pat": "Message"
+    },
+    {
+     "off": 27466415,
+     "str": "OpenHeartbeat",
+     "pat": "Heartbeat"
+    },
+    {
+     "off": 27466747,
+     "str": "MessageChat",
+     "pat": "Message"
+    },
+    {
+     "off": 27468462,
+     "str": "get_MessageBoardScrollRect",
+     "pat": "Message"
+    },
+    {
+     "off": 27479240,
+     "str": "GetRedPacket",
+     "pat": "Packet"
+    },
+    {
+     "off": 27479253,
+     "str": "MyRedPacket",
+     "pat": "Packet"
+    },
+    {
+     "off": 27479265,
+     "str": "AceSdkClientLightFeaturePacket",
+     "pat": "Packet"
+    },
+    {
+     "off": 27479296,
+     "str": "AceSdkClientPacket",
+     "pat": "Packet"
+    },
+    {
+     "off": 27485625,
+     "str": "MessageBoardRowStaticChromeHeight",
+     "pat": "Message"
+    },
+    {
+     "off": 27485971,
+     "str": "MessageBoardRowMinHeight",
+     "pat": "Message"
+    },
+    {
+     "off": 27486380,
+     "str": "ComputeMessageRowHeight",
+     "pat": "Message"
+    },
+    {
+     "off": 27504248,
+     "str": "newMessagesCount",
+     "pat": "Message"
+    },
+    {
+     "off": 27505837,
+     "str": "MessageBoard3DUIRot",
+     "pat": "Message"
+    },
+    {
+     "off": 27514080,
+     "str": "MessageList",
+     "pat": "Message"
+    },
+    {
+     "off": 27517063,
+     "str": "RefreshMessageBoardLoopList",
+     "pat": "Message"
+    },
+    {
+     "off": 27522432,
+     "str": "sendMessageInput",
+     "pat": "Message"
+    },
+    {
+     "off": 29211852,
+     "str": "\"FarmTownMessageBoardUI+BDHEKJPLHID",
+     "pat": "Message"
+    }
+   ],
+   "pvp": [
+    {
+     "off": 16161970,
+     "str": "&\\Assets\\Script\\Config\\Battlepass.pb.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16162016,
+     "str": "(\\Assets\\Script\\Config\\BattleRoyale.pb.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16162064,
+     "str": "/\\Assets\\Script\\Config\\BattleRoyaleSession.pb.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16162465,
+     "str": "$\\Assets\\Script\\Config\\Climbing.pb.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16162635,
+     "str": ",\\Assets\\Script\\Config\\CommonBattlePass.pb.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16164027,
+     "str": ".\\Assets\\Script\\Config\\Ext\\Battlepass.pb_Ext.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16164081,
+     "str": "5\\Assets\\Script\\Config\\Ext\\BattleRoyaleEquip.pb_Ext.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16164142,
+     "str": ",\\Assets\\Script\\Config\\Ext\\Climbing.pb_Ext.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16165250,
+     "str": ")\\Assets\\Script\\Config\\Ext\\Match.pb_Ext.cs",
+     "pat": "\\bMatch\\b"
+    },
+    {
+     "off": 16166014,
+     "str": "(\\Assets\\Script\\Config\\Ext\\Room.pb_Ext.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16169286,
+     "str": "!\\Assets\\Script\\Config\\Match.pb.cs",
+     "pat": "\\bMatch\\b"
+    },
+    {
+     "off": 16171337,
+     "str": " \\Assets\\Script\\Config\\Room.pb.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16458182,
+     "str": "C\\Assets\\Script\\Modules\\AdditionalModule\\HorSetting_BattleSetting.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475096,
+     "str": "B\\Assets\\Script\\Modules\\BattlePass\\BattlePassBuy\\BattlePassBuyUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475170,
+     "str": "K\\Assets\\Script\\Modules\\BattlePass\\BattlePassBuy\\Node\\BattlePassBuyUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475253,
+     "str": "C\\Assets\\Script\\Modules\\BattlePass\\BattlePassBuy\\Node\\SPPItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475328,
+     "str": ":\\Assets\\Script\\Modules\\BattlePass\\BattlePassBuy\\SPPItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475394,
+     "str": "N\\Assets\\Script\\Modules\\BattlePass\\BattlePassGetReward\\BattlePassGetRewardUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475480,
+     "str": "H\\Assets\\Script\\Modules\\BattlePass\\BattlePassGetReward\\BpGetRewardItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475560,
+     "str": "W\\Assets\\Script\\Modules\\BattlePass\\BattlePassGetReward\\Node\\BattlePassGetRewardUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475655,
+     "str": "Q\\Assets\\Script\\Modules\\BattlePass\\BattlePassGetReward\\Node\\BpGetRewardItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475744,
+     "str": "L\\Assets\\Script\\Modules\\BattlePass\\BattlePassHistoryUI\\BattlePassHistoryUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475828,
+     "str": "J\\Assets\\Script\\Modules\\BattlePass\\BattlePassHistoryUI\\HistoryRewardItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475910,
+     "str": "J\\Assets\\Script\\Modules\\BattlePass\\BattlePassHistoryUI\\HistorySeasonItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16475992,
+     "str": "U\\Assets\\Script\\Modules\\BattlePass\\BattlePassHistoryUI\\Node\\BattlePassHistoryUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476085,
+     "str": "S\\Assets\\Script\\Modules\\BattlePass\\BattlePassHistoryUI\\Node\\HistoryRewardItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476176,
+     "str": "S\\Assets\\Script\\Modules\\BattlePass\\BattlePassHistoryUI\\Node\\HistorySeasonItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476267,
+     "str": "J\\Assets\\Script\\Modules\\BattlePass\\BattlePassLevelUp\\BattlePassLevelUpUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476349,
+     "str": "J\\Assets\\Script\\Modules\\BattlePass\\BattlePassLevelUp\\BPLevelUPRewardItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476431,
+     "str": "S\\Assets\\Script\\Modules\\BattlePass\\BattlePassLevelUp\\Node\\BattlePassLevelUpUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476522,
+     "str": "S\\Assets\\Script\\Modules\\BattlePass\\BattlePassLevelUp\\Node\\BPLevelUPRewardItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476613,
+     "str": "U\\Assets\\Script\\Modules\\BattlePass\\BattlePassPreorderUI\\Node\\PreorderRewardItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476706,
+     "str": "L\\Assets\\Script\\Modules\\BattlePass\\BattlePassPreorderUI\\PreorderRewardItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476790,
+     "str": "D\\Assets\\Script\\Modules\\BattlePass\\BattlePassRank\\BattlePassRankUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476866,
+     "str": "P\\Assets\\Script\\Modules\\BattlePass\\BattlePassRank\\BattlePassRankUI_ClassDefine.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16476954,
+     "str": "=\\Assets\\Script\\Modules\\BattlePass\\BattlePassReplaceControl.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477023,
+     "str": "5\\Assets\\Script\\Modules\\BattlePass\\BattlePassSystem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477084,
+     "str": ":\\Assets\\Script\\Modules\\BattlePass\\BattlePassSystem_Data.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477150,
+     "str": "<\\Assets\\Script\\Modules\\BattlePass\\BattlePassSystem_Define.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477218,
+     "str": "9\\Assets\\Script\\Modules\\BattlePass\\BattlePassSystem_Net.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477283,
+     "str": "D\\Assets\\Script\\Modules\\BattlePass\\BattlePassTask\\BattlePassTaskUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477359,
+     "str": ">\\Assets\\Script\\Modules\\BattlePass\\BattlePassTask\\BpTaskItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477429,
+     "str": "C\\Assets\\Script\\Modules\\BattlePass\\BattlePassTask\\BpWeeklyTabItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477504,
+     "str": "M\\Assets\\Script\\Modules\\BattlePass\\BattlePassTask\\Node\\BattlePassTaskUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477589,
+     "str": "G\\Assets\\Script\\Modules\\BattlePass\\BattlePassTask\\Node\\BpTaskItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477668,
+     "str": "L\\Assets\\Script\\Modules\\BattlePass\\BattlePassTask\\Node\\BpWeeklyTabItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477752,
+     "str": "6\\Assets\\Script\\Modules\\BattlePass\\BattlePassVisitor.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477814,
+     "str": "F\\Assets\\Script\\Modules\\BattlePass\\BPConfirmBuySPUI\\BPConfirmBuySPUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477892,
+     "str": "O\\Assets\\Script\\Modules\\BattlePass\\BPConfirmBuySPUI\\Node\\BPConfirmBuySPUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16477979,
+     "str": "J\\Assets\\Script\\Modules\\BattlePass\\BPGetFinishDataUI\\BPGetFinishDataItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478061,
+     "str": "S\\Assets\\Script\\Modules\\BattlePass\\BPGetFinishDataUI\\Node\\BPGetFinishDataItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478152,
+     "str": "N\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\BattlePassGiftContentItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478238,
+     "str": "N\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\BattlePassLvImportantItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478324,
+     "str": "G\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\BattlePassLvItemUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478403,
+     "str": "M\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\BattlePassLvRewardItemUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478488,
+     "str": "N\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\BattlePassRewardPreviewUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478574,
+     "str": "W\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\Node\\BattlePassGiftContentItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478669,
+     "str": "W\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\Node\\BattlePassLvImportantItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478764,
+     "str": "U\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\Node\\BattlePassQuarterCardUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478857,
+     "str": "W\\Assets\\Script\\Modules\\BattlePass\\BPQuarterCardUI\\Node\\BattlePassRewardPreviewUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16478952,
+     "str": "P\\Assets\\Script\\Modules\\BattlePass\\BPSpaceShipEndDataNewUI\\EndTaskRewadNewItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479040,
+     "str": "Y\\Assets\\Script\\Modules\\BattlePass\\BPSpaceShipEndDataNewUI\\Node\\EndTaskRewadNewItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479137,
+     "str": "N\\Assets\\Script\\Modules\\BattlePass\\BPSpaceShipEndDataUI\\BPSpaceShipEndDataUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479223,
+     "str": "J\\Assets\\Script\\Modules\\BattlePass\\BPSpaceShipEndDataUI\\EndTaskRewadItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479305,
+     "str": "W\\Assets\\Script\\Modules\\BattlePass\\BPSpaceShipEndDataUI\\Node\\BPSpaceShipEndDataUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479400,
+     "str": "S\\Assets\\Script\\Modules\\BattlePass\\BPSpaceShipEndDataUI\\Node\\EndTaskRewadItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479491,
+     "str": ":\\Assets\\Script\\Modules\\BattlePass\\CommonBattlePassUtils.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479557,
+     "str": "F\\Assets\\Script\\Modules\\BattlePass\\NewSeasonAction\\NewSeasonActionUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479635,
+     "str": "J\\Assets\\Script\\Modules\\BattlePass\\NewSeasonAction\\NewSeasonActionUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16479717,
+     "str": ">\\Assets\\Script\\Modules\\BattlePass\\Node\\BattlePassMainUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16480648,
+     "str": "8\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingBaseBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16480712,
+     "str": "9\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingBlindBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16480777,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingBlockStatusBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16480848,
+     "str": ";\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingDefaultBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16480915,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingInfiniteStaminaBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16480990,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingInfiniteStaminaBuffOfLollipop.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481075,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingLowGravityBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481145,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingPlayerBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481211,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingPlayerBuffContainer.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481286,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingShieldBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481352,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingSneezeBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481418,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingSporeAlertBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481488,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingWalkingDeathBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481560,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\Buff\\ClimbingYellowBullBuff.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481630,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\Chain\\ClimbingChainClimbAudio.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481702,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\Chain\\ClimbingChainLinkMgr.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481771,
+     "str": "9\\Assets\\Script\\Modules\\Climbing\\ClimbingActorDebugInfo.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481836,
+     "str": "1\\Assets\\Script\\Modules\\Climbing\\ClimbingDefine.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481893,
+     "str": "9\\Assets\\Script\\Modules\\Climbing\\ClimbingEntitySearcher.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16481958,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\ClimbingGhostSkinBinder.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482024,
+     "str": "8\\Assets\\Script\\Modules\\Climbing\\ClimbingGhostSkinItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482088,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbBalloonBodyCollision.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482173,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbChainGrabOrientation.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482258,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbChainSettings.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482336,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacter.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482410,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterBalloons.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482492,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterChainClimb.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482576,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterChainClimb2.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482661,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterData.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482739,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterGrabbing.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482821,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterInput.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482900,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterMovement.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16482982,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterRopeClimb.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483065,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterSyncData.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483147,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterVineClimb.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483230,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbCharacterWallClimb.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483313,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbGameBalance.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483389,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbGameHooks.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483463,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbHandle.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483534,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbHeldItemsBridge.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483614,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbHierarchyHelper.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483694,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbingChainRegistry.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483775,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbingChainRegistry2.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483857,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbingChainSettings2.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16483939,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbMovementSettings.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484020,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbPhysicsHelper.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484098,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbPlayerBalloons.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484177,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbRagdoll.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484249,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbRopeSettings.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484326,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbSurfaceModifier.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484406,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbTiedBalloon.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484482,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbVineBehaviour.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484560,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbVineSettings.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484637,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\ClimbWallSettings.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484714,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\ClimbingMovement\\IClimbCharacterNetwork.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484796,
+     "str": "1\\Assets\\Script\\Modules\\Climbing\\ClimbingMsgExt.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484853,
+     "str": "6\\Assets\\Script\\Modules\\Climbing\\ClimbingPlayerActor.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484915,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\ClimbingPlayerActorBalloonFloat.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16484989,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\ClimbingPlayerActorClawHookFly.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485062,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\ClimbingPlayerActorPhotoGraph.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485134,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\ClimbingPlayerActor_Slide.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485202,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\ClimbingPlayerActor_UseAniReplace.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485278,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\ClimbingPlayerActor_ViewAction.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485351,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\ClimbingRocketPackFlightController.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485428,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\ClimbingRuYiZoneManager.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485494,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\ClimbingSkyBoxEffectsController.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485568,
+     "str": "1\\Assets\\Script\\Modules\\Climbing\\ClimbingSystem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485625,
+     "str": "6\\Assets\\Script\\Modules\\Climbing\\ClimbingSystem_Data.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485687,
+     "str": "5\\Assets\\Script\\Modules\\Climbing\\ClimbingSystem_Net.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485748,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\ClimbingSystem_NewBieGuide.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485817,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\ClimbingSystem_RuYiZone.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485883,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\ClimbingSystem_ViewAction.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16485951,
+     "str": "2\\Assets\\Script\\Modules\\Climbing\\ClimbingTerrain.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486009,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Component\\ClimbingAntiFogComponent.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486086,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\Component\\ClimbingBaseComponent.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486160,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Component\\ClimbingColorComponent.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486235,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Component\\ClimbingMaterialComponent.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486313,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\Component\\ClimbingMoveComponent.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486387,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Component\\ClimbingRenderComponent.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486463,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\Component\\ClimbPlaceObjPreview.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486536,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Entity\\Actor\\ClimbingPlayerEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486612,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\Entity\\Actor\\ClimbingPlayerEntity_Slide.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486694,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\Entity\\ClimbingBaseEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486762,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\Entity\\ClimbingBodyEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486830,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\Entity\\ClimbingFrozenVisual.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486900,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\Entity\\ClimbingIceStatueEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16486973,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\Entity\\ClimbingIceStatuePoseSnapshot.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487052,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingArrowEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487126,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingArrowTrapEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487204,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBagItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487280,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBalloonItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487360,
+     "str": "N\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBalloonsThreeItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487446,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBambooEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487521,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBambooShootItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487605,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBeaconEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487680,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBouncingMushroomEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487765,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBoxEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487837,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingBridgeEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487912,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingCampfireEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16487989,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingCandleItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488068,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingCannonItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488147,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingCannonSceneEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488227,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingChainEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488301,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingChainEntity2.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488376,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingChainGunItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488457,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingChainPinEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488534,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingEggItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488610,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingFirstAidItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488691,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingFlytrapEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488767,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingFogEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488839,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingGameStatusEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16488918,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingGrappleGunFixedDriver2.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489003,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingGrappleGunItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489086,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingGrappleGunItemEntity2.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489170,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingGrappleGunRopeRender2.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489254,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingHandWarmerItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489337,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingHotSpringEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489415,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489488,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingLandMineEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489565,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingLanternItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489645,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingMapEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489717,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingMapTeleportEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489797,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingMiasmaEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489872,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingNoralItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16489950,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingObituaryItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490031,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingPendulumEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490108,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingPhotoSpotEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490186,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingPhysalisItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490267,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingPlateSpikeEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490346,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingPotatoItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490425,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingPotatoMouseItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490509,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRabbitEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490584,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRecycleItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490664,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRespawnPointEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490745,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRockEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490818,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRocketPackItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490901,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRockNailItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16490982,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRockNailSceneEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491064,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRopeGunEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491140,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingRuYiItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491217,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingSlideEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491291,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingSlideTrack.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491364,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingSlimeEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491438,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingSporeCloudEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491517,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingStoreEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491591,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingSucculentItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491673,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingSuonaItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491751,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingThornsEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491826,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingTopAreaEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491902,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingTpPearlItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16491982,
+     "str": "Q\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingTranquilizerDartItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492071,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingWaterFallItemEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492153,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingWaterZoneEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492231,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\ClimbingYellowBullWallEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492314,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\Rope\\CbRope.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492380,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\Rope\\CbRopeBoneVisualizer.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492460,
+     "str": "U\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\Rope\\ClimbingGrappleRopeBoneVisualizer.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492553,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\Rope\\ClimbingItemRope.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492629,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\Rope\\ClimbingRopeAnchor.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492707,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\Rope\\ClimbingRopeSpool.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492784,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\WaterFall\\Spline.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492855,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\Entity\\Item\\WaterFall\\SplineContainer.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16492935,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\Entity\\Npc\\ClimbingNpcCleverMonkey.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493012,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\Entity\\Npc\\ClimbingNpcEntity.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493083,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\Entity\\Npc\\ClimbingNpcGUIBase.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493155,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\Entity\\Npc\\ClimbingNpcNaughtyMonkey.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493233,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\Gear\\ClimbingGear_Drink.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493299,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\State\\ClimbingPlayerDie.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493365,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\State\\ClimbingPlayerDying.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493433,
+     "str": ";\\Assets\\Script\\Modules\\Climbing\\State\\ClimbingPlayerLive.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493500,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\State\\ClimbingPlayerState.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493568,
+     "str": "4\\Assets\\Script\\Modules\\Climbing\\UI\\BagRequestItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493628,
+     "str": "6\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbBagDragItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493690,
+     "str": "2\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbBagItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493748,
+     "str": "7\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbEndAwardItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493811,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingBagDisplayItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493879,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingBagDisplayObjItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16493950,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingBehaveReportIconItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494024,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingBehaveReportItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494094,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingBehaveReportUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494162,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingCommonCrossHair.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494231,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingCompassEntitySignItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494306,
+     "str": "9\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingCompassItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494371,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingCrossHairGroup.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494439,
+     "str": ";\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingEndPlayerItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494506,
+     "str": "9\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingGhostNameUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494571,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingIdentityShowUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494639,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingInGameRobotSubmitItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494714,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingInGameRobotSubmitUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494787,
+     "str": "6\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingInGameUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494849,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingInGameUI_Guide.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494917,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingInGameUI_ViewAction.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16494990,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingItemDetailsItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495059,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingItemDetailsStatusItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495134,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingItemDetailsWndUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495204,
+     "str": "7\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingLoadingUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495267,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingObjectHoldInteractStyle.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495344,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingObjectInteractStyle.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495417,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingObjectInteractUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495487,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingObjUseCircleProgressItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495565,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingObjUseLineProgressItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495641,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingObjUseProgressItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495713,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingPhotoEndJoyStrickItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495788,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingPhotoEndPlayerItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495860,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingPhotoEndShareUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495929,
+     "str": "8\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingPhotoEndUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16495993,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingPlayerNameUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496059,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingSelfEndResultUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496128,
+     "str": "7\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingSettingUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496191,
+     "str": "6\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingShopItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496253,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingShopItemDetialUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496323,
+     "str": "9\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingShopRowItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496388,
+     "str": "4\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingShopUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496448,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingShotCrossHairNormal.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496521,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingTeamEndResultUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496590,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingThrowChargeItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496659,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbingWatchPlayerItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496728,
+     "str": "9\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbPickupObjectUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496793,
+     "str": "8\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbPickupObjItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496857,
+     "str": "8\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbStatusBarItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496921,
+     "str": "5\\Assets\\Script\\Modules\\Climbing\\UI\\ClimbStatusItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16496982,
+     "str": "<\\Assets\\Script\\Modules\\Climbing\\UI\\CompositeBarController.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497050,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\UI\\GuideInClimbingBtnClickEffectUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497127,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\GuideInClimbingJoyStickUpUI.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497200,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\BagRequestItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497269,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbBagDragItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497340,
+     "str": ";\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbBagItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497407,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbEndAwardItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497479,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingBagDisplayItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497556,
+     "str": "H\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingBagDisplayObjItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497636,
+     "str": "K\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingBehaveReportIconItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497719,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingBehaveReportItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497798,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingBehaveReportUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497875,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingCommonCrossHairNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16497953,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingCompassEntitySignItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498037,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingCompassItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498111,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingCrossHairGroupNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498188,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingEndPlayerItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498264,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingGhostNameUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498338,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingIdentityShowUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498415,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingInGameRobotSubmitItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498499,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingInGameRobotSubmitUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498581,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingInGameUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498652,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingItemDetailsItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498730,
+     "str": "L\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingItemDetailsStatusItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498814,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingItemDetailsWndUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498893,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingLoadingUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16498965,
+     "str": "N\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingObjectHoldInteractStyleNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499051,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingObjectInteractStyleNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499133,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingObjectInteractUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499212,
+     "str": "O\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingObjUseCircleProgressItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499299,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingObjUseLineProgressItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499384,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingPhotoEndPlayerItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499465,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingPhotoEndShareUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499543,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingPhotoEndUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499616,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingPlayerNameUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499691,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingRopeUsageItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499763,
+     "str": "D\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingRopeUsageItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499839,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingSelfEndResultUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499917,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingShopItemDetialUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16499996,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingShopItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500067,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingShopRowItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500141,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingShopUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500210,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingShotCrossHairNormalNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500292,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingTeamEndResultUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500370,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingThrowChargeItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500448,
+     "str": "F\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbingWatchPlayerItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500526,
+     "str": "B\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbPickupObjectUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500600,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbPickupObjItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500673,
+     "str": "A\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbStatusBarItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500746,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ClimbStatusItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500816,
+     "str": "N\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\GuideInClimbingBtnClickEffectUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500902,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\GuideInClimbingJoyStickUpUINode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16500984,
+     "str": "G\\Assets\\Script\\Modules\\Climbing\\UI\\Node\\ThrowShotCrossHairNormalNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501063,
+     "str": ">\\Assets\\Script\\Modules\\Climbing\\UI\\ThrowShotCrossHairNormal.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501133,
+     "str": "J\\Assets\\Script\\Modules\\Climbing\\UI\\TimeTable\\ClimbingTimeTableDataGroup.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501215,
+     "str": "E\\Assets\\Script\\Modules\\Climbing\\UI\\TimeTable\\ClimbingTimeTableItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501292,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\UI\\TimeTable\\ClimbingTimeTableItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501373,
+     "str": "I\\Assets\\Script\\Modules\\Climbing\\UI\\TimeTable\\ClimbingTimeTableLineItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501454,
+     "str": "M\\Assets\\Script\\Modules\\Climbing\\UI\\TimeTable\\ClimbingTimeTableLineItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501539,
+     "str": "O\\Assets\\Script\\Modules\\Climbing\\UI\\TimeTable\\ClimbingTimeTableLineStatusItem.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501626,
+     "str": "S\\Assets\\Script\\Modules\\Climbing\\UI\\TimeTable\\ClimbingTimeTableLineStatusItemNode.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501717,
+     "str": ":\\Assets\\Script\\Modules\\Climbing\\Wind\\ClimbingSnowVisual.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501783,
+     "str": "C\\Assets\\Script\\Modules\\Climbing\\Wind\\ClimbingWindDisableIfActive.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501858,
+     "str": "@\\Assets\\Script\\Modules\\Climbing\\Wind\\ClimbingWindHeightEffect.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501930,
+     "str": "=\\Assets\\Script\\Modules\\Climbing\\Wind\\ClimbingWindOcclusion.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16501999,
+     "str": "?\\Assets\\Script\\Modules\\Climbing\\Wind\\ClimbingWindStormVisual.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16502070,
+     "str": "8\\Assets\\Script\\Modules\\Climbing\\Wind\\ClimbingWindZone.cs",
+     "pat": "\\bClimbing\\b"
+    },
+    {
+     "off": 16515608,
+     "str": "B\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePass.pb_Ext.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16515682,
+     "str": "V\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\CommonBattlePassBuyUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16515776,
+     "str": "_\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\Node\\CommonBattlePassBuyUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16515879,
+     "str": "Z\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\Node\\SPAwardBriefItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16515977,
+     "str": "X\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\Node\\SPBuyAwardItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516073,
+     "str": "Y\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\Node\\SPPBuyAwardItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516170,
+     "str": "Q\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\SPAwardBriefItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516259,
+     "str": "O\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\SPBuyAwardItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516346,
+     "str": "P\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassBuyUI\\SPPBuyAwardItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516434,
+     "str": "J\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassGiftContentItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516516,
+     "str": "N\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassImportantRewardItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516602,
+     "str": "D\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassLevelItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516678,
+     "str": "A\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassMainUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516751,
+     "str": "Z\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassPopUpUI\\CommonBattlePassPopUpUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516849,
+     "str": "^\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassPopUpUI\\CommonBattlePassPopUpUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16516951,
+     "str": "H\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassQuarterCardUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517031,
+     "str": "I\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassReplaceControl.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517112,
+     "str": "B\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassTabItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517186,
+     "str": "O\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassTaskUI\\BpWeekTabItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517273,
+     "str": "X\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassTaskUI\\CommonBattlePassTaskUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517369,
+     "str": "R\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassTaskUI\\CommonBpTaskItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517459,
+     "str": "X\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassTaskUI\\Node\\BpWeekTabItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517555,
+     "str": "a\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassTaskUI\\Node\\CommonBattlePassTaskUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517660,
+     "str": "[\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBattlePassTaskUI\\Node\\CommonBpTaskItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517759,
+     "str": "B\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBPInfoShowMsgItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517833,
+     "str": "A\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBPRewardShowItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517906,
+     "str": ";\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBPUnlockUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16517973,
+     "str": "5\\Assets\\Script\\Modules\\CommonBattlePass\\CommonBPVM.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518034,
+     "str": "S\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBattlePassGiftContentItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518125,
+     "str": "W\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBattlePassImportantRewardItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518220,
+     "str": "M\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBattlePassLevelItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518305,
+     "str": "J\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBattlePassMainUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518387,
+     "str": "Q\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBattlePassQuarterCardUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518476,
+     "str": "K\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBattlePassTabItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518559,
+     "str": "D\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBPExpUpperItem.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518635,
+     "str": "H\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBPExpUpperItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518715,
+     "str": "K\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBPInfoShowMsgItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518798,
+     "str": "J\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBPRewardShowItemNode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518880,
+     "str": "D\\Assets\\Script\\Modules\\CommonBattlePass\\node\\CommonBPUnlockUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16518956,
+     "str": "A\\Assets\\Script\\Modules\\CommonBattlePass\\TurnEggsReplaceControl.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16543195,
+     "str": "N\\Assets\\Script\\Modules\\FarmTown\\FarmTownInGameUI\\FarmTownInGameUI_FishFight.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558187,
+     "str": "<\\Assets\\Script\\Modules\\FightPower\\FightPowerCountryRankUI.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558255,
+     "str": "7\\Assets\\Script\\Modules\\FightPower\\FightPowerDetailUI.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558318,
+     "str": "3\\Assets\\Script\\Modules\\FightPower\\HonourCardItem.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558377,
+     "str": "6\\Assets\\Script\\Modules\\FightPower\\HonourHistoryInfo.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558439,
+     "str": "E\\Assets\\Script\\Modules\\FightPower\\node\\FightPowerCountryRankUINode.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558516,
+     "str": "@\\Assets\\Script\\Modules\\FightPower\\node\\FightPowerDetailUINode.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558588,
+     "str": "<\\Assets\\Script\\Modules\\FightPower\\node\\HonourCardItemNode.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16558656,
+     "str": "?\\Assets\\Script\\Modules\\FightPower\\node\\HonourHistoryInfoNode.cs",
+     "pat": "Fight"
+    },
+    {
+     "off": 16658483,
+     "str": "E\\Assets\\Script\\Modules\\Redpoint\\RedPointCtr\\BattleRoyaleBPRedPoint.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16658560,
+     "str": "H\\Assets\\Script\\Modules\\Redpoint\\RedPointCtr\\BattleRoyaleEquipRedPoint.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16681666,
+     "str": "R\\Assets\\Script\\Modules\\Room\\BattleRoyaleSetting\\CustomRoomSettingBattleRoyaleUI.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16681756,
+     "str": "Y\\Assets\\Script\\Modules\\Room\\BattleRoyaleSetting\\CustomRoomSettingBattleRoyaleUI_Common.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16681853,
+     "str": "X\\Assets\\Script\\Modules\\Room\\BattleRoyaleSetting\\CustomRoomSettingBattleRoyaleUI_Skill.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16681949,
+     "str": "[\\Assets\\Script\\Modules\\Room\\BattleRoyaleSetting\\Node\\CustomRoomSettingBattleRoyaleUINode.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16682048,
+     "str": "/\\Assets\\Script\\Modules\\Room\\CustomRoomDefine.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682103,
+     "str": "@\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\CustomRoomRankUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682175,
+     "str": "@\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\ItemCustomPlayer.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682247,
+     "str": ">\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\ItemCustomRank.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682317,
+     "str": "@\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\ItemCustomRecord.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682389,
+     "str": "I\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\Node\\CustomRoomRankUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682470,
+     "str": "I\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\Node\\ItemCustomPlayerNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682551,
+     "str": "G\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\Node\\ItemCustomRankNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682630,
+     "str": "I\\Assets\\Script\\Modules\\Room\\CustomRoomRankUI\\Node\\ItemCustomRecordNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682711,
+     "str": "?\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\CustomRoomSetMapUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682782,
+     "str": "C\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\CustomRoomSetMapUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682857,
+     "str": "@\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\CustomRoomSetRoleUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16682929,
+     "str": "D\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\CustomRoomSetRoleUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683005,
+     "str": "<\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\CustomRoomSetUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683073,
+     "str": "@\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\CustomRoomSetUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683145,
+     "str": "<\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\RoomModDropItem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683213,
+     "str": "@\\Assets\\Script\\Modules\\Room\\CustomRoomSet\\RoomModDropItemNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683285,
+     "str": ".\\Assets\\Script\\Modules\\Room\\CustomRoomUtils.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683339,
+     "str": "4\\Assets\\Script\\Modules\\Room\\RoomGame\\AudienceItem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683399,
+     "str": "7\\Assets\\Script\\Modules\\Room\\RoomGame\\BarrageTextItem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683462,
+     "str": "=\\Assets\\Script\\Modules\\Room\\RoomGame\\Node\\AudienceItemNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683531,
+     "str": "@\\Assets\\Script\\Modules\\Room\\RoomGame\\Node\\BarrageTextItemNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683603,
+     "str": "B\\Assets\\Script\\Modules\\Room\\RoomGame\\Node\\RoomGameBarrageUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683677,
+     "str": "A\\Assets\\Script\\Modules\\Room\\RoomGame\\Node\\RoomGamePlayerUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683750,
+     "str": "D\\Assets\\Script\\Modules\\Room\\RoomGame\\Node\\RoomGameSongLyricUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683826,
+     "str": "B\\Assets\\Script\\Modules\\Room\\RoomGame\\Node\\WatchAudienceItemNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683900,
+     "str": "9\\Assets\\Script\\Modules\\Room\\RoomGame\\RoomGameBarrageUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16683965,
+     "str": ":\\Assets\\Script\\Modules\\Room\\RoomGame\\RoomGameMoreTipsUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684031,
+     "str": "8\\Assets\\Script\\Modules\\Room\\RoomGame\\RoomGamePlayerUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684095,
+     "str": ";\\Assets\\Script\\Modules\\Room\\RoomGame\\RoomGameSongLyricUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684162,
+     "str": "9\\Assets\\Script\\Modules\\Room\\RoomGame\\WatchAudienceItem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684227,
+     "str": "-\\Assets\\Script\\Modules\\Room\\RoomHallSystem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684280,
+     "str": "2\\Assets\\Script\\Modules\\Room\\RoomHallSystem_Data.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684338,
+     "str": "1\\Assets\\Script\\Modules\\Room\\RoomHallSystem_Net.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684395,
+     "str": ".\\Assets\\Script\\Modules\\Room\\RoomHallVisitor.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684449,
+     "str": "8\\Assets\\Script\\Modules\\Room\\RoomInfo\\CustomRoomInfoUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684513,
+     "str": "E\\Assets\\Script\\Modules\\Room\\RoomInfo\\CustomRoomInfoUI_MatchDetails.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684590,
+     "str": "D\\Assets\\Script\\Modules\\Room\\RoomInfo\\CustomRoomInfoUI_RankingList.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684666,
+     "str": "A\\Assets\\Script\\Modules\\Room\\RoomInfo\\Node\\CustomRoomInfoUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684739,
+     "str": "B\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684813,
+     "str": "H\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI_Items.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684893,
+     "str": "W\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI_SettingCustomSetting.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16684988,
+     "str": "Q\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI_SettingGimmick.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685077,
+     "str": "U\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI_SettingMettingVote.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685170,
+     "str": "P\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI_SettingPreset.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685258,
+     "str": "N\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI_SettingRole.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685344,
+     "str": "O\\Assets\\Script\\Modules\\Room\\SettingInfo\\CustomRoomSettingInfoUI_SettingVoice.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685431,
+     "str": "K\\Assets\\Script\\Modules\\Room\\SettingInfo\\Node\\CustomRoomSettingInfoUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685514,
+     "str": "A\\Assets\\Script\\Modules\\Room\\TemplateSetting\\CommonInputFieldUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685587,
+     "str": "J\\Assets\\Script\\Modules\\Room\\TemplateSetting\\CustomRoomTemplateCollectUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685669,
+     "str": "J\\Assets\\Script\\Modules\\Room\\TemplateSetting\\CustomRoomTemplateInfoTipUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685751,
+     "str": "I\\Assets\\Script\\Modules\\Room\\TemplateSetting\\CustomRoomTemplateSearchUI.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685832,
+     "str": "J\\Assets\\Script\\Modules\\Room\\TemplateSetting\\Node\\CommonInputFieldUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16685914,
+     "str": "S\\Assets\\Script\\Modules\\Room\\TemplateSetting\\Node\\CustomRoomTemplateCollectUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686005,
+     "str": "S\\Assets\\Script\\Modules\\Room\\TemplateSetting\\Node\\CustomRoomTemplateInfoTipUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686096,
+     "str": "R\\Assets\\Script\\Modules\\Room\\TemplateSetting\\Node\\CustomRoomTemplateSearchUINode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686186,
+     "str": "N\\Assets\\Script\\Modules\\Room\\TemplateSetting\\Node\\RoomHallCollectSubItemNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686272,
+     "str": "O\\Assets\\Script\\Modules\\Room\\TemplateSetting\\Node\\RoomTemplateOccInfoItemNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686359,
+     "str": "O\\Assets\\Script\\Modules\\Room\\TemplateSetting\\Node\\RoomTemplateSubInfoItemNode.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686446,
+     "str": "E\\Assets\\Script\\Modules\\Room\\TemplateSetting\\RoomHallCollectSubItem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686523,
+     "str": "F\\Assets\\Script\\Modules\\Room\\TemplateSetting\\RoomTemplateOccInfoItem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16686601,
+     "str": "F\\Assets\\Script\\Modules\\Room\\TemplateSetting\\RoomTemplateSubInfoItem.cs",
+     "pat": "\\bRoom\\b"
+    },
+    {
+     "off": 16689404,
+     "str": "1\\Assets\\Script\\Modules\\Scene\\Actor\\BattlePetOp.cs",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789368,
+     "str": " DataConfig|BattleRoyaleModConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789405,
+     "str": "%DataConfig|BattleRoyaleModConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789447,
+     "str": "\"DataConfig|BattleRoyalePtypeConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789486,
+     "str": "'DataConfig|BattleRoyalePtypeConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789530,
+     "str": "\"DataConfig|BattleRoyaleLevelConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789569,
+     "str": "'DataConfig|BattleRoyaleLevelConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789613,
+     "str": "&DataConfig|BattleRoyaleFivePointConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789656,
+     "str": "+DataConfig|BattleRoyaleFivePointConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789704,
+     "str": " DataConfig|BattleRoyaleMapConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789741,
+     "str": "%DataConfig|BattleRoyaleMapConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789783,
+     "str": "$DataConfig|BattleRoyaleMissionConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789824,
+     "str": ")DataConfig|BattleRoyaleMissionConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789870,
+     "str": ")DataConfig|BattleRoyaleCreditpointsConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789916,
+     "str": ".DataConfig|BattleRoyaleCreditpointsConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16789967,
+     "str": "\"DataConfig|BattleRoyaleIntroConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790006,
+     "str": "'DataConfig|BattleRoyaleIntroConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790050,
+     "str": "&DataConfig|BattleRoyaleRuleIntroConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790093,
+     "str": "+DataConfig|BattleRoyaleRuleIntroConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790141,
+     "str": "&DataConfig|BattleRoyaleEquipTypeConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790184,
+     "str": "+DataConfig|BattleRoyaleEquipTypeConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790232,
+     "str": "'DataConfig|BattleRoyaleEquipLevelConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790276,
+     "str": ",DataConfig|BattleRoyaleEquipLevelConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790325,
+     "str": "\"DataConfig|BattleRoyaleEquipConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790364,
+     "str": "'DataConfig|BattleRoyaleEquipConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790408,
+     "str": "(DataConfig|BattleRoyaleEquipThrownConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790453,
+     "str": "-DataConfig|BattleRoyaleEquipThrownConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790503,
+     "str": "&DataConfig|BattleRoyaleBroadcastConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790546,
+     "str": "+DataConfig|BattleRoyaleBroadcastConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790594,
+     "str": ",DataConfig|BattleRoyaleEquipThrownTailConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790643,
+     "str": "1DataConfig|BattleRoyaleEquipThrownTailConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790697,
+     "str": "(DataConfig|BattleRoyaleEquipShieldConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790742,
+     "str": "-DataConfig|BattleRoyaleEquipShieldConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790792,
+     "str": "#DataConfig|BattleRoyaleSeasonConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790832,
+     "str": "(DataConfig|BattleRoyaleSeasonConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790877,
+     "str": "#DataConfig|BattleRoyaleRewardConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790917,
+     "str": "(DataConfig|BattleRoyaleRewardConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16790962,
+     "str": "&DataConfig|BattleRoyaleSeasonEndConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16791005,
+     "str": "+DataConfig|BattleRoyaleSeasonEndConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16791053,
+     "str": "'DataConfig|BattleRoyaleSeasonYearConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 16791097,
+     "str": ",DataConfig|BattleRoyaleSeasonYearConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16803845,
+     "str": "(ConfigUtils|BattleRoyaleLevelConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 16871939,
+     "str": "cmdmsg|MsgBattleRoyaleSetting",
+     "pat": "Battle"
+    },
+    {
+     "off": 16902007,
+     "str": "cmdmsg|ReqGetBattleSetInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16902038,
+     "str": "cmdmsg|RetGetBattleSetInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16902069,
+     "str": "cmdmsg|ReqSetBattleSetInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16902100,
+     "str": "cmdmsg|RetSetBattleSetInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16917013,
+     "str": "cmdmsg|ReqBattleRoyaleReward",
+     "pat": "Battle"
+    },
+    {
+     "off": 16917046,
+     "str": "cmdmsg|RetBattleRoyaleReward",
+     "pat": "Battle"
+    },
+    {
+     "off": 16917078,
+     "str": " cmdmsg|ReqRecvBattleRoyaleReward",
+     "pat": "Battle"
+    },
+    {
+     "off": 16917115,
+     "str": " cmdmsg|RetRecvBattleRoyaleReward",
+     "pat": "Battle"
+    },
+    {
+     "off": 16917153,
+     "str": "cmdmsg|ReqGetBattleRoyaleInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16917187,
+     "str": "cmdmsg|RetGetBattleRoyaleInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16917322,
+     "str": "cmdmsg|MsgBattleRoyaleEnd",
+     "pat": "Battle"
+    },
+    {
+     "off": 16918581,
+     "str": "cmdmsg|ReqRoomDBChangeBattleSet",
+     "pat": "Battle"
+    },
+    {
+     "off": 16918617,
+     "str": "cmdmsg|RetRoomDBChangeBattleSet",
+     "pat": "Battle"
+    },
+    {
+     "off": 16920515,
+     "str": "cmdmsg|ReqBattleRoyaleEnd",
+     "pat": "Battle"
+    },
+    {
+     "off": 16920545,
+     "str": "cmdmsg|RetBattleRoyaleEnd",
+     "pat": "Battle"
+    },
+    {
+     "off": 16920574,
+     "str": " cmdmsg|ReqBattleRoyaleSavePlayer",
+     "pat": "Battle"
+    },
+    {
+     "off": 16920611,
+     "str": " cmdmsg|RetBattleRoyaleSavePlayer",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935572,
+     "str": "cmdmsg|MsgBattleRoyaleEquipItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935608,
+     "str": "cmdmsg|ReqBattleRoyaleEquipInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935644,
+     "str": "cmdmsg|RetBattleRoyaleEquipInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935679,
+     "str": "\"cmdmsg|ReqBattleRoyaleEquipUpgrade",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935718,
+     "str": "\"cmdmsg|RetBattleRoyaleEquipUpgrade",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935757,
+     "str": " cmdmsg|MsgBattleRoyaleEquipLogin",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935795,
+     "str": "cmdmsg|ReqBattleRoyaleEquipWear",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935831,
+     "str": "cmdmsg|RetBattleRoyaleEquipWear",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935866,
+     "str": " cmdmsg|ReqBattleRoyaleEquipClick",
+     "pat": "Battle"
+    },
+    {
+     "off": 16935903,
+     "str": " cmdmsg|RetBattleRoyaleEquipClick",
+     "pat": "Battle"
+    },
+    {
+     "off": 16953406,
+     "str": "\"cmdmsg|BattlePassServiceNetService",
+     "pat": "Battle"
+    },
+    {
+     "off": 16959877,
+     "str": "cmdmsg|MsgBattleRoyaleSafeZone",
+     "pat": "Battle"
+    },
+    {
+     "off": 16964019,
+     "str": "cmdmsg|MsgBattleRoyaleEndScore",
+     "pat": "Battle"
+    },
+    {
+     "off": 16974539,
+     "str": "cmdmsg|ReqRoomChangeBattleSet",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094051,
+     "str": "|BattlePassBuyUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094119,
+     "str": "|BattlePassGetRewardUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094145,
+     "str": "0BattlePassGetRewardUI|BattlePassGetRewardUIInput",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094268,
+     "str": "|BattlePassHistoryUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094410,
+     "str": "|BattlePassLevelUpUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094558,
+     "str": "|BattlePassRankUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094601,
+     "str": "$BattlePassRankUI|BasePlayerInfoClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094642,
+     "str": "%BattlePassRankUI|OtherPlayerInfoClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094684,
+     "str": "$BattlePassRankUI|SelfPlayerInfoClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094725,
+     "str": "\"BattlePassRankUI|BaseDropDownClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094764,
+     "str": "&BattlePassRankUI|BaseDropDownItemClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094807,
+     "str": "\"BattlePassRankUI|AreaDropDownClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094847,
+     "str": "BattlePassRankUI|AreaItemClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094881,
+     "str": "%BattlePassRankUI|CountryDropDownClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094923,
+     "str": "!BattlePassRankUI|CountryItemClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17094961,
+     "str": "'BattlePassRankUI|ChinaAreaDropDownClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095005,
+     "str": "#BattlePassRankUI|ChinaAreaItemClass",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095046,
+     "str": "BattlePassRankUI|PagePoint",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095076,
+     "str": " BattlePassRankUI|BaseFilterGroup",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095114,
+     "str": "BattlePassRankUI|BaseFilterItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095149,
+     "str": "\"BattlePassRankUI|RegionFilterGroup",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095188,
+     "str": "!BattlePassRankUI|RegionFilterItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095226,
+     "str": "0Qqpd.Modules.BattlePass|BattlePassReplaceControl",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095279,
+     "str": "(Qqpd.Modules.BattlePass|BattlePassSystem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095369,
+     "str": "2Qqpd.Modules.BattlePass|BattlePassLanguageIDDefine",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095424,
+     "str": "-Qqpd.Modules.BattlePass|BattlePassConstDefine",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095474,
+     "str": " Qqpd.Modules.BattlePass|BpLvData",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095511,
+     "str": "&Qqpd.Modules.BattlePass|BPTypeIconItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095554,
+     "str": "!Qqpd.Modules.BattlePass|BubbleTip",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095592,
+     "str": ")Qqpd.Modules.BattlePass|CommonBpLevelData",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095684,
+     "str": "|BattlePassTaskUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095802,
+     "str": "|BattlePassVisitor",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095919,
+     "str": "|BattlePassGiftContentItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095950,
+     "str": "|BattlePassLvImportantItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17095981,
+     "str": "|BattlePassLvItemUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17096005,
+     "str": "|BattlePassLvRewardItemUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17096035,
+     "str": "|BattlePassRewardPreviewUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17096065,
+     "str": "7BattlePassRewardPreviewUI|BattlePassPreviewRewardItemUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17096188,
+     "str": "|BattlePassQuarterCardUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17096394,
+     "str": "|CommonBattlePassUtils",
+     "pat": "Battle"
+    },
+    {
+     "off": 17096467,
+     "str": "|BattlePassMainUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111251,
+     "str": "|CommonBattlePassBuyUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111277,
+     "str": "#CommonBattlePassBuyUI|SpecialReward",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111470,
+     "str": " |CommonBattlePassGiftContentItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111507,
+     "str": "$|CommonBattlePassImportantRewardItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111549,
+     "str": "|CommonBattlePassLevelItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111580,
+     "str": "|CommonBattlePassMainUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111608,
+     "str": "|CommonBattlePassPopUpUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111666,
+     "str": "|CommonBattlePassQuarterCardUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111700,
+     "str": "6Qqpd.Modules.BattlePass|CommonBattlePassReplaceControl",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111760,
+     "str": "|CommonBattlePassTabItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 17111808,
+     "str": "|CommonBattlePassTaskUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17127050,
+     "str": "|FightPowerCountryRankUI",
+     "pat": "Fight"
+    },
+    {
+     "off": 17127078,
+     "str": "%FightPowerCountryRankUI|TopPlayerItem",
+     "pat": "Fight"
+    },
+    {
+     "off": 17127121,
+     "str": "|FightPowerDetailUI",
+     "pat": "Fight"
+    },
+    {
+     "off": 17164974,
+     "str": "|BattleRoyaleBPRedPoint",
+     "pat": "Battle"
+    },
+    {
+     "off": 17165002,
+     "str": "|BattleRoyaleEquipRedPoint",
+     "pat": "Battle"
+    },
+    {
+     "off": 17173796,
+     "str": " |CustomRoomSettingBattleRoyaleUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 17173870,
+     "str": "4CustomRoomSettingBattleRoyaleUI|SettingCommonSetting",
+     "pat": "Battle"
+    },
+    {
+     "off": 17174021,
+     "str": "3CustomRoomSettingBattleRoyaleUI|SettingSkillSetting",
+     "pat": "Battle"
+    },
+    {
+     "off": 17178853,
+     "str": "|BattlePetOp",
+     "pat": "Battle"
+    },
+    {
+     "off": 26185460,
+     "str": "CommonBattlePassQuarterCardUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26185834,
+     "str": "BattlePassGetRewardUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26187389,
+     "str": "CustomRoomSettingBattleRoyaleUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26191956,
+     "str": "BattlePassRankUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26192007,
+     "str": "FightPowerCountryRankUI",
+     "pat": "Fight"
+    },
+    {
+     "off": 26192157,
+     "str": "CommonBattlePassTaskUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26193530,
+     "str": "FightPowerDetailUI",
+     "pat": "Fight"
+    },
+    {
+     "off": 26195215,
+     "str": "BattlePassLvItemUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26196120,
+     "str": "TryOpenBattlePassMainUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26196144,
+     "str": "CommonBattlePassMainUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26198316,
+     "str": "BattlePassLevelUpUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26198427,
+     "str": "CommonBattlePassPopUpUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26206907,
+     "str": "BattlePassRewardPreviewUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26208094,
+     "str": "BattlePassHistoryUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 26208825,
+     "str": "CommonBattlePassBuyUI",
+     "pat": "Battle"
+    },
+    {
+     "off": 27011585,
+     "str": "SpaceSceneSync",
+     "pat": "\\bSpaceSceneSync\\b"
+    },
+    {
+     "off": 27017896,
+     "str": "GetBattleRoyaleThrowGameItemIdByItemId",
+     "pat": "Battle"
+    },
+    {
+     "off": 27021990,
+     "str": "GetBattleRoyaleItemIdByObjectId",
+     "pat": "Battle"
+    },
+    {
+     "off": 27082391,
+     "str": "BattleRoyaleEnd",
+     "pat": "Battle"
+    },
+    {
+     "off": 27090850,
+     "str": "ComebackBattleAward",
+     "pat": "Battle"
+    },
+    {
+     "off": 27092449,
+     "str": "GetBattleRoyaleReward",
+     "pat": "Battle"
+    },
+    {
+     "off": 27092471,
+     "str": "RecvBattleRoyaleReward",
+     "pat": "Battle"
+    },
+    {
+     "off": 27103128,
+     "str": "BattleRoyaleEquipUpgrade",
+     "pat": "Battle"
+    },
+    {
+     "off": 27109661,
+     "str": "ShowBattleSettingPage",
+     "pat": "Battle"
+    },
+    {
+     "off": 27112330,
+     "str": "BattleRoyaleStage",
+     "pat": "Battle"
+    },
+    {
+     "off": 27117689,
+     "str": "BattleRoyale_Die",
+     "pat": "Battle"
+    },
+    {
+     "off": 27121301,
+     "str": "TeamBattleRoyale",
+     "pat": "Battle"
+    },
+    {
+     "off": 27121318,
+     "str": "CustomBattleRoyale",
+     "pat": "Battle"
+    },
+    {
+     "off": 27123510,
+     "str": "BattleRoyaleEquipShieldConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27123545,
+     "str": "BattleRoyaleSeasonEndConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27123846,
+     "str": "BattleRoyaleModConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27124773,
+     "str": "BattleRoyaleRewardConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27128711,
+     "str": "BattleRoyaleEquipTypeConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27129066,
+     "str": "BattleRoyalePtypeConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27133146,
+     "str": "BattleRoyaleLevelConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27133640,
+     "str": "BattleRoyaleEquipLevelConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27133929,
+     "str": "BattleRoyaleEquipThrownTailConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27136875,
+     "str": "BattleRoyaleMissionConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27137915,
+     "str": "BattleRoyaleSeasonConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27138088,
+     "str": "BattleRoyaleEquipThrownConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27138537,
+     "str": "BattleRoyaleIntroConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27138566,
+     "str": "BattleRoyaleRuleIntroConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27138854,
+     "str": "BattleRoyaleMapConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27139199,
+     "str": "BattleRoyaleEquipConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27140584,
+     "str": "BattleRoyaleSeasonYearConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27143430,
+     "str": "BattleRoyaleCreditpointsConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27145485,
+     "str": "BattleRoyaleFivePointConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27145968,
+     "str": "BattleRoyaleBroadcastConfigTable",
+     "pat": "Battle"
+    },
+    {
+     "off": 27155573,
+     "str": "GameBattle",
+     "pat": "Battle"
+    },
+    {
+     "off": 27166276,
+     "str": "BattleTime",
+     "pat": "Battle"
+    },
+    {
+     "off": 27195161,
+     "str": "BattleRoyaleMainGate",
+     "pat": "Battle"
+    },
+    {
+     "off": 27195182,
+     "str": "BattleRoyaleEquipGate",
+     "pat": "Battle"
+    },
+    {
+     "off": 27204663,
+     "str": "BattleRoyale_Obsolete",
+     "pat": "Battle"
+    },
+    {
+     "off": 27219779,
+     "str": "BattleComSkillBg",
+     "pat": "Battle"
+    },
+    {
+     "off": 27227616,
+     "str": "BattleRoyaleEquipShieldConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27227646,
+     "str": "BattleRoyaleSeasonEndConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27227892,
+     "str": "BattleRoyaleModConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27228794,
+     "str": "BattleRoyaleRewardConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27232262,
+     "str": "BattleRoyaleEquipTypeConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27232566,
+     "str": "BattleRoyalePtypeConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27236350,
+     "str": "BattleRoyaleLevelConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27236785,
+     "str": "BattleRoyaleEquipLevelConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27237063,
+     "str": "BattleRoyaleEquipThrownTailConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27239708,
+     "str": "BattleRoyaleMissionConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27240692,
+     "str": "BattleRoyaleSeasonConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27240845,
+     "str": "BattleRoyaleEquipThrownConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27241226,
+     "str": "BattleRoyaleIntroConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27241250,
+     "str": "BattleRoyaleRuleIntroConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27241488,
+     "str": "BattleRoyaleMapConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27241772,
+     "str": "BattleRoyaleEquipConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27242996,
+     "str": "BattleRoyaleSeasonYearConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27245611,
+     "str": "BattleRoyaleCreditpointsConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27247502,
+     "str": "BattleRoyaleFivePointConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27247962,
+     "str": "BattleRoyaleBroadcastConfig",
+     "pat": "Battle"
+    },
+    {
+     "off": 27259627,
+     "str": "FireFighting",
+     "pat": "Fight"
+    },
+    {
+     "off": 27260515,
+     "str": "MsgBattleRoyaleSetting",
+     "pat": "Battle"
+    },
+    {
+     "off": 27280361,
+     "str": "BattleRoyaleEquipClick",
+     "pat": "Battle"
+    },
+    {
+     "off": 27293795,
+     "str": "CommonBattlePassLevel",
+     "pat": "Battle"
+    },
+    {
+     "off": 27305501,
+     "str": "CommonBattlePassTabItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 27308566,
+     "str": "CommonBattlePassImportantRewardItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 27315393,
+     "str": "CommonBattlePassLevelItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 27325447,
+     "str": "CommonBattlePassGiftContentItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 27326982,
+     "str": "BattlePassLvItem",
+     "pat": "Battle"
+    },
+    {
+     "off": 27337960,
+     "str": "CommonBattlePassFirstIn",
+     "pat": "Battle"
+    },
+    {
+     "off": 27366905,
+     "str": "OnClickFightPowerButton",
+     "pat": "Fight"
+    },
+    {
+     "off": 27370116,
+     "str": "BattlePassMainBtn",
+     "pat": "Battle"
+    },
+    {
+     "off": 27373313,
+     "str": "BattleRoyale_HitDown",
+     "pat": "Battle"
+    },
+    {
+     "off": 27377441,
+     "str": "GetBattleRoyaleInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 27381031,
+     "str": "BattleRoyaleEquipInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 27382390,
+     "str": "GetBattleSetInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 27382407,
+     "str": "SetBattleSetInfo",
+     "pat": "Battle"
+    },
+    {
+     "off": 27390852,
+     "str": "BattleRoyaleEquip",
+     "pat": "Battle"
+    },
+    {
+     "off": 27390870,
+     "str": "BattleEquip",
+     "pat": "Battle"
+    },
+    {
+     "off": 27396651,
+     "str": "BattleRoyaleEquipWear",
+     "pat": "Battle"
+    },
+    {
+     "off": 27409165,
+     "str": "BattleRoyaleBPEnter",
+     "pat": "Battle"
+    },
+    {
+     "off": 27413220,
+     "str": "BattleRoyaleUpdatePlayer",
+     "pat": "Battle"
+    },
+    {
+     "off": 27413433,
+     "str": "BattleRoyaleSavePlayer",
+     "pat": "Battle"
+    },
+    {
+     "off": 27437396,
+     "str": "BattleSkillBgs",
+     "pat": "Battle"
+    },
+    {
+     "off": 27445997,
+     "str": "BattleSkillIcons",
+     "pat": "Battle"
+    },
+    {
+     "off": 27446790,
+     "str": "BattleSkillActions",
+     "pat": "Battle"
+    },
+    {
+     "off": 27457214,
+     "str": "CZRBattlePass",
+     "pat": "Battle"
+    },
+    {
+     "off": 27460401,
+     "str": "BattleRoyalePossess",
+     "pat": "Battle"
+    },
+    {
+     "off": 27461071,
+     "str": "BattleSkillEffects",
+     "pat": "Battle"
+    },
+    {
+     "off": 27462447,
+     "str": "ComebackBattlePoints",
+     "pat": "Battle"
+    },
+    {
+     "off": 27466491,
+     "str": "BattleRoyaleTreat",
+     "pat": "Battle"
+    },
+    {
+     "off": 27475673,
+     "str": "RoomDBChangeBattleSet",
+     "pat": "Battle"
+    },
+    {
+     "off": 27475695,
+     "str": "RoomChangeBattleSet",
+     "pat": "Battle"
+    },
+    {
+     "off": 27483357,
+     "str": "BattleRoyaleLeft",
+     "pat": "Battle"
+    },
+    {
+     "off": 27484306,
+     "str": "PVMSkill_Ling_Perfect_GeDangFight",
+     "pat": "Fight"
+    },
+    {
+     "off": 27484340,
+     "str": "FishFight",
+     "pat": "Fight"
+    },
+    {
+     "off": 27484350,
+     "str": "TeamFight",
+     "pat": "Fight"
+    },
+    {
+     "off": 27484360,
+     "str": "CanFight",
+     "pat": "Fight"
+    },
+    {
+     "off": 27484877,
+     "str": "BattleRoyaleRight",
+     "pat": "Battle"
+    },
+    {
+     "off": 27487147,
+     "str": "BattleRoyaleHit",
+     "pat": "Battle"
+    },
+    {
+     "off": 27508999,
+     "str": "BattleRoyaleStart",
+     "pat": "Battle"
+    },
+    {
+     "off": 27511160,
+     "str": "BattleRoyaleBroadcast",
+     "pat": "Battle"
+    },
+    {
+     "off": 27529648,
+     "str": "ComebackBattleShow",
+     "pat": "Battle"
+    },
+    {
+     "off": 27539718,
+     "str": "MainUIBattleBox",
+     "pat": "Battle"
+    },
+    {
+     "off": 29955038,
+     "str": "menuName,Climb/Climbing Chain Settings 2 (Vine-style)T",
+     "pat": "\\bClimbing\\b"
+    }
+   ]
+  }
+ }
+}

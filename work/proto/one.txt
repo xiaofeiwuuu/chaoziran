@@ -1,0 +1,67 @@
+对局抓包解码（cmd 852 = UGCScene / 场景实体属性同步）
+frames: f.bin
+schema: work/proto/schema.json (types=82, fields=551, enums=32)
+
+====================================================================================================
+FRAME f.bin                  616 bytes  channel=3 cmd=852(UGCScene)
+  JNEHOJNBJPA (MsgUGCScene)  tick/ver=2589  OLNGDFBPGGO=None
+  records=22  removed_ids=[]
+  entity_kinds={'Actor': 4, 'MoveItem': 2, 'NPC': 16}
+  attr_keys={'AIStatus': 1, 'ActorBag': 1, 'CanMove': 1, 'FruityRoboTransform': 1, 'Grounded': 1, 'HP': 2, 'InArea': 1, 'JetpackStat': 1, 'LifeState': 1, 'Move': 1, 'NightVisionBag': 1, 'OutVent': 2, 'Position': 2, 'Power': 2, 'Rotation': 1, 'Scale': 1, 'Speed': 1, 'VentSound': 1}
+
+  [00] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Move           scale=10000  raw=[797, 0, 9968, 800, -3800, 9200] -> [0.08, 0.0, 0.997, 0.08, -0.38, 0.92]
+  [01] runtimeId=100553 uid=25614 kind=NPC
+       attr FruityRoboTransform scale=100    raw=[0, 0, 0, 0] -> [0.0, 0.0, 0.0, 0.0]
+  [02] runtimeId=100553 uid=25614 kind=NPC
+       attr Position       scale=1000   raw=[-1955, -198865, 43864] -> [-1.955, -198.865, 43.864]
+  [03] runtimeId=100553 uid=25614 kind=NPC
+       attr Rotation       scale=10000  raw=[0, 0, 0, 10000] -> [0.0, 0.0, 0.0, 1.0]
+  [04] runtimeId=100553 uid=25614 kind=NPC
+       attr Scale          scale=100    raw=[100, 100, 100] -> [1.0, 1.0, 1.0]
+  [05] runtimeId=100553 uid=25614 kind=NPC
+       attr CanMove        scale=100    raw=[1] -> [0.01]
+  [06] runtimeId=100553 uid=25614 kind=NPC
+       attr LifeState      scale=100    raw=[2] -> [0.02]
+  [07] runtimeId=100553 uid=25614 kind=NPC
+       attr Power          scale=100    raw=[100, 0, 100, 100] -> [1.0, 0.0, 1.0, 1.0]
+  [08] runtimeId=100553 uid=25614 kind=NPC
+       attr Grounded       scale=100    raw=[1] -> [0.01]
+  [09] runtimeId=100553 uid=25614 kind=NPC
+       attr HP             scale=100    raw=[300, 300, 0, 0, 300] -> [3.0, 3.0, 0.0, 0.0, 3.0]
+  [10] runtimeId=100553 uid=25614 kind=NPC
+       attr NightVisionBag scale=100    raw=[0] -> [0.0]
+  [11] runtimeId=100553 uid=25614 kind=NPC
+       attr ActorBag       scale=100    raw=[]
+             bytes=120012020801120208021202080312060804180120061206080518012006
+  [12] runtimeId=100553 uid=25614 kind=NPC
+       attr JetpackStat    scale=100    raw=[0, 0] -> [0.0, 0.0]
+  [13] runtimeId=100553 uid=25614 kind=NPC
+       attr InArea         scale=100    raw=[1] -> [0.01]
+  [14] runtimeId=100553 uid=25614 kind=NPC
+       attr HP             scale=100    raw=[300, 0, 0, 0, 300] -> [3.0, 0.0, 0.0, 0.0, 3.0]
+  [15] runtimeId=100553 uid=25614 kind=NPC
+       attr AIStatus       scale=100    raw=[27, 2] -> [0.27, 0.02]
+  [16] runtimeId=100553 uid=25614 kind=NPC
+       attr OutVent        scale=100    raw=[5180, 100271] -> [51.8, 1002.71]
+  [17] runtimeId=100271 layoutEntityId=100271 kind=MoveItem
+       attr OutVent        scale=100    raw=[5180, 100553] -> [51.8, 1005.53]
+  [18] runtimeId=100271 layoutEntityId=100271 kind=MoveItem
+       attr VentSound      scale=100    raw=[21, 2] -> [0.21, 0.02]
+  [19] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Power          scale=100    raw=[91, 0, 100, 100] -> [0.91, 0.0, 1.0, 1.0]
+  [20] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Position       scale=1000   raw=[-6342, -199935, 46406] -> [-6.342, -199.935, 46.406]
+  [21] runtimeId=100488 uid=1484571355 kind=Actor
+       attr Speed          scale=100    raw=[86, 0, 569] -> [0.86, 0.0, 5.69]
+
+====================================================================================================
+AGGREGATE
+====================================================================================================
+frames=1  records=22  runtime_ids=3  layout_entity_ids=3
+UGC2PrefabId(307) attrs found = 0 (0 -> 这批不是 spawn/布局, 只是状态同步；布局来自 GJIPJDLMBIB 经 RPC/zip 的另一条连接)
+Position attrs = 2
+  x range [-6.34, -1.96]  y range [-199.94, -198.87]  z range [43.86, 46.41]
+  first 12 positions (meters, long[]/scale):
+    (-1.955, -198.865, 43.864)
+    (-6.342, -199.935, 46.406)

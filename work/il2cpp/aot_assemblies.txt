@@ -1,0 +1,97 @@
+# AOT images in global-metadata.dat (96)
+ 0  mscorlib.dll                                            typeStart=     0 typeCount= 2944
+ 1  System.dll                                              typeStart=  2944 typeCount= 1898
+ 2  UnityEngine.UIElementsModule.dll                        typeStart=  4842 typeCount= 1240
+ 3  UnityEngine.CoreModule.dll                              typeStart=  6082 typeCount= 1238
+ 4  System.Xml.dll                                          typeStart=  7320 typeCount=  830
+ 5  Unity.RenderPipelines.Universal.Runtime_30.dll          typeStart=  8150 typeCount=  568
+ 6  Unity.Mathematics.dll                                   typeStart=  8718 typeCount=  103
+ 7  ScritpsStart.dll                                        typeStart=  8821 typeCount=  413
+ 8  Unity.RenderPipelines.Core.Runtime_10.dll               typeStart=  9234 typeCount=  514
+ 9  System.Core.dll                                         typeStart=  9748 typeCount=  702
+10  Unity.Collections.dll                                   typeStart= 10450 typeCount=  341
+11  Sentry.dll                                              typeStart= 10791 typeCount=  397
+12  Unity.TextMeshPro.dll                                   typeStart= 11188 typeCount=  177
+13  zxing.unity.dll                                         typeStart= 11365 typeCount=  278
+14  com.unity.cinemachine_40.dll                            typeStart= 11643 typeCount=  245
+15  Unity.Burst.dll                                         typeStart= 11888 typeCount=  100
+16  Sentry.System.Text.Json.dll                             typeStart= 11988 typeCount=  244
+17  UnityEngine.UI.dll                                      typeStart= 12232 typeCount=  213
+18  UnityEngine.TextCoreTextEngineModule.dll                typeStart= 12445 typeCount=   68
+19  UnityEngine.IMGUIModule.dll                             typeStart= 12513 typeCount=   71
+20  UnityEngine.AnimationModule.dll                         typeStart= 12584 typeCount=  108
+21  DOTween.dll                                             typeStart= 12692 typeCount=  186
+22  UnityEngine.ParticleSystemModule.dll                    typeStart= 12878 typeCount=  115
+23  Mono.Security.dll                                       typeStart= 12993 typeCount=  119
+24  UnityEngine.Physics2DModule.dll                         typeStart= 13112 typeCount=   63
+25  UnityEngine.PhysicsModule.dll                           typeStart= 13175 typeCount=   74
+26  Unity.Timeline.dll                                      typeStart= 13249 typeCount=  126
+27  System.IO.Compression.dll                               typeStart= 13375 typeCount=   77
+28  Sentry.System.Reflection.Metadata.dll                   typeStart= 13452 typeCount=  164
+29  Sentry.Unity.dll                                        typeStart= 13616 typeCount=   88
+30  UnityEngine.dll                                         typeStart= 13704 typeCount=    1
+31  UnityEngine.TerrainModule.dll                           typeStart= 13705 typeCount=   48
+32  UnityEngine.AndroidJNIModule.dll                        typeStart= 13753 typeCount=   34
+33  System.Net.Http.dll                                     typeStart= 13787 typeCount=   85
+34  Sentry.System.Memory.dll                                typeStart= 13872 typeCount=   61
+35  Unity.2D.Animation.Runtime.dll                          typeStart= 13933 typeCount=   76
+36  Ionic.Zlib.CF.dll                                       typeStart= 14009 typeCount=   42
+37  Sentry.System.Collections.Immutable.dll                 typeStart= 14051 typeCount=   68
+38  UnityEngine.AudioModule.dll                             typeStart= 14119 typeCount=   53
+39  zlib.net.dll                                            typeStart= 14172 typeCount=   34
+40  ICSharpCode.SharpZipLib.dll                             typeStart= 14206 typeCount=   38
+41  UnityEngine.AIModule.dll                                typeStart= 14244 typeCount=   33
+42  UnityEngine.UnityWebRequestModule.dll                   typeStart= 14277 typeCount=   20
+43  UnityEngine.PropertiesModule.dll                        typeStart= 14297 typeCount=  105
+44  Sentry.System.Text.Encodings.Web.dll                    typeStart= 14402 typeCount=   40
+45  UnityEngine.TilemapModule.dll                           typeStart= 14442 typeCount=   25
+46  Sentry.System.Numerics.Vectors.dll                      typeStart= 14467 typeCount=   10
+47  UnityEngine.VideoModule.dll                             typeStart= 14477 typeCount=   25
+48  System.Numerics.dll                                     typeStart= 14502 typeCount=   10
+49  UnityEngine.TextCoreFontEngineModule.dll                typeStart= 14512 typeCount=   24
+50  UnityEngine.InputLegacyModule.dll                       typeStart= 14536 typeCount=   23
+51  UnityEngine.TextRenderingModule.dll                     typeStart= 14559 typeCount=   17
+52  Sentry.Unity.Android.dll                                typeStart= 14576 typeCount=   26
+53  UnityEngine.UIModule.dll                                typeStart= 14602 typeCount=   12
+54  UnityEngine.XRModule.dll                                typeStart= 14614 typeCount=   31
+55  UnityEngine.AssetBundleModule.dll                       typeStart= 14645 typeCount=   10
+56  Unity.AI.Navigation.dll                                 typeStart= 14655 typeCount=   13
+57  UnityEngine.UnityWebRequestWWWModule.dll                typeStart= 14668 typeCount=    4
+58  Assembly-CSharp-firstpass.dll                           typeStart= 14672 typeCount=   20
+59  UnityEngine.SharedInternalsModule.dll                   typeStart= 14692 typeCount=   31
+60  HybridCLR.Runtime.dll                                   typeStart= 14723 typeCount=   22
+61  UnityEngine.VFXModule.dll                               typeStart= 14745 typeCount=   14
+62  DOTweenPro.dll                                          typeStart= 14759 typeCount=   13
+63  UnityEngine.ClothModule.dll                             typeStart= 14772 typeCount=    4
+64  UnityEngine.DirectorModule.dll                          typeStart= 14776 typeCount=    2
+65  UnityEngine.SubsystemsModule.dll                        typeStart= 14778 typeCount=   15
+66  Sentry.System.Threading.Tasks.Extensions.dll            typeStart= 14793 typeCount=   24
+67  UnityEngine.ImageConversionModule.dll                   typeStart= 14817 typeCount=    2
+68  UnityEngine.VehiclesModule.dll                          typeStart= 14819 typeCount=    3
+69  io.sentry.unity.runtime.dll                             typeStart= 14822 typeCount=   13
+70  UnityEngine.UnityAnalyticsModule.dll                    typeStart= 14835 typeCount=   11
+71  UnityEngine.UnityWebRequestAssetBundleModule.dll        typeStart= 14846 typeCount=    3
+72  UnityEngine.InputModule.dll                             typeStart= 14849 typeCount=    5
+73  UnityEngine.JSONSerializeModule.dll                     typeStart= 14854 typeCount=    2
+74  UnityEngine.VRModule.dll                                typeStart= 14856 typeCount=    4
+75  Sentry.System.Buffers.dll                               typeStart= 14860 typeCount=    9
+76  UnityEngine.GridModule.dll                              typeStart= 14869 typeCount=    4
+77  UnityEngine.SpriteMaskModule.dll                        typeStart= 14873 typeCount=    2
+78  UnityEngine.UnityWebRequestTextureModule.dll            typeStart= 14875 typeCount=    2
+79  UnityEngine.ScreenCaptureModule.dll                     typeStart= 14877 typeCount=    3
+80  UnityEngine.StreamingModule.dll                         typeStart= 14880 typeCount=    2
+81  UnityEngine.WindModule.dll                              typeStart= 14882 typeCount=    3
+82  UnityEngine.SpriteShapeModule.dll                       typeStart= 14885 typeCount=    2
+83  OverdrawForURP_40.dll                                   typeStart= 14887 typeCount=    8
+84  Sentry.Microsoft.Bcl.AsyncInterfaces.dll                typeStart= 14895 typeCount=    8
+85  Sentry.System.Runtime.CompilerServices.Unsafe.dll       typeStart= 14903 typeCount=    3
+86  System.Configuration.dll                                typeStart= 14906 typeCount=   15
+87  Unity.RenderPipelines.Universal.ShaderLibrary_20.dll    typeStart= 14921 typeCount=   16
+88  Assembly-CSharp.dll                                     typeStart= 14937 typeCount=    7
+89  System.Runtime.Serialization.dll                        typeStart= 14944 typeCount=    2
+90  Unity.PlayerPrefsEditor.Samples.SampleScene.dll         typeStart= 14946 typeCount=    7
+91  Unity.InternalAPIEngineBridge.001.dll                   typeStart= 14953 typeCount=    3
+92  Debuger.dll                                             typeStart= 14956 typeCount=    2
+93  Unity.Collections.LowLevel.ILSupport.dll                typeStart= 14958 typeCount=    2
+94  Unity.Burst.Unsafe.dll                                  typeStart= 14960 typeCount=    3
+95  __Generated                                             typeStart= 14963 typeCount=    5

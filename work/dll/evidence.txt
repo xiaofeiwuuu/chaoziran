@@ -1,0 +1,638 @@
+
+====================================================================================================
+[A] fixRandomIndex
+====================================================================================================
+string '[ClothSpeakMod] TryPlay skinid:{0} type:{1} targetId:{2} seed:{3} fixRandomIndex:{4}'  used by method LCIFIKCHDFL::HKAOCDFKBDE(OADDHEBMOFI, uint, uint) -> bool
+# LCIFIKCHDFL::HKAOCDFKBDE(OADDHEBMOFI, uint, uint) -> bool
+IL_000c: ldarg.0        
+IL_000d: ldfld          field LCIFIKCHDFL::EDNDHGLJEAM
+IL_0012: brfalse.s      23
+IL_0014: ldarg.1        
+IL_0015: brtrue.s       25
+IL_0017: ldc.i4.0       
+IL_0018: ret            
+IL_0019: ldarg.0        
+IL_001a: ldfld          field LCIFIKCHDFL::COJEKDGKAKN
+IL_001f: brfalse.s      43
+IL_0021: ldarg.0        
+IL_0022: ldfld          field LCIFIKCHDFL::NNMDHPNAECM
+IL_0027: brtrue.s       66
+IL_0029: ldc.i4.0       
+IL_002a: ret            
+IL_002b: ldarg.0        
+IL_002c: ldfld          field LCIFIKCHDFL::JOPPDCEHFED
+IL_0031: brfalse.s      64
+IL_0033: ldarg.0        
+IL_0034: ldfld          field LCIFIKCHDFL::JOPPDCEHFED
+IL_0039: callvirt       method DPGOMJLECOB::LPFABOLFMJO() -> bool
+IL_003e: brtrue.s       66
+IL_0040: ldc.i4.0       
+IL_0041: ret            
+IL_0042: call           method LMPDAHGJAJH::HMDNEDCANLI() -> CHJFAIMOFKF
+IL_0047: brtrue.s       76
+IL_0049: ldc.i4.m1      
+IL_004a: br.s           86
+IL_004c: call           method LMPDAHGJAJH::HMDNEDCANLI() -> CHJFAIMOFKF
+IL_0051: ldfld          field CHJFAIMOFKF::OEEPMBKNLBJ
+IL_0056: stloc.0        
+IL_0057: ldsfld         memberref Log::mask
+IL_005c: ldc.i4.0       
+IL_005d: ble.s          175
+IL_005f: ldc.i4.1       
+IL_0060: newarr         typeref System.Object
+IL_0065: dup            
+IL_0066: ldc.i4.0       
+IL_0067: ldstr          "[ClothSpeakMod] TryPlay skinid:{0} type:{1} targetId:{2} seed:{3} fixRandomIndex:{4}"
+IL_006c: ldc.i4.5       
+IL_006d: newarr         typeref System.Object
+IL_0072: dup            
+IL_0073: ldc.i4.0       
+IL_0074: ldarg.0        
+IL_0075: ldfld          field LCIFIKCHDFL::EDNDHGLJEAM
+IL_007a: box            typeref System.UInt32
+IL_007f: stelem.ref     
+IL_0080: dup            
+IL_0081: ldc.i4.1       
+IL_0082: ldarg.1        
+IL_0083: box            typeref System.UInt32
+IL_0088: stelem.ref     
+IL_0089: dup            
+IL_008a: ldc.i4.2       
+IL_008b: ldarg.2        
+IL_008c: box            typeref System.UInt32
+IL_0091: stelem.ref     
+IL_0092: dup            
+IL_0093: ldc.i4.3       
+IL_0094: ldarg.3        
+IL_0095: box            typeref System.UInt32
+IL_009a: stelem.ref     
+IL_009b: dup            
+IL_009c: ldc.i4.4       
+IL_009d: ldloc.0        
+IL_009e: box            typeref System.Int32
+IL_00a3: stelem.ref     
+IL_00a4: call           memberref System.String::Format(string, object[]) -> string
+IL_00a9: stelem.ref     
+IL_00aa: call           memberref Log::Info(object[]) -> void
+IL_00af: ldarg.0        
+IL_00b0: ldfld          field LCIFIKCHDFL::EDNDHGLJEAM
+IL_00b5: ldarg.1        
+IL_00b6: ldarg.2        
+IL_00b7: ldarg.3        
+IL_00b8: call           method LCIFIKCHDFL::LBLABMBPHHH(uint) -> uint
+IL_00bd: ldloc.0        
+IL_00be: call           method DataConfig.ClothSpeakModConfigTable::GetByParm(uint, uint, uint, uint, int) -> DataConfig.ClothSpeakModConfig
+IL_00c3: stloc.1        
+IL_00c4: ldarg.0        
+IL_00c5: ldfld          field LCIFIKCHDFL::COJEKDGKAKN
+IL_00ca: brtrue.s       212
+IL_00cc: ldarg.0        
+IL_00cd: ldloc.1        
+IL_00ce: call           method LCIFIKCHDFL::MMCGLFEGHAA(DataConfig.ClothSpeakModConfig) -> bool
+IL_00d3: ret            
+IL_00d4: ldarg.0        
+IL_00d5: ldloc.1        
+IL_00d6: call           method LCIFIKCHDFL::LNJNGCOBPNP(DataConfig.ClothSpeakModConfig) -> bool
+IL_00db: ret            
+
+field OEEPMBKNLBJ: idx=147331 decl=CHJFAIMOFKF sig=int
+   5680   HKAOCDFKBDE              ['ldfld'] in LCIFIKCHDFL
+   23245  OnGUI                    ['stfld'] in FpsTool
+      context:
+        IL_1c2d: call           memberref UnityEngine.GUILayout::Button(string, UnityEngine.GUIStyle, UnityEngine.GUILayoutOption[]) -> bool
+        IL_1c32: brfalse.s      7262
+        IL_1c34: call           method LMPDAHGJAJH::HMDNEDCANLI() -> CHJFAIMOFKF
+        IL_1c39: ldarg.0        
+        IL_1c3a: ldfld          field FpsTool::IOEDIMDGDNE
+        IL_1c3f: call           memberref System.Int32::Parse(string) -> int
+        IL_1c44: stfld          field CHJFAIMOFKF::OEEPMBKNLBJ
+        IL_1c49: ldstr          "设置成功"
+        IL_1c4e: ldc.i4.0       
+   101458 OFCOKBIAJLI              ['ldfld'] in DOOCDNGIFJB
+   145341 .ctor                    ['stfld'] in CHJFAIMOFKF
+      context:
+        IL_04b8: stfld          field CHJFAIMOFKF::NEEBHFDLEMC
+        IL_04bd: ldarg.0        
+        IL_04be: ldc.i4.1       
+        IL_04bf: stfld          field CHJFAIMOFKF::KOKEKAPOOEI
+        IL_04c4: ldarg.0        
+        IL_04c5: ldc.i4.m1      
+        IL_04c6: stfld          field CHJFAIMOFKF::OEEPMBKNLBJ
+        IL_04cb: ldarg.0        
+        IL_04cc: ldc.i4.1       
+   155966 POGONEIBLBN              ['ldfld'] in IKAKNLCEFEI
+   155983 AFJCJDLLCJF              ['ldfld'] in IKAKNLCEFEI
+
+====================================================================================================
+[B] SetGameMapData / mapData
+====================================================================================================
+string 'SetGameMapData 重新请求地图数据 old{0}->new{1}' -> CHJFAIMOFKF::NAMNFODOAHI(LOJMDJODNMI, bool, System.Action) -> void
+# CHJFAIMOFKF::NAMNFODOAHI(LOJMDJODNMI, bool, System.Action) -> void
+IL_000c: newobj         method CHJFAIMOFKF/HJDGLAJKHOP::.ctor() -> void
+IL_0011: stloc.0        
+IL_0012: ldloc.0        
+IL_0013: ldarg.0        
+IL_0014: stfld          field CHJFAIMOFKF/HJDGLAJKHOP::<>4__this
+IL_0019: ldloc.0        
+IL_001a: ldarg.1        
+IL_001b: stfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_0020: ldloc.0        
+IL_0021: ldarg.2        
+IL_0022: stfld          field CHJFAIMOFKF/HJDGLAJKHOP::needTip
+IL_0027: ldloc.0        
+IL_0028: ldarg.3        
+IL_0029: stfld          field CHJFAIMOFKF/HJDGLAJKHOP::callBack
+IL_002e: ldloc.0        
+IL_002f: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_0034: brfalse.s      67
+IL_0036: ldloc.0        
+IL_0037: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_003c: ldfld          field LOJMDJODNMI::BDPAJKDNMAJ
+IL_0041: brtrue.s       84
+IL_0043: ldloc.0        
+IL_0044: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::callBack
+IL_0049: dup            
+IL_004a: brtrue.s       78
+IL_004c: pop            
+IL_004d: ret            
+IL_004e: callvirt       memberref System.Action::Invoke() -> void
+IL_0053: ret            
+IL_0054: ldarg.0        
+IL_0055: call           method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_005a: brfalse.s      119
+IL_005c: ldarg.0        
+IL_005d: call           method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_0062: ldfld          field GJIPJDLMBIB::NCJFJOMJNMB
+IL_0067: ldloc.0        
+IL_0068: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_006d: ldfld          field LOJMDJODNMI::NCJFJOMJNMB
+IL_0072: beq            254
+IL_0077: ldc.i4.1       
+IL_0078: newarr         typeref System.Object
+IL_007d: dup            
+IL_007e: ldc.i4.0       
+IL_007f: ldstr          "SetGameMapData 重新请求地图数据 old{0}->new{1}"
+IL_0084: ldarg.0        
+IL_0085: call           method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_008a: brfalse.s      153
+IL_008c: ldarg.0        
+IL_008d: call           method CHJFAIMOFKF::LCCIEGLJANB() -> GJIPJDLMBIB
+IL_0092: ldfld          field GJIPJDLMBIB::NCJFJOMJNMB
+IL_0097: br.s           155
+IL_0099: ldc.i4.0       
+IL_009a: conv.i8        
+IL_009b: box            typeref System.UInt64
+IL_00a0: ldloc.0        
+IL_00a1: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_00a6: ldfld          field LOJMDJODNMI::NCJFJOMJNMB
+IL_00ab: box            typeref System.UInt64
+IL_00b0: call           memberref System.String::Format(string, object, object) -> string
+IL_00b5: stelem.ref     
+IL_00b6: call           memberref Log::Error(object[]) -> void
+IL_00bb: call           method LMPDAHGJAJH::ABGMLLEIAMB() -> DOJCPBNLOOJ
+IL_00c0: ldloc.0        
+IL_00c1: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_00c6: ldfld          field LOJMDJODNMI::NCJFJOMJNMB
+IL_00cb: ldsfld         field LMPDAHGJAJH::GIPPJOCMPNO
+IL_00d0: callvirt       method KOEDNNEGGDD::GPHHEBNGAJK() -> ulong
+IL_00d5: ldc.i4.0       
+IL_00d6: ldloc.0        
+IL_00d7: ldftn          method CHJFAIMOFKF/HJDGLAJKHOP::HIEFCHOEDBG(OGICIEPDONM) -> void
+IL_00dd: newobj         memberref System.Action`1<OGICIEPDONM>::.ctor(object, native int) -> void
+IL_00e2: ldc.i4.1       
+IL_00e3: ldsfld         field LMPDAHGJAJH::GIPPJOCMPNO
+IL_00e8: callvirt       method KOEDNNEGGDD::LHNOCBNOLMM() -> uint
+IL_00ed: ldloc.0        
+IL_00ee: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::spaceLabel
+IL_00f3: ldfld          field LOJMDJODNMI::ACOLFNGKECM
+IL_00f8: callvirt       method DOJCPBNLOOJ::KANFPEHMGMJ(ulong, ulong, bool, System.Action`1<OGICIEPDONM>, bool, uint, uint) -> void
+IL_00fd: ret            
+IL_00fe: ldloc.0        
+IL_00ff: ldfld          field CHJFAIMOFKF/HJDGLAJKHOP::callBack
+IL_0104: dup            
+IL_0105: brtrue.s       265
+IL_0107: pop            
+IL_0108: ret            
+IL_0109: callvirt       memberref System.Action::Invoke() -> void
+IL_010e: ret            
+string 'Save Record Over  roomId:{0} MapId:{1},modType:{2} endComment:{3} pType:{4}  roleId:{5},suitId:{6}  recordVideoTime:{7} size:{8}Mb saveTimestamp:{9}  offlineDataCount:{10}' -> Je.Base.Net.SceneRecordManager::JCCNFEGEDCD(ulong, bool) -> int
+string 'Save Cache Record Over roomId:{0} MapId:{1},modType:{2} endComment:{3} pType:{4}  roleId:{5},suitId:{6}  recordVideoTime:{7} saveTimestamp:{8}' -> Je.Base.Net.SceneRecordManager::SaveCacheVideo(ulong) -> int
+string '[MainScreenSystem]CreateTeam pType:{0},mapId:{1},modType:{2}' -> PNGHIHECFEC::IBACGNLOKHJ(uint, uint, uint, NPKLDIODKND, uint, uint, bool, DirectType, System.Action`1<JALOKBKOLJF>, uint, bool, uint, System.Collections.Generic.List`1<uint>) -> void
+string '[MainScreenSystem]CreateTeam RetCreateTeam: pType:{0},mapId:{1},MType:{2},HallBg:{3}' -> PNGHIHECFEC/FINDMHIJKCO::EJMEGMGGEFP(JALOKBKOLJF, int) -> void
+string 'RetCommonBPLevelInfo is null, bpType:{0}' -> CommonBattlePassLevelItem::Refresh() -> void
+string '20230916 bpType:{0}' -> TechnologyBandEndDataUI/OPNOPMFIJCF::PNPFBPHPBDP(KNLCNIOPFLL, int) -> void
+string '[ReqVoiceSetting] type:{0}, OpType:{1}' -> HDIHAJCKBAJ::CCFIKAMMNEH(BFMDNGFGKJD, PENKHDBBKFO) -> void
+string '[BP] quarter card RefreshCenterList openIndex:{0} bpType:{1} season:{2}' -> CommonBattlePassQuarterCardUI::KKPKCEDIPFB(KNLCNIOPFLL) -> void
+string '[BattlePassSystem] ReqCommonLevelInfo bpType:{0} level:{1}' -> CNOJHLAMCIN/IKKBPNNJALM::OBELOMNEIJM(KNLCNIOPFLL, int) -> void
+string '[BattlePassSystem] ReqGetCommonLevelReward bpType:{0} level:{1} Type:{2} seasonId:{3}' -> CNOJHLAMCIN/FKNNJCKDNBD::OCCGCCACFMH(BCELJFJMGKI, int) -> void
+string '[BattlePassSystem] ReqGetCommonLevelReward bpType:{0} level:{1} Type:{2} seasonId:{3} rewardCount:{4} rewardCount:{5}' -> CNOJHLAMCIN/FKNNJCKDNBD::OCCGCCACFMH(BCELJFJMGKI, int) -> void
+string '无尽模式清理 pType:{0} | mapData:{1} | curCreationId:{2} | matchCreationId:{3}' -> CHJFAIMOFKF::LHFDMEEBHPD(GDDNLFNOBBP, int) -> void
+string '202401 SetDate EShopGroup group: {0} groupType: {1}' -> HorShopNewUI::SetDate(EShopGroup, EShopSubGroup, uint, uint, uint, object, bool, bool, EShopShowScene) -> void
+
+fields literally named mapData:
+   F 101220 mapData              uint                 in CustomRoomSetMapUI/MCEMNGHOECF/DIMBCPKIFBP
+
+====================================================================================================
+[B2] space data GJIPJDLMBIB setter / callers
+====================================================================================================
+# CHJFAIMOFKF::FNDFEPMLBPI(GJIPJDLMBIB) -> void
+IL_0001: ldarg.0        
+IL_0002: ldarg.1        
+IL_0003: stfld          field CHJFAIMOFKF::MMMPJIPMOGG
+IL_0008: ldarg.0        
+IL_0009: ldfld          field CHJFAIMOFKF::MMMPJIPMOGG
+IL_000e: brfalse.s      33
+IL_0010: ldarg.0        
+IL_0011: ldarg.0        
+IL_0012: ldfld          field CHJFAIMOFKF::MMMPJIPMOGG
+IL_0017: ldfld          field GJIPJDLMBIB::NCJFJOMJNMB
+IL_001c: stfld          field CHJFAIMOFKF::IAPBLKNLPMG
+IL_0021: ret            
+   caller M 18753  PNGHIHECFEC/OKCBJCJJNKF::APBCBAKHOIN                         in PNGHIHECFEC/OKCBJCJJNKF
+   caller M 18754  PNGHIHECFEC/OKCBJCJJNKF::KCFGPCGJBGG                         in PNGHIHECFEC/OKCBJCJJNKF
+   caller M 145602 CHJFAIMOFKF/HJDGLAJKHOP::HIEFCHOEDBG                         in CHJFAIMOFKF/HJDGLAJKHOP
+   caller M 2034   SceneRecordManager/MCFPNPDIMHN::BDBBACFLGCO                  in SceneRecordManager/MCFPNPDIMHN
+   caller M 145500 CHJFAIMOFKF::HLLGKEEGBME                                     in CHJFAIMOFKF
+
+GJIPJDLMBIB (space/scene data received from server, 38 fields):
+   F 27779  NCJFJOMJNMB                ulong
+   F 27780  ACOLFNGKECM                uint
+   F 27781  LIDNMDMLHBL                uint
+   F 27782  KNHIEEHINAN                uint
+   F 27783  AFCKELJAAPI                uint
+   F 27784  AOKCCILCDEE                bool
+   F 27785  HEHEJJJEKNA                ulong
+   F 27786  BJKIOEJICJK                uint
+   F 27787  KEGLHFLBJIO                uint
+   F 27788  BLNHPKNOEHF                uint
+   F 27789  BNPBLJFBDDC                System.Collections.Generic.List`1<GLLGNAKGMAH>
+   F 27790  NNKEMELLJFA                System.Collections.Generic.List`1<NAOOKBDGKIH>
+   F 27791  DOKGBJCOHJM                System.Collections.Generic.List`1<DPGCNKJJJMO>
+   F 27792  OPMHLLBJABN                System.Collections.Generic.List`1<CDHOAEPOBDE>
+   F 27793  KMMNMELFDOI                System.Collections.Generic.List`1<MCOEAHEDKEH>
+   F 27794  JPKNEFNHCFD                System.Collections.Generic.List`1<MJGJAJPAJNH>
+   F 27795  EMCPPJOHCEN                System.Collections.Generic.List`1<OPHPMBLMLIB>
+   F 27796  INKBDACLBED                System.Collections.Generic.List`1<LINMBDGDLBP>
+   F 27797  CNGBNLHJIGP                System.Collections.Generic.List`1<LBICJFMLGKJ>
+   F 27798  FDKLCMOMGNC                System.Collections.Generic.List`1<FBOCJDGGIGD>
+   F 27799  HMHFOINOEJE                System.Collections.Generic.List`1<KHONNNPPOOC>
+   F 27800  EPAIIHBFEHF                System.Collections.Generic.List`1<PMFPLDFHBDE>
+   F 27801  ECCNGCNHLLM                System.Collections.Generic.List`1<KKEMGGGPDLE>
+   F 27802  NIGLPBMAGHN                System.Collections.Generic.List`1<FGMJNHNHDDD>
+   F 27803  IGCLGMOKPBL                System.Collections.Generic.List`1<DCINLPCHLHF>
+   F 27804  AFFCCDFDCEO                GGBGHKFCDBK
+   F 27805  AJCNICCDOOL                System.Collections.Generic.Dictionary`2<string, HHLDKNCDDCA>
+   F 27806  KGDODOKIPCP                bool
+   F 27807  IMBGKLAEOCN                uint
+   F 27808  OCNCKKIPFML                long
+   F 27809  CHHOGPCPBAO                System.Collections.Generic.List`1<ELDLCPAKHCN>
+   F 27810  CBFOCMDKKIC                System.Collections.Generic.List`1<GJIPJDLMBIB>
+   F 27811  POBAKKDMNIK                System.Collections.Generic.List`1<AJOKJHNCMBN>
+   F 27812  ABLPBIIFOFG                uint
+   F 27813  LNLLLHEJIFJ                System.Collections.Generic.List`1<PGILPCNPCIB>
+   F 27814  CKKOOKAOBII                System.Collections.Generic.Dictionary`2<uint, MFCGGGHPCHK>
+   F 27815  IJIPANPKGJG                System.Collections.Generic.List`1<DLGDDEHBHIM>
+   F 27816  CPHMHCPHKIN                System.Collections.Generic.List`1<FEOCJKHDGEA>
+
+====================================================================================================
+[C] protocol cmd enum JJHDEAHPLBN and client->server send table
+====================================================================================================
+   Scene                  = 3
+   RefreshScene           = 17
+   UpdateSceneObjs        = 19
+   SpaceSceneSync         = 111
+   ClimbingSceneSync      = 120
+   ClimbingUI             = 121
+   ClimbingMove           = 122
+   ClimbingBuy            = 123
+   ClimbingPhysics        = 125
+   ClimbingNotice         = 126
+   ClimbingNewbieGuide    = 127
+   GetEndlessMapInfo      = 841
+   SceneSync              = 850
+   SpaceMapFeature        = 233
+
+client->server send sites: 152  (channel, cmd)
+   cmd 0     SceneCmdNone                   1
+   cmd 1     Login                          1
+   cmd 2     HeartBeat                      3
+   cmd 3     Scene                          17
+   cmd 14    LoadingCompleted               1
+   cmd 16    WatchNotice                    1
+   cmd 21    Barrage                        1
+   cmd 22    HideBarrage                    1
+   cmd 24    RoomDress                      1
+   cmd 27    CustomSetting                  1
+   cmd 28    CustomChangeLabel              1
+   cmd 34    playerPlay                     4
+   cmd 43    FindPath                       1
+   cmd 44    RoomSetClothes                 1
+   cmd 47    VoiceSetting                   1
+   cmd 51    Move                           1
+   cmd 52    MoveSwitch                     2
+   cmd 54    SyncAction                     1
+   cmd 64    ReportHangUp                   1
+   cmd 66    ReportSpeak                    1
+   cmd 67    GameKick                       1
+   cmd 68    MuteSpeak                      1
+   cmd 69    ModifyRoomName                 1
+   cmd 70    ChangeColor                    1
+   cmd 81    SpaceStart                     1
+   cmd 86    SpaceVote                      1
+   cmd 104   EndSpeak                       2
+   cmd 109   UseOccupationCard              1
+   cmd 110   SpaceCheckQuit                 1
+   cmd 114   SpaceInteract                  2
+   cmd 121   ClimbingUI                     3
+   cmd 122   ClimbingMove                   1
+   cmd 123   ClimbingBuy                    1
+   cmd 127   ClimbingNewbieGuide            1
+   cmd 148   ScanResult                     1
+   cmd 210   MatchRoomExit                  1
+   cmd 226   AreaRemoveCorpse               1
+   cmd 228   SpaceLiftHelp                  1
+   cmd 236   SpaceGetRoomDrop               1
+   cmd 249   RoomDBSetClothTypeShow         1
+   cmd 250   ReportGameHandle               1
+   cmd 251   ChangeHoldUpSign               1
+   cmd 252   SpaceUI                        1
+   cmd 253   SpaceMuteSpeak                 1
+   cmd 254   SpacePrint                     2
+   cmd 255   SpaceAbuse                     2
+   cmd 256   SpaceFindPath                  1
+   cmd 257   PetPlay                        1
+   cmd 258   PlayerModPlay                  1
+   cmd 260   DrawSync                       1
+   cmd 261   UpdateBackAccessoryOffset      1
+   cmd 841   GetEndlessMapInfo              1
+   cmd 851   UGCMove                        1
+   cmd 854   UGCUI                          4
+   cmd 857   UGC2SingleEnd                  1
+   cmd 859   UGC2RoomGM                     1
+   cmd 1000  CommonUseSkill                 1
+   cmd 1101  FarmOperation                  2
+   cmd 1102  FarmUseItem                    2
+   cmd 1103  FarmSwim                       1
+   cmd 1104  TownInteract                   1
+   cmd 1105  TownEditorState                1
+   cmd 1106  FishOperation                  1
+   cmd 1108  FishOutPlayOperation           1
+   cmd 1109  TownScenePropInteract          1
+   cmd 1110  TownFindPath                   1
+   cmd 1111  RanchOperation                 1
+   cmd 1112  TownScenePropSwitch            1
+   cmd 1113  PickUpFarmMapEntity            1
+   cmd 1114  TownInteractFollow             1
+   cmd 1115  TownInteractSkate              1
+   cmd 1116  TownSkateInvite                1
+   cmd 1117  TownSkateInviteReply           1
+   cmd 1118  TownScenePropSetOpen           1
+   cmd 2001  CustomChangeSeat               1
+   cmd 2003  CustomTransferOwner            1
+   cmd 2005  CustomWatchPlayer              1
+   cmd 2006  CustomBulletMessage            1
+   cmd 2007  ClientQuitGame                 1
+   cmd 2016  RoomChangePet                  1
+   cmd 2017  UpdateAvalibleMaps             1
+   cmd 2019  ChangeNickname                 1
+   cmd 2021  RoomSendCharmGift              1
+   cmd 2023  WatchSetting                   1
+   cmd 2024  PlayTogether                   1
+   cmd 2025  RefreshCustomMod               1
+   cmd 2026  RoomChangeBattleSet            1
+   cmd 2032  UpdateMissionClientInfo        1
+   cmd 2034  MusicPlayer                    1
+   cmd 2035  SyncSongSubtitles              1
+   cmd 2046  ActiveQuitRoom                 1
+   cmd 2047  ReplayGame                     1
+   cmd 2053  MemeDancing                    2
+   cmd 2056  RoomUseItem                    1
+   cmd 2058  ChangeRole                     1
+   cmd 2060  RoomUserState                  1
+   cmd 2062  RefreshEndData                 1
+   cmd 2066  CloseNezhaTransform            1
+   cmd 2082  LiarsBarDiscard                1
+   cmd 2085  LiarsBarFlip                   1
+   cmd 2090  LiarsBarSelectCard             1
+   cmd 2091  LiarsBarRotateHead             1
+   cmd 2093  LiarsBarChooseRole             1
+   cmd 2094  LiarsBarSendChat               1
+   cmd 2097  LiarsBarUseAbility             1
+   cmd 2099  LiarsBarChooseRate             1
+   cmd 2102  GameRestart                    1
+   cmd 2200  BandOp                         1
+   cmd None  ?                              10
+
+send sites for cmd 3/120/111/850/841:
+   ch=0   cmd=3     Scene                  AFEJNDEGDOK::CFBKFMKBJBO
+   ch=0   cmd=3     Scene                  GLKHMKODNOD::FIHNNHKLICM
+   ch=1   cmd=3     Scene                  NFGNKLLOAKC::CHLMGMDLCOK
+   ch=0   cmd=3     Scene                  EEMNGFHAKON::MBNFDOBEEGM
+   ch=1   cmd=3     Scene                  LFEIBKJGGJF::DNKAGFMKPKH
+   ch=1   cmd=3     Scene                  HDIHAJCKBAJ::CPPAOBGABIK
+   ch=1   cmd=3     Scene                  HDIHAJCKBAJ::EMGCIELLLMI
+   ch=1   cmd=3     Scene                  HDIHAJCKBAJ::OFPFBHMHJBN
+   ch=1   cmd=3     Scene                  HDIHAJCKBAJ::FHGHGLOKLGM
+   ch=1   cmd=3     Scene                  HDIHAJCKBAJ::ENCLKJDGONK
+   ch=1   cmd=3     Scene                  HDIHAJCKBAJ::GCNCLMJFMDA
+   ch=0   cmd=3     Scene                  DAPGLHDBJPK::MBNFDOBEEGM
+   ch=0   cmd=3     Scene                  CHJFAIMOFKF::KCPNGKFEGJN
+   ch=2   cmd=3     Scene                  CHJFAIMOFKF::LHFDMEEBHPD
+   ch=2   cmd=3     Scene                  CHJFAIMOFKF::EHKFEFBDLOK
+   ch=3   cmd=841   GetEndlessMapInfo      CHJFAIMOFKF::NPEOCAPGABA
+   ch=0   cmd=3     Scene                  CHJFAIMOFKF::FIHNNHKLICM
+   ch=1   cmd=3     Scene                  MOFAOICKNFN::ENCLKJDGONK
+
+wire-message classes (MarshalTo/Unmarshal/Size/Clear all present): 4040
+
+====================================================================================================
+[D] server-pushed map item / scene payloads
+====================================================================================================
+
+string '[MapItem] 收到地图道具推送' -> AFEJNDEGDOK::NDADMFGBGDM(System.Collections.Generic.List`1<ALGJAAOLALO>) -> void
+# AFEJNDEGDOK::NDADMFGBGDM(System.Collections.Generic.List`1<ALGJAAOLALO>) -> void
+IL_000c: ldarg.0        
+IL_000d: ldfld          field AFEJNDEGDOK::ADDBDJMLOMG
+IL_0012: callvirt       memberref System.Collections.Generic.List`1<LEDKNGAHAHF>::Clear() -> void
+IL_0017: ldsfld         memberref Log::mask
+IL_001c: ldc.i4.0       
+IL_001d: ble.s          34
+IL_001f: ldc.i4.0       
+IL_0020: br.s           35
+IL_0022: ldc.i4.0       
+IL_0023: stloc.0        
+IL_0024: ldloc.0        
+IL_0025: brfalse.s      103
+IL_0027: ldc.i4.1       
+IL_0028: newarr         typeref System.Object
+IL_002d: dup            
+IL_002e: ldc.i4.0       
+IL_002f: ldstr          "[MapItem] 收到地图道具推送 count={0} terrain={1} now={2}"
+IL_0034: ldarg.1        
+IL_0035: brtrue.s       58
+IL_0037: ldc.i4.0       
+IL_0038: br.s           64
+IL_003a: ldarg.1        
+IL_003b: callvirt       memberref System.Collections.Generic.List`1<ALGJAAOLALO>::get_Count() -> int
+IL_0040: box            typeref System.Int32
+IL_0045: call           memberref Singleton`1<HPHGJGEIGOC>::get_Instance() -> !0
+IL_004a: ldnull         
+IL_004b: cgt.un         
+IL_004d: box            typeref System.Boolean
+IL_0052: call           method FBJOEFHOEAH::BGPKFBBOEME() -> long
+IL_0057: box            typeref System.Int64
+IL_005c: call           memberref System.String::Format(string, object, object, object) -> string
+IL_0061: stelem.ref     
+IL_0062: call           memberref Log::Info(object[]) -> void
+IL_0067: ldarg.1        
+IL_0068: brfalse        454
+IL_006d: ldc.i4.0       
+IL_006e: stloc.1        
+IL_006f: br             442
+IL_0074: ldarg.1        
+IL_0075: ldloc.1        
+IL_0076: callvirt       memberref System.Collections.Generic.List`1<ALGJAAOLALO>::get_Item(int) -> !0
+IL_007b: stloc.2        
+IL_007c: ldloc.0        
+IL_007d: brfalse        306
+IL_0082: ldloc.2        
+IL_0083: brtrue.s       168
+IL_0085: ldc.i4.1       
+IL_0086: newarr         typeref System.Object
+IL_008b: dup            
+IL_008c: ldc.i4.0       
+IL_008d: ldstr          "[MapItem]  [{0}] null"
+IL_0092: ldloc.1        
+IL_0093: box            typeref System.Int32
+IL_0098: call           memberref System.String::Format(string, object) -> string
+IL_009d: stelem.ref     
+IL_009e: call           memberref Log::Info(object[]) -> void
+IL_00a3: br             306
+IL_00a8: ldc.i4.1       
+IL_00a9: newarr         typeref System.Object
+
+string '[MapItem] 新建实体' -> HPHGJGEIGOC::ELIANDKDOIL(System.Collections.Generic.List`1<LEDKNGAHAHF>) -> void
+# HPHGJGEIGOC::ELIANDKDOIL(System.Collections.Generic.List`1<LEDKNGAHAHF>) -> void
+IL_000c: ldarg.0        
+IL_000d: ldfld          field HPHGJGEIGOC::BALFIPOJBDA
+IL_0012: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, NONENMAKLHN>::GetEnumerator() -> Enumerator<!0, !1>
+IL_0017: stloc.2        
+IL_0018: br.s           52
+IL_001a: ldloca.s       local(0x0002)
+IL_001c: call           memberref Enumerator<uint, NONENMAKLHN>::get_Current() -> System.Collections.Generic.KeyValuePair`2<!0, !1>
+IL_0021: stloc.3        
+IL_0022: ldloca.s       local(0x0003)
+IL_0024: call           memberref System.Collections.Generic.KeyValuePair`2<uint, NONENMAKLHN>::get_Value() -> !1
+IL_0029: dup            
+IL_002a: brtrue.s       47
+IL_002c: pop            
+IL_002d: br.s           52
+IL_002f: call           method NONENMAKLHN::MLGDOKNGKOP() -> void
+IL_0034: ldloca.s       local(0x0002)
+IL_0036: call           memberref Enumerator<uint, NONENMAKLHN>::MoveNext() -> bool
+IL_003b: brtrue.s       26
+IL_003d: leave.s        77
+IL_003f: ldloca.s       local(0x0002)
+IL_0041: constrained.   typespec Enumerator<uint, NONENMAKLHN>
+IL_0047: callvirt       memberref System.IDisposable::Dispose() -> void
+IL_004c: endfinally     
+IL_004d: call           method FBJOEFHOEAH::BGPKFBBOEME() -> long
+IL_0052: stloc.0        
+IL_0053: ldsfld         memberref Log::mask
+IL_0058: ldc.i4.0       
+IL_0059: ble.s          94
+IL_005b: ldc.i4.0       
+IL_005c: br.s           95
+IL_005e: ldc.i4.0       
+IL_005f: stloc.1        
+IL_0060: ldarg.1        
+IL_0061: brfalse        653
+IL_0066: ldc.i4.0       
+IL_0067: stloc.s        local(0x0004)
+IL_0069: br             640
+IL_006e: ldarg.1        
+IL_006f: ldloc.s        local(0x0004)
+IL_0071: callvirt       memberref System.Collections.Generic.List`1<LEDKNGAHAHF>::get_Item(int) -> !0
+IL_0076: stloc.s        local(0x0005)
+IL_0078: ldloc.s        local(0x0005)
+IL_007a: ldfld          field LEDKNGAHAHF::PBNJGHJGPLN
+IL_007f: brfalse.s      144
+IL_0081: ldloc.s        local(0x0005)
+IL_0083: ldfld          field LEDKNGAHAHF::HNKJELOAOII
+IL_0088: ldloc.0        
+IL_0089: call           method NONENMAKLHN::FLCLJLPMCFO(long, long) -> bool
+IL_008e: brfalse.s      263
+IL_0090: ldloc.1        
+IL_0091: brfalse        634
+IL_0096: ldc.i4.1       
+IL_0097: newarr         typeref System.Object
+IL_009c: dup            
+IL_009d: ldc.i4.0       
+IL_009e: ldstr          "[MapItem] 跳过生成 configId={0} posId={1} endTime={2} now={3} 原因={4}"
+IL_00a3: ldc.i4.5       
+IL_00a4: newarr         typeref System.Object
+IL_00a9: dup            
+
+string '[ClimbingMap]' -> OKBEFKOHAKF::JKPGJEGLPCC(CJEMALICIKE, JCKKBLBJFCA) -> void
+# OKBEFKOHAKF::JKPGJEGLPCC(CJEMALICIKE, JCKKBLBJFCA) -> void
+IL_000c: ldarg.0        
+IL_000d: ldfld          field OKBEFKOHAKF::PPGIHHAEILH
+IL_0012: ldarg.1        
+IL_0013: ldloca.s       local(0x0000)
+IL_0015: callvirt       memberref System.Collections.Generic.Dictionary`2<CJEMALICIKE, JCKKBLBJFCA>::TryGetValue(!0, byref !1) -> bool
+IL_001a: brfalse.s      35
+IL_001c: ldloc.0        
+IL_001d: brfalse.s      35
+IL_001f: ldloc.0        
+IL_0020: ldarg.2        
+IL_0021: bne.un.s       36
+IL_0023: ret            
+IL_0024: ldc.i4.1       
+IL_0025: newarr         typeref System.Object
+IL_002a: dup            
+IL_002b: ldc.i4.0       
+IL_002c: ldstr          "[ClimbingMap] 同一区域已有地图，后一份覆盖 space={0} old={1} new={2}"
+IL_0031: ldarg.1        
+IL_0032: box            type CJEMALICIKE
+IL_0037: ldloc.0        
+IL_0038: callvirt       method FINNKDGEOCI::JHFOLOFJJBH() -> uint
+IL_003d: box            typeref System.UInt32
+IL_0042: ldarg.2        
+IL_0043: callvirt       method FINNKDGEOCI::JHFOLOFJJBH() -> uint
+IL_0048: box            typeref System.UInt32
+IL_004d: call           memberref System.String::Format(string, object, object, object) -> string
+IL_0052: stelem.ref     
+IL_0053: call           memberref Log::Warning(object[]) -> void
+IL_0058: ret            
+
+handlers taking PICEAFBKICC:
+   M 36773  MLONNHCCCEN          in AFEJNDEGDOK
+
+handlers taking LIBGBDELKHA:
+   M 37067  JKGJDPILFDN          in AFEJNDEGDOK
+
+wire class PICEAFBKICC:
+   F 134882 LMONBGJIJIG                System.Collections.Generic.List`1<ALGJAAOLALO>
+
+wire class LIBGBDELKHA:
+   F 151240 FDKIKALHDON                System.Collections.Generic.List`1<ALGJAAOLALO>
+
+wire class ALGJAAOLALO:
+   F 98365  PBNJGHJGPLN                uint
+   F 98366  CKCNKBEDOCP                uint
+   F 98367  HOCJJPLIFDP                DJEMNPPNBAJ
+   F 98368  HNKJELOAOII                long
+   F 98369  EBHOJNIAOOE                uint
+
+wire class AJOKJHNCMBN:
+   F 77666  PBNJGHJGPLN                uint
+   F 77667  CNGBNLHJIGP                System.Collections.Generic.List`1<AMNONEIIFBN>
+
+wire class AMNONEIIFBN:
+   F 14800  HOCJJPLIFDP                DJEMNPPNBAJ
+   F 14801  PDOHCABMOBA                DJEMNPPNBAJ
+   F 14802  CHFJOPHBKOF                DJEMNPPNBAJ
+
+====================================================================================================
+done
+====================================================================================================

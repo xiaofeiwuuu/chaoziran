@@ -1,0 +1,757 @@
+
+====================================================================================================
+[A] Unmarshal 骨架：tag 读取 -> fieldnum=tag>>3 / wire=tag&7 -> switch(fieldnum-1)
+====================================================================================================
+# AJOKJHNCMBN::FNMFCIKDGIO(byte[], int, int) -> int
+# AJOKJHNCMBN::FNMFCIKDGIO(byte[], int, int) -> int
+IL_000c: br             256
+IL_0011: ldarg.2        
+IL_0012: stloc.0        
+IL_0013: ldc.i4.0       
+IL_0014: conv.i8        
+IL_0015: stloc.1        
+IL_0016: ldarg.1        
+IL_0017: ldarga.s       argument(0x0002)
+IL_0019: ldloca.s       local(0x0001)
+IL_001b: ldarg.3        
+IL_001c: call           method OJMBCHDDDII::DGBMDMPILIN(byte[], byref int, byref ulong, int) -> int
+IL_0021: ldc.i4.0       
+IL_0022: bge.s          38
+IL_0024: ldc.i4.m1      
+IL_0025: ret            
+IL_0026: ldloc.1        
+IL_0027: ldc.i4.3       
+IL_0028: shr.un         
+IL_0029: conv.i4        
+IL_002a: stloc.2        
+IL_002b: ldloc.1        
+IL_002c: ldc.i4.7       
+IL_002d: conv.i8        
+IL_002e: and            
+IL_002f: conv.i4        
+IL_0030: stloc.3        
+IL_0031: ldloc.3        
+IL_0032: ldc.i4.4       
+IL_0033: bne.un.s       55
+IL_0035: ldc.i4.m1      
+IL_0036: ret            
+IL_0037: ldloc.2        
+IL_0038: ldc.i4.0       
+IL_0039: bgt.s          62
+IL_003b: ldc.i4.s       -2
+IL_003d: ret            
+IL_003e: ldloc.2        
+IL_003f: ldc.i4.1       
+IL_0040: beq.s          75
+IL_0042: ldloc.2        
+IL_0043: ldc.i4.2       
+IL_0044: beq.s          111
+IL_0046: br             223
+IL_004b: ldloc.3        
+IL_004c: brfalse.s      81
+IL_004e: ldc.i4.s       -2
+IL_0050: ret            
+(no switch; chained comparisons)
+
+# AJOKJHNCMBN 每个 case：wire 检查 + 写字段 + 读值（tag1=uint / tag2=repeated message）
+# AJOKJHNCMBN::FNMFCIKDGIO(byte[], int, int) -> int
+IL_0051: ldarg.0        
+IL_0052: ldc.i4.0       
+IL_0053: stfld          field AJOKJHNCMBN::PBNJGHJGPLN
+IL_0058: ldarg.1        
+IL_0059: ldarga.s       argument(0x0002)
+   ---
+IL_0059: ldarga.s       argument(0x0002)
+IL_005b: ldarg.0        
+IL_005c: ldflda         field AJOKJHNCMBN::PBNJGHJGPLN
+IL_0061: ldarg.3        
+IL_0062: call           method OJMBCHDDDII::DGBMDMPILIN(byte[], byref int, byref uint, int) -> int
+   ---
+IL_005c: ldflda         field AJOKJHNCMBN::PBNJGHJGPLN
+IL_0061: ldarg.3        
+IL_0062: call           method OJMBCHDDDII::DGBMDMPILIN(byte[], byref int, byref uint, int) -> int
+IL_0067: ldc.i4.0       
+IL_0068: bge            256
+   ---
+IL_009d: ret            
+IL_009e: ldarg.0        
+IL_009f: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+IL_00a4: newobj         method AMNONEIIFBN::.ctor() -> void
+IL_00a9: callvirt       memberref System.Collections.Generic.List`1<AMNONEIIFBN>::Add(!0) -> void
+   ---
+IL_009f: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+IL_00a4: newobj         method AMNONEIIFBN::.ctor() -> void
+IL_00a9: callvirt       memberref System.Collections.Generic.List`1<AMNONEIIFBN>::Add(!0) -> void
+IL_00ae: ldarg.0        
+IL_00af: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+   ---
+IL_00a9: callvirt       memberref System.Collections.Generic.List`1<AMNONEIIFBN>::Add(!0) -> void
+IL_00ae: ldarg.0        
+IL_00af: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+IL_00b4: ldarg.0        
+IL_00b5: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+   ---
+IL_00af: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+IL_00b4: ldarg.0        
+IL_00b5: ldfld          field AJOKJHNCMBN::CNGBNLHJIGP
+IL_00ba: callvirt       memberref System.Collections.Generic.List`1<AMNONEIIFBN>::get_Count() -> int
+
+====================================================================================================
+[B] wire 5 = zigzag varint（float = round(v*100)）
+====================================================================================================
+## 读：KKDKCMNIICK(uint)->int 是 zigzag 解码，/100.0f 得到 float；wire 检查常量 = 5
+# DJEMNPPNBAJ::FNMFCIKDGIO(byte[], int, int) -> int
+IL_0052: br             234
+IL_0057: ldloc.3        
+IL_0058: ldc.i4.5       
+IL_0059: beq.s          94
+IL_005b: ldc.i4.s       -2
+   ---
+IL_0071: ldarg.0        
+IL_0072: ldloc.s        local(0x0004)
+IL_0074: call           method OJMBCHDDDII::KKDKCMNIICK(uint) -> int
+IL_0079: conv.r4        
+IL_007a: ldc.r4         100.0
+   ---
+IL_0074: call           method OJMBCHDDDII::KKDKCMNIICK(uint) -> int
+IL_0079: conv.r4        
+IL_007a: ldc.r4         100.0
+IL_007f: div            
+IL_0080: stfld          field DJEMNPPNBAJ::KJJAIIOLENN
+   ---
+IL_007a: ldc.r4         100.0
+IL_007f: div            
+IL_0080: stfld          field DJEMNPPNBAJ::KJJAIIOLENN
+IL_0085: br             267
+IL_008a: ldloc.3        
+   ---
+IL_0085: br             267
+IL_008a: ldloc.3        
+IL_008b: ldc.i4.5       
+IL_008c: beq.s          145
+IL_008e: ldc.i4.s       -2
+   ---
+IL_00a4: ldarg.0        
+IL_00a5: ldloc.s        local(0x0005)
+IL_00a7: call           method OJMBCHDDDII::KKDKCMNIICK(uint) -> int
+IL_00ac: conv.r4        
+IL_00ad: ldc.r4         100.0
+   ---
+IL_00a7: call           method OJMBCHDDDII::KKDKCMNIICK(uint) -> int
+IL_00ac: conv.r4        
+IL_00ad: ldc.r4         100.0
+IL_00b2: div            
+
+## 写：Math.Round(v*100) -> IMKEMDGBMDA(int)（zigzag 编码）-> CMDJMOGBOEL(varint)；tag 字节 13/21/29
+# DJEMNPPNBAJ::GKDEKMCHECF(byte[], int) -> int
+IL_0019: ldarg.1        
+IL_001a: ldarg.2        
+IL_001b: ldc.i4.s       13
+IL_001d: stelem.i1      
+IL_001e: ldarg.2        
+   ---
+IL_001a: ldarg.2        
+IL_001b: ldc.i4.s       13
+IL_001d: stelem.i1      
+IL_001e: ldarg.2        
+IL_001f: ldc.i4.1       
+   ---
+IL_0025: ldarg.0        
+IL_0026: ldfld          field DJEMNPPNBAJ::KJJAIIOLENN
+IL_002b: ldc.r4         100.0
+IL_0030: mul            
+IL_0031: conv.r8        
+   ---
+IL_0030: mul            
+IL_0031: conv.r8        
+IL_0032: call           memberref System.Math::Round(double) -> double
+IL_0037: conv.i4        
+IL_0038: call           method OJMBCHDDDII::IMKEMDGBMDA(int) -> uint
+   ---
+IL_0032: call           memberref System.Math::Round(double) -> double
+IL_0037: conv.i4        
+IL_0038: call           method OJMBCHDDDII::IMKEMDGBMDA(int) -> uint
+IL_003d: conv.u8        
+IL_003e: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+   ---
+IL_0052: ldarg.1        
+IL_0053: ldarg.2        
+IL_0054: ldc.i4.s       21
+IL_0056: stelem.i1      
+IL_0057: ldarg.2        
+   ---
+IL_0053: ldarg.2        
+IL_0054: ldc.i4.s       21
+IL_0056: stelem.i1      
+IL_0057: ldarg.2        
+IL_0058: ldc.i4.1       
+   ---
+IL_005e: ldarg.0        
+IL_005f: ldfld          field DJEMNPPNBAJ::OAODCIEKHAH
+IL_0064: ldc.r4         100.0
+IL_0069: mul            
+IL_006a: conv.r8        
+   ---
+IL_0069: mul            
+IL_006a: conv.r8        
+IL_006b: call           memberref System.Math::Round(double) -> double
+IL_0070: conv.i4        
+IL_0071: call           method OJMBCHDDDII::IMKEMDGBMDA(int) -> uint
+   ---
+IL_006b: call           memberref System.Math::Round(double) -> double
+IL_0070: conv.i4        
+IL_0071: call           method OJMBCHDDDII::IMKEMDGBMDA(int) -> uint
+IL_0076: conv.u8        
+IL_0077: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+   ---
+
+## zigzag 编解码 helper 本体
+# OJMBCHDDDII::KKDKCMNIICK(uint) -> int
+IL_0001: ldarg.0        
+IL_0002: ldc.i4.1       
+IL_0003: shr.un         
+IL_0004: ldarg.0        
+IL_0005: ldc.i4.1       
+IL_0006: and            
+IL_0007: neg            
+IL_0008: xor            
+IL_0009: ret            
+# OJMBCHDDDII::IMKEMDGBMDA(int) -> uint
+IL_0001: ldarg.0        
+IL_0002: ldc.i4.1       
+IL_0003: shl            
+IL_0004: ldarg.0        
+IL_0005: ldc.i4.s       31
+IL_0007: shr            
+IL_0008: xor            
+IL_0009: ret            
+## varint 读器 DGBMDMPILIN(byte[], byref int, byref uint, int)
+# OJMBCHDDDII::DGBMDMPILIN(byte[], byref int, byref uint, int) -> int
+IL_000c: ldc.i4.0       
+IL_000d: stloc.0        
+IL_000e: ldloc.0        
+IL_000f: ldc.i4.s       64
+IL_0011: blt.s          21
+IL_0013: ldc.i4.m1      
+IL_0014: ret            
+IL_0015: ldarg.1        
+IL_0016: ldind.i4       
+IL_0017: ldarg.3        
+IL_0018: blt.s          29
+IL_001a: ldc.i4.s       -2
+IL_001c: ret            
+IL_001d: ldarg.0        
+IL_001e: ldarg.1        
+IL_001f: ldind.i4       
+IL_0020: ldelem.u1      
+IL_0021: stloc.1        
+IL_0022: ldarg.1        
+IL_0023: ldarg.1        
+IL_0024: ldind.i4       
+IL_0025: ldc.i4.1       
+IL_0026: add            
+IL_0027: stind.i4       
+IL_0028: ldarg.2        
+
+====================================================================================================
+[C] 关键字段 tag：GJIPJDLMBIB 的 switch 表 + tag33(POBAKKDMNIK)/tag15(KMMNMELFDOI) 的 case
+====================================================================================================
+switch at IL_0041  case_count=38
+targets: ['IL_00e3', 'IL_0108', 'IL_012c', 'IL_0150', 'IL_0174', 'IL_0198', 'IL_01c1', 'IL_01e6', 'IL_020a', 'IL_022e', 'IL_0252', 'IL_02c5', 'IL_0338', 'IL_03ab', 'IL_041e', 'IL_0491', 'IL_0504', 'IL_0577', 'IL_05ea', 'IL_065d', 'IL_06d0', 'IL_0743', 'IL_07b6', 'IL_0829', 'IL_089c', 'IL_090f', 'IL_0973', 'IL_0aa2', 'IL_0acb', 'IL_0aef', 'IL_0b14', 'IL_0b87', 'IL_0bfa', 'IL_0c6d', 'IL_0c91', 'IL_0d04', 'IL_0e03', 'IL_0e76']
+default (instr after switch): br 3814
+# GJIPJDLMBIB::FNMFCIKDGIO(byte[], int, int) -> int
+IL_044c: ret            
+IL_044d: ldarg.0        
+IL_044e: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+IL_0453: newobj         method MCOEAHEDKEH::.ctor() -> void
+IL_0458: callvirt       memberref System.Collections.Generic.List`1<MCOEAHEDKEH>::Add(!0) -> void
+   ---
+IL_0458: callvirt       memberref System.Collections.Generic.List`1<MCOEAHEDKEH>::Add(!0) -> void
+IL_045d: ldarg.0        
+IL_045e: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+IL_0463: ldarg.0        
+IL_0464: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+   ---
+IL_045e: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+IL_0463: ldarg.0        
+IL_0464: ldfld          field GJIPJDLMBIB::KMMNMELFDOI
+IL_0469: callvirt       memberref System.Collections.Generic.List`1<MCOEAHEDKEH>::get_Count() -> int
+IL_046e: ldc.i4.1       
+   ---
+IL_0476: ldarg.2        
+IL_0477: ldloc.s        local(0x0012)
+IL_0479: callvirt       method MCOEAHEDKEH::FNMFCIKDGIO(byte[], int, int) -> int
+IL_047e: stloc.s        local(0x0013)
+IL_0480: ldloc.s        local(0x0013)
+   ---
+IL_0c28: ret            
+IL_0c29: ldarg.0        
+IL_0c2a: ldfld          field GJIPJDLMBIB::POBAKKDMNIK
+IL_0c2f: newobj         method AJOKJHNCMBN::.ctor() -> void
+IL_0c34: callvirt       memberref System.Collections.Generic.List`1<AJOKJHNCMBN>::Add(!0) -> void
+   ---
+IL_0c34: callvirt       memberref System.Collections.Generic.List`1<AJOKJHNCMBN>::Add(!0) -> void
+IL_0c39: ldarg.0        
+IL_0c3a: ldfld          field GJIPJDLMBIB::POBAKKDMNIK
+IL_0c3f: ldarg.0        
+IL_0c40: ldfld          field GJIPJDLMBIB::POBAKKDMNIK
+   ---
+IL_0c3a: ldfld          field GJIPJDLMBIB::POBAKKDMNIK
+IL_0c3f: ldarg.0        
+IL_0c40: ldfld          field GJIPJDLMBIB::POBAKKDMNIK
+IL_0c45: callvirt       memberref System.Collections.Generic.List`1<AJOKJHNCMBN>::get_Count() -> int
+IL_0c4a: ldc.i4.1       
+   ---
+IL_0c52: ldarg.2        
+IL_0c53: ldloc.s        local(0x0049)
+
+## 写侧：tag 常量 = 单字节 stelem.i1；tag>255 时按标准 varint 拆成多字节
+
+# KMMNMELFDOI (tag=122 = (15<<3)|2)
+IL_0347 ldc.i4.s     122
+IL_0349 stelem.i1    
+IL_034a ldarg.2      
+IL_034b ldc.i4.1     
+IL_034c add          
+IL_034d starg.s      argument(0x0002)
+IL_034f ldarg.1      
+IL_0350 ldarg.2      
+IL_0351 ldloc.s      local(0x000A)
+
+# POBAKKDMNIK (tag=266 = (33<<3)|2)
+IL_0bc5 ldc.i4       138
+IL_0bca stelem.i1    
+IL_0bcb ldarg.2      
+IL_0bcc ldc.i4.1     
+IL_0bcd add          
+IL_0bce starg.s      argument(0x0002)
+IL_0bd0 ldarg.1      
+IL_0bd1 ldarg.2      
+IL_0bd2 ldc.i4.2     
+IL_0bd3 stelem.i1    
+IL_0bd4 ldarg.2      
+IL_0bd5 ldc.i4.1     
+IL_0bd6 add          
+IL_0bd7 starg.s      argument(0x0002)
+IL_0bd9 ldarg.1      
+IL_0bda ldarg.2      
+
+## tag>255 的 varint 编码示例：field33 的 tag = 266 = 0x10A -> 字节 0x8A 0x02
+## （0x8A=138 低 7 位=10，0x02<<7=256，10+256=266=(33<<3)|2）
+
+====================================================================================================
+[D] 重复标量 = packed（wire 2 + length + 连续 varint）；读侧同时兼容 unpacked
+====================================================================================================
+## 写侧（MCOEAHEDKEH.JBOPGPJDPCN : List<uint>，tag 90 = (11<<3)|2）
+# MCOEAHEDKEH::GKDEKMCHECF(byte[], int) -> int
+IL_0020: ldfld          field MCOEAHEDKEH::GBKPIAPPCME
+IL_0025: conv.u8        
+IL_0026: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_002b: starg.s        argument(0x0002)
+IL_002d: ldarg.0        
+   ---
+IL_0042: ldfld          field MCOEAHEDKEH::PBNJGHJGPLN
+IL_0047: conv.u8        
+IL_0048: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_004d: starg.s        argument(0x0002)
+IL_004f: ldarg.0        
+   ---
+IL_0064: ldfld          field MCOEAHEDKEH::CNHPDAFPOMN
+IL_0069: conv.u8        
+IL_006a: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_006f: starg.s        argument(0x0002)
+IL_0071: ldarg.0        
+   ---
+IL_008b: callvirt       method DJEMNPPNBAJ::HDHCHLPBICC() -> int
+IL_0090: conv.i8        
+IL_0091: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_0096: starg.s        argument(0x0002)
+IL_0098: ldarg.0        
+   ---
+IL_00f0: callvirt       method DJEMNPPNBAJ::HDHCHLPBICC() -> int
+IL_00f5: conv.i8        
+IL_00f6: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_00fb: starg.s        argument(0x0002)
+IL_00fd: ldarg.0        
+   ---
+IL_012c: callvirt       method DJEMNPPNBAJ::HDHCHLPBICC() -> int
+IL_0131: conv.i8        
+IL_0132: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_0137: starg.s        argument(0x0002)
+IL_0139: ldarg.0        
+   ---
+IL_0168: callvirt       method FDBKEDHMFFA::HDHCHLPBICC() -> int
+IL_016d: conv.i8        
+IL_016e: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_0173: starg.s        argument(0x0002)
+IL_0175: ldarg.0        
+   ---
+IL_019f: ldfld          field MCOEAHEDKEH::BFNAMEHDAAO
+IL_01a4: conv.u8        
+IL_01a5: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+IL_01aa: starg.s        argument(0x0002)
+IL_01ac: ldarg.0        
+   ---
+IL_01aa: starg.s        argument(0x0002)
+IL_01ac: ldarg.0        
+IL_01ad: ldfld          field MCOEAHEDKEH::JBOPGPJDPCN
+IL_01b2: callvirt       memberref System.Collections.Generic.List`1<uint>::get_Count() -> int
+IL_01b7: ldc.i4.0       
+   ---
+IL_01b8: ble.s          557
+IL_01ba: ldarg.0        
+IL_01bb: ldfld          field MCOEAHEDKEH::JBOPGPJDPCN
+IL_01c0: callvirt       memberref System.Collections.Generic.List`1<uint>::get_Count() -> int
+IL_01c5: ldc.i4.s       10
+   ---
+
+## 读侧：wire==0 单值分支 / wire!=0 -> packed 分支（brtrue 跳到 packed 循环）
+# MCOEAHEDKEH::FNMFCIKDGIO(byte[], int, int) -> int
+IL_013e: ldarg.0        
+IL_013f: ldfld          field MCOEAHEDKEH::HOCJJPLIFDP
+IL_0144: brtrue.s       337
+IL_0146: ldarg.0        
+IL_0147: newobj         method DJEMNPPNBAJ::.ctor() -> void
+   ---
+IL_01cb: ldarg.0        
+IL_01cc: ldfld          field MCOEAHEDKEH::IKDJIBBHJEA
+IL_01d1: brtrue.s       478
+IL_01d3: ldarg.0        
+IL_01d4: newobj         method DJEMNPPNBAJ::.ctor() -> void
+   ---
+IL_022f: ldarg.0        
+IL_0230: ldfld          field MCOEAHEDKEH::PDOHCABMOBA
+IL_0235: brtrue.s       578
+IL_0237: ldarg.0        
+IL_0238: newobj         method DJEMNPPNBAJ::.ctor() -> void
+   ---
+IL_0293: ldarg.0        
+IL_0294: ldfld          field MCOEAHEDKEH::IJKPAONMKCK
+IL_0299: brtrue.s       678
+IL_029b: ldarg.0        
+IL_029c: newobj         method FDBKEDHMFFA::.ctor() -> void
+   ---
+IL_02eb: ret            
+IL_02ec: ldloc.3        
+IL_02ed: brtrue.s       788
+IL_02ef: ldc.i4.0       
+IL_02f0: stloc.s        local(0x0011)
+   ---
+IL_0301: ret            
+IL_0302: ldarg.0        
+IL_0303: ldfld          field MCOEAHEDKEH::JBOPGPJDPCN
+IL_0308: ldloc.s        local(0x0011)
+IL_030a: callvirt       memberref System.Collections.Generic.List`1<uint>::Add(!0) -> void
+   ---
+
+====================================================================================================
+[E] Dictionary 字段：外层 wire 2 块，内层 tag1=key / tag2=value，最后 set_Item
+====================================================================================================
+# GJIPJDLMBIB::FNMFCIKDGIO(byte[], int, int) -> int
+IL_003d: ret            
+IL_003e: ldloc.2        
+IL_003f: ldc.i4.1       
+IL_0040: sub            
+IL_0041: switch         switch(IL_00e3, IL_0108, IL_012c, IL_0150, IL_0174, IL_0198, IL_01c1, IL_01e6, IL_020a, IL_022e, IL_0252, IL_02c5, IL_0338, IL_03ab, IL_041e, IL_0491, IL_0504, IL_0577, IL_05ea, IL_065d, IL_06d0, IL_0743, IL_07b6, IL_0829, IL_089c, IL_090f, IL_0973, IL_0aa2, IL_0acb, IL_0aef, IL_0b14, IL_0b87, IL_0bfa, IL_0c6d, IL_0c91, IL_0d04, IL_0e03, IL_0e76)
+   ---
+IL_0251: ret            
+IL_0252: ldloc.3        
+IL_0253: ldc.i4.2       
+IL_0254: beq.s          601
+IL_0256: ldc.i4.s       -2
+   ---
+IL_0298: ldfld          field GJIPJDLMBIB::BNPBLJFBDDC
+IL_029d: callvirt       memberref System.Collections.Generic.List`1<GLLGNAKGMAH>::get_Count() -> int
+IL_02a2: ldc.i4.1       
+IL_02a3: sub            
+IL_02a4: callvirt       memberref System.Collections.Generic.List`1<GLLGNAKGMAH>::get_Item(int) -> !0
+   ---
+IL_02c0: br             3847
+IL_02c5: ldloc.3        
+IL_02c6: ldc.i4.2       
+IL_02c7: beq.s          716
+IL_02c9: ldc.i4.s       -2
+   ---
+IL_030b: ldfld          field GJIPJDLMBIB::NNKEMELLJFA
+IL_0310: callvirt       memberref System.Collections.Generic.List`1<NAOOKBDGKIH>::get_Count() -> int
+IL_0315: ldc.i4.1       
+IL_0316: sub            
+IL_0317: callvirt       memberref System.Collections.Generic.List`1<NAOOKBDGKIH>::get_Item(int) -> !0
+   ---
+IL_0333: br             3847
+IL_0338: ldloc.3        
+IL_0339: ldc.i4.2       
+IL_033a: beq.s          831
+IL_033c: ldc.i4.s       -2
+   ---
+IL_037e: ldfld          field GJIPJDLMBIB::DOKGBJCOHJM
+IL_0383: callvirt       memberref System.Collections.Generic.List`1<DPGCNKJJJMO>::get_Count() -> int
+IL_0388: ldc.i4.1       
+IL_0389: sub            
+IL_038a: callvirt       memberref System.Collections.Generic.List`1<DPGCNKJJJMO>::get_Item(int) -> !0
+   ---
+IL_03a6: br             3847
+IL_03ab: ldloc.3        
+IL_03ac: ldc.i4.2       
+IL_03ad: beq.s          946
+
+## 写侧 key 标量 / value 子消息
+# GJIPJDLMBIB::GKDEKMCHECF(byte[], int) -> int
+IL_0cc2: endfinally     
+IL_0cc3: ldarg.0        
+IL_0cc4: ldfld          field GJIPJDLMBIB::CKKOOKAOBII
+IL_0cc9: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, MFCGGGHPCHK>::get_Count() -> int
+IL_0cce: ldc.i4.0       
+   ---
+IL_0ccf: ble            3549
+IL_0cd4: ldarg.0        
+IL_0cd5: ldfld          field GJIPJDLMBIB::CKKOOKAOBII
+IL_0cda: callvirt       memberref System.Collections.Generic.Dictionary`2<uint, MFCGGGHPCHK>::GetEnumerator() -> Enumerator<!0, !1>
+IL_0cdf: stloc.s        local(0x002D)
+   ---
+IL_0d2e: ldloca.s       local(0x002E)
+IL_0d30: call           memberref System.Collections.Generic.KeyValuePair`2<uint, MFCGGGHPCHK>::get_Value() -> !1
+IL_0d35: callvirt       method MFCGGGHPCHK::HDHCHLPBICC() -> int
+IL_0d3a: stloc.s        local(0x0030)
+IL_0d3c: ldloc.s        local(0x002F)
+   ---
+IL_0d92: ldloca.s       local(0x002E)
+IL_0d94: call           memberref System.Collections.Generic.KeyValuePair`2<uint, MFCGGGHPCHK>::get_Value() -> !1
+IL_0d99: callvirt       method MFCGGGHPCHK::HDHCHLPBICC() -> int
+IL_0d9e: conv.i8        
+IL_0d9f: call           method OJMBCHDDDII::CMDJMOGBOEL(byte[], int, ulong) -> int
+   ---
+
+====================================================================================================
+[F] 字段号空洞：MCOEAHEDKEH tag5 = 默认/跳过分支（switch target == default）
+====================================================================================================
+switch at IL_0041  case_count=22
+targets: ['IL_00a3', 'IL_00c7', 'IL_00eb', 'IL_010f', 'IL_05b1', 'IL_0173', 'IL_019c', 'IL_0200', 'IL_0264', 'IL_02c8', 'IL_02ec', 'IL_036d', 'IL_0391', 'IL_03ba', 'IL_03e3', 'IL_040c', 'IL_0432', 'IL_0457', 'IL_047d', 'IL_04cb', 'IL_052f', 'IL_0590']
+default (instr after switch): br 1457
+
+（上表第 5 项即 tag5，其 target 与 default 相同 -> 该字段号未被 Unmarshal 处理，与 MCOEAHEDKEH 声明 21 个字段 + 空洞 tag5 一致）
+
+====================================================================================================
+[G] 未知字段跳过 helper（注意 wire5 被当作 fixed32，与消息体语义不一致）
+====================================================================================================
+# OJMBCHDDDII::IELENGBLHHL(byte[], int, int) -> int
+IL_000c: br             360
+IL_0011: ldc.i4.0       
+IL_0012: conv.i8        
+IL_0013: stloc.0        
+IL_0014: ldc.i4.0       
+IL_0015: stloc.2        
+IL_0016: ldloc.2        
+IL_0017: ldc.i4.s       64
+IL_0019: blt.s          29
+IL_001b: ldc.i4.m1      
+IL_001c: ret            
+IL_001d: ldarg.1        
+IL_001e: ldarg.2        
+IL_001f: blt.s          36
+IL_0021: ldc.i4.s       -2
+IL_0023: ret            
+IL_0024: ldarg.0        
+IL_0025: ldarg.1        
+IL_0026: ldelem.u1      
+IL_0027: stloc.3        
+IL_0028: ldarg.1        
+IL_0029: ldc.i4.1       
+IL_002a: add            
+IL_002b: starg.s        argument(0x0001)
+IL_002d: ldloc.0        
+IL_002e: ldloc.3        
+IL_002f: conv.u8        
+IL_0030: ldc.i4.s       127
+IL_0032: conv.i8        
+IL_0033: and            
+IL_0034: ldloc.2        
+IL_0035: ldc.i4.s       63
+IL_0037: and            
+IL_0038: shl            
+IL_0039: or             
+IL_003a: stloc.0        
+IL_003b: ldloc.3        
+IL_003c: ldc.i4         128
+IL_0041: blt.s          73
+IL_0043: ldloc.2        
+IL_0044: ldc.i4.7       
+IL_0045: add            
+IL_0046: stloc.2        
+IL_0047: br.s           22
+IL_0049: ldloc.0        
+IL_004a: ldc.i4.7       
+IL_004b: conv.i8        
+IL_004c: and            
+IL_004d: conv.i4        
+IL_004e: stloc.1        
+IL_004f: ldloc.1        
+IL_0050: switch         switch(IL_0072, IL_009f, IL_00a6, IL_00f6, IL_015c, IL_015e)
+IL_006d: br             357
+IL_0072: ldc.i4.0       
+IL_0073: stloc.s        local(0x0004)
+IL_0075: ldloc.s        local(0x0004)
+IL_0077: ldc.i4.s       64
+IL_0079: blt.s          125
+IL_007b: ldc.i4.m1      
+IL_007c: ret            
+IL_007d: ldarg.1        
+IL_007e: ldarg.2        
+IL_007f: blt.s          132
+IL_0081: ldc.i4.s       -2
+IL_0083: ret            
+IL_0084: ldarg.1        
+IL_0085: ldc.i4.1       
+IL_0086: add            
+IL_0087: starg.s        argument(0x0001)
+IL_0089: ldarg.0        
+IL_008a: ldarg.1        
+IL_008b: ldc.i4.1       
+IL_008c: sub            
+IL_008d: ldelem.u1      
+IL_008e: ldc.i4         128
+IL_0093: blt.s          157
+IL_0095: ldloc.s        local(0x0004)
+IL_0097: ldc.i4.7       
+IL_0098: add            
+IL_0099: stloc.s        local(0x0004)
+IL_009b: br.s           117
+IL_009d: ldarg.1        
+IL_009e: ret            
+IL_009f: ldarg.1        
+IL_00a0: ldc.i4.8       
+IL_00a1: add            
+IL_00a2: starg.s        argument(0x0001)
+IL_00a4: ldarg.1        
+IL_00a5: ret            
+IL_00a6: ldc.i4.0       
+IL_00a7: stloc.s        local(0x0005)
+IL_00a9: ldc.i4.0       
+IL_00aa: stloc.s        local(0x0006)
+IL_00ac: ldloc.s        local(0x0006)
+IL_00ae: ldc.i4.s       64
+IL_00b0: blt.s          180
+IL_00b2: ldc.i4.m1      
+IL_00b3: ret            
+IL_00b4: ldarg.1        
+IL_00b5: ldarg.2        
+IL_00b6: blt.s          187
+IL_00b8: ldc.i4.s       -2
+IL_00ba: ret            
+IL_00bb: ldarg.0        
+IL_00bc: ldarg.1        
+IL_00bd: ldelem.u1      
+IL_00be: stloc.s        local(0x0007)
+IL_00c0: ldarg.1        
+IL_00c1: ldc.i4.1       
+IL_00c2: add            
+IL_00c3: starg.s        argument(0x0001)
+IL_00c5: ldloc.s        local(0x0005)
+IL_00c7: ldloc.s        local(0x0007)
+IL_00c9: ldc.i4.s       127
+IL_00cb: and            
+IL_00cc: ldloc.s        local(0x0006)
+IL_00ce: ldc.i4.s       31
+IL_00d0: and            
+IL_00d1: shl            
+IL_00d2: or             
+IL_00d3: stloc.s        local(0x0005)
+IL_00d5: ldloc.s        local(0x0007)
+IL_00d7: ldc.i4         128
+IL_00dc: blt.s          230
+IL_00de: ldloc.s        local(0x0006)
+IL_00e0: ldc.i4.7       
+IL_00e1: add            
+IL_00e2: stloc.s        local(0x0006)
+IL_00e4: br.s           172
+IL_00e6: ldarg.1        
+IL_00e7: ldloc.s        local(0x0005)
+IL_00e9: add            
+IL_00ea: starg.s        argument(0x0001)
+IL_00ec: ldloc.s        local(0x0005)
+IL_00ee: ldc.i4.0       
+IL_00ef: bge.s          244
+IL_00f1: ldc.i4.s       -4
+IL_00f3: ret            
+IL_00f4: ldarg.1        
+IL_00f5: ret            
+IL_00f6: ldc.i4.0       
+IL_00f7: conv.i8        
+IL_00f8: stloc.s        local(0x0008)
+IL_00fa: ldc.i4.0       
+IL_00fb: stloc.s        local(0x000A)
+IL_00fd: ldloc.s        local(0x000A)
+IL_00ff: ldc.i4.s       64
+IL_0101: blt.s          261
+IL_0103: ldc.i4.m1      
+IL_0104: ret            
+IL_0105: ldarg.1        
+IL_0106: ldarg.2        
+IL_0107: blt.s          268
+IL_0109: ldc.i4.s       -2
+IL_010b: ret            
+IL_010c: ldarg.0        
+IL_010d: ldarg.1        
+IL_010e: ldelem.u1      
+IL_010f: stloc.s        local(0x000B)
+IL_0111: ldarg.1        
+IL_0112: ldc.i4.1       
+IL_0113: add            
+IL_0114: starg.s        argument(0x0001)
+IL_0116: ldloc.s        local(0x0008)
+IL_0118: ldloc.s        local(0x000B)
+IL_011a: conv.u8        
+IL_011b: ldc.i4.s       127
+IL_011d: conv.i8        
+IL_011e: and            
+IL_011f: ldloc.s        local(0x000A)
+IL_0121: ldc.i4.s       63
+IL_0123: and            
+IL_0124: shl            
+IL_0125: or             
+IL_0126: stloc.s        local(0x0008)
+IL_0128: ldloc.s        local(0x000B)
+IL_012a: ldc.i4         128
+IL_012f: blt.s          313
+IL_0131: ldloc.s        local(0x000A)
+IL_0133: ldc.i4.7       
+IL_0134: add            
+IL_0135: stloc.s        local(0x000A)
+IL_0137: br.s           253
+IL_0139: ldloc.s        local(0x0008)
+IL_013b: ldc.i4.7       
+IL_013c: conv.i8        
+IL_013d: and            
+IL_013e: conv.i4        
+IL_013f: ldc.i4.4       
+IL_0140: beq.s          346
+IL_0142: ldarg.0        
+IL_0143: ldarg.1        
+IL_0144: ldarg.2        
+IL_0145: call           method OJMBCHDDDII::IELENGBLHHL(byte[], int, int) -> int
+IL_014a: stloc.s        local(0x0009)
+IL_014c: ldloc.s        local(0x0009)
+IL_014e: ldc.i4.0       
+IL_014f: bge.s          340
+IL_0151: ldloc.s        local(0x0009)
+IL_0153: ret            
+IL_0154: ldloc.s        local(0x0009)
+IL_0156: starg.s        argument(0x0001)
+IL_0158: br.s           246
+IL_015a: ldarg.1        
+IL_015b: ret            
+IL_015c: ldarg.1        
+IL_015d: ret            
+IL_015e: ldarg.1        
+IL_015f: ldc.i4.4       
+IL_0160: add            
+IL_0161: starg.s        argument(0x0001)
+IL_0163: ldarg.1        
+IL_0164: ret            
+IL_0165: ldc.i4.s       -3
+IL_0167: ret            
+IL_0168: ldarg.1        
+IL_0169: ldarg.2        
+IL_016a: blt            17
+IL_016f: ldc.i4.s       -5
+IL_0171: ret            
