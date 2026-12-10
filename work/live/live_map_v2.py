@@ -45,6 +45,7 @@ schema = Schema(); dec = Decoder(schema); zdec = NC.zdec
 
 # 属性 id（枚举 LOCNFMJMODF，元数据里未混淆）
 A_POS, A_MOVE, A_PICKUP, A_OBJVALUE, A_INCABINET, A_BOXSTATE, A_DIG, A_BOXOPEN = 1, 16, 34, 41, 59, 73, 174, 177
+KIND_CHEST = 49                       # UGC2PrefabConfig f12：宝箱 / 宝椁
 A_BOXLIKE = 23                        # 语义没查：7 局里所有宝箱 / 宝椁 / 巨椁实体都带它，物品都不带
 A_LIFE, A_TELEPORT, A_LIGHT, A_BROADCAST, A_BAG, A_FACE, A_GHOSTLOOP = 6, 23, 55, 88, 164, 274, 335   # TASK23：傩面 / 隐藏门 / 悬魂梯灯
 K_ITEM, K_MOVEITEM, K_ACTOR, K_GAME = 1, 2, 4, 13
@@ -884,13 +885,16 @@ def _apply_item(g, rid, lid, attrs, ts):
             if v and v[0] >= 2 and m['lid'] not in g.dug:
                 g.dug.add(m['lid']); g.chest_dirty = True
     if g.ent.get(m['lid']) in NUO_PID: _nuo_seen(g, rid, m, ts)
-    # 宝箱实体（经验：只有箱 / 椁带属性 23）出现了 -> 它对应的布局宝箱 / 生成点记为“确认有箱”
-    if 'ck' not in m and any(first(a, F_AID) == A_BOXLIKE for a in attrs): m['ck'] = 1
+    # 宝箱实体出现了 -> 它对应的布局宝箱 / 生成点记为“确认有箱”
+    if 'ck' not in m:      # 是不是箱子：模板 prefab 的类型是 49（古蜀 / 精绝 / 昆仑 / 虫谷宝椁、金椁都是）。属性 23 走近了才发，不能靠它
+        if m['lid'] is not None: g.chest_dirty = True          # 新的箱子实体（多半还停在场外）：待定位数量变了
+        m['ck'] = 1 if (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('kind') == KIND_CHEST or any(first(a, F_AID) == A_BOXLIKE for a in attrs) else 0
     if m.get('ck') and '_real' not in m and 'x' in m and g.layout:
         cid = m['lid'] if any(c['id'] == m['lid'] for c in g.layout['marks'].get('chest', [])) else _spawn_chest(g, m)
         if cid is not None:
             m['_real'] = cid
             if cid not in g.real: g.real.add(cid); g.chest_dirty = True
+
 
 BOX_DONE, BOX_NOSPAWN = 4, 6          # BoxState 阶段：1 开始 2 进行 4 完成 5 结束；6 且没有开箱者 = 生成点本局没刷 / 被隐藏
 def _box_state(g, rid, m, v, ts):
@@ -1063,8 +1067,11 @@ def chest_snapshot(g):
     cids = {c['id'] for c in (g.layout or {}).get('marks', {}).get('chest', [])}
     # park：布局里有这口棺材，但它的运行期实体位置被停在场外（Position = (10000,0,0)，虫谷巨椁）——还没现身，疑似要先激活机关
     park = sorted({m['lid'] for m in g.mv.values() if m.get('lid') in cids and abs(m.get('x', 0)) >= 5000} - op)
+    # pend：箱子实体已经下发、但位置还停在场外 (10000,0,0) 的个数。开局所有生成点的箱子一次发完，走近（或被人开掉）才给真实坐标；
+    # 7 局里“箱子实体数 = 主体生成点数”有 5 局严格成立 -> 前端用它判断剩下那些没定位的生成点是不是都有箱
+    pend = sum(1 for m in g.mv.values() if m.get('ck') and '_real' not in m and m.get('lid') not in cids)
     return {'opened': sorted(op), 'auto': sorted(c for c in g.opened if c is not None), 'dug': sorted(d for d in g.dug if d is not None),
-            'hid': sorted(h for h in g.hidden if h not in op), 'park': park, 'real': sorted(g.real | op)}
+            'hid': sorted(h for h in g.hidden if h not in op), 'park': park, 'real': sorted(g.real | op), 'pend': pend}
 
 def stat_snapshot(g):
     now = time.time(); now_ms = now * 1000

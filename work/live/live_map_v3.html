@@ -452,7 +452,9 @@ const siteIs = (s, ts) => ts.includes(s.t) || (s.hid && ts.includes('hid'));
 // 傩面进度（服务端 nuo 事件；旧服务端没有 = null）+ 被服务器移除的布局实体（隐藏门 / 没刷出的宝箱）+ 位置被停在场外的宝箱
 let NUO = null, hid = new Set(), parked = new Set(), nuoFull = false;
 let real = null;      // 服务器确实发来过宝箱实体的布局 id（null = 老服务端没有这个字段，全当确认）
-const unsure = m => !!real && !!m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id);     // 只是“生成点”，还没见到箱子实体
+let byCount = new Set();     // 还没见到真实坐标、但按数量能确认有箱的生成点（服务器发来的“未定位箱子实体数”≥ 主体里未定位的生成点数）
+const inZone = m => multi() && m.f != null && L.floors[m.f] && !!L.floors[m.f].zone;      // 天宫 / 悬魂梯：进去之后才刷，不能按“没实体”判
+const unsure = m => !!real && !!m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !byCount.has(m.id);     // 只是“生成点”，还没见到箱子实体
 const nuoNeed = m => (NUO && NUO.need) || (m && m.need) || 3;
 const nuoTxt = () => !NUO || !NUO.src ? '未检测到傩面机制数据' : `${NUO.have}/${NUO.need}`;
 const lampOn = m => !!(NUO && NUO.lamps && NUO.lamps[m.id]);
@@ -1331,7 +1333,12 @@ function addPoint(pt) {
   if (samples.length > 300) samples.splice(0, 100);
   if (trail.length > 8000) trail.splice(0, 2000);
 }
-function setChest(c) { opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; nextAt = -1e9; renderChests(); }
+function setChest(c) { opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; calcByCount(c.pend); nextAt = -1e9; renderChests(); }
+function calcByCount(pend) {
+  byCount = new Set(); if (!L || !real || pend == null) return;
+  const rest = L.marks.chest.filter(m => m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !inZone(m));
+  if (rest.length && pend >= rest.length) for (const m of rest) byCount.add(m.id);
+}
 function setItems(list) { items = demoItems.length ? list.concat(demoItems) : list; renderLoot(); }
 // 演示物品：在地图中央横排 6 个，正好压在两条分界线两侧（2,999 白 / 3,000 紫 / 15,000 紫 / 15,001 金 / 20,000 金 / 150,000 金）
 function makeDemo() {
@@ -1339,7 +1346,7 @@ function makeDemo() {
   demoItems = [2999, 3000, 15000, 15001, 20000, 150000].map((v, i) => (
     {id: 'demo' + i, n: '演示', v, x: cx + (i - 2.5) * step, z: cz, st: 0, demo: true}));
 }
-function reset() { trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
+function reset() { trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
 
 function connect() {
   const es = new EventSource('/events');
@@ -1947,7 +1954,7 @@ function renderChests() {
   $('chest-box').style.display = rows.length ? '' : 'none'; if (!rows.length) { chestOrder = ''; return; }
   const nOpen = rows.filter(r => r.op).length, nDuo = rows.filter(r => r.m.duo).length;
   const nHid = rows.filter(r => r.hd).length, nUns = rows.filter(r => unsure(r.m)).length;
-  $('chest-sum').innerHTML = `确认未开 <b>${rows.length - nOpen - nUns}</b>` + (nUns ? ` · 未确认 ${nUns}` : '') + ` / 共 ${rows.length}` + (nHid ? ` · 隐藏 ${nHid}` : '') + (nDuo ? ` · 双人棺 ${nDuo}` : '') + (NUO && NUO.src ? ` · <span style="color:#ff8fd8">傩面 ${NUO.have}/${NUO.need}</span>` : '');
+  $('chest-sum').innerHTML = `确认未开 <b>${rows.length - nOpen - nUns}</b>` + (nUns ? ` · 待确认 ${nUns}` : '') + ` / 共 ${rows.length}` + (nHid ? ` · 隐藏 ${nHid}` : '') + (nDuo ? ` · 双人棺 ${nDuo}` : '') + (NUO && NUO.src ? ` · <span style="color:#ff8fd8">傩面 ${NUO.have}/${NUO.need}</span>` : '');
   const groups = chestGroups(rows);
   box.textContent = ''; chestOrder = chestKey(groups);
   // 每行：状态点（金 = 未开 / 空心灰 = 已开）· 名字 · 需2人红标 ……  楼层 · 距离
@@ -1962,7 +1969,7 @@ function renderChests() {
     if (m.duo) { const t = document.createElement('span'); t.className = 'duo'; t.textContent = `需${m.duo}人`; t.title = '双人棺：需要两个人同时才能打开'; d.append(t); }
     const r = document.createElement('span'); r.className = 'r';
     const x2 = document.createElement('div'); x2.className = 'x2';
-    if (unsure(m)) { const t = document.createElement('span'); t.className = 'duo hd'; t.textContent = '未确认'; t.title = '布局里这里是“宝箱生成点”，但服务器还没发来过箱子实体：可能本局没刷、要等机关（天宫 / 悬魂梯），也可能只是离得太远还没同步到'; x2.append(t); }
+    if (unsure(m)) { const t = document.createElement('span'); t.className = 'duo hd'; t.textContent = inZone(m) ? '区域未开启' : '未确认'; t.title = '布局里这里是“宝箱生成点”，服务器还没给出这里箱子的坐标：天宫 / 悬魂梯要进去之后才刷；主体里的要走近才给坐标，数量对不上时才会显示成未确认'; x2.append(t); }
     if (!op && parked.has(m.id)) { const t = document.createElement('span'); t.className = 'duo hd'; t.textContent = '未现身 · 待机关'; x2.append(t); }
     const nf = NUO ? NUO.items.filter(it => it.from === m.id).length : 0;
     if (nf) { const t = document.createElement('span'); t.className = 'duo'; t.style.background = '#b0479a'; t.textContent = `出傩面 ×${nf}`; t.title = '这口棺材开出过傩面（按出现位置 / 时间推断）'; x2.append(t); }
