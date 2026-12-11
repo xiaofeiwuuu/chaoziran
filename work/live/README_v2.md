@@ -1756,3 +1756,5 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - 另删：`logs/shots`（1.6GB）、logs 根目录早期调试截图 / 文本（留了 `*ingame*` 参考图、`assetsgroup_ctx.bin`、`udp.pcap`：后两类还被 compare / regress 读）、`work/live/cache`（留最新一份布局缓存）。`/tmp/live.pcap` 属 root，没删掉。
 
 - `maps/prop_icons` 删了 177 张 3D 模型贴图（`DG_* / AF_* / Ugc_*` 的 _D/_N/_C，73MB，阶段 1 导出道具时顺带出来的）：实时地图只经 `/icon/<名>.png` 取 `ui_* / icon_* / trap_*`（留下 217 张 5.9MB）。`claude_props/`、`claude_map2/render_icons.py` 这些一次性脚本要重跑的话从 git 历史取回。`room_tiles` 没压：有损压缩会改底图 md5，改尺寸会让 roomdb 推错占地。
+
+- `maps/` 再清一轮：删了 `levels/ runs/ shudao_rooms/ map_art/` 和根下的 `catalog_* / shudao_* / claude_map* / prop_*sheet / preview` 等早期分析产物（约 23MB）。留下 `room_tiles`、`item_icons`、`prop_icons`、`prop_render`（/sprite 用）、`room_table.json`、`tex_index.json`、`room_tiles_index.json`。删前后 `regress.py` 8 份布局 0 差异。旧报告（README.md、REPORT_shudao.md、claude_map.md 的引用）里的图片链接会失效，文件在 git 历史里。
