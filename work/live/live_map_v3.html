@@ -351,11 +351,12 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
     </div>
   </section>
   <section id="loot" class="card">
-    <h4 title="按价值拆成三个独立列表：金 >15,000 · 紫 3,000~15,000 · 白 <3,000；筛选先生效，再分组"><span>物品</span><span id="loot-sum" class="sum"></span></h4>
+    <h4 title="按价值拆成四个独立列表：金 >15,000 · 紫 10,000~15,000 · 紫 3,000~9,999 · 白 <3,000；筛选先生效，再分组"><span>物品</span><span id="loot-sum" class="sum"></span></h4>
     <div id="flt" title="按颜色筛选，可多选（取并集）；地图标记和下面的列表一起筛">
       <label class="all"><input type="checkbox" data-c="" checked>全部</label>
       <label class="lv2"><input type="checkbox" data-c="lv2">金</label>
-      <label class="lv1"><input type="checkbox" data-c="lv1">紫</label>
+      <label class="lv1" title="紫色里 1 万以上的（10,000 ~ 15,000）"><input type="checkbox" data-c="lv1h">紫1万+</label>
+      <label class="lv1" title="紫色里 1 万以下的（3,000 ~ 9,999）"><input type="checkbox" data-c="lv1">紫</label>
       <label class="lv0"><input type="checkbox" data-c="lv0">白</label>
     </div>
     <div id="flt-hint"></div>
@@ -366,8 +367,12 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
         <h4 class="fold" data-k="lv2" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>金 &gt;15k</span><span class="gs" id="gs-lv2"></span></h4>
         <div class="fbody" id="gl-lv2"></div>
       </div>
+      <div class="grp g-lv1" id="grp-lv1h">
+        <h4 class="fold" data-k="lv1h" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>紫 1万–15k</span><span class="gs" id="gs-lv1h"></span></h4>
+        <div class="fbody" id="gl-lv1h"></div>
+      </div>
       <div class="grp g-lv1" id="grp-lv1">
-        <h4 class="fold" data-k="lv1" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>紫 3k–15k</span><span class="gs" id="gs-lv1"></span></h4>
+        <h4 class="fold" data-k="lv1" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>紫 3k–1万</span><span class="gs" id="gs-lv1"></span></h4>
         <div class="fbody" id="gl-lv1"></div>
       </div>
       <div class="grp g-lv0" id="grp-lv0">
@@ -551,7 +556,9 @@ let stat = null, statAt = 0, connected = false;
 const LIST_TH = [3000, 15000];
 const lvN = v => (v >= LIST_TH[0]) + (v > LIST_TH[1]);              // 15000 本身算紫色，严格大于才是金
 const listLv = v => 'lv' + lvN(v);
-const LV_CN = {lv2: '金', lv1: '紫', lv0: '白'};
+const LV_CN = {lv2: '金', lv1h: '紫1万+', lv1: '紫', lv0: '白'};
+// 列表 / 筛选用的分组：紫色再按 1 万拆成两档（金不够数时先找贵的紫）。地图标记颜色仍然只有金 / 紫 / 白三种
+const grpOf = v => { const k = listLv(v); return k === 'lv1' && v >= 10000 ? 'lv1h' : k; };
 // 每种颜色的标记样式，下标 = lvN。颜色是主要区分手段，尺寸只有轻微差异。r：白 = 圆点半径，紫 / 金 = 菱形半对角线（屏幕 px，fit 缩放下的基准值）
 const TS = [
   {r: 4,  fill: '#e6ebf2'},
@@ -559,8 +566,8 @@ const TS = [
   {r: 13, fill: '#ffcf40', ring: '#fff6c2', lw: 2.5, font: 14, wt: 700, col: '#ffd95e', pulse: 12, pc: '255,207,64'},
 ];
 let fltSel = new Set();               // 勾选的颜色（lv0 / lv1 / lv2）；空 = 全部。多选取并集
-const passFlt = it => !fltSel.size || fltSel.has(listLv(it.v));
-const fltCn = () => ['lv2', 'lv1', 'lv0'].filter(k => fltSel.has(k)).map(k => LV_CN[k]).join(' + ');
+const passFlt = it => !fltSel.size || fltSel.has(grpOf(it.v));
+const fltCn = () => ['lv2', 'lv1h', 'lv1', 'lv0'].filter(k => fltSel.has(k)).map(k => LV_CN[k]).join(' + ');
 let demoItems = [], demoVer = null;   // ?demo=1 时注入的演示物品（只在前端，不进服务端）
 const fmt = v => Number(v).toLocaleString('en-US');
 const INTERP_DELAY = 110;     // ms：渲染落后一点点，在两个真实坐标之间插值（20Hz 推送≈50ms 间隔）
@@ -2104,7 +2111,7 @@ function tickChests() {
   const els = $('chest-list').children;
   groups.forEach((g, i) => { const e = els[i] && els[i].querySelector('.d'), s = distTxt(g.rows[0].q); if (e && e.textContent !== s) e.textContent = s; });
 }
-// 宝箱 / 金 / 紫 / 白 四个列表各自可折叠（记在 localStorage：lm_fold_chest / lm_fold_lv2 / lm_fold_lv1 / lm_fold_lv0）
+// 宝箱 / 金 / 紫1万+ / 紫 / 白 五个列表各自可折叠（记在 localStorage：lm_fold_chest / lm_fold_lv2 / lm_fold_lv1h / lm_fold_lv1 / lm_fold_lv0）
 // 楼层 / 宝箱 / 图例 三张卡同理（lm_fold_floors / lm_fold_legend）；图例默认展开（放不下时卡片内部滚动）。折叠 / 展开后马上重算地图可用区域
 for (const h of document.querySelectorAll('h4.fold')) {
   const k = 'lm_fold_' + h.dataset.k; let v = null;
@@ -2127,14 +2134,14 @@ $('b-right').onclick = () => setSide(SIDE.l, !SIDE.r);
 document.body.classList.toggle('noL', !SIDE.l); document.body.classList.toggle('noR', !SIDE.r);
 $('b-left').classList.toggle('on', SIDE.l); $('b-right').classList.toggle('on', SIDE.r);
 // 物品：先过颜色筛选（fltSel），再按 listLv 拆成 金 / 紫 / 白 三个独立列表；每个列表内 价值降序，同价值近的在前
-const GRPS = ['lv2', 'lv1', 'lv0'], GRP_CAP = {lv0: 8};      // 白色件数多：默认只显示前 8 行，点“展开全部”
+const GRPS = ['lv2', 'lv1h', 'lv1', 'lv0'], GRP_CAP = {lv0: 8};      // 白色件数多：默认只显示前 8 行，点“展开全部”
 let grpMore = {}; try { grpMore = JSON.parse(localStorage.getItem('lm_more') || '{}') || {}; } catch (e) {}
 let lootOrder = '';
 function lootGroups() {
   const me = renderPos(), dc = new Map();
   const dist = it => { let d = dc.get(it); if (d === undefined) { const q = chestDist({id: 'i' + it.id, f: it.f, x: it.x, z: it.z}, me); dc.set(it, d = q ? q.d : 1e9); } return d; };
-  const g = {lv2: [], lv1: [], lv0: []};
-  items.forEach((it, i) => { if (passFlt(it)) { it._i = i; g[listLv(it.v)].push(it); } });
+  const g = {lv2: [], lv1h: [], lv1: [], lv0: []};
+  items.forEach((it, i) => { if (passFlt(it)) { it._i = i; g[grpOf(it.v)].push(it); } });
   for (const k of GRPS) g[k].sort((a, b) => (b.v - a.v) || (dist(a) - dist(b)) || (a._i - b._i));
   return g;
 }
@@ -2182,7 +2189,7 @@ function renderLoot() {
     // 每组标题右侧：地上的件数 / 合计价值（已被拿走 / 入柜的行还留在列表里划掉，但不计入）
     $('gs-' + k).textContent = `${gnd.length} 件` + (gnd.length ? ` / ¥${sum(gnd)}` : '') + (l.length > gnd.length ? ` · 已拿 ${l.length - gnd.length}` : '');
     grp.classList.toggle('empty', !l.length);
-    grp.title = l.length ? '' : fltSel.size && !fltSel.has(k) && items.some(i => listLv(i.v) === k) ? `${LV_CN[k]}色被上方筛选（只看 ${fltCn()}）滤掉了` : `暂时没有${LV_CN[k]}色物品`;
+    grp.title = l.length ? '' : fltSel.size && !fltSel.has(k) && items.some(i => grpOf(i.v) === k) ? `${LV_CN[k]}色被上方筛选（只看 ${fltCn()}）滤掉了` : `暂时没有${LV_CN[k]}色物品`;
     el.textContent = '';
     const cap = GRP_CAP[k], cut = cap && !grpMore[k] && l.length > cap + 2;      // 只多出一两行就不折了
     for (const it of cut ? l.slice(0, cap) : l) el.append(lootRow(it));
@@ -2203,7 +2210,7 @@ function tickLoot() {
 // 筛选：sel = 勾选的颜色数组（lv0 / lv1 / lv2）；空数组 = 全部。三种全勾 = 全部
 let hintTimer = 0;
 function setFilter(sel, hint) {
-  fltSel = new Set(sel.filter(t => LV_CN[t])); if (fltSel.size === 3) fltSel.clear();
+  fltSel = new Set(sel.filter(t => LV_CN[t])); if (fltSel.size === 4) fltSel.clear();
   for (const cb of document.querySelectorAll('#flt input')) { const t = cb.dataset.c; cb.checked = t ? fltSel.has(t) : !fltSel.size; cb.parentNode.classList.toggle('on', cb.checked); }
   try { localStorage.setItem('lm_flt', [...fltSel].join(',')); } catch (e) {}
   const h = $('flt-hint'); clearTimeout(hintTimer);
