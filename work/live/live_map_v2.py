@@ -215,9 +215,10 @@ for _r in cfg_records('UGC2ItemConfig'):
     _i = (_r.get(1) or [None])[0]; _a = (_r.get(18) or [None])[0]; _n = (_r.get(2) or [None])[0]
     if isinstance(_i, int) and isinstance(_a, str): ITEM_ACT[_i] = _a
     if isinstance(_i, int) and isinstance(_n, str): ITEM_NAME2[_i] = _n
-NUO_NEED = 3                          # 面具台要放几个傩面：用户实测口径（配置表 / 布局里查不到数量字段）
+NUO_NEED = 1                          # 一个面具台放几个傩面：配置 / 布局里每个祭坛只有 1 个面具台、1 种傩面，查不到数量字段 → 按 1 个写。
+                                      # 2026-12-11 以前是 3（当时用户的印象），用户确认那是误会；实际放几个才开天宫还没有实测
 NUO_PID = {i for i, n in DB.name.items() if n == '傩面'}       # 傩面物品 prefab（100254）：按名字认
-SITE_TIP = {'mask': '集 %d 个“傩面”放到这里“激活”，再到旁边祭坛“传送”进天宫。数量按实测口径（%d）：配置里只有 1 个面具台、1 种傩面，查不到数量字段。傩面从棺材里随机出' % (NUO_NEED, NUO_NEED),
+SITE_TIP = {'mask': '集 %d 个“傩面”放到这里“激活”，再到旁边祭坛“传送”进天宫。数量按配置里的面具台个数（%d）写，没有实测过。傩面从棺材里随机出' % (NUO_NEED, NUO_NEED),
             'slamp': '悬魂梯的石灯（游戏文案“七星灯已点燃{0}盏”），可「开启 / 关闭」',
             'altar': '面具台激活后，在祭坛上“传送”', 'back': '从这里传回', 'bagua': '八卦阵触发区（阴 / 阳），和八卦房宝箱有关',
             'lamp': '点亮命灯后可开启宝箱', 'tp': '图内传送门'}

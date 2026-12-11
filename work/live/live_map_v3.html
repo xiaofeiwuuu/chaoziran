@@ -515,7 +515,7 @@ const TIER = {red: {c: '#ff5d5d', rgb: '255,93,93', bg: 'rgba(70,12,14,.94)', mm
 const tierOf = m => { const n = RN[m.id] || PN[m.id] || ''; if (!n && candTop(m)) return candTop(m); return n.includes('红椁') ? 'red' : n.includes('金椁') ? 'gold' : n.includes('宝椁') ? 'plain' : 'gold'; };
 const cName = m => RN[m.id] || PN[m.id] || m.n || '宝箱';      // 已刷出的显示实际箱名（虫谷金椁 / 红椁 …），否则是生成点的名字
 const unsure = m => !!real && !!m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !byCount.has(m.id) && !none.has(m.id);     // 只是“生成点”，还没见到箱子实体
-const nuoNeed = m => (NUO && NUO.need) || (m && m.need) || 3;
+const nuoNeed = m => (NUO && NUO.need) || (m && m.need) || 1;
 const nuoTxt = () => !NUO || !NUO.src ? '未检测到傩面机制数据' : `${NUO.have}/${NUO.need}`;
 const lampOn = m => !!(NUO && NUO.lamps && NUO.lamps[m.id]);
 const siteGlyph = m => m.sub || (m.hid ? '?' : m.t === 'tp' && /入口/.test(m.n) ? '入' : m.t === 'tp' && /出口/.test(m.n) ? '出' : (SITE[m.t] || SITE.tp).g);
@@ -535,7 +535,7 @@ function renderNuo() {
   const where = it => it.st === 'placed' ? '已放上面具台（按位置推断）' : it.st === 'mine' ? '在我手里' : it.st === 'held' ? '队友 / 别人拿着' : it.st === 'cab' ? '已入柜（不能再放）' : it.st === 'gone' ? '已消失（卖掉 / 带出）'
     : `地上 ${multi() && it.f != null ? flLabel(it.f) + ' ' : ''}${it.x != null ? `(${it.x.toFixed(0)}, ${it.z.toFixed(0)})` : ''}`;
   let h = `<b>傩面 ${NUO.have}/${NUO.need}</b>${nuoFull ? ' <b>✓ 集满，去祭台！</b>' : ''} <span class="sub">已放 ${NUO.placed} · 手里 ${NUO.mine + NUO.held} · 地上 ${NUO.ground}` + (NUO.cab ? ` · 入柜 ${NUO.cab}` : '') + `</span>`;
-  if (!NUO.items.length) h += `<br><span class="sub">本局还没出现傩面实体（布局里有它的模板，开棺刷出来就会计数）。数量按实测口径（${NUO.need}）</span>`;
+  if (!NUO.items.length) h += `<br><span class="sub">本局还没出现傩面实体（布局里有它的模板，开棺刷出来就会计数）。数量按配置里的面具台个数（${NUO.need}）写，没实测</span>`;
   NUO.items.forEach((it, i) => { h += `<br><span class="sub">#${i + 1} ${where(it)}${it.from != null ? ` · 出自「${it.fromN}」` : ''}</span>`; });
   if (NUO.face) h += `<br><span class="sub">面具台协议状态 FaceInstallation=${JSON.stringify(NUO.face)}</span>`;
   e.innerHTML = h; e.title = '傩面进度：已放上面具台 + 手里（含队友）的个数 / 需要的个数。地上的不算。点击 = 定位到祭坛面具台';
@@ -674,7 +674,7 @@ function layWarn() {
     el.innerHTML = `当前显示的是缓存布局（spaceId=${L.spaceId}${L.map ? '，' + L.map : ''}），可能不是你这一局<small>本次抓包里没有布局包；收到新的布局包后会自动换掉</small>`;
   } else { el.className = ''; el.innerHTML = ''; }
 }
-// 楼层改名：房间最多的那层 = “主层”，它上面的叫 楼上（再上面 楼上2层…），下面的叫 楼下 / 楼下2层。地面 / 天宫 / 悬魂梯不变。
+// 楼层改名：房间最多的那层 = 1楼，它上面的叫 2楼、3楼…，下面的叫 -1楼、-2楼…。地面 / 天宫 / 悬魂梯不变。
 // 服务端给的 B1 / B2 / B3 留在 f.code 里（?floor=B2 还认）。楼梯口写“上楼 / 下楼”，不用再记 B 几在上在下
 function nameFloors(lay) {
   if (!lay.floors || lay.floors.some(f => f.code)) return;
@@ -682,11 +682,11 @@ function nameFloors(lay) {
   for (const f of lay.floors) {
     f.code = f.label; if (!main || !body.includes(f)) continue;
     const d = body.indexOf(f) - body.indexOf(main);          // 下标小 = 位置高
-    f.rel = d; f.label = d === 0 ? '主层' : (d < 0 ? '楼上' : '楼下') + (Math.abs(d) > 1 ? Math.abs(d) + '层' : '');
+    f.rel = d; f.label = d <= 0 ? `${1 - d}楼` : `-${d}楼`;          // 主层 = 1楼，往上 2楼、3楼…，往下 -1楼、-2楼…
   }
 }
 // 楼梯口的字：上楼 / 下楼；去的不是紧挨着的“楼上 / 楼下”时带上目的地（“下楼→主层”）
-const stairTxt = e => { const up = e.o.f < e.f, w = up ? '上楼' : '下楼', d = flLabel(e.o.f); return d === (up ? '楼上' : '楼下') ? w : `${w}→${d}`; };
+const stairTxt = e => (e.o.f < e.f ? '上' : '下') + flLabel(e.o.f);      // “上2楼” / “下-1楼” / “下1楼”
 function setLayout(lay) {
   if (!lay) { layWarn(); return; }
   const first = !L || L.ver !== lay.ver;
