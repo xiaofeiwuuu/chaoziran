@@ -215,6 +215,8 @@ for _r in cfg_records('UGC2ItemConfig'):
     _i = (_r.get(1) or [None])[0]; _a = (_r.get(18) or [None])[0]; _n = (_r.get(2) or [None])[0]
     if isinstance(_i, int) and isinstance(_a, str): ITEM_ACT[_i] = _a
     if isinstance(_i, int) and isinstance(_n, str): ITEM_NAME2[_i] = _n
+POI_NAMES = {}                        # 实体名 -> {'n' 显示名, 'g' 图标字, 'tip'}：各家族几何配置 pois 的并集（地图上值得标出来的固定物件，如秦陵的龙珠房大棺椁）
+for _fam in RD.load_geom().values(): POI_NAMES.update(_fam.get('pois') or {})
 NUO_NEED = 1                          # 一个面具台放几个傩面：配置 / 布局里每个祭坛只有 1 个面具台、1 种傩面，查不到数量字段 → 按 1 个写。
                                       # 2026-12-11 以前是 3（当时用户的印象），用户确认那是误会；实际放几个才开天宫还没有实测
 NUO_PID = {i for i, n in DB.name.items() if n == '傩面'}       # 傩面物品 prefab（100254）：按名字认
@@ -230,6 +232,7 @@ def _classify_extra(pid):
     if not pf: return None
     n = pf['name']; k = pf['kind']; tex = ' '.join(pf['tex'])
     if k in (33, 15, 177) or '空碰撞' in n: return None                 # 怪 / 纯碰撞体 / 装饰
+    if n in POI_NAMES: return 'site', {'t': 'poi', 'n': POI_NAMES[n].get('n', n), 'g': POI_NAMES[n].get('g', '★'), 'tip': POI_NAMES[n].get('tip', '')}   # 家族配置点名的固定物件（类型不限）
     if '冰块' in n and k in (143, 100): return 'mech', {'t': 'ice', 'n': n, 'ic': None}             # 昆仑：易碎的冰块（能打碎）
     if '冰雕怪生成点' in n: return 'mech', {'t': 'icemon', 'n': '冰雕怪（冻住的怪，靠近会活）', 'ic': None}
     if 'icon_guaiwuchushengdian' in tex and '昆仑' in n: return 'mech', {'t': 'spawn', 'n': n, 'ic': 'icon_guaiwuchushengdian'}   # 游戏小地图上的小红点
@@ -243,10 +246,10 @@ def _classify_extra(pid):
         return 'gate', {'t': t, 'n': n}
     if k not in (40, 8, 13):                                             # 机关点位（房间 / 传送终点 / 可拾取物品不算）
         st = 'mask' if '面具台' in n else 'back' if '传回' in n else 'bagua' if '八卦阵' in n else 'lamp' if '点灯' in n else \
-             'altar' if n.endswith('祭坛') else 'tp' if ('传送门' in n or '传送球' in n) else None
+             'altar' if n.endswith('祭坛') else 'tp' if ('传送门' in n or '传送球' in n) else 'poi' if n in POI_NAMES else None
         if st:
             n2 = ITEM_NAME2.get(pid, '')
-            ex = {'t': st, 'n': n, 'tip': SITE_TIP[st]}
+            ex = {'t': st, 'n': POI_NAMES[n].get('n', n), 'g': POI_NAMES[n].get('g', '★'), 'tip': POI_NAMES[n].get('tip', '')} if st == 'poi' else {'t': st, 'n': n, 'tip': SITE_TIP[st]}
             if ITEM_ACT.get(pid): ex['act'] = ITEM_ACT[pid]
             if st == 'bagua' and ('阴' in n2 or '阳' in n2): ex['sub'] = '阴' if '阴' in n2 else '阳'
             if st == 'mask': ex['need'] = NUO_NEED
@@ -384,6 +387,20 @@ def family_cfg(msg):
     pids = placed_pids(msg)
     return RD.load_geom().get(RD.guess_map(pids, True)['family']) or {}
 
+def room_names(msg, rooms):
+    """特殊房间的显示名（家族几何配置 room_names：贴图名里的关键词 -> 中文名）-> [{'n','f','x','z'}]，位置 = 这层占地中心。
+    走廊 / 过道这类通用房型不写进配置，就不标；没有配置的家族返回 []"""
+    names = family_cfg(msg).get('room_names') or {}
+    if not names: return []
+    keys = sorted(names, key=len, reverse=True); out = []; seen = set()
+    for r in rooms:
+        if r['name'] not in CELLS: continue
+        k = next((k for k in keys if k in r['name']), None)
+        if not k or (r['id'], r['f']) in seen: continue
+        seen.add((r['id'], r['f'])); q = room_fp(r)
+        out.append({'n': names[k], 'f': r['f'], 'x': round((q[0] + q[1]) / 2, 1), 'z': round((q[2] + q[3]) / 2, 1), 'w': round(min(q[1] - q[0], q[3] - q[2]), 1)})
+    return out
+
 def make_zoner(msg):
     """floors.extract 用的回调：房间记录 -> 独立区域 [{'ids','label','box','yr','note'}]。
     两种来源：几何配置 zones 里点名的房间 prefab（悬魂梯：在主体正下方，按标高区间认）；占地离主体 > ZONE_FAR 米的房间（天宫：远在 1km 外）。
@@ -427,7 +444,14 @@ def make_zoner(msg):
                 if hit is None: continue
                 p = float(rule.get('pad', 0)); b = z['box']
                 for x, zz in hit: b[0] = min(b[0], x - p); b[1] = max(b[1], x + p); b[2] = min(b[2], zz - p); b[3] = max(b[3], zz + p)
-                z['label'] = rule['label']; z['note'] = rule.get('note', z['note']); z['named'] = True; break
+                z['label'] = rule['label']; z['note'] = rule.get('note', z['note']); z['named'] = True
+                if rule.get('overview'): z['ov'] = True
+                sk = rule.get('sketch')
+                if sk and hit:            # 画不出来的房间（配置没填贴图）：按读包量出来的范围画一个示意框，rel / pois 都相对 near 实体
+                    ex, ez = hit[0]; r4 = sk['rel']
+                    z['sketch'] = {'box': [round(ex + r4[0], 1), round(ex + r4[1], 1), round(ez + r4[2], 1), round(ez + r4[3], 1)], 'n': sk.get('n', rule['label']),
+                                   'pois': [{'n': q['n'], 'x': round(ex + q['dx'], 1), 'z': round(ez + q['dz'], 1)} for q in sk.get('pois', ())]}
+                break
             out.append(z)
         cnt = collections.Counter(z['label'] for z in out if z.get('named'))
         seq = collections.Counter()
@@ -683,13 +707,15 @@ def set_layout_floors(msg, raw=None, src='live'):
             if fog and GAME.my_floor is not None: fog.reveal(GAME.my_floor, GAME.pos['x'], GAME.pos['y'], GAME.pos['z'], floors[GAME.my_floor]['y'])
         fl = [dict(f, base=None, bb=bbs.get(f['i'])) for f in floors]
         for r in rooms: fl[r['f']].setdefault('rects', []).append([round(v, 1) for v in room_fp(r)])   # 每层的房间占地：总览把小层拆成几块、塞进主层的空白处用
+        for f in fl:
+            if f.get('sketch'): f.setdefault('rects', []).append(f['sketch']['box'])      # 示意框也算这层的占地（总览排版 / 拆块用）
         for f, (ib, s_) in ibs.items(): fl[f]['ib'] = ib      # 有 ib 的层：底图只覆盖 ib 这块世界范围（前端按它摆，不是铺满共用画幅）
         if outside: fl[outside['f']]['out'] = outside
         GAME.layout = {'ver': ver, 'X0': b[0], 'X1': b[1], 'Z0': b[2], 'Z1': b[3], 'S': S,
                        'W': int((b[1] - b[0]) * S), 'H': int((b[3] - b[2]) * S),
                        'marks': marks, 'sprites': sprite_info(), 'spaceId': space,
                        'rooms': len({r['id'] for r in rooms}), 'base': None, 'floors': fl,
-                       'stairs': stairs, 'stairCost': ST.STAIR_COST, 'mrooms': multi_rooms(rooms, zf)}
+                       'stairs': stairs, 'stairCost': ST.STAIR_COST, 'mrooms': multi_rooms(rooms, zf), 'rnames': room_names(msg, rooms)}
         if fog: GAME.layout['fog'] = fog.info()       # 前端据此建迷雾画布；没有这个键 = 不支持迷雾（按钮不出现）
         GAME.layout.update(layout_meta(msg, rooms, True, src, raw))
         GAME.items_dirty = GAME.chest_dirty = True

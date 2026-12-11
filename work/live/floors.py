@@ -157,6 +157,8 @@ def extract(msg, prefabs, names, cells, v3, is_placeholder, root, cell_m, off=No
         for r in rs: r['f'] = len(floors)
         floors.append({'y': round(float(np.median([r['y'] for r in rs])), 2), 'rooms': len(rs), 'ground': False, 'zone': True,
                        'label': zn['label'], 'box': [round(v, 2) for v in zn['box']], 'yr': zn.get('yr'), 'note': zn.get('note', '')})
+        for k2 in ('ov', 'sketch'):                 # 家族配置给这个区域加的：放进总览 / 示意框
+            if zn.get(k2): floors[-1][k2] = zn[k2]
     fof = {r['id']: r['f'] for r in rooms if 'f' in r}
     for eid, (x0, x1, z0, z1), y, dep in pits:
         if eid in fof: floors[fof[eid]].setdefault('pits', []).append([round(v, 2) for v in (x0, x1, z0, z1, y - dep, y + 1.0)])

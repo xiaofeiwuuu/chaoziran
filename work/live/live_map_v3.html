@@ -500,7 +500,7 @@ const EXC = '#35e0ff';
 const SPAWN_SHOW = new URLSearchParams(location.search).has('spawn');
 const sites = () => { if (!L || !L.marks.site) return []; if (SPAWN_SHOW) return L.marks.site; return L._sites || (L._sites = L.marks.site.filter(m => !/生成点/.test(m.n || ''))); };
 const SITE = {altar: {c: '#ffb84d', g: '祭'}, mask: {c: '#ff8fd8', g: '面'}, bagua: {c: '#e6e9ef', g: '☯'}, tp: {c: '#b98cff', g: '传'}, back: {c: '#b98cff', g: '回'}, lamp: {c: '#ffe27a', g: '灯'}};
-SITE.slamp = {c: '#ffd27a', g: '灯'};
+SITE.slamp = {c: '#ffd27a', g: '灯'}; SITE.poi = {c: '#ffcf40', g: '★'};
 const TPC = '#b98cff', PGC = '#d9a6ff', HIDC = '#ff9d4d';
 const siteIs = (s, ts) => ts.includes(s.t) || (s.hid && ts.includes('hid'));
 // 傩面进度（服务端 nuo 事件；旧服务端没有 = null）+ 被服务器移除的布局实体（隐藏门 / 没刷出的宝箱）+ 位置被停在场外的宝箱
@@ -527,7 +527,7 @@ const unsure = m => !!real && !!m.spawn && !real.has(m.id) && !opened.has(m.id) 
 const nuoNeed = m => (NUO && NUO.need) || (m && m.need) || 1;
 const nuoTxt = () => !NUO || !NUO.src ? '未检测到傩面机制数据' : `${NUO.have}/${NUO.need}`;
 const lampOn = m => !!(NUO && NUO.lamps && NUO.lamps[m.id]);
-const siteGlyph = m => m.sub || (m.hid ? '?' : m.t === 'tp' && /入口/.test(m.n) ? '入' : m.t === 'tp' && /出口/.test(m.n) ? '出' : (SITE[m.t] || SITE.tp).g);
+const siteGlyph = m => m.sub || (m.t === 'poi' ? m.g || '★' : m.hid ? '?' : m.t === 'tp' && /入口/.test(m.n) ? '入' : m.t === 'tp' && /出口/.test(m.n) ? '出' : (SITE[m.t] || SITE.tp).g);
 function setNuo(n) {
   NUO = n || null; const full = !!(NUO && NUO.src && NUO.have >= NUO.need);
   if (full && !nuoFull && palace() && !PG.on) {      // 集满：自动打开到祭台的指路（不抢镜头）
@@ -597,7 +597,8 @@ const TS = [
   {r: 13, fill: '#ffcf40', ring: '#fff6c2', lw: 2.5, font: 14, wt: 700, col: '#ffd95e', pulse: 12, pc: '255,207,64'},
 ];
 let fltSel = new Set();               // 勾选的颜色（lv0 / lv1 / lv2）；空 = 全部。多选取并集
-const passFlt = it => !fltSel.size || fltSel.has(grpOf(it.v));
+const KEY_ITEM = /^(随侯珠|麒麟珠|凤凰胆)$/;      // 机关要用的东西（提示语“需要随侯珠激活”等）：不值钱但要紧，不受价值过滤
+const passFlt = it => !fltSel.size || fltSel.has(grpOf(it.v)) || KEY_ITEM.test(it.n || '');
 const fltCn = () => ['lv2', 'lv1h', 'lv1', 'lv0'].filter(k => fltSel.has(k)).map(k => LV_CN[k]).join(' + ');
 let demoItems = [], demoVer = null;   // ?demo=1 时注入的演示物品（只在前端，不进服务端）
 const fmt = v => Number(v).toLocaleString('en-US');
@@ -810,7 +811,7 @@ const SINGLE_OK = new URLSearchParams(location.search).has('single') || new URLS
 if (SINGLE_OK) document.body.classList.add('single');
 function autoView() {
   if (!multi() || SINGLE_OK) return;
-  const z = myFloor != null && L.floors[myFloor] && L.floors[myFloor].zone;
+  const z = myFloor != null && L.floors[myFloor] && L.floors[myFloor].zone && !L.floors[myFloor].ov;
   if (z) { if (OV) setView(false); if (viewFloor !== myFloor) showFloor(myFloor); }
   else if (!OV) setView(true);
 }
@@ -1271,7 +1272,9 @@ function imgBB(im) {           // 旧服务端没给每层包围盒：从底图�
 // 这层“真正有内容”的范围：服务端的包围盒 bb 是房间占地的并集，但有的房间占地比画出来的贴图大得多（虫谷湖房：占地 140x196m，
 // 贴图下半截是全黑的水面）→ 总览里主层下面一大片黑。这里从底图里量出有像素的范围，再并上这层的标记，裁在 bb 以内。量不出来就用 bb
 function fbb(f) {
-  const fl = L.floors[f]; if (!fl || !fl.bb) return fl && fl.bb; const im = baseImgs[f]; if (!im) return fl.bb;
+  const fl = L.floors[f]; if (!fl || !fl.bb) return fl && fl.bb;
+  if (fl.sketch) { const a = fl.bb, k = fl.sketch.box; return [Math.min(a[0], k[0] - 4), Math.max(a[1], k[1] + 4), Math.min(a[2], k[2] - 4), Math.max(a[3], k[3] + 4)]; }
+  const im = baseImgs[f]; if (!im) return fl.bb;
   if (fl._cb && fl._cbIm === im) return fl._cb;
   let cb = null;
   try {
@@ -1309,7 +1312,7 @@ function ovPack(R, mainR, A, sOld) {
     const rc = L.floors[r.f].rects.map(q => ({b: q.slice(), g: -1})); let ng = 0;
     const near = (a, b) => Math.max(a[0] - b[1], b[0] - a[1], 0) <= GAP_M && Math.max(a[2] - b[3], b[2] - a[3], 0) <= GAP_M;
     for (const q of rc) { if (q.g >= 0) continue; q.g = ng++; const st = [q]; while (st.length) { const c = st.pop(); for (const o of rc) if (o.g < 0 && near(c.b, o.b)) { o.g = c.g; st.push(o); } } }
-    const fb = L.floors[r.f].bb;
+    const fb = L.floors[r.f].sketch ? fbb(r.f) : L.floors[r.f].bb;      // 有示意框的层：范围含示意框
     // 两簇的外接矩形挨着 / 叠着（房间本身离得远，但一个的外框罩住了另一个的边）就并成一簇：
     // 否则一块里会露出另一块的房间边角，另一块的标记（侧口、楼梯）也会在这块的边上被画出半个（98074 楼下：戏楼簇的外框压到祠堂簇）
     const gbb = g => { const m = rc.filter(q => q.g === g).map(q => q.b); return m.length ? [Math.min(...m.map(q => q[0])), Math.max(...m.map(q => q[1])), Math.min(...m.map(q => q[2])), Math.max(...m.map(q => q[3]))] : null; };
@@ -1342,20 +1345,32 @@ function ovPack(R, mainR, A, sOld) {
   }
   if (!parts.some(p => p.inset)) return false;                   // 一块都塞不进去：用原来的排法
   left.sort((a, b) => (a.f - b.f) || (a.sy - b.sy));
-  const mw = left.length ? Math.max(...left.map(p => p.w)) : 0, sh = left.reduce((t, p) => t + p.h, 0);
-  const ss = Math.max(0.01, Math.min((A.w - (left.length ? OV_GAP : 0)) / (main.w + mw), A.h / main.h, left.length ? (A.h - (left.length - 1) * OV_GAP_COL) / sh : 1e9));
+  // 放不进主层空白处的块排在主层右边：一列放不下（秦陵：2 楼 / -1 楼 / 两个博物馆 / 终点房 5 块）就分成几列，取缩放最大的列数。
+  // 分列 = 从高到矮依次放进当前最矮的那一列（各列高度尽量平均），列内再按楼层顺序排
+  let bestC = null;
+  for (let nc = left.length ? 1 : 0; nc <= Math.min(4, left.length); nc++) {
+    const cols = Array.from({length: nc}, () => ({ps: [], h: 0}));
+    for (const p of left.slice().sort((a, b) => b.h - a.h)) { const c = cols.reduce((m, q) => q.h < m.h ? q : m); c.ps.push(p); c.h += p.h; }
+    for (const c of cols) { c.ps.sort((a, b) => (a.f - b.f) || (a.sy - b.sy)); c.w = Math.max(...c.ps.map(p => p.w)); }
+    const sw = cols.reduce((t, c) => t + c.w, 0);
+    const k = Math.max(0.01, Math.min((A.w - nc * OV_GAP) / (main.w + sw), A.h / main.h, ...cols.map(c => (A.h - (c.ps.length - 1) * OV_GAP_COL) / c.h)));
+    if (!bestC || k > bestC.k * 1.02) bestC = {k, cols, sw};
+  }
+  const ss = bestC ? bestC.k : Math.max(0.01, Math.min(A.w / main.w, A.h / main.h));
   if (ss < sOld * 0.98) return false;
-  const gx = OV_GAP / ss, gy = OV_GAP_COL / ss, colH = sh + Math.max(0, left.length - 1) * gy, out = [], put = (p, x, y) => { p.x = x; p.y = y; p.ox = x - p.sx; p.oy = y - p.sy; out.push(p); };
-  const my = Math.max(0, (colH - main.h) / 2); put(main, 0, my);
+  const gx = OV_GAP / ss, gy = OV_GAP_COL / ss, cols = bestC ? bestC.cols : [], out = [], put = (p, x, y) => { p.x = x; p.y = y; p.ox = x - p.sx; p.oy = y - p.sy; out.push(p); };
+  for (const c of cols) c.H = c.h + (c.ps.length - 1) * gy;
+  const colH = Math.max(0, ...cols.map(c => c.H)), my = Math.max(0, (colH - main.h) / 2); put(main, 0, my);
   for (const p of parts) if (p.inset) put(p, p.X - main.sx, p.Y - main.sy + my);
-  let y = Math.max(0, (main.h - colH) / 2); for (const p of left) { put(p, main.w + gx, y); y += p.h + gy; }
+  let cx = main.w + gx; const HH = Math.max(main.h, colH);
+  for (const c of cols) { let y = (HH - c.H) / 2; for (const p of c.ps) { put(p, cx, y); y += p.h + gy; } cx += c.w + gx; }
   const slots = {}; for (const p of out) if (!slots[p.f] || p.w * p.h > slots[p.f].w * slots[p.f].h) slots[p.f] = p;
-  ovL = {row: true, pack: true, s: ss, slots, parts: out, order: R.map(r => r.f), A, W: main.w + (left.length ? gx + mw : 0), H: Math.max(main.h, colH)};
+  ovL = {row: true, pack: true, s: ss, slots, parts: out, order: R.map(r => r.f), A, W: cols.length ? cx - gx : main.w, H: HH};
   return true;
 }
 function ovBuild() {           // 排版：横排 / 竖排各算一次“适应窗口”的缩放，取大的（相差 5% 以内取横排）
   ovL = null; if (!multi()) return;
-  const R = L.floors.filter(f => f.bb && !f.zone).map(f => { const b = fbb(f.i); return {f: f.i, sx: (b[0] - L.X0) * L.S, sy: (L.Z1 - b[3]) * L.S, w: (b[1] - b[0]) * L.S, h: (b[3] - b[2]) * L.S}; });
+  const R = L.floors.filter(f => f.bb && (!f.zone || f.ov)).map(f => { const b = fbb(f.i); return {f: f.i, sx: (b[0] - L.X0) * L.S, sy: (L.Z1 - b[3]) * L.S, w: (b[1] - b[0]) * L.S, h: (b[3] - b[2]) * L.S}; });
   const n = R.length; if (!n) return;
   const A = ovArea();
   const cand = row => {
@@ -1800,10 +1815,35 @@ function draw(ts) {
   drawMroomBadges(me); drawMroomPanel(ts, me);
 }
 // 一层的全部内容（标记 / 轨迹 / 箭头 / 楼梯口 / 物品 / 我）。单层视图画 viewFloor；总览里每层调一次（viewFloor、OX/OY 已换成那一层）
+function drawRoomNames() {      // 特殊房间的名字（服务端 rnames，家族配置驱动）：淡淡地写在房间中央，画在标记下面
+  if (!L.rnames) return;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const r of L.rnames) {
+    if (multi() && r.f !== viewFloor) continue;
+    const px = r.w * L.S * sc; if (px < 26) continue;
+    const fs = Math.max(10, Math.min(15, px * 0.2)), p0 = w2s(r.x, r.z), sx = p0[0], sy = p0[1] - px * 0.3;      // 写在房间上部，不压住中间的楼梯 / 宝箱图标
+    ctx.font = `600 ${fs}px ${FONT}`; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,12,16,.55)'; ctx.strokeText(r.n, sx, sy); ctx.fillStyle = 'rgba(236,226,206,.62)'; ctx.fillText(r.n, sx, sy);
+  }
+  ctx.restore();
+}
+function drawSketch() {         // 画不出来的房间（终点房：配置里没有小地图贴图）：按读包量的范围画一个示意框 + 里面的固定物
+  const fl = multi() && L.floors[viewFloor], k = fl && fl.sketch; if (!k) return;
+  const p0 = w2s(k.box[0], k.box[3]), p1 = w2s(k.box[1], k.box[2]);
+  ctx.save(); ctx.fillStyle = 'rgba(120,96,80,.20)'; ctx.fillRect(p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]);
+  ctx.setLineDash([7, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,226,206,.55)'; ctx.strokeRect(p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); ctx.setLineDash([]);
+  ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(236,226,206,.7)'; ctx.fillText(k.n || '', p0[0] + 6, p0[1] + 5);
+  for (const q of k.pois || []) {
+    const [sx, sy] = w2s(q.x, q.z); ctx.fillStyle = 'rgba(8,12,14,.9)'; ctx.strokeStyle = '#e8d9b0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(sx - 9, sy - 9, 18, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#e8d9b0'; ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(q.n[0], sx, sy + 1);
+    ctx.textBaseline = 'bottom'; ctx.fillText(q.n, sx, sy - 12);
+  }
+  ctx.restore();
+}
 function drawLayer(ts, me) {
+  drawSketch(); drawRoomNames();
   // 静态标记（多层关卡只画正在看的这层）
   const held = new Set(items.filter(i => i.st !== 0).map(i => i.id));
-  const mk = {}; for (const k in L.marks) mk[k] = multi() ? L.marks[k].filter(m => onFloor(m.f)) : L.marks[k];
+  const mk = {}; for (const k in L.marks) { const src = k === 'site' ? sites() : L.marks[k]; mk[k] = multi() ? src.filter(m => onFloor(m.f)) : src; }
   for (const m of mk.mound) drawSprite('mound', m, dug.has(m.id) ? 0.3 : 1);
   for (const kind of ['jar', 'trap', 'shop']) if (kind !== 'trap' || mechOn) for (const m of mk[kind]) drawSprite(kind, m, 1);
   for (const m of mk.dragon) if (!held.has(m.id)) drawSprite('dragon', m, 1);

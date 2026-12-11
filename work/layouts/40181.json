@@ -1,0 +1,63 @@
+{
+ "spaceId": 40181,
+ "time": "2026-12-11 16:42:13",
+ "source": "/private/tmp/claude-501/s/129855843032/scratchpad/qs.pcap",
+ "map": "精绝古城",
+ "family": "UN",
+ "style": "多层（按 y 聚类）",
+ "doors": 0,
+ "rooms": 50,
+ "floors": [
+  {
+   "label": "地面",
+   "y": -1.65,
+   "rooms": 0
+  },
+  {
+   "label": "B1",
+   "y": -170.0,
+   "rooms": 6
+  },
+  {
+   "label": "B2",
+   "y": -185.0,
+   "rooms": 36
+  },
+  {
+   "label": "B3",
+   "y": -200.0,
+   "rooms": 13
+  }
+ ],
+ "stairs": 5,
+ "marks": {
+  "chest": 2,
+  "trap": 4,
+  "entrance": 1,
+  "mound": 4,
+  "dragon": 0,
+  "shop": 1,
+  "jar": 22,
+  "mech": 0,
+  "gate": 4,
+  "site": 0
+ },
+ "room_types": {
+  "UN_CloverTile_MD(800101)": 24,
+  "UN_LargeHallwayOpeningTile_MD(800107)": 10,
+  "UN_HallwayTileTypeD_MD(800105)": 2,
+  "UN_LibraryTile_MD(800108)": 2,
+  "UN_HallwayTileTypeB_MD(800103)": 2,
+  "UN_ManorStairTile02_MD(800134)": 2,
+  "UN_HallwayTileTypeA_MD(800102)": 2,
+  "UN_LivingRoomTile_MD(800109)": 2,
+  "UN_ManorStartRoom_MD(800111)": 1,
+  "UN_WindowTile_MD(800112)": 1,
+  "UN_HallwayTileTypeC_MD(800104)": 1,
+  "UN_KitchenTile_MD(800106)": 1
+ },
+ "unknown_room_prefabs": {},
+ "warn": [],
+ "entities": 1730,
+ "preview": "work/layouts/40181_preview.png"
+}

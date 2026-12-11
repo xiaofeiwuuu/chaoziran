@@ -1,0 +1,88 @@
+{
+ "spaceId": 94068,
+ "time": "2026-12-11 17:09:55",
+ "source": "/private/tmp/claude-501/s/129855843032/scratchpad/qs.pcap",
+ "map": "云南虫谷",
+ "family": "YN",
+ "style": "多层（按 y 聚类）",
+ "doors": 93,
+ "rooms": 82,
+ "floors": [
+  {
+   "label": "地面",
+   "y": -1.65,
+   "rooms": 0
+  },
+  {
+   "label": "B1",
+   "y": -187.0,
+   "rooms": 12
+  },
+  {
+   "label": "B2",
+   "y": -200.0,
+   "rooms": 69
+  },
+  {
+   "label": "B3",
+   "y": -213.0,
+   "rooms": 4
+  },
+  {
+   "label": "天宫",
+   "y": -200.0,
+   "rooms": 1
+  },
+  {
+   "label": "悬魂梯",
+   "y": -400.0,
+   "rooms": 1
+  }
+ ],
+ "stairs": 5,
+ "marks": {
+  "chest": 19,
+  "trap": 0,
+  "entrance": 1,
+  "mound": 6,
+  "dragon": 0,
+  "shop": 1,
+  "jar": 44,
+  "mech": 18,
+  "gate": 6,
+  "site": 20
+ },
+ "room_types": {
+  "YN_CaveXRoom_Map(810175)": 16,
+  "YN_CaveXRoom02_Map(810194)": 15,
+  "YN_ARoom_Map(810169)": 8,
+  "YN_ARoom03_Map(810191)": 7,
+  "YN_ARoom02_Map(810190)": 6,
+  "YN_ARoom01_Map(810189)": 4,
+  "YN_CaveCorridor_Map(810172)": 3,
+  "YN_LRoom_Map(810180)": 3,
+  "YN_Altar_Map(810167)": 2,
+  "YN_InterfaceRoom_Map(810178)": 2,
+  "YN_TRoom_Map(810185)": 2,
+  "YN_Startroom_Map(810183)": 1,
+  "YN_SealRoom_Map(810182)": 1,
+  "YN_OperaHouse_Map(810181)": 1,
+  "YN_BaGuaRoom_Map(810193)": 1,
+  "YN_LakeRoom_Map(810179)": 1,
+  "YN_DollRoom_Map(810176)": 1,
+  "YN_XRoom_Map(810186)": 1,
+  "YN_AncestralRoom_Map(810168)": 1,
+  "YN_AuguryRoom_Map(810170)": 1,
+  "YN_DresserRoom_Map(810177)": 1,
+  "YN_Cave_Altar_Map(810192)": 1,
+  "YN_TreeHouseRoom_Map(810184)": 1,
+  "云南虫谷天宫场景(810319)": 1,
+  "YN_LongStairMapPre_Map(810195)": 1
+ },
+ "unknown_room_prefabs": {},
+ "warn": [
+  "几何靠推测（没有轨迹 / 门位佐证）: YN_LongStairMapPre_Map, 云南虫谷天宫场景"
+ ],
+ "entities": 2078,
+ "preview": "work/layouts/94068_preview.png"
+}
