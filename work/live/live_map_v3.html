@@ -242,6 +242,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 #chest-list .it .n{flex:1 1 auto;min-width:4.5em}#chest-list .it .r{margin-left:auto}#chest-list .it .x2{padding-left:34px}
 #chest-list .it .d{font-size:13px;font-weight:700;color:var(--txt)}
 #h-near{display:none!important}
+#chest-list .sec.fl{font-size:12px;color:var(--fg,#ddd);padding-top:8px}#chest-list .sec.fl b{color:var(--gold);margin-right:4px}#chest-list .sec.fl em{font-style:normal;font-weight:700}
 #chest-list .sec{font-size:11px;color:var(--dim);padding:6px 6px 2px;border-top:1px solid var(--line2);margin-top:4px;letter-spacing:.3px}#chest-list .sec:first-child{border-top:none;margin-top:0;color:var(--gold)}
 #chest-list .it.maybe{border-style:dashed;border-color:var(--line2);opacity:.75}#chest-list .it.maybe .st{filter:grayscale(.8)}
 </style>
@@ -2015,8 +2016,12 @@ let chestOrder = '';
 function chestRows() {
   const me = renderPos();
   return ((L && L.marks.chest) || []).filter(m => !noBox(m)).map((m, i) => { const hd = hid.has(m.id) && !opened.has(m.id), nb = noBox(m); return {m, i, hd, nb, sec: hd || nb ? 2 : unsure(m) ? 1 : 0, op: opened.has(m.id) || hid.has(m.id), q: chestDist(m, me)}; })
-    .sort((a, b) => (a.sec - b.sec) || (a.op - b.op) || (b.hd - a.hd) || ((a.q ? a.q.d : 1e9) - (b.q ? b.q.d : 1e9)) || (a.i - b.i));
+    .map(r => { r.fk = flKey(r.m); r.tr = TIER_RANK[tierOf(r.m)]; return r; })
+    // 按楼层分段（我所在的层排最前，其余按楼层顺序）；层内：没开的在前 → 红 → 金 → 宝 → 确定有箱的在“几选几”前 → 近的在前；隐藏 / 已开沉底
+    .sort((a, b) => (a.fk - b.fk) || ((a.sec === 2) - (b.sec === 2)) || (a.op - b.op) || (a.tr - b.tr) || (a.sec - b.sec) || ((a.q ? a.q.d : 1e9) - (b.q ? b.q.d : 1e9)) || (a.i - b.i));
 }
+const TIER_RANK = {red: 0, gold: 1, plain: 2};
+const flKey = m => !multi() || m.f == null ? 0 : m.f === myFloor ? -1 : m.f;
 // 合并同类：连续的、同名同层、未开、算不出路程（在天宫之类的独立区域里）的普通宝箱并成一行“奖励房宝箱 ×10”，点击依次定位。
 // 有路程的不并（每口的距离不一样，要靠它挑最近的）；双人棺 / 未现身的也不并。
 function chestGroups(rows) {
@@ -2024,30 +2029,42 @@ function chestGroups(rows) {
   for (const r of rows) {
     // plain：算不出路程的未开普通宝箱；done：已经开掉的（v3：开完的同名同层也并成一行，列表不再被一长串灰行占满）
     const plain = r.nb ? 'none' : !r.q && !r.op && !r.m.duo && !parked.has(r.m.id) ? 'plain' : r.op && !r.hd ? 'done' : '', g = out[out.length - 1];
-    if (g && plain && g.plain === plain && g.rows[0].sec === r.sec && cName(g.rows[0].m) === cName(r.m) && g.rows[0].m.n === r.m.n && g.rows[0].m.f === r.m.f && unsure(g.rows[0].m) === unsure(r.m)) g.rows.push(r);
+    if (g && plain && g.plain === plain && g.rows[0].fk === r.fk && g.rows[0].sec === r.sec && cName(g.rows[0].m) === cName(r.m) && g.rows[0].m.n === r.m.n && g.rows[0].m.f === r.m.f && unsure(g.rows[0].m) === unsure(r.m)) g.rows.push(r);
     else out.push({rows: [r], plain});
   }
   return out;
 }
-const chestKey = groups => groups.map(g => g.rows[0].sec + ':' + g.rows.map(r => r.m.id).join('+')).join();
+const chestKey = groups => groups.map(g => g.rows[0].fk + '/' + g.rows[0].sec + ':' + g.rows.map(r => r.m.id).join('+')).join();
 function renderChests() {
   const rows = chestRows(), box = $('chest-list'); renderNuo();
   $('chest-box').style.display = rows.length ? '' : 'none'; if (!rows.length) { chestOrder = ''; return; }
   const nOpen = rows.filter(r => r.op).length, nDuo = rows.filter(r => r.m.duo).length;
   const nHid = rows.filter(r => r.hd).length, nUns = rows.filter(r => unsure(r.m)).length;
   const nNo = ((L && L.marks.chest) || []).filter(noBox).length, nReal = rows.filter(r => r.sec === 0).length, nClosed = rows.filter(r => r.sec === 0 && !r.op).length;
-  $('chest-sum').innerHTML = `有箱 <b>${nReal}</b>` + (nUns ? ` / 待定 ${nUns}` : '') + (nNo ? ` · 已排除空点 ${nNo}` : '');
+  $('chest-sum').innerHTML = `有箱 <b>${nReal}</b>` + (nUns ? ` / 待定 ${nUns}` : '') + (nNo ? ` · 排除 ${nNo}` : '');
   $('chest-sum').title = `已刷出（实际）${nReal} 口，其中未开 ${nClosed}；刷新点（可能）${nUns}` + (nNo ? `；本局没刷 ${nNo}` : '') + (nHid ? `；隐藏 ${nHid}` : '') + (nDuo ? `；双人棺 ${nDuo}` : '') + (boxTot ? `。服务器开局下发 ${boxTot} 口箱，还有 ${boxPend} 口没给坐标` : '');
   const groups = chestGroups(rows);
   box.textContent = ''; chestOrder = chestKey(groups);
   // 每行：状态点（金 = 未开 / 空心灰 = 已开）· 名字 · 需2人红标 ……  楼层 · 距离
   const SEC = ['有箱', '待定（可能有）', '隐藏'], secTip = ['布局里本来就有的箱子，加上已经现身的箱子，加上按朝向确认有箱、只是还没走近的生成点', '朝向相同的几个生成点里只有一部分有箱（标着“几选几”），走到约 30m 内才知道是哪个；天宫奖励房进去之后才刷', '走近了也没有箱子实体 / 本局的箱子已全部定位在别处 / 开场被服务器移除'];
-  let lastSec = -1;
+  let lastSec = -1, lastFk = null;
   for (const grp of groups) {
     const {m, op, hd, q, nb, sec} = grp.rows[0], many = grp.rows.length;
-    if (sec !== lastSec) {
-      lastSec = sec; const h = document.createElement('div'), n = rows.filter(r => r.sec === sec);
-      h.className = 'sec'; h.title = secTip[sec]; h.textContent = SEC[sec] + ' ' + (sec === 0 ? `未开 ${n.filter(r => !r.op).length} / ${n.length}` : n.length) + (sec === 1 && boxPend != null ? ` · 其中约 ${Math.min(boxPend, n.filter(r => !inZone(r.m)).length)} 个有箱` : '');
+    const fk = grp.rows[0].fk;
+    if (multi() ? fk !== lastFk : sec !== lastSec) {
+      lastSec = sec; lastFk = fk; const h = document.createElement('div');
+      if (multi()) {
+        const n = rows.filter(r => r.fk === fk), real = n.filter(r => r.sec === 0), cnt = t => real.filter(r => !r.op && r.tr === t).length, red = cnt(0), gold = cnt(1), uns = n.filter(r => r.sec === 1).length;
+        h.className = 'sec fl'; h.title = '这一层的箱子：没开的红椁 → 金椁 → 宝椁排在前面，已开的在后面';
+        const nm = document.createElement('b'); nm.textContent = (m.f != null ? flLabel(m.f) : '') + (m.f === myFloor ? ' · 我在这层' : ''); h.append(nm);
+        h.append(` 未开 ${real.filter(r => !r.op).length} / ${real.length}`);
+        if (red) { const e = document.createElement('em'); e.style.color = TIER.red.c; e.textContent = ` 红${red}`; h.append(e); }
+        if (gold) { const e = document.createElement('em'); e.style.color = TIER.gold.c; e.textContent = ` 金${gold}`; h.append(e); }
+        if (uns) h.append(` · 待定 ${uns}`);
+      } else {
+        const n = rows.filter(r => r.sec === sec);
+        h.className = 'sec'; h.title = secTip[sec]; h.textContent = SEC[sec] + ' ' + (sec === 0 ? `未开 ${n.filter(r => !r.op).length} / ${n.length}` : n.length);
+      }
       box.append(h);
     }
     const d = document.createElement('div'); d.className = 'it' + (op || nb ? ' gone' : '') + (many > 1 ? ' grp' : '') + (unsure(m) ? ' maybe' : ''); d.dataset.id = m.id;   // 合并行没有路程（都是“—”）：不占那一格
@@ -2065,7 +2082,6 @@ function renderChests() {
     const nf = NUO ? NUO.items.filter(it => it.from === m.id).length : 0;
     if (nf) { const t = document.createElement('span'); t.className = 'duo'; t.style.background = '#b0479a'; t.textContent = `出傩面 ×${nf}`; t.title = '这口棺材开出过傩面（按出现位置 / 时间推断）'; x2.append(t); }
     if (op || nb) { const v = document.createElement('span'); v.className = 'v'; v.textContent = hd ? '隐藏' : nb ? '没刷' : '已开'; r.append(v); }
-    if (multi() && m.f != null) { const fl = document.createElement('span'); fl.className = 'fl'; fl.textContent = flLabel(m.f); r.append(fl); }
     const ds = document.createElement('span'); ds.className = 'd'; ds.textContent = distTxt(q); ds.title = '距我的路程（跨层按走楼梯算）';
     r.append(ds);
     d.append(r); if (x2.childNodes.length) { d.classList.add('two'); d.append(x2); }
