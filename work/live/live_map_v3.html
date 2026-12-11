@@ -2156,7 +2156,7 @@ function renderNext() {
   if (dist._h !== d) { dist._h = d; dist.innerHTML = d; }
   dist.style.color = n && n.kind === 'purple' ? 'var(--purple)' : n && n.kind === 'exit' ? 'var(--cyan)' : 'var(--gold)';
   if (ic._u !== img) { ic._u = img; ic.style.backgroundImage = img ? `url(${img})` : 'none'; }
-  if ($('cs-w')._v !== w.hand + '/' + w.cab) { $('cs-w')._v = w.hand + '/' + w.cab; $('cs-w').textContent = '¥' + fmt(w.hand); $('cs-c').textContent = w.cab ? `我手上 · 入柜 ¥${fmt(w.cab)}` : '我手上'; }
+  if ($('cs-w')._v !== w.hand + '/' + w.cab) { $('cs-w')._v = w.hand + '/' + w.cab; $('cs-w').textContent = '¥' + fmt(w.hand); $('cs-w').style.fontSize = w.hand >= 1e6 ? '14px' : w.hand >= 1e4 ? '17px' : ''; $('cs-c').textContent = w.cab ? `我手上 · 入柜 ¥${fmt(w.cab)}` : '我手上'; }
   const wt = `手上 <b>¥${fmt(w.hand)}</b> · 入柜 <b>¥${fmt(w.cab)}</b>`; if ($('nx-wallet')._h !== wt) { $('nx-wallet')._h = wt; $('nx-wallet').innerHTML = wt; }
   const bar = $('nx-bar'); bar.style.display = QUOTA > 0 ? 'block' : 'none';
   if (QUOTA > 0) { bar.firstElementChild.style.width = Math.min(100, w.all / QUOTA * 100) + '%'; bar.classList.toggle('short', w.all < QUOTA); bar.title = `已有 ¥${fmt(w.all)} / 目标 ¥${fmt(QUOTA)}`; }

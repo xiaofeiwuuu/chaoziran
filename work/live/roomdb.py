@@ -254,7 +254,7 @@ def describe(keys):
 
 
 # 已经用真实对局（截图 / 玩家轨迹）核对过摆法的家族：DG = 蜀道 + 古蜀；UN = 精绝古城（40248 这局轨迹 3526 个点 100% 落在地面上，work/roomdb/calib.py）
-VERIFIED = {'DG', 'UN', 'TS', 'YN'}   # TS = 昆仑秘境：逐房型的核实程度见 work/roomdb/geom/TS.json 的 ok 字段（geom_status）；YN = 云南虫谷（90032 这局，geom/YN.json）
+VERIFIED = {'DG', 'UN', 'TS', 'YN', 'QS'}   # TS = 昆仑秘境：逐房型的核实程度见 work/roomdb/geom/TS.json 的 ok 字段（geom_status）；YN = 云南虫谷（90032 这局，geom/YN.json）；QS = 秦陵龙宫（84336 这局 B3 / B4 2860 个点 100%，geom/QS.json）
 
 
 def override(key, cells):

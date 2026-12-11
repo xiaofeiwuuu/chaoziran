@@ -1,7 +1,7 @@
 {
  "spaceId": 84336,
  "time": "2026-12-11 17:20:23",
- "source": "logs/pcap/2026-12-11_1622.pcap",
+ "source": "/private/tmp/claude-501/s/129855843032/scratchpad/qs.pcap",
  "map": "秦陵龙宫",
  "family": "QS",
  "style": "多层（按 y 聚类）",
@@ -34,17 +34,17 @@
    "rooms": 22
   },
   {
-   "label": "远区2",
+   "label": "博物馆1",
    "y": -200.0,
    "rooms": 21
   },
   {
-   "label": "远区1",
+   "label": "博物馆2",
    "y": -200.0,
    "rooms": 28
   },
   {
-   "label": "远区3",
+   "label": "终点房",
    "y": -200.0,
    "rooms": 1
   }
@@ -86,8 +86,7 @@
   "QS_EndRoom_Map(804003)": 1
  },
  "warn": [
-  "占地靠推测: ui_img_QS_EndRoom_Map1=scaled (6, 3), ui_img_QS_EndRoom_Map2=scaled (6, 3)",
-  "QS 家族的格距 / 轴心还没用真实对局核对过（抓到一局后跑 work/roomdb/calib.py）"
+  "几何靠推测（没有轨迹 / 门位佐证）: QS_EndRoomModern_Map, QS_StartRoom_Map"
  ],
  "entities": 2274,
  "preview": "work/layouts/84336_preview.png"

@@ -1,0 +1,22 @@
+{
+ "family": "QS",
+ "map": "秦陵龙宫",
+ "_doc": [
+  "秦陵龙宫（QS 家族）。格距 12m、层高 15m（84336：B1 -185 / B2 -200 / B3 -215 / B4 -230）。",
+  "来源：84336 这局（work/layouts/84336.bin + logs/pcap/2026-12-11_1622.pcap 17:20 起）。calib.py（整局 8451 点）：B2 1456/1456、B3 4071/4071、B4 962/962 个轨迹点全部落在地面贴图上，",
+  "走过的房型：Passage02 / DragonFurnace02 / FallingStone / FallingStone02 / Library / LargeHallway02 / HallwayTerracotta02 / Chimebells / GreatWall / StartRoom。B1 和三个独立区域没有轨迹。秦陵的房间贴图大多是实心矩形，命中率只能证明格距 / 轴心没有偏出一个房间，证明不了墙线级别的精度。",
+  "far：离主体很远的房间簇怎么起名。has = 簇里有贴图名含这个词的房间；near = 簇旁边（ZONE_FAR 以内）有这个 prefab 的实体，区域范围再并上实体四周 pad 米。",
+  "  终点房 QS_EndRoom_Map(804003) 配置里没填小地图贴图、画不出来，只能靠 near 把它周围划进同一个区域（84336：实体在 (0,1500)，金椁在 (78,1500)，pad 取 130 是估的）。",
+  "  博物馆 = 现代风格的房间簇（Modern 走廊 / 巨脸房 / 巨猫房 / 可爱动物房），名字取自里面的宝箱 prefab 名“博物馆宝箱”。"
+ ],
+ "layer_h": 15.0,
+ "far": [
+  {"near": "QS_EndRoom_Map", "label": "终点房", "pad": 130, "note": "终点房：独立场景，靠“走廊传终点房传送门”进出"},
+  {"has": "Modern", "label": "博物馆", "note": "博物馆（现代区）：独立场景，靠传送进出"}
+ ],
+ "prefabs": {
+  "QS_GreatWall_Map": {"ok": "trail", "note": "两层都走过（Map1 88 点、Map2 191 点），楼梯口位置仍取房间中心"},
+  "QS_StartRoom_Map": {"ok": "trail", "note": "B2 那层走过（648 点）；B1 那层没人去过"},
+  "QS_EndRoomModern_Map": {"ok": "guess", "note": "贴图 EndRoom_Map1 / Map2 占地按宽高比还原成 6x3 格，没人走过"}
+ }
+}

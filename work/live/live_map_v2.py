@@ -388,16 +388,19 @@ def make_zoner(msg):
     """floors.extract 用的回调：房间记录 -> 独立区域 [{'ids','label','box','yr','note'}]。
     两种来源：几何配置 zones 里点名的房间 prefab（悬魂梯：在主体正下方，按标高区间认）；占地离主体 > ZONE_FAR 米的房间（天宫：远在 1km 外）。
     老地图（蜀道 / 古蜀 / 精绝 / 昆仑）的房间都连成一片，也没有配置 zones -> 返回 []，行为不变。"""
-    zc = family_cfg(msg).get('zones') or {}
-    pn = {}; ey = {}
+    zc = family_cfg(msg).get('zones') or {}; far = family_cfg(msg).get('far') or []
+    pn = {}; ey = {}; exz = {}
     for e in ents_of(msg):
-        eid = ent_id(e)
-        pn[eid] = (RD.PREFAB.get(ent_pid(e)) or {}).get('name', ''); ey[eid] = ent_pos(e)[1]
+        eid = ent_id(e); _p = ent_pos(e)
+        pn[eid] = (RD.PREFAB.get(ent_pid(e)) or {}).get('name', ''); ey[eid] = _p[1]; exz[eid] = (_p[0], _p[2])
+    near_ents = {}                        # far 规则点名的 prefab -> [(x, z)]
+    for rule in far:
+        if rule.get('near'): near_ents[rule['near']] = [exz[i] for i in pn if pn[i] == rule['near']]
     def zoner(rooms):
-        fp = {}
+        fp = {}; rname = {}
         for r in rooms:
             if r['name'] not in CELLS: continue
-            q = room_fp(r)
+            rname[r['id']] = r['name']; q = room_fp(r)
             o = fp.get(r['id']); fp[r['id']] = q if o is None else (min(o[0], q[0]), max(o[1], q[1]), min(o[2], q[2]), max(o[3], q[3]))
         named = [i for i in fp if pn.get(i) in zc]
         ids = [i for i in fp if i not in named]; root = {i: i for i in ids}
@@ -415,7 +418,22 @@ def make_zoner(msg):
         out = []
         for g in gs[1:]:                           # 最大的一簇是主体，其余各成一区
             q = [min(fp[i][0] for i in g), max(fp[i][1] for i in g), min(fp[i][2] for i in g), max(fp[i][3] for i in g)]
-            out.append({'ids': set(g), 'label': '远区%d' % (len(out) + 1), 'box': pad(q), 'yr': None, 'note': '离主体很远的独立区域'})
+            z = {'ids': set(g), 'label': '远区%d' % (len(out) + 1), 'box': pad(q), 'yr': None, 'note': '离主体很远的独立区域'}
+            for rule in far:              # 家族几何配置给远区起名（秦陵：终点房 / 博物馆），见 geom/QS.json 的 far
+                hit = None
+                if rule.get('has') and any(rule['has'] in rname.get(i, '') for i in g): hit = []
+                elif rule.get('near'):
+                    hit = [(x, zz) for x, zz in near_ents.get(rule['near'], ()) if max(q[0] - x, x - q[1], q[2] - zz, zz - q[3], 0.0) <= ZONE_FAR] or None
+                if hit is None: continue
+                p = float(rule.get('pad', 0)); b = z['box']
+                for x, zz in hit: b[0] = min(b[0], x - p); b[1] = max(b[1], x + p); b[2] = min(b[2], zz - p); b[3] = max(b[3], zz + p)
+                z['label'] = rule['label']; z['note'] = rule.get('note', z['note']); z['named'] = True; break
+            out.append(z)
+        cnt = collections.Counter(z['label'] for z in out if z.get('named'))
+        seq = collections.Counter()
+        for z in sorted((z for z in out if z.get('named')), key=lambda z: min(z['ids'])):
+            if cnt[z['label']] > 1: seq[z['label']] += 1; z['label'] += str(seq[z['label']])
+            z.pop('named', None)
         for i in named:
             c = zc[pn[i]]; yr = c.get('yr')
             out.append({'ids': {i}, 'label': c.get('label') or pn[i], 'box': pad(fp[i]), 'note': c.get('note', ''),
