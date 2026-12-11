@@ -722,10 +722,27 @@ def set_layout_floors(msg, raw=None, src='live'):
         for q in probs: print('[stairs] 配对互验有出入: %s' % q, flush=True)
         if masks:
             nav = ST.Nav(b, masks, {f: ST.door_lines([q for q in blockers if q['f'] == f], BM.HALF, BM.DOOR_W) for f in masks}, FG.CELL, fps)
+            fam = max(set(r['pf'].split('_')[0] for r in rooms), key=lambda k: sum(1 for r in rooms if r['pf'].startswith(k + '_')), default=None)
+            wrgb = (RD.GEOM.get(fam) or {}).get('wall_rgb')              # 家族配置：墙在贴图里的颜色（秦陵）。有它才建墙体掩膜，只给寻路用
+            def wall_mask(f, bb):
+                PXW = 8; X0, X1, Z0, Z1 = bb; k = PXW / FG.CELL
+                gw, gh = int(math.ceil((X1 - X0) / FG.CELL)), int(math.ceil((Z1 - Z0) / FG.CELL))
+                T = np.array([[k, 0, -X0 * k], [0, -k, Z1 * k], [0, 0, 1.]])
+                bgr, al = BM.compose(floor_layers(rooms, blockers, f)[0], [], T, gw * PXW, gh * PXW)
+                d = np.abs(bgr.astype(np.int16) - np.array(wrgb[::-1], np.int16)).sum(-1)
+                w = ((d < (RD.GEOM[fam].get('wall_tol', 45))) & (al > 0.5)).astype(np.uint8)
+                return (w.reshape(gh, PXW, gw, PXW).sum(axis=(1, 3)) >= PXW).astype(np.uint8)
+            if wrgb:
+                nav.walls = {}
+                for f in masks:
+                    try: nav.walls[f] = wall_mask(f, b)
+                    except Exception as e: print('[path] 楼层 %s 的墙体掩膜建不出来: %r' % (f, e), flush=True)
             def zone_nav(f):                  # 独立区域只为寻路建掩膜（不进迷雾 / 连通分区，那两样的输出不变）
                 if f not in zf or f not in bbs: return None
-                return ST.Nav(bbs[f], {f: FG.floor_mask(BM.compose, *floor_layers(rooms, blockers, f), bbs[f])},
-                              {f: ST.door_lines([q for q in blockers if q['f'] == f], BM.HALF, BM.DOOR_W)}, FG.CELL, None)
+                z = ST.Nav(bbs[f], {f: FG.floor_mask(BM.compose, *floor_layers(rooms, blockers, f), bbs[f])},
+                           {f: ST.door_lines([q for q in blockers if q['f'] == f], BM.HALF, BM.DOOR_W)}, FG.CELL, None)
+                if wrgb: z.walls = {f: wall_mask(f, bbs[f])}
+                return z
             nav.zone_src = zone_nav
             for s in stairs:
                 for e in s['ends']: e['c'] = nav.comp(e['f'], e['x'], e['z'])

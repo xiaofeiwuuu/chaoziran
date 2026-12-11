@@ -173,17 +173,30 @@ class Nav:
         g = self._grid.get(f) if hasattr(self, '_grid') else None
         if g is None:
             if not hasattr(self, '_grid'): self._grid = {}
-            m = (lab > 0).astype(np.uint8); h, w = m.shape; h2, w2 = (h + 1) // 2, (w + 1) // 2
-            mm = np.zeros((h2 * 2, w2 * 2), np.uint8); mm[:h, :w] = m
-            fl = mm.reshape(h2, 2, w2, 2).max(axis=(1, 3))
-            d = cv2.distanceTransform(fl, cv2.DIST_L2, 3)
-            cost = np.where(fl > 0, 1.0 + 2.5 / (d + 0.6), 25.0).astype(np.float32)
-            g = self._grid[f] = (fl, cost)
-        fl, cost = g; H, W = fl.shape; c2 = self.cell * 2
+            m = (lab > 0).astype(np.uint8); wl = (getattr(self, 'walls', None) or {}).get(f)
+            if wl is not None:            # 有墙体掩膜（秦陵：贴图整块不透明，墙只是另一种颜色）：0.5 m 一格，墙格不可走
+                fl = (m & (wl[:m.shape[0], :m.shape[1]] == 0)).astype(np.uint8); step = 1
+                d = cv2.distanceTransform(fl, cv2.DIST_L2, 3)
+                cost = np.where(fl > 0, 1.0 + 2.5 / (d + 0.6), 25.0).astype(np.float32)
+                cost[(m > 0) & (fl == 0)] = np.inf                       # 墙：不可走（端点附近除外，见下）
+            else:
+                h, w = m.shape; h2, w2 = (h + 1) // 2, (w + 1) // 2
+                mm = np.zeros((h2 * 2, w2 * 2), np.uint8); mm[:h, :w] = m
+                fl = mm.reshape(h2, 2, w2, 2).max(axis=(1, 3)); step = 2
+                d = cv2.distanceTransform(fl, cv2.DIST_L2, 3)
+                cost = np.where(fl > 0, 1.0 + 2.5 / (d + 0.6), 25.0).astype(np.float32)
+            g = self._grid[f] = (fl, cost, step)
+        fl, cost, step = g; H, W = fl.shape; c2 = self.cell * step
+        if step == 1 and limit == 120000: limit = 500000
         ij = lambda x, z: (min(W - 1, max(0, int((x - self.X0) / c2))), min(H - 1, max(0, int((self.Z1 - z) / c2))))
         (si, sj), (ti, tj) = ij(x0, z0), ij(x1, z1)
         if (si, sj) == (ti, tj): return [[x0, z0], [x1, z1]]
         import heapq
+        INF = float('inf'); NEAR = 3      # 端点落在墙格里 / 贴着墙（宝箱靠墙放）：端点 NEAR 格以内的墙格按 25 算，不然起步就无路
+        def cst(a, b):
+            c = float(cost[b, a])
+            if c == INF and (max(abs(a - si), abs(b - sj)) <= NEAR or max(abs(a - ti), abs(b - tj)) <= NEAR): return 25.0
+            return c
         D = {(si, sj): 0.0}; P = {}; pq = [(0.0, si, sj)]; n = 0; SQ = 1.41421356
         while pq:
             fsc, i, j = heapq.heappop(pq); n += 1
@@ -193,22 +206,26 @@ class Nav:
             for di, dj, k in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, SQ), (1, -1, SQ), (-1, 1, SQ), (-1, -1, SQ)):
                 a, b = i + di, j + dj
                 if not (0 <= a < W and 0 <= b < H): continue
-                nd = d0 + k * float(cost[b, a])
+                c = cst(a, b)
+                if c == INF: continue
+                if di and dj and (cost[j, a] == INF or cost[b, i] == INF): continue       # 不从两堵墙的对角缝里钻
+                nd = d0 + k * c
                 if nd < D.get((a, b), 1e18):
                     D[(a, b)] = nd; P[(a, b)] = (i, j); heapq.heappush(pq, (nd + math.hypot(ti - a, tj - b), a, b))
         if (ti, tj) not in P: return None
         cells = [(ti, tj)]
         while cells[-1] != (si, sj): cells.append(P[cells[-1]])
         cells.reverse()
-        def clear(a, b):          # 两格之间的直线是否全在地面上、且不贴墙（代价 < 2.2）
+        thr = 2.2 if step == 2 else 3.2   # 视线化简：整段都在地面上、且不贴墙才拉直（0.5 m 格的门洞只有 3~4 格宽，阈值放宽到“不压墙”）
+        def clear(a, b):
             n_ = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) * 2 + 1
             for t in range(n_ + 1):
                 u = t / n_; i = int(round(a[0] + (b[0] - a[0]) * u)); j = int(round(a[1] + (b[1] - a[1]) * u))
-                if cost[j, i] > 2.2: return False
+                if cost[j, i] > thr: return False
             return True
-        out = [cells[0]]; k = 0
+        out = [cells[0]]; k = 0; far = 60 * (2 // step if step == 1 else 1)
         while k < len(cells) - 1:
-            q = min(len(cells) - 1, k + 60)
+            q = min(len(cells) - 1, k + far)
             while q > k + 1 and not clear(cells[k], cells[q]): q -= 1
             out.append(cells[q]); k = q
         w2 = lambda c: [round(self.X0 + (c[0] + 0.5) * c2, 1), round(self.Z1 - (c[1] + 0.5) * c2, 1)]
