@@ -1754,3 +1754,5 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - 历史目录：同一局（spaceId + 布局包时刻）只列一次（正在抓的文件优先，归档副本里重复的不列）；`logs/pcap/.hist_from`（一行 epoch 秒）之前的对局不列——正在抓的 `/tmp/live_chonggu.pcap` 里还留着 0 点前那 4 局，靠它挡掉。想看全部就删这个文件。
 - `regress.py` 的输入 `/tmp/live.pcap` 换成 `work/layouts/{40112,40256,40080,62134}.bin`（同样 4 份布局，底图 md5 / layout_md5 和换之前一致）。`state_regress` 现在是 14 局虫谷 + 40248 快照，**精绝 / 昆仑不再有协议状态回归样本**。
 - 另删：`logs/shots`（1.6GB）、logs 根目录早期调试截图 / 文本（留了 `*ingame*` 参考图、`assetsgroup_ctx.bin`、`udp.pcap`：后两类还被 compare / regress 读）、`work/live/cache`（留最新一份布局缓存）。`/tmp/live.pcap` 属 root，没删掉。
+
+- `maps/prop_icons` 删了 177 张 3D 模型贴图（`DG_* / AF_* / Ugc_*` 的 _D/_N/_C，73MB，阶段 1 导出道具时顺带出来的）：实时地图只经 `/icon/<名>.png` 取 `ui_* / icon_* / trap_*`（留下 217 张 5.9MB）。`claude_props/`、`claude_map2/render_icons.py` 这些一次性脚本要重跑的话从 git 历史取回。`room_tiles` 没压：有损压缩会改底图 md5，改尺寸会让 roomdb 推错占地。
