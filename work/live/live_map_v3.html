@@ -1134,7 +1134,7 @@ function renderFogBtn() {
   b.textContent = '迷雾：' + (fogOn ? '开' : '关'); b.classList.toggle('on', fogOn);
 }
 function setFog(on) { fogOn = on; try { localStorage.setItem('lm_fog', on ? '1' : '0'); } catch (e) {} renderFogBtn(); }
-for (const n of ['ui_icon_minimap2_rukou', 'ui_icon_minimap2_baoxiang_opened', 'ui_icon_minimap2_baoxiang', 'ui_icon_minimap2_chukou', 'icon_lianlu', 'icon_guaiwuchushengdian', 'ui_icon_pvpmap_box2', 'ui_icon_pvpmap_box2_opened'])
+for (const n of ['ui_icon_minimap2_rukou', 'ui_icon_minimap2_baoxiang_opened', 'ui_icon_minimap2_baoxiang', 'ui_icon_minimap2_chukou', 'icon_lianlu', 'icon_guaiwuchushengdian', 'ui_icon_pvpmap_box2', 'ui_icon_pvpmap_box2_opened', 'trap_spore', 'ui_icon_minimap_Puppet_2'])
   loadImg('/icon/' + n + '.png', im => icons[n] = im);
 
 // ---------------------------------------------------------------- 全层总览
@@ -1524,6 +1524,11 @@ function drawLayer(ts, me) {
       for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; ctx[i ? 'lineTo' : 'moveTo'](sx + r * Math.cos(a), sy + r * Math.sin(a)); }
       ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = 'rgba(40,110,160,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx - r * .45, sy - r * .1); ctx.lineTo(sx, sy + r * .35); ctx.lineTo(sx + r * .4, sy - r * .4); ctx.stroke();
+    } else if (m.t === 'trap' && (m.n || '').includes('孢子') && icons.trap_spore) {      // 孢子陷阱：游戏没有它的 2D 图标，用模型渲染的蘑菇 + 官方陷阱图标那种暗红菱形底
+      const s = Math.max(28, 56 * sc); ctx.drawImage(icons.trap_spore, sx - s / 2, sy - s / 2, s, s);
+    } else if (m.t === 'icemon' && icons.ui_icon_minimap_Puppet_2) {      // 冰雕怪生成点：游戏里这种怪的小地图头像 + 冰蓝圈
+      const r = Math.max(7, 17 * sc); ctx.fillStyle = 'rgba(16,40,70,.92)'; ctx.strokeStyle = '#7fd4ff'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.drawImage(icons.ui_icon_minimap_Puppet_2, sx - r * .82, sy - r * .82, r * 1.64, r * 1.64);
     } else if (m.t === 'icemon') {                 // 冰雕怪生成点：蓝边深色圆 + 白色“怪”字感叹
       const r = Math.max(5, 15 * sc); ctx.fillStyle = 'rgba(16,40,70,.92)'; ctx.strokeStyle = '#7fd4ff'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill(); ctx.stroke();
