@@ -58,6 +58,7 @@ h4.fold.off+.fbody{display:none}
   font-size:14px;font-weight:600;background:var(--panel2);color:var(--txt);border:1px solid var(--line2);border-radius:7px;cursor:pointer;white-space:nowrap}
 #floors button:first-child{margin-top:0}
 #floors button:hover{background:var(--hover)}
+#floors button .fc{flex:1 1 auto;display:flex;gap:5px;font-style:normal;font-size:11px;font-weight:700}#floors button .fc b{padding:1px 5px;border-radius:8px;background:rgba(0,0,0,.28)}#floors button .fc .bx{color:#6fd6ff}#floors button .fc .gd{color:var(--gold)}#floors button.none>span{opacity:.5}
 #floors button small{font-weight:400;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
 #floors button .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--ok);opacity:.75}
 #floors button.view{border-color:var(--ok);color:var(--ok);background:rgba(40,74,58,.92)}
@@ -388,6 +389,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 会切到出口所在的层并画出路线（同层直指，跨层经楼梯，规则和宝箱箭头相同）。也可以直接点地图上的出口图标">出口</button>
   <button id="b-pal" class="txt" style="display:none" title="指路到祭坛（快捷键 t）：切到祭坛所在的层，画出到“祭坛面具台”的路线和距离。
 面具台放傩面“激活”后，在旁边的祭坛“传送”进天宫；人已经在天宫里时改指“传回祭坛”。再点一次关闭">天宫</button>
+  <button id="b-ghost" class="txt" title="跨层影子：把别的楼层没开的宝箱和金物品，淡淡地画在当前层的对应位置（带 ↑B2 / ↓B4 角标），不用切楼层就知道上下层有什么。快捷键 k">跨层：显</button>
   <button id="b-mech" class="txt" title="机关 / 陷阱（地刺、连弩、孢子陷阱、冰块、冰雕怪、刷怪口…）：显示或隐藏。快捷键 j">机关：显</button>
   <button id="b-fog" class="txt" title="迷雾：只点亮走过的地方（和游戏内地图一致）；关掉 = 全貌图。快捷键 m" style="display:none">迷雾：开</button>
   <span id="h-view" style="display:none" title="单层：一次看一层（左侧楼层卡切层）
@@ -434,6 +436,12 @@ let ovLinks = [], selPair = null, hoverPair = null, hovStair = null;   // 楼梯
 const onFloor = f => !multi() || f == null || f === viewFloor;
 const flLabel = f => multi() && L.floors[f] ? L.floors[f].label : '';
 // 迷雾（布局带 fog 键时才有；服务端维护每层的已探索掩膜，这里只负责画）
+let ghostOn = true;           // 跨层影子：别的楼层的未开宝箱 / 金物品淡淡地画在当前层对应位置（localStorage lm_ghost）
+// 一层楼还剩什么值得去的：box = 确认有箱且没开的宝箱，gold = 还在地上的金物品
+const floorStat = f => ({box: L ? L.marks.chest.filter(m => m.f === f && !opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m)).length : 0, gold: items.filter(it => it.st === 0 && it.f === f && lvN(it.v) === 2).length});
+const statTxt = f => { const s = floorStat(f); return (s.box ? ` 箱${s.box}` : '') + (s.gold ? ` 金${s.gold}` : ''); };
+let floorSig = '';
+function floorsSoon() { if (!multi()) return; const sig = L.floors.map(f => statTxt(f.i)).join('|'); if (sig !== floorSig) renderFloors(); }
 let mechOn = true;            // 机关 / 陷阱标记显示开关（localStorage lm_mech）
 let fogOn = true;             // 默认开，和游戏一致
 let fogL = {};                // 楼层下标 -> {mask: 已探索位图画布(1 格 = L.fog.cell 米), soft: 羽化后的, pct: 探索百分比}
@@ -679,14 +687,19 @@ function renderFloors() {
   const box = $('floors'), card = $('floors-card');
   card.style.display = multi() ? '' : 'none';
   if (!multi()) return;
-  box.textContent = '';
+  box.textContent = ''; floorSig = L.floors.map(f => statTxt(f.i)).join('|');
   for (const f of L.floors) {
     const b = document.createElement('button'); b.dataset.f = f.i;
     b.className = (f.i === viewFloor ? 'view ' : '') + (f.i === myFloor ? 'me' : '');
     b.title = `y≈${f.y}` + (f.out ? '（外景小地图：' + f.out.layers.map(l => l.n).join(' / ') + '）' : f.ground ? '（布局里没有房间实体，只显示标记和轨迹）' : `，${f.rooms} 张房间贴图`) + (f.zone ? `\n${f.note || '独立区域'}（没有迷雾 / 选路）` : '') + (f.i === myFloor ? ' · 我在这层' : '');
     const n = document.createElement('span'); n.textContent = f.label;
     const c = document.createElement('small'); c.textContent = f.ground ? (f.out ? '外景' : '无房间') : f.zone ? '独立区域' : f.rooms + '间' + (hasFog() ? ` · 探索${Math.floor(fogL[f.i] ? fogL[f.i].pct : 0)}%` : '');
-    b.append(n, c);
+    const fs = floorStat(f.i), e = document.createElement('em'); e.className = 'fc';
+    if (fs.box) { const x = document.createElement('b'); x.className = 'bx'; x.textContent = '箱' + fs.box; e.append(x); }
+    if (fs.gold) { const x = document.createElement('b'); x.className = 'gd'; x.textContent = '金' + fs.gold; e.append(x); }
+    if (!fs.box && !fs.gold && !f.ground && !f.zone && f.i !== myFloor) b.classList.add('none');      // 这层没有没开的箱子和金物品了
+    b.title += fs.box || fs.gold ? `\n这层还有：未开宝箱 ${fs.box} · 金物品 ${fs.gold}` : (f.zone || f.ground ? '' : '\n这层没有未开的宝箱和金物品');
+    b.append(n, e, c);
     if (hasFog() && !f.ground && !f.zone) { const bar = document.createElement('i'); bar.className = 'bar'; bar.style.width = Math.min(100, fogL[f.i] ? fogL[f.i].pct : 0) + '%'; b.append(bar); }   // 底边细条 = 探索进度
     b.onclick = () => { if (OV && f.zone) setView(false); pickFloor(f.i); if (OV && ovFocus(f.i)) { follow = false; $('b-follow').classList.remove('on'); } }; box.append(b);
     if (f.out && f.out.layers.length > 1) {      // 外景分层（冰湖雪原 / 冰窟）：点一下切到地面层并手动选这一张；再点同一张 = 恢复自动
@@ -1062,7 +1075,7 @@ function drawStairs(ts) {      // 楼梯口图标 + “↑B2 / ↓B3”；不受
     ctx.lineWidth = 1.8; ctx.lineJoin = 'miter'; ctx.beginPath();          // 台阶
     ctx.moveTo(sx - 6, sy + 5); ctx.lineTo(sx - 2, sy + 5); ctx.lineTo(sx - 2, sy + 1); ctx.lineTo(sx + 2, sy + 1); ctx.lineTo(sx + 2, sy - 3); ctx.lineTo(sx + 6, sy - 3); ctx.stroke();
     if (OV) label(e.tag + (up ? '↑' : '↓'), sx, sy + r + 2, PAIR_COL[e.si % PAIR_COL.length], 13, true);   // 总览：自己的编号，颜色 = 这条楼梯连线的颜色
-    else label((up ? '↑' : '↓') + flLabel(e.o.f), sx, sy + r + 2, col, 13, true);
+    else label((up ? '↑' : '↓') + flLabel(e.o.f) + statTxt(e.o.f), sx, sy + r + 2, col, 13, true);     // 楼梯对面那层还剩几个箱子 / 金物品
   }
   if (flash) {
     const left = flash.until - performance.now();
@@ -1135,6 +1148,7 @@ function renderFogBtn() {
   const b = $('b-fog'); b.style.display = hasFog() ? '' : 'none';
   b.textContent = '迷雾：' + (fogOn ? '开' : '关'); b.classList.toggle('on', fogOn);
 }
+function setGhost(on) { ghostOn = on; try { localStorage.setItem('lm_ghost', on ? '1' : '0'); } catch (e) {} const b = $('b-ghost'); b.textContent = '跨层：' + (on ? '显' : '隐'); b.classList.toggle('on', on); }
 function setMech(on) { mechOn = on; try { localStorage.setItem('lm_mech', on ? '1' : '0'); } catch (e) {} const b = $('b-mech'); b.textContent = '机关：' + (on ? '显' : '隐'); b.classList.toggle('on', on); }
 function setFog(on) { fogOn = on; try { localStorage.setItem('lm_fog', on ? '1' : '0'); } catch (e) {} renderFogBtn(); }
 for (const n of ['ui_icon_minimap2_rukou', 'ui_icon_minimap2_baoxiang_opened', 'ui_icon_minimap2_baoxiang', 'ui_icon_minimap2_chukou', 'icon_lianlu', 'icon_guaiwuchushengdian', 'ui_icon_pvpmap_box2', 'ui_icon_pvpmap_box2_opened', 'trap_spore', 'ui_icon_minimap_Puppet_2'])
@@ -1348,13 +1362,13 @@ function addPoint(pt) {
   if (trail.length > 8000) trail.splice(0, 2000);
 }
 function setChest(c) { opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; none = new Set(c.none || []); RN = c.rn || {}; GUESS = c.guess || {}; PN = c.pn || {}; boxTot = c.tot == null ? null : c.tot; boxPend = c.pend == null ? null : c.pend;
-  if (c.sure) byCount = new Set(c.sure); else calcByCount(c.pend); nextAt = -1e9; renderChests(); }
+  if (c.sure) byCount = new Set(c.sure); else calcByCount(c.pend); nextAt = -1e9; renderChests(); floorsSoon(); }
 function calcByCount(pend) {
   byCount = new Set(); if (!L || !real || pend == null) return;
   const rest = L.marks.chest.filter(m => m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !inZone(m));
   if (rest.length && pend >= rest.length) for (const m of rest) byCount.add(m.id);
 }
-function setItems(list) { items = demoItems.length ? list.concat(demoItems) : list; renderLoot(); }
+function setItems(list) { items = demoItems.length ? list.concat(demoItems) : list; renderLoot(); floorsSoon(); }
 // 演示物品：在地图中央横排 6 个，正好压在两条分界线两侧（2,999 白 / 3,000 紫 / 15,000 紫 / 15,001 金 / 20,000 金 / 150,000 金）
 function makeDemo() {
   const cx = L.X0 + L.W / L.S / 2, cz = L.Z1 - L.H / L.S / 2, step = L.W / L.S / 12;
@@ -1603,6 +1617,26 @@ function drawLayer(ts, me) {
     }
     LB.push({txt: `${cName(m)} · ${chestState(m, op, hd)}`, sx, sy, r: R, gap: op ? 3 : 5, col: op ? '#aab2bf' : m.duo ? '#ffb347' : T.c, size: op ? 11 : AR.big ? 14 : 12, bold: !op, must: !op, pr: op ? -1 : 3e9});
   };
+  if (ghostOn && multi() && !OV && viewFloor != null) {       // 跨层影子：别的楼层（上下叠着的，不含天宫 / 悬魂梯）的未开宝箱和金物品，压在最下面
+    const other = f => f != null && f !== viewFloor && L.floors[f] && !L.floors[f].zone;
+    const tag = (sx, sy, r, f) => label((f < viewFloor ? '↑' : '↓') + flLabel(f), sx, sy + r - 1, '#e3e9f2', 11, true);
+    for (const m of L.marks.chest) {
+      if (!other(m.f) || opened.has(m.id) || hid.has(m.id) || noBox(m) || unsure(m)) continue;
+      const [sx, sy] = w2s(m.x, m.z), R = chestR(m) * 0.85, T = TIER[tierOf(m)], im = icons[m.ic || 'ui_icon_minimap2_baoxiang'] || icons.ui_icon_minimap2_baoxiang;
+      ctx.save(); ctx.globalAlpha = 0.8; ctx.setLineDash([4, 3]); ctx.lineWidth = 2; ctx.strokeStyle = T.c; ctx.fillStyle = 'rgba(20,23,30,.55)';
+      ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      if (im) ctx.drawImage(im, sx - R * 0.9, sy - R * 0.9, R * 1.8, R * 1.8);
+      ctx.restore(); tag(sx, sy, R, m.f);
+    }
+    for (const it of items) {
+      if (it.st !== 0 || lvN(it.v) !== 2 || !other(it.f)) continue;
+      const [sx, sy] = w2s(it.x, it.z), r = goldR() * 0.68, im = itemImg(it.ic);
+      ctx.save(); ctx.globalAlpha = 0.8; ctx.setLineDash([4, 3]); ctx.lineWidth = 2; ctx.strokeStyle = TS[2].fill; ctx.fillStyle = 'rgba(40,30,6,.55)';
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(sx - r, sy - r, r * 2, r * 2, r * 0.32) : ctx.rect(sx - r, sy - r, r * 2, r * 2); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      if (im) { const k = (r * 2 - 4) / Math.max(im.width, im.height); ctx.drawImage(im, sx - im.width * k / 2, sy - im.height * k / 2, im.width * k, im.height * k); }
+      ctx.restore(); tag(sx, sy, r, it.f);
+    }
+  }
   for (const m of mk.chest) if (opened.has(m.id) || hid.has(m.id) || noBox(m) || unsure(m)) chestDisc(m);      // 已开 / 隐藏 / 生成点（没刷的、未确认的）压在物品下面
   for (const it of vis) {
     const [sx, sy] = w2s(it.x, it.z), t = lvN(it.v), st = TS[t], im = t === 2 ? itemImg(it.ic) : null, r = im ? goldR() : markR(t);
@@ -2280,6 +2314,7 @@ $('b-follow').onclick = () => {
 $('b-replay').onclick = () => fetch('/restart').catch(() => {});
 $('b-fog').onclick = () => setFog(!fogOn);
 $('b-mech').onclick = () => setMech(!mechOn);
+$('b-ghost').onclick = () => setGhost(!ghostOn);
 $('b-exit').onclick = () => exitClick();
 $('b-pal').onclick = () => palClick();
 $('nuo-row').onclick = () => { const p = palace(); if (p && p.mask) { if (OV) setView(false); jumpTo(p.mask.f, p.mask.x, p.mask.z); } };
@@ -2291,6 +2326,7 @@ addEventListener('keydown', e => {
   else if (e.key === '0') $('b-fit').click();
   else if (e.key === 'm' && hasFog()) $('b-fog').click();
   else if (e.key === 'j') $('b-mech').click();
+  else if (e.key === 'k') $('b-ghost').click();
   else if (e.key === 'c') $('h-arrow').firstChild.click();
   else if (e.key === 'x') exitClick();
   else if (e.key === 't') palClick();
@@ -2315,6 +2351,7 @@ if (QS.get('follow')) { follow = true; fitMode = false; if (!QS.get('z')) sc = 0
   let f = QS.get('flt'); if (f == null) { try { f = localStorage.getItem('lm_flt'); } catch (e) {} }
   setFilter((f || '').split(',').map(x => ({gold: 'lv2', purple: 'lv1', white: 'lv0', 金: 'lv2', 紫: 'lv1', 白: 'lv0'})[x.trim()] || x.trim()));
 }
+{ let f = QS.get('ghost'); if (f == null) { try { f = localStorage.getItem('lm_ghost'); } catch (e) {} } setGhost(!(f === '0' || f === 'off')); }
 { let f = QS.get('mech'); if (f == null) { try { f = localStorage.getItem('lm_mech'); } catch (e) {} } setMech(!(f === '0' || f === 'off')); }
 { let f = QS.get('fog'); if (f == null) { try { f = localStorage.getItem('lm_fog'); } catch (e) {} } fogOn = !(f === '0' || f === 'off'); renderFogBtn(); }
 // 指向宝箱：上次的选择（localStorage lm_arrow）< URL ?arrow=0|1 ?amode=all|near ?aopen=0|1 ?afog=0|1
