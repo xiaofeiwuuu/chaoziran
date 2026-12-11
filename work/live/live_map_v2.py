@@ -73,6 +73,16 @@ def ent_yaw(e): return LP._v3(e.get(F_EROT))[1]
 def placed_pids(msg):
     """布局里真正摆出来的实体的 prefab（坐标 (100,100,100) 的模板实体不算）"""
     return [ent_pid(e) for e in ents_of(msg) if not LP.is_placeholder(*ent_pos(e)[::2])]
+def multi_rooms(rooms, zf=()):
+    """跨层房间（同一个房间实体被拆到好几层：戏楼 / 树屋 / 坡道…）-> [{'id', 'n': prefab 名, 'fs': [楼层下标…], 'bb': [x0, x1, z0, z1]}]。
+    前端把它当“一个空间”：房间上挂分层牌子，走进去弹出这个房间各层的小图"""
+    by = {}
+    for r in rooms:
+        if r['f'] in zf: continue
+        o = by.setdefault(r['id'], {'id': r['id'], 'n': r['name'], 'fs': set(), 'bb': None}); fp = room_fp(r); o['fs'].add(r['f'])
+        o['bb'] = list(fp) if o['bb'] is None else [min(o['bb'][0], fp[0]), max(o['bb'][1], fp[1]), min(o['bb'][2], fp[2]), max(o['bb'][3], fp[3])]
+    return [dict(o, fs=sorted(o['fs']), bb=[round(v, 2) for v in o['bb']]) for o in by.values() if len(o['fs']) > 1]
+
 def room_fp(r):
     """房间记录 -> 占地 (x0, x1, z0, z1)，世界坐标"""
     cw, ch = CELLS[r['name']]
@@ -659,7 +669,7 @@ def set_layout_floors(msg, raw=None, src='live'):
                        'W': int((b[1] - b[0]) * S), 'H': int((b[3] - b[2]) * S),
                        'marks': marks, 'sprites': sprite_info(), 'spaceId': space,
                        'rooms': len({r['id'] for r in rooms}), 'base': None, 'floors': fl,
-                       'stairs': stairs, 'stairCost': ST.STAIR_COST}
+                       'stairs': stairs, 'stairCost': ST.STAIR_COST, 'mrooms': multi_rooms(rooms, zf)}
         if fog: GAME.layout['fog'] = fog.info()       # 前端据此建迷雾画布；没有这个键 = 不支持迷雾（按钮不出现）
         GAME.layout.update(layout_meta(msg, rooms, True, src, raw))
         GAME.items_dirty = GAME.chest_dirty = True

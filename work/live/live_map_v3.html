@@ -171,6 +171,8 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 #hist{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);width:560px;max-height:70vh;overflow:auto;display:none;z-index:40;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
 #hist h4{margin:10px 0 6px;font-size:12px;color:var(--dim);font-weight:600}#hist h4:first-child{margin-top:0}#hist .hg{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;border:1px solid var(--line2);margin-top:4px;font-size:13px}
 #hist .hg:hover{background:var(--hover)}#hist .hg .tm{font-variant-numeric:tabular-nums;color:var(--dim);flex:0 0 auto}#hist .hg .nm{flex:1 1 auto;font-weight:600}#hist .hg a{cursor:pointer;padding:2px 9px;border-radius:7px;border:1px solid var(--line2);color:var(--gold);font-size:12px;white-space:nowrap}#hist .hg a:hover{border-color:var(--gold)}#hist .hint{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
+#mroom{position:fixed;left:calc(var(--gap)*2 + var(--lw));bottom:64px;display:none;z-index:30;background:rgba(14,17,24,.94);border:1px solid rgba(255,207,64,.6);border-radius:10px;padding:7px 9px 9px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#mroom-t{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px}#mroom-cv{display:block;cursor:pointer}
 #tip{max-width:560px;white-space:normal;line-height:1.5;position:fixed;pointer-events:none;display:none;background:rgba(0,0,0,.86);border:1px solid var(--line2);
   border-radius:6px;padding:4px 8px;font-size:12px;white-space:normal;width:max-content;z-index:5}
 #conn{position:fixed;left:50%;top:calc(var(--top) + var(--gap)*2);transform:translateX(-50%);display:none;color:var(--bad);padding:6px 12px;z-index:6}
@@ -393,6 +395,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 </aside>
 <div id="conn" class="panel">⚠ 与本地服务断开，重连中…</div>
 <div id="hist"></div>
+<div id="mroom"><div id="mroom-t"></div><canvas id="mroom-cv"></canvas></div>
 <div id="tip"></div>
 <div id="keys" class="panel">
   <span><kbd>o</kbd>单层 / 全层总览</span><span><kbd>[</kbd><kbd>]</kbd>上 / 下一层</span>
@@ -1493,6 +1496,84 @@ function drawIcon(name, x, z, size) {
   const [sx, sy] = w2s(x, z); const s = Math.max(16, size * sc) / Math.max(im.width, im.height);
   ctx.drawImage(im, sx - im.width * s / 2, sy - im.height * s / 2, im.width * s, im.height * s); return true;
 }
+// ---------------------------------------------------------------- 跨层房间（戏楼 / 树屋…）：当成一个空间看
+// L.mrooms = [{id, n, fs: [楼层…], bb: [x0, x1, z0, z1]}]。① 房间角上挂分层牌子（每层 箱 / 金 / 待定 各几个）② 走进去时左下角弹出这个房间每一层的小图
+const MR_CN = {OperaHouse: '戏楼', TreeHouseRoom: '树屋', CaveForkStairTile: '岔路坡道', AncestralRoom: '祠堂', SealRoom: '封印房', DollRoom: '人偶房', BaGuaRoom: '八卦房'};   // 配置表里没有中文名，这是按内部名直译的显示名
+const mrName = r => { const k = r.n.replace(/^[A-Z]+_/, '').replace(/\d+$/, ''); return MR_CN[k] || k; };
+const inBB = (o, b, pad = 0) => o.x >= b[0] - pad && o.x <= b[1] + pad && o.z >= b[2] - pad && o.z <= b[3] + pad;
+// 这个房间第 f 层里有什么：box = 确定有箱且没开的，may = 带几率的生成点，gold = 地上的金物品，pur = 地上 1 万以上的紫，any = 这层有过箱子标记（含已开）
+function mrStat(r, f) {
+  const cs = L.marks.chest.filter(m => m.f === f && inBB(m, r.bb) && !noBox(m)), live = cs.filter(m => !opened.has(m.id) && !hid.has(m.id));
+  const its = items.filter(it => it.st === 0 && it.f === f && inBB(it, r.bb));
+  return {cs, box: live.filter(m => !unsure(m)), may: live.filter(m => unsure(m)), gold: its.filter(it => lvN(it.v) === 2), pur: its.filter(it => grpOf(it.v) === 'lv1h'), any: cs.length};
+}
+const mrTxt = s => [s.box.length ? `箱${s.box.length}` : '', s.may.length ? `待定${s.may.length}` : '', s.gold.length ? `金${s.gold.length}` : '', s.pur.length ? `紫${s.pur.length}` : ''].filter(Boolean).join(' ') || '—';
+const mrLive = r => r.fs.some(f => { const s = mrStat(r, f); return s.any || s.gold.length || s.pur.length; });   // 各层从头到尾都没东西的（纯坡道）不挂牌子、不弹图
+function drawMroomBadges(me) {
+  if (!multi() || OV || !L.mrooms || viewFloor == null) return;
+  for (const r of L.mrooms) {
+    if (!r.fs.includes(viewFloor) || !mrLive(r)) continue;
+    const [sx, sy] = w2s(r.bb[0], r.bb[3]); if (sx > VW || sy > VH) continue;
+    if ((r.bb[1] - r.bb[0]) * L.S * sc < 170) {       // 缩得小：只留一行，只写有东西的层（“戏楼 B2 箱1 · B3 金1”）
+      const parts = r.fs.map(f => ({f, s: mrStat(r, f)})).filter(o => mrTxt(o.s) !== '—'), txt = mrName(r) + (parts.length ? ' ' + parts.map(o => `${flLabel(o.f)} ${mrTxt(o.s)}`).join(' · ') : ' 空');
+      ctx.save(); ctx.font = `700 11px ${FONT}`; const w = ctx.measureText(txt).width + 10;
+      ctx.fillStyle = 'rgba(12,15,22,.88)'; ctx.strokeStyle = parts.some(o => o.s.box.some(m => tierOf(m) === 'red')) ? TIER.red.c : 'rgba(255,207,64,.7)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(sx + 2, sy + 2, w, 17, 5) : ctx.rect(sx + 2, sy + 2, w, 17); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = parts.length ? '#ffe08a' : '#8791a1'; ctx.fillText(txt, sx + 7, sy + 5); ctx.restore(); continue;
+    }
+    const rows = r.fs.map(f => ({f, s: mrStat(r, f)})), lh = 16, w = 118, h = 20 + rows.length * lh + 4, x = sx + 4, y = sy + 4;
+    ctx.save(); ctx.fillStyle = 'rgba(12,15,22,.88)'; ctx.strokeStyle = 'rgba(255,207,64,.7)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, 6) : ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = `700 12px ${FONT}`; ctx.fillStyle = '#ffcf40'; ctx.fillText(`${mrName(r)} · ${r.fs.length} 层`, x + 7, y + 4);
+    rows.forEach(({f, s}, i) => {
+      const yy = y + 20 + i * lh, mine = me && f === myFloor && inBB(me, r.bb, 2), has = s.box.length || s.gold.length || s.may.length || s.pur.length;
+      if (f === viewFloor) { ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fillRect(x + 3, yy - 1, w - 6, lh); }
+      ctx.font = `${has ? 700 : 400} 11px ${FONT}`; ctx.fillStyle = mine ? '#5fe3a1' : '#c9d1dd'; ctx.fillText((mine ? '● ' : '') + flLabel(f), x + 7, yy + 1);
+      ctx.fillStyle = s.box.some(m => tierOf(m) === 'red') ? TIER.red.c : has ? '#ffe08a' : '#6b7482'; ctx.fillText(mrTxt(s), x + 44, yy + 1);
+    });
+    ctx.restore();
+  }
+}
+// 分层小图：我在哪个跨层房间里，就把它的每一层并排画出来（上面的层在左）。点某一层 = 主画面切到那层
+let mrCur = null, mrHits = [];
+function drawMroomPanel(ts, me) {
+  const el = $('mroom'), cv = $('mroom-cv');
+  const r = multi() && L.mrooms && me && myFloor != null ? L.mrooms.find(r => r.fs.includes(myFloor) && inBB(me, r.bb, 1) && mrLive(r)) : null;
+  if (!r) { if (mrCur) { mrCur = null; el.style.display = 'none'; } return; }
+  const bw = r.bb[1] - r.bb[0], bh = r.bb[3] - r.bb[2], TW = Math.round(Math.max(120, Math.min(190, 560 / r.fs.length - 8))), k = TW / bw, TH = Math.round(bh * k), HD = 22, GAP = 8;
+  const W = r.fs.length * (TW + GAP) - GAP, H = HD + TH;
+  if (mrCur !== r.id || cv._w !== W || cv._h !== H) { mrCur = r.id; el.style.display = 'block'; cv._w = W; cv._h = H; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; }
+  $('mroom-t').textContent = `${mrName(r)} · ${r.fs.length} 层（点小图切层）`;
+  const g = cv.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, W, H); mrHits = [];
+  r.fs.forEach((f, i) => {
+    const x0 = i * (TW + GAP), y0 = HD, s = mrStat(r, f), mine = f === myFloor, P = (x, z) => [x0 + (x - r.bb[0]) * k, y0 + (r.bb[3] - z) * k];
+    mrHits.push({f, x0, x1: x0 + TW});
+    g.font = `700 12px ${FONT}`; g.textAlign = 'left'; g.textBaseline = 'top'; g.fillStyle = mine ? '#5fe3a1' : '#c9d1dd'; g.fillText(flLabel(f) + (mine ? ' ●我' : ''), x0 + 2, 3);
+    g.textAlign = 'right'; g.fillStyle = s.box.some(m => tierOf(m) === 'red') ? TIER.red.c : (s.box.length || s.gold.length || s.may.length || s.pur.length) ? '#ffe08a' : '#6b7482'; g.fillText(mrTxt(s), x0 + TW - 2, 3);
+    g.save(); g.beginPath(); g.rect(x0, y0, TW, TH); g.clip(); g.fillStyle = '#10141c'; g.fillRect(x0, y0, TW, TH);
+    const im = baseImgs[f], fl = L.floors[f];
+    if (im) { const b = fl.ib || [L.X0, L.X1, L.Z0, L.Z1], p0 = P(b[0], b[3]); g.globalCompositeOperation = 'lighten'; g.imageSmoothingQuality = 'high'; g.drawImage(im, p0[0], p0[1], (b[1] - b[0]) * k, (b[3] - b[2]) * k); g.globalCompositeOperation = 'source-over'; }
+    for (const e of stairEnds()) if (e.f === f && inBB(e, r.bb)) { const p = P(e.x, e.z); g.fillStyle = '#3b82c4'; g.strokeStyle = '#dbeafe'; g.lineWidth = 1; g.beginPath(); g.arc(p[0], p[1], 7, 0, 6.2832); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = `700 10px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e.o && e.o.f < e.f ? '↑' : '↓', p[0], p[1] + 0.5); }
+    for (const m of s.cs) {
+      const p = P(m.x, m.z), op = opened.has(m.id) || hid.has(m.id), T = TIER[tierOf(m)], R = op ? 7 : 11, ic = icons[m.ic || 'ui_icon_minimap2_baoxiang'] || icons.ui_icon_minimap2_baoxiang;
+      g.save(); if (op) g.globalAlpha = 0.5; if (!op && unsure(m)) g.setLineDash([3, 3]);
+      if (!op && tierOf(m) === 'red') { const a = 0.5 + 0.5 * Math.sin(ts / 150); g.strokeStyle = `rgba(${T.rgb},${0.25 + 0.5 * a})`; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], R + 3 + 3 * a, 0, 6.2832); g.stroke(); }
+      g.fillStyle = op ? '#2a2f3a' : T.bg; g.strokeStyle = op ? '#6b7482' : T.c; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], R, 0, 6.2832); g.fill(); g.stroke(); g.setLineDash([]);
+      if (ic) g.drawImage(ic, p[0] - R * 0.85, p[1] - R * 0.85, R * 1.7, R * 1.7);
+      g.restore();
+    }
+    for (const it of s.gold.concat(s.pur)) {
+      const p = P(it.x, it.z), gold = lvN(it.v) === 2, R = gold ? 10 : 6, im2 = gold ? itemImg(it.ic) : null;
+      g.fillStyle = gold ? 'rgba(58,42,6,.92)' : '#c792ff'; g.strokeStyle = gold ? '#ffcf40' : '#2b1650'; g.lineWidth = 1.5;
+      if (gold) { g.beginPath(); g.rect(p[0] - R, p[1] - R, R * 2, R * 2); g.fill(); g.stroke(); if (im2) { const q = (R * 2 - 3) / Math.max(im2.width, im2.height); g.drawImage(im2, p[0] - im2.width * q / 2, p[1] - im2.height * q / 2, im2.width * q, im2.height * q); } }
+      else { g.save(); g.translate(p[0], p[1]); g.rotate(Math.PI / 4); g.beginPath(); g.rect(-R * 0.7, -R * 0.7, R * 1.4, R * 1.4); g.fill(); g.stroke(); g.restore(); }
+    }
+    if (mine) { const p = P(me.x, me.z); g.fillStyle = '#5fe3a1'; g.strokeStyle = '#06301c'; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], 5, 0, 6.2832); g.fill(); g.stroke(); }
+    g.restore();
+    g.strokeStyle = mine ? '#5fe3a1' : f === viewFloor ? '#ffcf40' : 'rgba(255,255,255,.25)'; g.lineWidth = mine ? 2 : 1; g.strokeRect(x0 + 0.5, y0 + 0.5, TW - 1, TH - 1);
+  });
+}
+
 function label(txt, sx, sy, color, size, bold) {
   ctx.font = `${bold === true ? 700 : bold || 400} ${size}px -apple-system,"PingFang SC",sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'top';
@@ -1547,6 +1628,7 @@ function draw(ts) {
     }
   }
   drawLayer(ts, me);
+  drawMroomBadges(me); drawMroomPanel(ts, me);
 }
 // 一层的全部内容（标记 / 轨迹 / 箭头 / 楼梯口 / 物品 / 我）。单层视图画 viewFloor；总览里每层调一次（viewFloor、OX/OY 已换成那一层）
 function drawLayer(ts, me) {
@@ -2359,6 +2441,7 @@ $('b-follow').onclick = () => {
   if (follow) { fitMode = false; if (sc < 0.45) sc = 0.6; }
 };
 $('b-replay').onclick = () => fetch('/restart').catch(() => {});
+$('mroom-cv').onclick = e => { const x = e.offsetX, h = mrHits.find(h => x >= h.x0 && x <= h.x1); if (h) pickFloor(h.f); };
 // 历史对局：面板列出每个抓包文件里的每一局；“看结果”= 一口气放完停在终局，“回放”= 按倍速重放（新标签页，另一个端口上的子服务）
 let histTimer = 0;
 function histRender(d) {
