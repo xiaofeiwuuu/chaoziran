@@ -5,7 +5,9 @@
 #   work/live/start.sh --status   只打印状态，不弹窗、不启动
 #   work/live/start.sh --install  生成可双击的 “实时地图.app”（放在项目根，可拖进程序坞）
 # 抓包直接写进 logs/pcap/<日期_时刻>.pcap（历史对局自动留档；tcpdump -Z 降权，文件归自己，停止不需要密码）。
-# 启动抓包那一下需要管理员密码（系统弹窗）。
+# 管理员密码只在第一次启动时输一次：那一次会装一条免密规则（/etc/sudoers.d/livemap-tcpdump），只放行
+# /usr/local/sbin/livemap-tcpdump 这一个 root 所有的小脚本（参数写死：只能往本项目 logs/pcap/ 里抓 udp/tcp，抓包进程降权成自己）。
+#   work/live/start.sh --forget   撤销免密规则（要输一次密码）
 UID_GAME=27042035
 PORT=8878
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -13,6 +15,23 @@ PY="$ROOT/.venv/bin/python"
 LOGD="$ROOT/logs/live"; mkdir -p "$LOGD" "$ROOT/logs/pcap"
 RUN="$LOGD/start.run"            # 记着这次启动的 pcap 路径
 URL="http://127.0.0.1:$PORT"
+WRAP=/usr/local/sbin/livemap-tcpdump
+RULE=/etc/sudoers.d/livemap-tcpdump
+PCAPD="$ROOT/logs/pcap"
+wrap_ok() { [ "$(sudo -n "$WRAP" --check 2>/dev/null)" = "$PCAPD" ]; }      # 免密规则在、而且指向的就是现在这个项目目录
+wrap_files() {                   # 在临时目录里备好两个文件，交给 root 去装
+  T="$(mktemp -d)"; ME="$(id -un)"
+  cat > "$T/wrap" <<EOF_W
+#!/bin/sh
+# 实时地图的抓包入口（由 work/live/start.sh 安装）。sudoers 只免密放行这个文件；参数只有 接口名 + 文件名，其余写死。
+[ "\$1" = --check ] && { echo "$PCAPD"; exit 0; }
+case "\$1" in ''|*[!a-z0-9]*) echo "接口名不对" >&2; exit 2 ;; esac
+case "\$2" in ''|.*|*[!A-Za-z0-9_.-]*) echo "文件名不对" >&2; exit 2 ;; esac
+exec /usr/sbin/tcpdump -i "\$1" -U -Z $ME -w "$PCAPD/\$2" 'udp or tcp'
+EOF_W
+  echo "$ME ALL=(root) NOPASSWD: $WRAP" > "$T/rule"
+  echo "$T"
+}
 
 say()  { echo "$*"; }
 dlg()  { [ -n "$NO_GUI" ] && { echo "[提示] $1"; return; }; osascript -e "display dialog \"$1\" with title \"实时地图\" buttons {\"好\"} default button 1" >/dev/null 2>&1; }
@@ -41,6 +60,9 @@ case "$1" in
   --stop) stop; exit 0 ;;
   --status)
     say "热点接口: $(iface || true)"; say "抓包: pid=$(cap_pid) 文件=$(cap_file)"; say "服务: pid=$(srv_pid) $URL"; exit 0 ;;
+  --forget)
+    osascript -e "do shell script \"rm -f $RULE $WRAP\" with prompt \"撤销实时地图的免密抓包规则。\" with administrator privileges" >/dev/null 2>&1 && say "已撤销" || say "没有撤销（没拿到管理员权限）"
+    exit 0 ;;
   --install)
     APP="$ROOT/实时地图.app"; rm -rf "$APP"
     osacompile -o "$APP" -e "do shell script \"'$ROOT/work/live/start.sh' >> '$LOGD/start.log' 2>&1 &\"" && say "已生成 ${APP} （双击启动；可拖到程序坞）"
@@ -61,10 +83,17 @@ if [ -z "$PCAP" ]; then
   IF="$(iface)"
   if [ -z "$IF" ]; then dlg "没找到热点接口。先在 系统设置 → 通用 → 共享 里打开“互联网共享”，手机连上这台 Mac 的热点，再点一次。"; exit 2; fi
   PCAP="$ROOT/logs/pcap/$(date +%Y-%m-%d_%H%M).pcap"
-  CMD="/usr/sbin/tcpdump -i $IF -U -Z $(id -un) -w '$PCAP' 'udp or tcp' > '$LOGD/tcpdump.log' 2>&1 &"
-  if [ -n "$NO_GUI" ]; then say "需要管理员权限起抓包：sudo sh -c \"$CMD\""; exit 3; fi
-  osascript -e "do shell script \"$CMD\" with prompt \"实时地图需要管理员权限来抓取手机热点（$IF）的流量。\" with administrator privileges" >/dev/null 2>&1 \
-    || { dlg "没有拿到管理员权限，抓包没起来。"; exit 3; }
+  if wrap_ok; then               # 已经装过免密规则：不弹密码
+    sudo -n "$WRAP" "$IF" "$(basename "$PCAP")" > "$LOGD/tcpdump.log" 2>&1 &
+  else                           # 第一次（或项目搬了家）：输一次密码，装规则 + 起抓包
+    CMD="/usr/sbin/tcpdump -i $IF -U -Z $(id -un) -w '$PCAP' 'udp or tcp' > '$LOGD/tcpdump.log' 2>&1 &"
+    if [ -n "$NO_GUI" ]; then say "需要管理员权限起抓包：sudo sh -c \"$CMD\""; exit 3; fi
+    T="$(wrap_files)"
+    SETUP="mkdir -p /usr/local/sbin && install -o root -g wheel -m 755 '$T/wrap' $WRAP && /usr/sbin/visudo -cf '$T/rule' >/dev/null && install -o root -g wheel -m 440 '$T/rule' $RULE"
+    osascript -e "do shell script \"($SETUP) ; $CMD\" with prompt \"实时地图需要管理员权限来抓取手机热点（$IF）的流量。只需要输这一次，以后启动不再询问。\" with administrator privileges" >/dev/null 2>&1 \
+      || { rm -rf "$T"; dlg "没有拿到管理员权限，抓包没起来。"; exit 3; }
+    rm -rf "$T"
+  fi
   for _ in 1 2 3 4 5 6 7 8 9 10; do [ -s "$PCAP" ] && break; sleep 0.5; done
   [ -e "$PCAP" ] || { dlg "抓包没起来，看 $LOGD/tcpdump.log"; exit 3; }
 fi
