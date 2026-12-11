@@ -663,6 +663,7 @@ def set_layout_floors(msg, raw=None, src='live'):
             _own_comp(GAME, GAME.pos['x'], GAME.pos['y'], GAME.pos['z'])
             if fog and GAME.my_floor is not None: fog.reveal(GAME.my_floor, GAME.pos['x'], GAME.pos['y'], GAME.pos['z'], floors[GAME.my_floor]['y'])
         fl = [dict(f, base=None, bb=bbs.get(f['i'])) for f in floors]
+        for r in rooms: fl[r['f']].setdefault('rects', []).append([round(v, 1) for v in room_fp(r)])   # 每层的房间占地：总览把小层拆成几块、塞进主层的空白处用
         for f, (ib, s_) in ibs.items(): fl[f]['ib'] = ib      # 有 ib 的层：底图只覆盖 ib 这块世界范围（前端按它摆，不是铺满共用画幅）
         if outside: fl[outside['f']]['out'] = outside
         GAME.layout = {'ver': ver, 'X0': b[0], 'X1': b[1], 'Z0': b[2], 'Z1': b[3], 'S': S,
