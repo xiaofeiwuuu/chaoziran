@@ -1783,3 +1783,11 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - 游戏内地图对照（`logs/ingame_qinling_1.jpg`，84336 主层 B3，用户截图）：左上八角房（带宝箱图标）→ 右侧方房 → 灰色小间、左侧大房、中间八角房、右侧竖条房、左下房 + 向下的长走廊，房间形状 / 相对位置 / 灰色走廊块与我们画的 1 楼一致（目测，没算 IoU；右下被迷雾盖住）。游戏地图上只有宝箱、红色菱形（陷阱类）、一个红圈图标，没有任何传送球标记 → 隐藏“生成点”是对的。图例里有“磁场异常”，是不是对应传送球生成点没有证据。
 
 - 用户实地看过：秦陵“传送球生成点”的位置上是像火炬一样的挡路摆件，不是能用的传送点（配置名有误导性）；游戏里的“磁场异常”是小地图上一个圆形花屏遮挡区（`logs/ingame_qinling_2.jpg`），配置表里找不到对应 prefab，和生成点无关。生成点继续隐藏。
+
+### 从手机补拉秦陵场景资源（2026-12-11）
+- `adb pull` 手机 `bundles/data/scene/inside/qingshihuang/`（187 个文件 19MB；12-09 的镜像里只有 6 个）并入 `game-data/…/qingshihuang/`。adb 中途掉线一次，用断点续拉（比对大小）补齐。`asset_index.json / cab_index.json` 没有重建。
+- 读包（UnityPy，只看 GameObject 层级和名字）得到的事实：
+  - 终点房 `qs_endroom_map`：一个房间里叠着 `QS_EndRoomAncient_Map`（228 个物体）和 `QS_EndRoomModern02_Map`（351 个，路灯 / 天桥楼梯 / 广告牌 / 摩天楼远景）两套场景，带 `DistortPlaneAncient / Modern`、`TerminalRoomClipRenderer`；有王座 `QS_QKThrone_01A_MD`，本地坐标 (71, 6, 0)；`Model/Pillar` 61 个物体（配合 `ani_brokencolumn_*` = 柱子倒塌）。84336 的金椁在实体 (0,1500) 的 +78m 处 ≈ 王座前。
+  - 龙珠宝箱房 `qs_chestroomdball_map`（84336 没出现）：龙珠台 `QS_QKDragonBallPlatform_01A_MD` + 门 `QS_QKDoor_02A_MD` + 金堆 `QS_TreasurePiles_MD`。
+  - 兵马俑房 `qs_terracotta_map`：马俑 / 无头卫兵 / 搞怪兵马俑模型共约 100 个。
+- `batch_render.py` 的包围盒俯视图存在 `logs/qinling/`：普通房间能看轮廓；终点房带远景天空盒，画出来没法看。
