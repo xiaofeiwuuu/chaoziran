@@ -474,7 +474,7 @@ const fogShade = document.createElement('canvas');   // 屏幕大小的遮罩层
 const FOG_FEAT = new URLSearchParams(location.search).get('fog') === '1';      // 迷雾功能已按要求去掉（按钮、遮罩、探索百分比都不显示）；URL 加 ?fog=1 还能临时打开
 const hasFog = () => FOG_FEAT && !!(multi() && L.fog);
 // 楼梯（布局带 stairs 数组时才有）+ 指向宝箱的箭头
-const STAIR_UP = '#6cc5ff', STAIR_DN = '#ffa94d';
+const STAIR_UP = '#6cc5ff', STAIR_DN = '#6cc5ff';       // 上楼 / 下楼统一一个颜色（靠字区分），以前下楼是橙色
 // on 总开关；mode all=每个宝箱都画（最近的加粗，其余半透明）/ near=只画最近的；opened 已开的宝箱也指；fog 迷雾开着时未探索处的宝箱也指
 let AR = {on: false, mode: 'all', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
 // 出口指路：on 开关；sel = 指定去哪个出口（布局实体 id），null = 自动选最近的；cur = 当前实际指向的那个
@@ -1352,7 +1352,7 @@ function ovLinkGeom() {
     }
     const g = row ? ((sa.x + sa.w + sb.x) / 2) * sc + tx : ((sa.y + sa.h + sb.y) / 2) * sc + ty;   // 空隙正中
     let m = pts[16]; for (const q of pts) if (Math.abs(q[ax] - g) < Math.abs(m[ax] - g)) m = q;
-    ovLinks.push({st: lo.stair, hi, lo, A, B, C1, C2, pts, col: PAIR_COL[lo.si % PAIR_COL.length], txt: `${hi.tag} ↔ ${lo.tag}`, lx: row ? g : m[0], ly: row ? m[1] : g, lh: 20, gk: hi.f + '>' + lo.f});
+    ovLinks.push({st: lo.stair, hi, lo, A, B, C1, C2, pts, col: STAIR_UP, txt: `${flLabel(hi.f)} ↔ ${flLabel(lo.f)}`, lx: row ? g : m[0], ly: row ? m[1] : g, lh: 20, gk: hi.f + '>' + lo.f});
   }
   ctx.font = `700 12px ${FONT}`;
   const groups = {};
