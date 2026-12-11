@@ -1664,8 +1664,9 @@ function drawIcon(name, x, z, size) {
 }
 // ---------------------------------------------------------------- 跨层房间（戏楼 / 树屋…）：当成一个空间看
 // L.mrooms = [{id, n, fs: [楼层…], bb: [x0, x1, z0, z1]}]。① 房间角上挂分层牌子（每层 箱 / 金 / 待定 各几个）② 走进去时左下角弹出这个房间每一层的小图
-const MR_CN = {OperaHouse: '戏楼', TreeHouseRoom: '树屋', CaveForkStairTile: '岔路坡道', AncestralRoom: '祠堂', SealRoom: '封印房', DollRoom: '人偶房', BaGuaRoom: '八卦房'};   // 配置表里没有中文名，这是按内部名直译的显示名
-const mrName = r => { const k = r.n.replace(/^[A-Z]+_/, '').replace(/\d+$/, ''); return MR_CN[k] || k; };
+const MR_CN = {OperaHouse: '戏楼', TreeHouseRoom: '树屋', CaveForkStairTile: '岔路坡道', AncestralRoom: '祠堂', SealRoom: '封印房', DollRoom: '人偶房', BaGuaRoom: '八卦房',
+  StartRoom: '起始大厅', GreatWall: '长城', EndRoom: '终点房', EndRoomModern: '终点房'};   // 配置表里没有中文名，这是按内部名直译的显示名
+const mrName = r => { const k = r.n.replace(/^ui_img_/, '').replace(/^[A-Z]+_/, '').replace(/_Map\d*$/, '').replace(/\d+$/, ''); return MR_CN[k] || k; };      // 秦陵的 n 是贴图名 ui_img_QS_StartRoom_Map1
 const inBB = (o, b, pad = 0) => o.x >= b[0] - pad && o.x <= b[1] + pad && o.z >= b[2] - pad && o.z <= b[3] + pad;
 // 这个房间第 f 层里有什么：box = 确定有箱且没开的，may = 带几率的生成点，gold = 地上的金物品，pur = 地上 1 万以上的紫，any = 这层有过箱子标记（含已开）
 function mrStat(r, f) {
@@ -2000,7 +2001,7 @@ function drawLayer(ts, me) {
     ctx.save(); if (m.t === 'altar' || m.t === 'mask' || lit) { ctx.shadowColor = S0.c; ctx.shadowBlur = lit ? 14 : 9; }
     ctx.fillStyle = lit ? 'rgba(92,66,8,.96)' : away ? 'rgba(8,12,14,.6)' : 'rgba(8,12,14,.93)'; ctx.strokeStyle = S0.c; ctx.lineWidth = tgt ? 3.5 : 2.5; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
     ctx.fillStyle = S0.c; ctx.font = `700 ${Math.round(R * 1.05)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(siteGlyph(m), sx, sy + 1);
-    LB.push({txt: siteLb(m), sx, sy, r: R, gap: 2, col: S0.c, size: lamp ? 11 : 12, bold: !lamp, must: !lamp && (m.t !== 'bagua' || m.sub !== '阳'), pr: lamp ? 1e9 : 1.9e9});
+    if (!/生成点/.test(m.n || '')) LB.push({txt: siteLb(m), sx, sy, r: R, gap: 2, col: S0.c, size: lamp ? 11 : 12, bold: !lamp, must: !lamp && (m.t !== 'bagua' || m.sub !== '阳'), pr: lamp ? 1e9 : 1.9e9});
   }
   for (const m of mk.chest) if (!opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m)) chestDisc(m);
   // 文字标签：先把所有图标（宝箱 / 出口 / 楼梯口连同它的字 / 有字的物品 / 箭头文字）登记成障碍，再按 宝箱 > 出口 > 物品价值高 → 低 的顺序依次找位置：

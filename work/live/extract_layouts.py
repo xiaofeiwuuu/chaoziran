@@ -81,7 +81,7 @@ def preview(lay, ims, title, path, height=900):
         for kind, ms in lay['marks'].items():
             for m in ms:
                 if f and m.get('f') != f['i']: continue
-                x, y = px(m['x'], m['z']); c = MARK_COL[kind]
+                x, y = px(m['x'], m['z']); c = MARK_COL.get(kind, (190, 150, 255))
                 cv2.circle(im, (int(x), int(y)), 16, (0, 0, 0), -1); cv2.circle(im, (int(x), int(y)), 12, c[::-1], -1)
         for s in lay.get('stairs') or []:
             for e in s['ends']:
@@ -106,7 +106,7 @@ def preview(lay, ims, title, path, height=900):
     lx = 20
     for kind, ms in lay['marks'].items():
         if not ms: continue
-        d.ellipse((lx, 50, lx + 14, 64), fill=MARK_COL[kind]); t = '%s %d' % (MARK_CN[kind], len(ms)); d.text((lx + 20, 46), t, font=_font(16), fill=(190, 190, 190)); lx += 40 + int(d.textlength(t, font=_font(16)))
+        d.ellipse((lx, 50, lx + 14, 64), fill=MARK_COL.get(kind, (190, 150, 255))); t = '%s %d' % (MARK_CN.get(kind, kind), len(ms)); d.text((lx + 20, 46), t, font=_font(16), fill=(190, 190, 190)); lx += 40 + int(d.textlength(t, font=_font(16)))
     for w in (lay.get('warn') or [])[:1]: d.text((lx + 20, 46), '⚠ ' + w[:90], font=_font(16), fill=(240, 170, 60))
     for label, p in panels:
         out.paste(Image.fromarray(cv2.cvtColor(p, cv2.COLOR_BGR2RGB)), (x, 105))
