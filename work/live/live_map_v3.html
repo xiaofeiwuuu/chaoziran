@@ -475,11 +475,16 @@ let byCount = new Set();     // 还没见到真实坐标、但按数量能确认
 const inZone = m => multi() && m.f != null && L.floors[m.f] && !!L.floors[m.f].zone;      // 天宫 / 悬魂梯：进去之后才刷，不能按“没实体”判
 let none = new Set(), RN = {}, boxTot = null, boxPend = null;     // 生成点三态（服务端判）：none = 本局没刷（走近了没有箱子实体 / 箱子实体已全部定位完）；RN = 生成点 id -> 实际刷出的箱名；boxTot / boxPend = 开局下发的箱子实体数 / 其中还没给坐标的
 const noBox = m => !!m.spawn && none.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !(real && real.has(m.id));      // 生成点，本局这里没刷
-let GUESS = {}, PN = {};      // 服务端按朝向推的：GUESS = 生成点 id -> [k, n]（同朝向的 n 个点里有 k 口箱）；PN = 肯定有箱、还没走近的点 -> 箱名
+let GUESS = {}, PN = {}, PC = {};   // PC = 生成点 id -> [{箱名: 口数}, 同组点数]：朝向相同的几个点里有哪几种箱，还分不出哪口在哪个点
+const KSHORT = n => n.includes('红椁') ? '红' : n.includes('金椁') ? '金' : '宝';
+// 这个点可能是什么：'红1 宝1 / 2点' 这种；没有候选清单时是空串
+const candTxt = m => { const c = PC[m.id]; if (!c) return ''; const o = {红: 0, 金: 0, 宝: 0}; for (const k in c[0]) o[KSHORT(k)] += c[0][k]; return ['红', '金', '宝'].filter(k => o[k]).map(k => k + o[k]).join(' ') + ` / ${c[1]}点`; };
+const candTop = m => { const c = PC[m.id]; if (!c) return null; const ks = Object.keys(c[0]).map(KSHORT); return ks.includes('红') ? 'red' : ks.includes('金') ? 'gold' : 'plain'; };
+let GUESS_ = 0;      // 服务端按朝向推的：GUESS = 生成点 id -> [k, n]（同朝向的 n 个点里有 k 口箱）；PN = 肯定有箱、还没走近的点 -> 箱名
 const guessTxt = m => GUESS[m.id] ? `${GUESS[m.id][1]}选${GUESS[m.id][0]}` : '';
 // 箱子档次的配色：按实际箱名（已现身的 RN / 按朝向确认的 PN）。红椁 = 红字 + 更强的呼吸灯；金椁 = 原来的金色；宝椁 = 青色；不知道是哪种的（别的图的布局宝箱、巨椁）保持金色
 const TIER = {red: {c: '#ff5d5d', rgb: '255,93,93', bg: 'rgba(70,12,14,.94)', mm: '#5c0f12'}, gold: {c: '#ffcf40', rgb: '255,207,64', bg: 'rgba(58,42,6,.94)', mm: '#6b4a00'}, plain: {c: '#6fd6ff', rgb: '111,214,255', bg: 'rgba(8,40,58,.94)', mm: '#0b3c55'}};
-const tierOf = m => { const n = RN[m.id] || PN[m.id] || ''; return n.includes('红椁') ? 'red' : n.includes('金椁') ? 'gold' : n.includes('宝椁') ? 'plain' : 'gold'; };
+const tierOf = m => { const n = RN[m.id] || PN[m.id] || ''; if (!n && candTop(m)) return candTop(m); return n.includes('红椁') ? 'red' : n.includes('金椁') ? 'gold' : n.includes('宝椁') ? 'plain' : 'gold'; };
 const cName = m => RN[m.id] || PN[m.id] || m.n || '宝箱';      // 已刷出的显示实际箱名（虫谷金椁 / 红椁 …），否则是生成点的名字
 const unsure = m => !!real && !!m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !byCount.has(m.id) && !none.has(m.id);     // 只是“生成点”，还没见到箱子实体
 const nuoNeed = m => (NUO && NUO.need) || (m && m.need) || 3;
@@ -1367,7 +1372,7 @@ function addPoint(pt) {
   if (samples.length > 300) samples.splice(0, 100);
   if (trail.length > 8000) trail.splice(0, 2000);
 }
-function setChest(c) { opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; none = new Set(c.none || []); RN = c.rn || {}; GUESS = c.guess || {}; PN = c.pn || {}; boxTot = c.tot == null ? null : c.tot; boxPend = c.pend == null ? null : c.pend;
+function setChest(c) { opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; none = new Set(c.none || []); RN = c.rn || {}; GUESS = c.guess || {}; PN = c.pn || {}; PC = c.pc || {}; boxTot = c.tot == null ? null : c.tot; boxPend = c.pend == null ? null : c.pend;
   if (c.sure) byCount = new Set(c.sure); else calcByCount(c.pend); nextAt = -1e9; renderChests(); floorsSoon(); }
 function calcByCount(pend) {
   byCount = new Set(); if (!L || !real || pend == null) return;
@@ -1381,7 +1386,7 @@ function makeDemo() {
   demoItems = [2999, 3000, 15000, 15001, 20000, 150000].map((v, i) => (
     {id: 'demo' + i, n: '演示', v, x: cx + (i - 2.5) * step, z: cz, st: 0, demo: true}));
 }
-function reset() { trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
+function reset() { trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; PC = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
 
 function connect() {
   const es = new EventSource('/events');
@@ -1603,7 +1608,7 @@ function drawLayer(ts, me) {
     if (nb) { const k = R * 0.45; ctx.beginPath(); ctx.moveTo(sx - k, sy - k); ctx.lineTo(sx + k, sy + k); ctx.moveTo(sx + k, sy - k); ctx.lineTo(sx - k, sy + k); ctx.stroke(); }
     else { const im = icons[m.ic || 'ui_icon_minimap2_baoxiang'] || icons.ui_icon_minimap2_baoxiang; if (im) { ctx.globalAlpha = 0.38; ctx.drawImage(im, sx - R * 0.85, sy - R * 0.85, R * 1.7, R * 1.7); } }
     ctx.restore();
-    if (!nb) LB.push({txt: inZone(m) ? '刷新点' : guessTxt(m) || '刷新点?', sx, sy, r: R, gap: 3, col: '#b9a46c', size: 10, bold: false, must: false, pr: 0});
+    if (!nb) LB.push({txt: inZone(m) ? '刷新点' : candTxt(m) ? `${guessTxt(m)} · ${candTxt(m).split(' / ')[0]}` : guessTxt(m) || '刷新点?', sx, sy, r: R, gap: 3, col: '#b9a46c', size: 10, bold: false, must: false, pr: 0});
   };
   const chestDisc = m => {                         // 宝箱：金边圆盘 + 图标 + 名字 / 状态；双人棺用 box2 图标 + 右上角红色“2”角标
     if (noBox(m)) return;                          // 本局没刷的生成点：不画（只标真箱子）
@@ -1623,7 +1628,7 @@ function drawLayer(ts, me) {
       ctx.fillStyle = op ? '#5a6270' : '#e5484d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.283); ctx.fill(); ctx.stroke();
       ctx.font = `800 ${Math.round(br * 1.5)}px -apple-system,"PingFang SC",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText(String(m.duo), bx, by + 0.5);
     }
-    LB.push({txt: `${cName(m)} · ${chestState(m, op, hd)}`, sx, sy, r: R, gap: op ? 3 : 5, col: op ? '#aab2bf' : m.duo ? '#ffb347' : T.c, size: op ? 11 : AR.big ? 14 : 12, bold: !op, must: !op, pr: op ? -1 : 3e9});
+    LB.push({txt: !op && candTxt(m) ? `可能 ${candTxt(m)}` : `${cName(m)} · ${chestState(m, op, hd)}`, sx, sy, r: R, gap: op ? 3 : 5, col: op ? '#aab2bf' : m.duo ? '#ffb347' : T.c, size: op ? 11 : AR.big ? 14 : 12, bold: !op, must: !op, pr: op ? -1 : 3e9});
   };
   if (ghostOn && multi() && !OV && viewFloor != null) {       // 跨层影子：别的楼层（上下叠着的，不含天宫 / 悬魂梯）的未开宝箱和金物品，压在最下面
     const other = f => f != null && f !== viewFloor && L.floors[f] && !L.floors[f].zone;
@@ -2049,7 +2054,7 @@ function renderChests() {
     d.title = `${cName(m)} · ${chestState(m, op, hd)}` + (hd ? '（开场被服务器移除：等机关触发才出现，或本局不刷）' : parked.has(m.id) ? '（实体位置被停在场外：疑似要先激活机关才现身）' : '') + (multi() && m.f != null ? ` · ${flLabel(m.f)}` : '') + (many > 1 ? ` · 同类 ${many} 个（没有走过去的路线，合并显示）· 点击依次定位` : ' · 点击定位');
     const st = document.createElement('span'); st.className = 'st';
     { const base = m.ic || 'ui_icon_minimap2_baoxiang'; st.style.backgroundImage = `url(/icon/${base}${op ? '_opened' : ''}.png), url(/icon/${base}.png)`; }
-    const n = document.createElement('span'); n.className = 'n'; n.textContent = cName(m) + (many > 1 ? ` ×${many}` : ''); if (!op && !unsure(m)) n.style.color = TIER[tierOf(m)].c;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = (!op && !RN[m.id] && candTxt(m) ? `可能 ${candTxt(m)}` : cName(m)) + (many > 1 ? ` ×${many}` : ''); if (!op && !unsure(m)) n.style.color = TIER[tierOf(m)].c;
     d.append(st, n);
     if (m.duo) { const t = document.createElement('span'); t.className = 'duo'; t.textContent = `需${m.duo}人`; t.title = '双人棺：需要两个人同时才能打开'; d.append(t); }
     const r = document.createElement('span'); r.className = 'r';

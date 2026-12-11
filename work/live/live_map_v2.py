@@ -112,6 +112,7 @@ class Game:
         self.empty = set()            # 走近了仍没有箱子实体的生成点 = 本局这里没刷
         self.boxes = set()            # 本局运行期刷出来的箱子实体 id（实体被移除后也留着：总数用）
         self.rname = {}               # 生成点（布局 id）-> 实际刷在这里的箱子名（虫谷宝椁 / 金椁 / 红椁）
+        self.pcand = {}               # 生成点 -> [{箱名: 口数}, 同组点数]：同朝向的几个点里有哪几种箱（还分不出哪口在哪个点）
         self.yaw_miss = False         # 本局出现过朝向对不上任何生成点的箱子实体（只计一次）
         self.batch = False            # 见过开局那批“停在场外”的箱子实体（没见过 = 抓包是中途开始的，不能按数量推断）
         self.opened = set()           # 协议判定已开的宝箱（布局实体 id）
@@ -941,7 +942,7 @@ def spawn_deduce(g, real):
       none 肯定没有 / sure 肯定有 / guess = {id: [k, n]}：同组 n 个点里有 k 口 / pname = {id: 箱名}（sure 里能确定是哪种椁的）
     同类（封印 / 普通）同朝向的生成点和箱子实体分成一组：组里没定位的箱子 k 口、没排除的点 n 个 -> k = 0 全没有，k >= n 全有，否则 n 选 k。
     没抓到开局那批（中途才开始抓）或有箱子朝向对不上任何生成点时不按朝向推，只报走近排除的"""
-    none = {c for c in g.empty if c not in real}; sure, guess, pname = set(), {}, {}
+    none = {c for c in g.empty if c not in real}; sure, guess, pname = set(), {}, {}; g.pcand = {}
     marks = (g.layout or {}).get('marks', {}).get('chest', []); cids = {c['id'] for c in marks}
     spn = lambda c: DB.name.get(c.get('pid')) or ''
     sp = [c for c in marks if c.get('spawn') and not any(w in spn(c) for w in SPAWN_LATE)]
@@ -969,13 +970,15 @@ def spawn_deduce(g, real):
         rest = [c for c in cs if c['id'] not in real]
         far = [c for c in rest if c['id'] not in g.empty]
         if len(un) > len(far): far = rest                            # 走近排除过头了（不该发生）：这一组退回只按朝向
-        names = {DB.name.get(g.ent.get(m['lid'])) for m in un}
+        names = collections.Counter(DB.name.get(g.ent.get(m['lid'])) or '宝箱' for m in un)
         for c in rest:
             if c not in far or not un: none.add(c['id'])
             elif len(un) >= len(far):
                 sure.add(c['id'])
-                if len(names) == 1 and None not in names: pname[c['id']] = next(iter(names))
-            else: none.discard(c['id']); guess[c['id']] = [len(un), len(far)]
+                if len(names) == 1: pname[c['id']] = next(iter(names))
+                else: g.pcand[c['id']] = [dict(names), len(far)]        # 这几个点各有一口箱，但哪口是哪种还分不出：给出种类清单
+            else:
+                none.discard(c['id']); guess[c['id']] = [len(un), len(far)]; g.pcand[c['id']] = [dict(names), len(far)]
     return none, sure, guess, pname
 
 BOX_DONE, BOX_NOSPAWN = 4, 6          # BoxState 阶段：1 开始 2 进行 4 完成 5 结束；6 且没有开箱者 = 生成点本局没刷 / 被隐藏
@@ -1159,7 +1162,7 @@ def chest_snapshot(g):
     # 生成点：real 已刷出（箱子实体落在这里）/ none 本局没刷 / sure 肯定有、还没走近 / guess 同朝向的 n 个点里有 k 口（见 spawn_deduce）
     real = g.real | op
     none, sure, guess, pname = spawn_deduce(g, real)
-    return {'none': sorted(none), 'sure': sorted(sure), 'guess': {str(k): v for k, v in guess.items()}, 'pn': {str(k): v for k, v in pname.items()},
+    return {'none': sorted(none), 'sure': sorted(sure), 'guess': {str(k): v for k, v in guess.items()}, 'pn': {str(k): v for k, v in pname.items()}, 'pc': {str(k): v for k, v in g.pcand.items()},
             'tot': len(g.boxes), 'rn': {str(k): v for k, v in g.rname.items()},
             'opened': sorted(op), 'auto': sorted(c for c in g.opened if c is not None), 'dug': sorted(d for d in g.dug if d is not None),
             'hid': sorted(h for h in g.hidden if h not in op and h not in g.real), 'park': park, 'real': sorted(real), 'pend': pend}
