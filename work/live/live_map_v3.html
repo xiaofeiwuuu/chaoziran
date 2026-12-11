@@ -457,7 +457,7 @@ const hasFog = () => FOG_FEAT && !!(multi() && L.fog);
 // 楼梯（布局带 stairs 数组时才有）+ 指向宝箱的箭头
 const STAIR_UP = '#6cc5ff', STAIR_DN = '#ffa94d';
 // on 总开关；mode all=每个宝箱都画（最近的加粗，其余半透明）/ near=只画最近的；opened 已开的宝箱也指；fog 迷雾开着时未探索处的宝箱也指
-let AR = {on: true, mode: 'all', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
+let AR = {on: false, mode: 'all', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
 // 出口指路：on 开关；sel = 指定去哪个出口（布局实体 id），null = 自动选最近的；cur = 当前实际指向的那个
 let EX = {on: false, sel: null, cur: null};
 let exRoute = null, exTxt = null, exBtn = null;
@@ -2387,8 +2387,13 @@ WANT_OV = ['all', 'ov', '1'].includes(QS.get('view'));
 resize();
 if (QS.get('z')) { sc = +QS.get('z') || sc; fitMode = false; }
 if (QS.get('follow')) { follow = true; fitMode = false; if (!QS.get('z')) sc = 0.6; $('b-follow').classList.add('on'); }
-{ // 初始筛选：URL 优先，其次上次的选择
-  let f = QS.get('flt'); if (f == null) { try { f = localStorage.getItem('lm_flt'); } catch (e) {} }
+// 默认值（2026-12-11 定）：指路箭头关、物品只看金、跨层影子开。以前存在浏览器里的旧选择只清这一次（lm_def 记着清过了），之后你再改的照常记住
+try { if (localStorage.getItem('lm_def') !== '2') {
+  let a = {}; try { a = JSON.parse(localStorage.getItem('lm_arrow') || '{}'); } catch (e) {} a.on = false;
+  localStorage.setItem('lm_arrow', JSON.stringify(a)); localStorage.setItem('lm_flt', 'lv2'); localStorage.setItem('lm_ghost', '1'); localStorage.setItem('lm_def', '2');
+} } catch (e) {}
+{ // 初始筛选：URL 优先，其次上次的选择；都没有 = 只看金
+  let f = QS.get('flt'); if (f == null) { try { f = localStorage.getItem('lm_flt'); } catch (e) {} } if (f == null) f = 'lv2';
   setFilter((f || '').split(',').map(x => ({gold: 'lv2', purple: 'lv1', white: 'lv0', 金: 'lv2', 紫: 'lv1', 白: 'lv0'})[x.trim()] || x.trim()));
 }
 { let f = QS.get('ghost'); if (f == null) { try { f = localStorage.getItem('lm_ghost'); } catch (e) {} } setGhost(!(f === '0' || f === 'off')); }
