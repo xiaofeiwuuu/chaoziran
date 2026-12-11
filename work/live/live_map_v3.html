@@ -1795,6 +1795,7 @@ function mrStat(r, f) {
 const mrTxt = s => [s.box.length ? `箱${s.box.length}` : '', s.may.length ? `待定${s.may.length}` : '', s.gold.length ? `金${s.gold.length}` : '', s.pur.length ? `紫${s.pur.length}` : ''].filter(Boolean).join(' ') || '—';
 const mrLive = r => !/Stair|Corridor|Passage/.test(r.n) || r.fs.some(f => { const s = mrStat(r, f); return s.any || s.gold.length || s.pur.length; });   // 纯坡道 / 通道且各层都没东西的不挂牌子、不弹图；戏楼这类房间空了也照样显示（“都空了”也是有用的信息）
 function drawMroomBadges(me) {
+  return;      // 2026-12-11 停用：牌子压住房间左上角的墙和门洞，看不清路（用户反馈）。分层信息仍在：走进房间时左下角的分层小图、右侧宝箱 / 物品卡片的楼层角标
   if (!multi() || !L.mrooms || viewFloor == null) return;
   for (const r of L.mrooms) {
     if (!r.fs.includes(viewFloor) || !mrLive(r)) continue;
