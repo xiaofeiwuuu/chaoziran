@@ -1379,7 +1379,7 @@ function drawOverview(ts, me) {
   }
   ovLinkGeom(); ovDrawLinks();
   const vf = viewFloor;
-  try { for (const f of ovL.order) { viewFloor = f; useFloor(f); drawLayer(ts, me); } }
+  try { for (const f of ovL.order) { viewFloor = f; useFloor(f); drawLayer(ts, me); drawMroomBadges(me); } }
   finally { viewFloor = vf; OX = OY = 0; }
   ovDrawLinkLabels(ts);
 }
@@ -1508,13 +1508,13 @@ function mrStat(r, f) {
   return {cs, box: live.filter(m => !unsure(m)), may: live.filter(m => unsure(m)), gold: its.filter(it => lvN(it.v) === 2), pur: its.filter(it => grpOf(it.v) === 'lv1h'), any: cs.length};
 }
 const mrTxt = s => [s.box.length ? `箱${s.box.length}` : '', s.may.length ? `待定${s.may.length}` : '', s.gold.length ? `金${s.gold.length}` : '', s.pur.length ? `紫${s.pur.length}` : ''].filter(Boolean).join(' ') || '—';
-const mrLive = r => r.fs.some(f => { const s = mrStat(r, f); return s.any || s.gold.length || s.pur.length; });   // 各层从头到尾都没东西的（纯坡道）不挂牌子、不弹图
+const mrLive = r => !/Stair|Corridor|Passage/.test(r.n) || r.fs.some(f => { const s = mrStat(r, f); return s.any || s.gold.length || s.pur.length; });   // 纯坡道 / 通道且各层都没东西的不挂牌子、不弹图；戏楼这类房间空了也照样显示（“都空了”也是有用的信息）
 function drawMroomBadges(me) {
-  if (!multi() || OV || !L.mrooms || viewFloor == null) return;
+  if (!multi() || !L.mrooms || viewFloor == null) return;
   for (const r of L.mrooms) {
     if (!r.fs.includes(viewFloor) || !mrLive(r)) continue;
     const [sx, sy] = w2s(r.bb[0], r.bb[3]); if (sx > VW || sy > VH) continue;
-    if ((r.bb[1] - r.bb[0]) * L.S * sc < 170) {       // 缩得小：只留一行，只写有东西的层（“戏楼 B2 箱1 · B3 金1”）
+    if (OV || (r.bb[1] - r.bb[0]) * L.S * sc < 170) {       // 全层总览里每层都有这个房间的一份：一律用一行的       // 缩得小：只留一行，只写有东西的层（“戏楼 B2 箱1 · B3 金1”）
       const parts = r.fs.map(f => ({f, s: mrStat(r, f)})).filter(o => mrTxt(o.s) !== '—'), txt = mrName(r) + (parts.length ? ' ' + parts.map(o => `${flLabel(o.f)} ${mrTxt(o.s)}`).join(' · ') : ' 空');
       ctx.save(); ctx.font = `700 11px ${FONT}`; const w = ctx.measureText(txt).width + 10;
       ctx.fillStyle = 'rgba(12,15,22,.88)'; ctx.strokeStyle = parts.some(o => o.s.box.some(m => tierOf(m) === 'red')) ? TIER.red.c : 'rgba(255,207,64,.7)'; ctx.lineWidth = 1;
@@ -1601,7 +1601,7 @@ function draw(ts) {
   drawMini(ts, me);
   if (OV && !ovL) { ovBuild(); if (ovL && fitMode) ovFit(); }
   if (follow && me && (!OV || (ovL && ovL.slots[myFloor]))) { useFloor(myFloor); const p = w2i(me.x, me.z); OX = OY = 0; tx = MA.cx - p[0] * sc; ty = MA.cy - p[1] * sc; }
-  if (OV) return drawOverview(ts, me);
+  if (OV) { drawOverview(ts, me); drawMroomPanel(ts, me); return; }
 
   // 底图
   const bimg = multi() ? baseImgs[viewFloor] : (baseImg && baseVer === L.ver ? baseImg : null);
