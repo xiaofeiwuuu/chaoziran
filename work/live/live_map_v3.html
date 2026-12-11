@@ -162,6 +162,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 #btns button.pg{border-color:#d9a6ff;color:#d9a6ff}
 .lg u.sg{width:17px;height:17px;border-radius:50%;border:2px solid;background:rgba(8,12,14,.92);font:700 10px/14px -apple-system,"PingFang SC",sans-serif;text-align:center;text-decoration:none;box-sizing:border-box}
 .lg.lgj{cursor:pointer}.lg.lgj:hover{filter:brightness(1.35)}
+body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !important}
 #h-view{display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden;background:var(--panel2)}
 #h-view a{height:34px;line-height:34px;padding:0 10px;font-size:13px;color:var(--dim);cursor:pointer;user-select:none;-webkit-user-select:none;white-space:nowrap}
 #h-view a:hover{background:var(--hover)}
@@ -786,6 +787,16 @@ function setMyFloor(f) {       // 自己换层：立即跟过去（手动保持�
   if (f == null || f === myFloor) return;
   myFloor = f; if (multi() && autoFloor) { manualUntil = 0; viewFloor = null; showFloor(f); } else renderFloors();
 }
+// 多层图只用“全层总览”（2026-12-11 起：楼层卡和“单层 / 全层总览”切换都去掉了）。例外：我进了独立区域（天宫 / 悬魂梯，总览里没有它）
+// 时自动改成只看那个区域，出来再回总览。?single=1 或 ?floor= 仍可看单层（调试 / 截图用）
+const SINGLE_OK = new URLSearchParams(location.search).has('single') || new URLSearchParams(location.search).has('floor');
+if (SINGLE_OK) document.body.classList.add('single');
+function autoView() {
+  if (!multi() || SINGLE_OK) return;
+  const z = myFloor != null && L.floors[myFloor] && L.floors[myFloor].zone;
+  if (z) { if (OV) setView(false); if (viewFloor !== myFloor) showFloor(myFloor); }
+  else if (!OV) setView(true);
+}
 function tickFloor() {         // 手动保持到期 -> 切回自己所在层
   if (multi() && autoFloor && myFloor != null && viewFloor !== myFloor && performance.now() >= manualUntil) showFloor(myFloor);
 }
@@ -1296,7 +1307,7 @@ function setView(ov) {         // 单层 <-> 全层总览：两种视图各记�
   renderViewUI(); renderFloors(); renderLoot(); renderChests();
 }
 function renderViewUI() {
-  $('h-view').style.display = multi() ? '' : 'none';
+  $('h-view').style.display = multi() && SINGLE_OK ? '' : 'none';
   const box = $('h-view'); box.textContent = '';
   for (const [ov, txt, tt] of [[false, '单层', '一次看一层（左侧楼层卡切层 / 自动跟随我的楼层）'], [true, '全层总览', '所有楼层排在一屏，楼梯之间连线并编号。快捷键 o']]) {
     const a = document.createElement('a'); a.textContent = txt; a.title = tt; if (ov === OV) a.className = 'on'; a.onclick = () => setView(ov); box.append(a);
@@ -1632,7 +1643,7 @@ function draw(ts) {
   ctx.fillStyle = THEME_BG; ctx.fillRect(0, 0, VW, VH);
   updateHud();
   if (!L) return;
-  tickFloor(); siteChips = [];
+  tickFloor(); autoView(); siteChips = [];
   const me = renderPos();
   drawMini(ts, me);
   if (OV && !ovL) { ovBuild(); if (ovL && fitMode) ovFit(); }
@@ -2528,7 +2539,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'c') $('h-arrow').firstChild.click();
   else if (e.key === 'x') exitClick();
   else if (e.key === 't') palClick();
-  else if (e.key === 'o' && multi()) setView(!OV);
+  else if (e.key === 'o' && multi() && SINGLE_OK) setView(!OV);
   else if (e.key === 'h') { const on = !(SIDE.l || SIDE.r); setSide(on, on); }
   else if (e.key === '?') $('keys').classList.toggle('on');
   else if (e.key === 'Escape') $('keys').classList.remove('on');
