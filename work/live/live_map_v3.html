@@ -535,7 +535,7 @@ function renderNuo() {
 }
 const siteR = () => Math.max(12, 30 * sc);
 const siteTo = m => m.to ? (m.to.n || (m.to.f != null && flLabel(m.to.f)) || '别处') : '';
-const siteLb = m => m.t === 'mask' ? `祭台 · 放 ${nuoNeed(m)} 个傩面开天宫（${nuoTxt()}）` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? `${m.n} · 疑似隐藏门${hid.has(m.id) ? '（本局未现身）' : '（本局在场）'}` : m.t === 'altar' ? (m.to ? `祭坛 · 传送→${siteTo(m)}` : '祭坛') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
+const siteLb = m => m.t === 'mask' ? `祭台 ${nuoTxt()}` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? `${m.n} · 疑似隐藏门${hid.has(m.id) ? '（本局未现身）' : '（本局在场）'}` : m.t === 'altar' ? '祭坛' : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
 let PG = {on: false}, pgRoute = null, pgBtn = null, siteChips = [], lgSeq = {};
 function palace() {            // 祭坛（能传送去别处的那个）+ 离它最近的面具台 + 对面的传回点；没有祭坛的地图返回 null
   if (!L) return null;
@@ -1917,7 +1917,7 @@ function drawLayer(ts, me) {
       ctx.save(); ctx.strokeStyle = `rgba(255,143,216,${1 - ph})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(sx, sy, R * 1.2 + ph * 26, 0, 6.283); ctx.stroke();
       ctx.fillStyle = on ? 'rgba(255,143,216,.45)' : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(sx, sy, R * 1.55, 0, 6.283); ctx.fill(); ctx.restore();
     }
-    if (m.to) {
+    if (m.to && m.t !== 'altar') {       // 祭坛 → 天宫的紫色虚线和“传送：天宫 ≈1.9km”标签不画了（按要求；悬停提示里还有）
       const same = !multi() || (m.to.f != null && m.to.f === viewFloor);
       let bx, by;
       if (same) [bx, by] = w2s(m.to.x, m.to.z);
