@@ -2035,8 +2035,8 @@ function chestRows() {
   const me = renderPos();
   return ((L && L.marks.chest) || []).filter(m => !noBox(m)).map((m, i) => { const hd = hid.has(m.id) && !opened.has(m.id), nb = noBox(m); return {m, i, hd, nb, sec: hd || nb ? 2 : unsure(m) ? 1 : 0, op: opened.has(m.id) || hid.has(m.id), q: chestDist(m, me)}; })
     .map(r => { r.fk = flKey(r.m); r.tr = TIER_RANK[tierOf(r.m)]; return r; })
-    // 按楼层分段（我所在的层排最前，其余按楼层顺序）；层内：没开的在前 → 红 → 金 → 宝 → 确定有箱的在带几率的前 → 近的在前；隐藏 / 已开沉底
-    .sort((a, b) => (a.fk - b.fk) || ((a.sec === 2) - (b.sec === 2)) || (a.op - b.op) || (a.tr - b.tr) || (a.sec - b.sec) || ((a.q ? a.q.d : 1e9) - (b.q ? b.q.d : 1e9)) || (a.i - b.i));
+    // 按楼层分段（我所在的层排最前，其余按楼层顺序）；层内：红 → 金 → 宝 → 确定有箱的在带几率的前 → 近的在前；隐藏的沉底。开了不往后挪（只是变灰）
+    .sort((a, b) => (a.fk - b.fk) || ((a.sec === 2) - (b.sec === 2)) || (a.tr - b.tr) || (a.sec - b.sec) || ((a.q ? a.q.d : 1e9) - (b.q ? b.q.d : 1e9)) || (a.i - b.i));
 }
 const TIER_RANK = {red: 0, gold: 1, plain: 2};
 const flKey = m => !multi() || m.f == null ? 0 : m.f === myFloor ? -1 : m.f;
@@ -2073,7 +2073,7 @@ function renderChests() {
       lastSec = sec; lastFk = fk; const h = document.createElement('div');
       if (multi()) {
         const n = rows.filter(r => r.fk === fk), real = n.filter(r => r.sec === 0), cnt = t => real.filter(r => !r.op && r.tr === t).length, red = cnt(0), gold = cnt(1), uns = n.filter(r => r.sec === 1).length;
-        h.className = 'sec fl'; h.title = '这一层的箱子：没开的红椁 → 金椁 → 宝椁排在前面，已开的在后面';
+        h.className = 'sec fl'; h.title = '这一层的箱子：红椁 → 金椁 → 宝椁；开了只变灰，不往后挪';
         const nm = document.createElement('b'); nm.textContent = (m.f != null ? flLabel(m.f) : '') + (m.f === myFloor ? ' · 我在这层' : ''); h.append(nm);
         h.append(` 未开 ${real.filter(r => !r.op).length} / ${real.length}`);
         if (red) { const e = document.createElement('em'); e.style.color = TIER.red.c; e.textContent = ` 红${red}`; h.append(e); }
