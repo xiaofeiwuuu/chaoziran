@@ -722,7 +722,8 @@ def set_layout_floors(msg, raw=None, src='live'):
         for q in probs: print('[stairs] 配对互验有出入: %s' % q, flush=True)
         if masks:
             nav = ST.Nav(b, masks, {f: ST.door_lines([q for q in blockers if q['f'] == f], BM.HALF, BM.DOOR_W) for f in masks}, FG.CELL, fps)
-            fam = max(set(r['pf'].split('_')[0] for r in rooms), key=lambda k: sum(1 for r in rooms if r['pf'].startswith(k + '_')), default=None)
+            fams = collections.Counter((r.get('pf') or r['name'].replace('ui_img_', '')).split('_')[0] for r in rooms)       # 老地图的房间记录没有 pf
+            fam = fams.most_common(1)[0][0] if fams else None
             wrgb = (RD.GEOM.get(fam) or {}).get('wall_rgb')              # 家族配置：墙在贴图里的颜色（秦陵）。有它才建墙体掩膜，只给寻路用
             def wall_mask(f, bb):
                 PXW = 8; X0, X1, Z0, Z1 = bb; k = PXW / FG.CELL
