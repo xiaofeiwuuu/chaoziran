@@ -50,6 +50,11 @@ KIND_CHEST = 49                       # UGC2PrefabConfig f12：宝箱 / 宝椁
 A_BOXLIKE = 23                        # 语义没查：7 局里所有宝箱 / 宝椁 / 巨椁实体都带它，物品都不带
 A_LIFE, A_TELEPORT, A_LIGHT, A_BROADCAST, A_BAG, A_FACE, A_GHOSTLOOP = 6, 23, 55, 88, 164, 274, 335   # TASK23：傩面 / 隐藏门 / 悬魂梯灯
 K_ITEM, K_MOVEITEM, K_ACTOR, K_GAME = 1, 2, 4, 13
+K_MONSTER = 14                        # 怪物实体。只认“宝箱怪”（伪装成宝箱的怪），其余怪物不解析
+A_CABUSE, A_TPDEST = 156, 242         # 秦陵 84336 实测：柜子被打开时 156 再发一次（开局先发一次空值）；传送球的 242 = 目的地坐标 ×100
+KIND_CABINET = 125
+BALL_NAMES = ('传送球', '现代传送球')    # 开局 ~20 s 在“传送球生成点”里随机挑几个刷出来（84336：18+ 个点里刷 3 个）
+PANEL_NAME, REDDOOR_NAME = '终点房门板空碰撞', '走廊传终点房传送门'   # 门板被玩家打掉（261 -> LifeState 4 -> 移除）= 红门开了
 A_MAPEVENTS = 154
 
 # ---------------------------------------------------------------- 配置表：prefab -> 名称 / 价值（实现在 cfgdb.py）
@@ -128,6 +133,9 @@ class Game:
         self.opened = set()           # 协议判定已开的宝箱（布局实体 id）
         self.manual = {}              # 手动覆盖 id -> bool
         self.dug = set()
+        self.cab_open = set()         # 打开过的柜子（布局实体 id）
+        self.panel_gone = []          # 被打掉的终点房门板位置 [(x, z)]
+        self.mimic = {}               # 宝箱怪 rid -> (x, y, z)（没有样本验证过）
         self.hidden = set()           # 被服务器从场景里移除的布局实体 / 宝箱生成点（LifeState=4 后进了移除列表；开场就没刷出来，或等机关触发）
         self.open_log = []            # [(宝箱 id, 抓包时间, x, y, z)]：最近开的棺材（傩面出自哪口棺材用）
         self.bags = {}                # 玩家 rid -> 背包（ActorBag）里的运行期实体 id 列表
@@ -215,6 +223,7 @@ for _r in cfg_records('UGC2ItemConfig'):
     _i = (_r.get(1) or [None])[0]; _a = (_r.get(18) or [None])[0]; _n = (_r.get(2) or [None])[0]
     if isinstance(_i, int) and isinstance(_a, str): ITEM_ACT[_i] = _a
     if isinstance(_i, int) and isinstance(_n, str): ITEM_NAME2[_i] = _n
+MIMIC_PID = {pid for pid, pf in RD.PREFAB.items() if '宝箱怪' in pf['name'] and '空碰撞' not in pf['name']}
 POI_NAMES = {}                        # 实体名 -> {'n' 显示名, 'g' 图标字, 'tip'}：各家族几何配置 pois 的并集（地图上值得标出来的固定物件，如秦陵的龙珠房大棺椁）
 EXTRA_SPRITES = set(); CAB_SPRITE = '11004'
 for _fam in RD.load_geom().values():
@@ -875,9 +884,16 @@ def apply_852(body, ts, key):
             if kind == K_GAME: _apply_game(g, attrs)
             elif kind == K_ACTOR: _apply_actor(g, rid, lid, attrs, ts, now_ms)
             elif kind in (K_MOVEITEM, K_ITEM): _apply_item(g, rid, lid, attrs, ts)
+            elif kind == K_MONSTER and g.ent.get(lid) in MIMIC_PID:
+                for a in attrs:
+                    if first(a, F_AID) == A_POS:
+                        p = _xyz(a, 1000)
+                        if p and abs(p[0]) < 5000: g.mimic[rid] = p; g.chest_dirty = True
         gone = []
         for v in msg.get(F_GONE, []): gone.extend(v if isinstance(v, list) else [v])
-        for rid in gone: _apply_gone(g, rid, ts)
+        for rid in gone:
+            if g.mimic.pop(rid, None): g.chest_dirty = True
+            _apply_gone(g, rid, ts)
 
 def _apply_game(g, attrs):
     """对局实体：广播 / 地图事件只记原始值（“{0}获得了傩面”“隐域显现”走的应该是这里，格式待实测）"""
@@ -960,6 +976,13 @@ def _apply_item(g, rid, lid, attrs, ts):
             v = _vals(a)
             if v and v[0] == 3 and m['lid'] not in g.opened:
                 g.opened.add(m['lid']); g.chest_dirty = True
+        elif k == A_CABUSE:
+            m['n156'] = m.get('n156', 0) + 1
+            if m['n156'] >= 2 and m['lid'] not in g.cab_open and (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('kind') == KIND_CABINET:
+                g.cab_open.add(m['lid']); g.chest_dirty = True
+        elif k == A_TPDEST:
+            p = _xyz(a, 100)
+            if p and (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('name') in BALL_NAMES: m['to'] = p; g.chest_dirty = True
         elif k == A_DIG:
             v = _vals(a)
             if v and v[0] >= 2 and m['lid'] not in g.dug:
@@ -1076,6 +1099,11 @@ def _apply_gone(g, rid, ts):
     m = g.mv.pop(rid, None)
     if m is None: return
     g.items_dirty = True
+    if (RD.PREFAB.get(g.ent.get(m.get('lid'))) or {}).get('name') == PANEL_NAME and 'x' in m:
+        g.panel_gone.append((m['x'], m['z'])); g.chest_dirty = True
+        print('[door] 终点房门板被打开 (%.0f, %.0f)：红门可以进了' % (m['x'], m['z']), flush=True)
+        return
+    if m.get('to'): g.chest_dirty = True
     if rid in g.nuo: _nuo_gone(g, rid, m, ts)
     if m.get('dead') or m.get('nospawn'):      # 被服务器移除的布局实体 / 生成点（不是被人开掉的）：记成“隐藏 / 未刷出”
         hid = m['lid'] if (m.get('lid') is not None and m['lid'] not in g.tpl) else _spawn_chest(g, m)
@@ -1215,6 +1243,18 @@ def items_snapshot(g):
     out.sort(key=lambda i: -i['v'])
     return out
 
+def dyn_snapshot(g):
+    """秦陵这类图的运行期点位：传送球（刷在哪、通到哪）、红门开没开、开过的柜子、宝箱怪"""
+    fl = lambda p: FL.floor_at(g.floors, p[0], p[1], p[2]) if g.floors else None
+    balls = []
+    for rid, m in g.mv.items():
+        if m.get('to') and 'x' in m and abs(m['x']) < 5000:
+            t = m['to']; balls.append({'id': rid, 'n': (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('name', '传送球'), 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z'])),
+                                       'to': {'x': round(t[0], 1), 'z': round(t[2], 1), 'f': fl(t)}})
+    doors = [d['id'] for d in (g.layout or {}).get('marks', {}).get('site', []) if d.get('n') == REDDOOR_NAME and any(math.hypot(d['x'] - x, d['z'] - z) < 4 for x, z in g.panel_gone)]
+    return {'balls': sorted(balls, key=lambda b: b['id']), 'dopen': sorted(doors), 'cab': sorted(c for c in g.cab_open if c is not None),
+            'mimic': [{'id': r, 'x': round(p[0], 1), 'z': round(p[2], 1), 'f': fl(p)} for r, p in sorted(g.mimic.items())]}
+
 def chest_snapshot(g):
     op = {c for c in g.opened if c is not None}
     for cid, val in g.manual.items():
@@ -1232,7 +1272,7 @@ def chest_snapshot(g):
     return {'none': sorted(none), 'sure': sorted(sure), 'guess': {str(k): v for k, v in guess.items()}, 'pn': {str(k): v for k, v in pname.items()}, 'pc': {str(k): v for k, v in g.pcand.items()},
             'tot': len(g.boxes), 'rn': {str(k): v for k, v in g.rname.items()},
             'opened': sorted(op), 'auto': sorted(c for c in g.opened if c is not None), 'dug': sorted(d for d in g.dug if d is not None),
-            'hid': sorted(h for h in g.hidden if h not in op and h not in g.real), 'park': park, 'real': sorted(real), 'pend': pend}
+            'hid': sorted(h for h in g.hidden if h not in op and h not in g.real), 'park': park, 'real': sorted(real), 'pend': pend, 'dyn': dyn_snapshot(g)}
 
 def stat_snapshot(g):
     now = time.time(); now_ms = now * 1000

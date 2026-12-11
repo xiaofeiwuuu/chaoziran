@@ -551,7 +551,7 @@ function renderNuo() {
 }
 const siteR = () => Math.max(12, 30 * sc);
 const siteTo = m => m.to ? (m.to.n || (m.to.f != null && flLabel(m.to.f)) || '别处') : '';
-const siteLb = m => m.t === 'mask' ? `祭台 ${nuoTxt()}` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? m.n : m.t === 'altar' ? '祭坛' + (NUO && NUO.src ? ` ${NUO.have}/${NUO.need}` : '') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
+const siteLb = m => /传终点房传送门$/.test(m.n || '') ? '红门→终点房 · ' + (doorOpen.has(m.id) ? '已开' : '未开') : /^终点房传.*传送门$/.test(m.n || '') ? '回走廊' : m.t === 'mask' ? `祭台 ${nuoTxt()}` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? m.n : m.t === 'altar' ? '祭坛' + (NUO && NUO.src ? ` ${NUO.have}/${NUO.need}` : '') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
 let PG = {on: false}, pgRoute = null, pgBtn = null, siteChips = [], lgSeq = {};
 function palace() {            // 祭坛（能传送去别处的那个）+ 离它最近的面具台 + 对面的传回点；没有祭坛的地图返回 null
   if (!L) return null;
@@ -1577,7 +1577,8 @@ function addPoint(pt) {
   if (samples.length > 300) samples.splice(0, 100);
   if (trail.length > 8000) trail.splice(0, 2000);
 }
-function setChest(c) { opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; none = new Set(c.none || []); RN = c.rn || {}; GUESS = c.guess || {}; PN = c.pn || {}; PC = c.pc || {}; boxTot = c.tot == null ? null : c.tot; boxPend = c.pend == null ? null : c.pend;
+let DYN = {balls: [], dopen: [], cab: [], mimic: []}, cabOpen = new Set(), doorOpen = new Set();
+function setChest(c) { DYN = c.dyn || {balls: [], dopen: [], cab: [], mimic: []}; cabOpen = new Set(DYN.cab || []); doorOpen = new Set(DYN.dopen || []); opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; none = new Set(c.none || []); RN = c.rn || {}; GUESS = c.guess || {}; PN = c.pn || {}; PC = c.pc || {}; boxTot = c.tot == null ? null : c.tot; boxPend = c.pend == null ? null : c.pend;
   if (c.sure) byCount = new Set(c.sure); else calcByCount(c.pend); nextAt = -1e9; renderChests(); floorsSoon(); }
 function calcByCount(pend) {
   byCount = new Set(); if (!L || !real || pend == null) return;
@@ -1591,7 +1592,7 @@ function makeDemo() {
   demoItems = [2999, 3000, 15000, 15001, 20000, 150000].map((v, i) => (
     {id: 'demo' + i, n: '演示', v, x: cx + (i - 2.5) * step, z: cz, st: 0, demo: true}));
 }
-function reset() { trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; PC = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
+function reset() { DYN = {balls: [], dopen: [], cab: [], mimic: []}; cabOpen = new Set(); doorOpen = new Set(); trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; PC = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
 
 function connect() {
   const es = new EventSource('/events');
@@ -1855,6 +1856,18 @@ function drawLayer(ts, me) {
       const [sx, sy] = w2s(m.x, m.z); ctx.fillStyle = '#50bee1'; ctx.fillRect(sx - 8, sy - 8, 16, 16);
     }
   }
+  for (const b of DYN.balls || []) {            // 传送球：本局实际刷出来的（开局约 20 s 才有），写明通到哪
+    if (multi() && !onFloor(b.f)) continue;
+    const [sx, sy] = w2s(b.x, b.z), r = Math.max(7, Math.min(13, 9 * sc * 4));
+    ctx.save(); ctx.shadowColor = '#c9a2ff'; ctx.shadowBlur = 10; ctx.fillStyle = '#7b4dff'; ctx.strokeStyle = '#efe4ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
+    label('传送球→' + (b.to && b.to.f != null ? flLabel(b.to.f) : '?'), sx, sy + r + 1, '#d9c2ff', 12, true);
+  }
+  for (const b of DYN.mimic || []) {            // 宝箱怪（伪装成宝箱的怪）：红色警示
+    if (multi() && !onFloor(b.f)) continue;
+    const [sx, sy] = w2s(b.x, b.z);
+    ctx.save(); ctx.fillStyle = '#d7263d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sx, sy - 12); ctx.lineTo(sx + 11, sy + 8); ctx.lineTo(sx - 11, sy + 8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    label('宝箱怪', sx, sy + 9, '#ff8a8a', 12, true);
+  }
   for (const m of mechOn ? mk.mech || [] : []) {                 // 机关：连弩 = 游戏小地图的红色连弩图标；其它 = 紫色菱形
     const [sx, sy] = w2s(m.x, m.z);
     if (m.t === 'xbow') {
@@ -1863,7 +1876,7 @@ function drawLayer(ts, me) {
       else { ctx.fillStyle = '#ff4d4d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy - s / 2); ctx.lineTo(sx + s / 2, sy + s / 2.4); ctx.lineTo(sx - s / 2, sy + s / 2.4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
       label('连弩', sx, sy + s / 2 - 2, '#ff7b7b', 11, true);
     } else if (m.t === 'cab') {                    // 柜子：木色小方块 + 中缝（两扇门）；放大后才写“柜”字
-      if (sprites.cab && L.sprites.cab) { drawSprite('cab', m, 1); continue; }
+      if (sprites.cab && L.sprites.cab) { drawSprite('cab', m, cabOpen.has(m.id) ? 0.28 : 1); continue; }      // 开过的柜子变淡
       const r = Math.max(5, 11 * sc); ctx.fillStyle = 'rgba(176,128,74,.92)'; ctx.strokeStyle = '#f0d9b0'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.rect(sx - r, sy - r, 2 * r, 2 * r); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx, sy + r); ctx.stroke();
       if (sc > 0.22) label('柜', sx, sy + r + 1, '#e2bd8a', 10, true);
