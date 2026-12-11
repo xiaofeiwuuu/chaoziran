@@ -474,7 +474,7 @@ const fogShade = document.createElement('canvas');   // 屏幕大小的遮罩层
 const FOG_FEAT = new URLSearchParams(location.search).get('fog') === '1';      // 迷雾功能已按要求去掉（按钮、遮罩、探索百分比都不显示）；URL 加 ?fog=1 还能临时打开
 const hasFog = () => FOG_FEAT && !!(multi() && L.fog);
 // 楼梯（布局带 stairs 数组时才有）+ 指向宝箱的箭头
-const STAIR_UP = '#6cc5ff', STAIR_DN = '#ffa94d';       // 只有两种：上楼 = 蓝，下楼 = 橙（所有楼梯口一致，不再每条楼梯一个颜色）
+const STAIR_UP = '#6cc5ff', STAIR_DN = '#eef2f8';       // 只有两种：上楼 = 蓝，下楼 = 白（原来是橙，和金色物品 / 金椁太像）（所有楼梯口一致，不再每条楼梯一个颜色）
 // on 总开关；mode all=每个宝箱都画（最近的加粗，其余半透明）/ near=只画最近的；opened 已开的宝箱也指；fog 迷雾开着时未探索处的宝箱也指
 let AR = {on: false, mode: 'all', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
 // 出口指路：on 开关；sel = 指定去哪个出口（布局实体 id），null = 自动选最近的；cur = 当前实际指向的那个
