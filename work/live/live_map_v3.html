@@ -19,6 +19,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #top{position:fixed;top:var(--gap);left:var(--gap);right:var(--gap);height:var(--top);box-sizing:border-box;z-index:4;
   display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 12px;white-space:nowrap}
 #top .tl,#top .tr{display:flex;align-items:center;gap:10px;min-width:0}
+/* 顶栏不再横跨整个窗口（2026-12-11）：缩成右上角一小块（和右侧两列面板同宽，两行），地图可以画到窗口顶。--toph = 它的实际高度（JS 量） */
+#top{left:auto;width:calc(var(--cw) + var(--rw) + var(--gap));height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;padding:5px 6px 5px 10px}
+#top .tl,#top .tr{flex-wrap:wrap;gap:4px 8px}#top .tr{justify-content:flex-end}
+#h-lay2,#top .stat.xs{display:none}
+#left{top:var(--gap) !important}#right{top:calc(var(--toph,66px) + var(--gap)*2) !important}
+#keys{top:calc(var(--toph,66px) + var(--gap)*2) !important}#conn,#laywarn{top:var(--gap) !important}
+body.noL #mroom{left:var(--gap)}
 #top .tl{flex:0 1 auto;overflow:hidden}#top .tr{flex:none}
 #h-map{font-size:15px;font-weight:700;letter-spacing:.5px}
 .chip{border:1px solid var(--line2);border-radius:5px;padding:0 6px;font-size:12px;line-height:20px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -611,7 +618,8 @@ function resize() {
 // 所有“居中 / 适应 / 框选 / 箭头裁剪”都以它为准，面板不再压住地图主体
 let MA = {x: 0, y: 0, w: 1, h: 1, cx: 0, cy: 0}, maKey = '';
 function mapArea() {
-  const top = $('top').getBoundingClientRect().bottom + 8;
+  const top = 8;                               // 顶栏缩到右上角了：地图从窗口顶开始
+  document.documentElement.style.setProperty('--toph', $('top').offsetHeight + 'px');
   let l = 8, r = VW - 8, c = null;
   if (VW >= 900) {
     const a = $('left').getBoundingClientRect(), b = $('loot').getBoundingClientRect(); c = $('chest-box').getBoundingClientRect();
@@ -2329,7 +2337,9 @@ for (const h of document.querySelectorAll('h4.fold')) {
   h.onclick = () => { const off = h.classList.toggle('off'); try { localStorage.setItem(k, off ? '1' : '0'); } catch (e) {} if (VW) relayout(); };
 }
 // 两侧栏整体显示 / 隐藏（顶部状态条右端的两个按钮，快捷键 h = 两侧一起）：记在 lm_side；窄窗口（<900px）第一次打开默认都收起
-let SIDE = {l: innerWidth >= 900, r: innerWidth >= 900}; try { Object.assign(SIDE, JSON.parse(localStorage.getItem('lm_side') || '{}')); } catch (e) {}
+let SIDE = {l: false, r: innerWidth >= 900}; try { Object.assign(SIDE, JSON.parse(localStorage.getItem('lm_side') || '{}')); } catch (e) {}
+// 左侧栏默认隐藏（2026-12-11 定）：以前存过的“左侧显示”只清这一次（lm_side_v 记着），之后你再点开的照常记住
+try { if (localStorage.getItem('lm_side_v') !== '1') { SIDE.l = false; localStorage.setItem('lm_side', JSON.stringify(SIDE)); localStorage.setItem('lm_side_v', '1'); } } catch (e) {}
 function setSide(l, r) {
   SIDE = {l: !!l, r: !!r}; try { localStorage.setItem('lm_side', JSON.stringify(SIDE)); } catch (e) {}
   document.body.classList.toggle('noL', !SIDE.l); document.body.classList.toggle('noR', !SIDE.r);
