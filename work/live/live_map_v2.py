@@ -88,6 +88,15 @@ def multi_rooms(rooms, zf=()):
         o['bb'] = list(fp) if o['bb'] is None else [min(o['bb'][0], fp[0]), max(o['bb'][1], fp[1]), min(o['bb'][2], fp[2]), max(o['bb'][3], fp[3])]
     return [dict(o, fs=sorted(o['fs']), bb=[round(v, 2) for v in o['bb']]) for o in by.values() if len(o['fs']) > 1]
 
+def wall_marks(blockers):
+    """家族配置里标了 mark 的封墙（秦陵：门口被石头堵死）-> [{'f', 'a': [x, z], 'b': [x, z]}]，前端在门口画醒目的“堵死”标记"""
+    mk = {i for i, w in RD.geom_walls().items() if w.get('mark')}; out = []
+    for b in blockers:
+        if b.get('pid') not in mk or b.get('f') is None or not b['k'].startswith('door'): continue
+        (p, q), = ST.door_lines([b], BM.HALF, BM.DOOR_W)
+        out.append({'f': b['f'], 'a': [round(p[0], 2), round(p[1], 2)], 'b': [round(q[0], 2), round(q[1], 2)]})
+    return out
+
 def room_fp(r):
     """房间记录 -> 占地 (x0, x1, z0, z1)，世界坐标"""
     cw, ch = CELLS[r['name']]
@@ -743,6 +752,8 @@ def set_layout_floors(msg, raw=None, src='live'):
                        'marks': marks, 'sprites': sprite_info(), 'spaceId': space,
                        'rooms': len({r['id'] for r in rooms}), 'base': None, 'floors': fl,
                        'stairs': stairs, 'stairCost': ST.STAIR_COST, 'mrooms': multi_rooms(rooms, zf), 'rnames': room_names(msg, rooms)}
+        wm = wall_marks(blockers)
+        if wm: GAME.layout['walls'] = wm
         if fog: GAME.layout['fog'] = fog.info()       # 前端据此建迷雾画布；没有这个键 = 不支持迷雾（按钮不出现）
         GAME.layout.update(layout_meta(msg, rooms, True, src, raw))
         GAME.items_dirty = GAME.chest_dirty = True

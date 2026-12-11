@@ -2,6 +2,7 @@
 # 一键启动实时地图（Mac）：找热点接口 → 起抓包 → 起地图服务 → 打开浏览器。再点一次 = 问“打开页面 / 停止”。
 #   work/live/start.sh            启动（已在运行则弹出 打开 / 停止）
 #   work/live/start.sh --stop     停止抓包和服务
+#   work/live/start.sh --restart  只重启地图服务（更新代码后用；抓包不动，不要密码）
 #   work/live/start.sh --status   只打印状态，不弹窗、不启动
 #   work/live/start.sh --install  生成可双击的 “实时地图.app”（放在项目根，可拖进程序坞）
 # 抓包直接写进 logs/pcap/<日期_时刻>.pcap（历史对局自动留档；tcpdump -Z 降权，文件归自己，停止不需要密码）。
@@ -47,8 +48,12 @@ iface() {                        # 热点接口：成员是 apN 的那个 bridge
 
 stop() {
   p=$(srv_pid); [ -n "$p" ] && kill "$p" 2>/dev/null
+  # 抓包进程是降权成自己的（-Z），自己就能杀。TERM 经常不生效（tcpdump 等下一个包才检查退出标志；12-11 那个进程挨了十几次 TERM 都没退，
+  # 于是每次停止都落到下面“要管理员密码”的分支）：TERM 等 2 秒 → 还在就 KILL（-U 逐包落盘，硬杀不丢已写的包）
   for p in $(pgrep -x tcpdump); do kill "$p" 2>/dev/null; done
-  sleep 1
+  for _ in 1 2 3 4; do [ -z "$(cap_pid)" ] && break; sleep 0.5; done
+  for p in $(pgrep -x tcpdump); do kill -9 "$p" 2>/dev/null; done
+  [ -n "$(cap_pid)" ] && sleep 0.5
   if [ -n "$(cap_pid)" ]; then   # 用 sudo 手动起的抓包（root 进程）自己杀不掉
     [ -n "$NO_GUI" ] && say "抓包进程属于 root，停不掉：sudo pkill tcpdump" || \
       osascript -e 'do shell script "pkill -x tcpdump" with administrator privileges' >/dev/null 2>&1
@@ -56,8 +61,17 @@ stop() {
   rm -f "$RUN"; say "已停止"
 }
 
+restart_srv() {                  # 只重启地图服务（改了代码之后用）；抓包不动，所以不需要密码
+  f="$(cap_file)"; [ -z "$f" ] && { say "抓包没在跑，直接启动：$0"; return 1; }
+  p=$(srv_pid); [ -n "$p" ] && kill "$p" 2>/dev/null; sleep 1
+  cd "$ROOT" || return 1
+  nohup "$PY" work/live/live_map_v2.py --follow "$f" --uid $UID_GAME --port $PORT > "$LOGD/server.log" 2>&1 &
+  for _ in $(seq 1 60); do curl -s -o /dev/null "$URL/state" && break; sleep 0.5; done
+  curl -s -o /dev/null "$URL/state" && say "已重启服务 $URL（抓包没动：$f）" || { say "服务没起来，看 $LOGD/server.log"; return 1; }
+}
 case "$1" in
   --stop) stop; exit 0 ;;
+  --restart) restart_srv; exit $? ;;
   --status)
     say "热点接口: $(iface || true)"; say "抓包: pid=$(cap_pid) 文件=$(cap_file)"; say "服务: pid=$(srv_pid) $URL"; exit 0 ;;
   --forget)
@@ -72,8 +86,8 @@ esac
 # ---- 已经在跑：打开页面 / 停止
 if [ -n "$(srv_pid)" ]; then
   if [ -n "$NO_GUI" ]; then say "已在运行 $URL"; exit 0; fi
-  r=$(osascript -e 'button returned of (display dialog "实时地图正在运行。" with title "实时地图" buttons {"停止", "打开页面"} default button 2)' 2>/dev/null)
-  [ "$r" = "停止" ] && stop || open "$URL"
+  r=$(osascript -e 'button returned of (display dialog "实时地图正在运行。" with title "实时地图" buttons {"停止", "重启服务", "打开页面"} default button 3)' 2>/dev/null)
+  case "$r" in 停止) stop ;; 重启服务) restart_srv && open "$URL" ;; *) open "$URL" ;; esac
   exit 0
 fi
 

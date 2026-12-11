@@ -12,7 +12,8 @@
   "  终点房的 sketch：读 qs_endroom_map 包量的——近处 294 个物体的 2%~98% 范围 x 0..94 / z -51..50，王座 QS_QKThrone 在 (72, 0)；实体 yaw=0，金椁在 +78m，方向对得上。没有轨迹核对。",
   "room_names：贴图名关键词 -> 地图上的房间名（直译；巨脸房 / 巨猫房 / 可爱动物房是配置表原名）。pois：实体名 -> 地图上的固定标记。",
   "pois / sketch.pois 的 sprite = maps/prop_render/meta.json 的键（模型俯视图，按真实尺寸画）。王座是从 qs_endroom_map 里名字含 Throne 的 5 个网格单独渲染的（台阶朝 -x = 朝入口，和示意框朝向一致）。",
-  "sketch.img = maps/scene_render/<名>.png（work/roomdb/render_endroom.py 从 qs_endroom_map 渲染：只留 x -6..100 / z ±52 / y -12..9 的三角形，8 px/m）；rel 由渲染的 pivot/ppm 反算。84071 局我的轨迹 3248 点有 99.7% 落在图上有地面的像素。z<0 一半是古代、z>0 一半是现代（现代那半缺贴图，灰色）。pois 的 txt=true 只写字。"
+  "sketch.img = maps/scene_render/<名>.png（work/roomdb/render_endroom.py 从 qs_endroom_map 渲染：只留 x -6..100 / z ±52 / y -12..9 的三角形，8 px/m）；rel 由渲染的 pivot/ppm 反算。84071 局我的轨迹 3248 点有 99.7% 落在图上有地面的像素。z<0 一半是古代、z>0 一半是现代（现代那半缺贴图，灰色）。pois 的 txt=true 只写字。",
+  "walls：门位上的封墙实体（墙体 / 小墙体 / 小墙体2 / 博物馆大小墙体，配置表贴图是图标 ui_icon_TS_BlueWall）。有它 = 这个门口被石头堵死。half 是估的（秦陵房间贴图是实心矩形、门洞量不出来：大墙体 3.0、小墙体 1.6），mark = 另外发给前端画醒目的“堵死”标记（底图上的蓝灰墙线和地面颜色太近，看不出来）。"
  ],
  "layer_h": 15.0,
  "far": [
@@ -109,6 +110,38 @@
    ],
    "ok": "trail",
    "note": "两张贴图 = 1楼 / 2楼，实体标高是上层（-185），所以第 1 张在 -15。84014：实体 100599/100648 y=-185，占地边上的门位 804235 在 -200 和 -185 都有；玩家在两个占地内 1263 个点全在 y≈-200。之前按家族默认（实体=最低层）画成 2楼/3楼，1楼缺一块"
+  }
+ },
+ "walls": {
+  "804200": {
+   "half": 3.0,
+   "w": 1.2,
+   "red": false,
+   "mark": true
+  },
+  "804201": {
+   "half": 3.0,
+   "w": 1.2,
+   "red": false,
+   "mark": true
+  },
+  "804202": {
+   "half": 1.6,
+   "w": 1.2,
+   "red": false,
+   "mark": true
+  },
+  "804203": {
+   "half": 1.6,
+   "w": 1.2,
+   "red": false,
+   "mark": true
+  },
+  "804235": {
+   "half": 1.6,
+   "w": 1.2,
+   "red": false,
+   "mark": true
   }
  }
 }

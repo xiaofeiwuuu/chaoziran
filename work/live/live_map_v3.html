@@ -1916,6 +1916,21 @@ function draw(ts) {
   drawMroomBadges(me); drawMroomPanel(ts, me);
 }
 // 一层的全部内容（标记 / 轨迹 / 箭头 / 楼梯口 / 物品 / 我）。单层视图画 viewFloor；总览里每层调一次（viewFloor、OX/OY 已换成那一层）
+function drawWalls() {          // 堵死的门口（服务端 walls：秦陵的石墙）：橙红粗线 + 中间一个叉。底图上的墙线颜色太淡，这里单独强调
+  if (!L.walls) return;
+  ctx.save(); ctx.lineCap = 'round';
+  for (const w of L.walls) {
+    if (multi() && w.f !== viewFloor) continue;
+    const p = w2s(w.a[0], w.a[1]), q = w2s(w.b[0], w.b[1]), len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (len < 3) continue;
+    for (const [c, lw] of [['rgba(0,0,0,.75)', Math.max(4, len * 0.34)], ['#ff6b4a', Math.max(2, len * 0.2)]]) { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+    if (len >= 12) {
+      const cx = (p[0] + q[0]) / 2, cy = (p[1] + q[1]) / 2, r = Math.min(5, len * 0.22);
+      ctx.strokeStyle = '#1a0d08'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx + r, cy + r); ctx.moveTo(cx + r, cy - r); ctx.lineTo(cx - r, cy + r); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
 function drawRoomNames() {      // 特殊房间的名字（服务端 rnames，家族配置驱动）：淡淡地写在房间中央，画在标记下面
   if (!L.rnames) return;
   ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1951,7 +1966,7 @@ function drawSketch() {         // 画不出来的房间（终点房：配置里
   ctx.restore();
 }
 function drawLayer(ts, me) {
-  drawSketch(); drawRoomNames();
+  drawSketch(); drawWalls(); drawRoomNames();
   // 静态标记（多层关卡只画正在看的这层）
   const held = new Set(items.filter(i => i.st !== 0).map(i => i.id));
   const mk = {}; for (const k in L.marks) { const src = k === 'site' ? sites() : L.marks[k]; mk[k] = multi() ? src.filter(m => onFloor(m.f)) : src; }
