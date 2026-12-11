@@ -496,7 +496,9 @@ let EX = {on: false, sel: null, cur: null};
 let exRoute = null, exTxt = null, exBtn = null;
 const EXC = '#35e0ff';
 // 机关点位（祭坛 / 面具台 / 八卦阵 / 传送点 …，旧服务端没有这类）+ 祭坛指路（天宫按钮）
-const sites = () => (L && L.marks.site) || [];
+// 名字带“生成点”的（秦陵的“传送球生成点”）不显示：游戏自己的地图上没有这些点（用户对照游戏内地图确认），它只是某种东西可能刷出来的位置。?spawn=1 可以看
+const SPAWN_SHOW = new URLSearchParams(location.search).has('spawn');
+const sites = () => { if (!L || !L.marks.site) return []; if (SPAWN_SHOW) return L.marks.site; return L._sites || (L._sites = L.marks.site.filter(m => !/生成点/.test(m.n || ''))); };
 const SITE = {altar: {c: '#ffb84d', g: '祭'}, mask: {c: '#ff8fd8', g: '面'}, bagua: {c: '#e6e9ef', g: '☯'}, tp: {c: '#b98cff', g: '传'}, back: {c: '#b98cff', g: '回'}, lamp: {c: '#ffe27a', g: '灯'}};
 SITE.slamp = {c: '#ffd27a', g: '灯'};
 const TPC = '#b98cff', PGC = '#d9a6ff', HIDC = '#ff9d4d';
