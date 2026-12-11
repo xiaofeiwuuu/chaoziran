@@ -1,7 +1,7 @@
 {
  "spaceId": 94068,
  "time": "2026-12-11 17:09:55",
- "source": "/private/tmp/claude-501/s/129855843032/scratchpad/qs.pcap",
+ "source": "logs/pcap/2026-12-11_1622.pcap",
  "map": "云南虫谷",
  "family": "YN",
  "style": "多层（按 y 聚类）",
@@ -48,7 +48,7 @@
   "dragon": 0,
   "shop": 1,
   "jar": 44,
-  "mech": 18,
+  "mech": 36,
   "gate": 6,
   "site": 20
  },

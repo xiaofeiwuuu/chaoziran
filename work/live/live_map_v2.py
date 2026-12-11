@@ -223,6 +223,7 @@ for _r in cfg_records('UGC2ItemConfig'):
     _i = (_r.get(1) or [None])[0]; _a = (_r.get(18) or [None])[0]; _n = (_r.get(2) or [None])[0]
     if isinstance(_i, int) and isinstance(_a, str): ITEM_ACT[_i] = _a
     if isinstance(_i, int) and isinstance(_n, str): ITEM_NAME2[_i] = _n
+FAKE_PID = {pid for pid, pf in RD.PREFAB.items() if pf['kind'] == 181}      # 假物品：120xxx 系列 34 种，每种都有同名真品（100xxx）。秦陵 84071 实测：不能捡（没有 PickUp / 入柜属性），出现 120 s 后自己消失
 MIMIC_PID = {pid for pid, pf in RD.PREFAB.items() if '宝箱怪' in pf['name'] and '空碰撞' not in pf['name']}
 POI_NAMES = {}                        # 实体名 -> {'n' 显示名, 'g' 图标字, 'tip'}：各家族几何配置 pois 的并集（地图上值得标出来的固定物件，如秦陵的龙珠房大棺椁）
 EXTRA_SPRITES = set(); CAB_SPRITE = '11004'
@@ -988,6 +989,7 @@ def _apply_item(g, rid, lid, attrs, ts):
             v = _vals(a)
             if v and v[0] >= 2 and m['lid'] not in g.dug:
                 g.dug.add(m['lid']); g.chest_dirty = True
+    if g.ent.get(m['lid']) in FAKE_PID: g.chest_dirty = True
     if g.ent.get(m['lid']) in NUO_PID: _nuo_seen(g, rid, m, ts)
     # 宝箱实体出现了 -> 它对应的布局宝箱 / 生成点记为“确认有箱”
     if 'ck' not in m:      # 是不是箱子：模板 prefab 的类型是 49（古蜀 / 精绝 / 昆仑 / 虫谷宝椁、金椁都是）。属性 23 走近了才发，不能靠它
@@ -1104,7 +1106,7 @@ def _apply_gone(g, rid, ts):
         g.panel_gone.append((m['x'], m['z'])); g.chest_dirty = True
         print('[door] 终点房门板被打开 (%.0f, %.0f)：红门可以进了' % (m['x'], m['z']), flush=True)
         return
-    if m.get('to'): g.chest_dirty = True
+    if m.get('to') or g.ent.get(m.get('lid')) in FAKE_PID: g.chest_dirty = True
     if rid in g.nuo: _nuo_gone(g, rid, m, ts)
     if m.get('dead') or m.get('nospawn'):      # 被服务器移除的布局实体 / 生成点（不是被人开掉的）：记成“隐藏 / 未刷出”
         hid = m['lid'] if (m.get('lid') is not None and m['lid'] not in g.tpl) else _spawn_chest(g, m)
@@ -1233,6 +1235,7 @@ def items_snapshot(g):
         # 只认服务器下发的 ObjValue：随身装备（琵琶/铲子等）没有该属性，配置表里的数是商店价，不算战利品
         v = m.get('val'); src = 'pkt'
         if not v or v <= 0: continue
+        if pid in FAKE_PID: continue                   # 假物品不进物品列表 / 总额 / 指路，另在 dyn.fakes 里给前端打叉
         holder = m.get('holder') or 0
         st = 2 if m.get('cab') else (1 if holder else 0)   # 0 地上  1 被拿着  2 已入柜
         out.append({'id': rid, 'pid': pid, 'n': DB.name.get(pid) or ('#%s' % pid), 'v': v,
@@ -1253,7 +1256,9 @@ def dyn_snapshot(g):
             t = m['to']; balls.append({'id': rid, 'n': (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('name', '传送球'), 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z'])),
                                        'to': {'x': round(t[0], 1), 'z': round(t[2], 1), 'f': fl(t)}})
     doors = [d['id'] for d in (g.layout or {}).get('marks', {}).get('site', []) if d.get('n') == REDDOOR_NAME and any(math.hypot(d['x'] - x, d['z'] - z) < 4 for x, z in g.panel_gone)]
-    return {'balls': sorted(balls, key=lambda b: b['id']), 'dopen': sorted(doors), 'cab': sorted(c for c in g.cab_open if c is not None),
+    fakes = [{'id': rid, 'n': DB.name.get(g.ent.get(m['lid'])) or '?', 'v': m.get('val') or 0, 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z']))}
+             for rid, m in sorted(g.mv.items()) if g.ent.get(m.get('lid')) in FAKE_PID and 'x' in m and abs(m['x']) < 5000 and not m.get('dead')]
+    return {'fakes': fakes, 'balls': sorted(balls, key=lambda b: b['id']), 'dopen': sorted(doors), 'cab': sorted(c for c in g.cab_open if c is not None),
             'mimic': [{'id': r, 'x': round(p[0], 1), 'z': round(p[2], 1), 'f': fl(p)} for r, p in sorted(g.mimic.items())]}
 
 def chest_snapshot(g):

@@ -1877,6 +1877,13 @@ function drawLayer(ts, me) {
     ctx.fillStyle = '#c9a2ff'; ctx.beginPath(); ctx.moveTo(sx, sy + r * .45); ctx.lineTo(sx - r * .45, sy - r * .3); ctx.lineTo(sx + r * .45, sy - r * .3); ctx.closePath(); ctx.fill(); ctx.restore();
     label('落点 ← ' + (b.f != null ? flLabel(b.f) : '') + '传送球', sx, sy + r + 1, '#d9c2ff', 12, true);
   }
+  for (const b of DYN.fakes || []) {            // 假物品（看着是金物品，捡不了，120 s 后消失）：灰底红叉 + “假·名字”
+    if (multi() && !onFloor(b.f)) continue;
+    const [sx, sy] = w2s(b.x, b.z), r = 9;
+    ctx.save(); ctx.fillStyle = 'rgba(30,32,40,.9)'; ctx.strokeStyle = '#ff5d5d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx - 5, sy - 5); ctx.lineTo(sx + 5, sy + 5); ctx.moveTo(sx + 5, sy - 5); ctx.lineTo(sx - 5, sy + 5); ctx.stroke(); ctx.restore();
+    label('假·' + b.n, sx, sy + r + 1, '#ff8a8a', 12, true);
+  }
   for (const b of DYN.mimic || []) {            // 宝箱怪（伪装成宝箱的怪）：红色警示
     if (multi() && !onFloor(b.f)) continue;
     const [sx, sy] = w2s(b.x, b.z);

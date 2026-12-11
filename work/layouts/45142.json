@@ -1,7 +1,7 @@
 {
  "spaceId": 45142,
  "time": "2026-12-11 16:50:01",
- "source": "/private/tmp/claude-501/s/129855843032/scratchpad/qs.pcap",
+ "source": "logs/pcap/2026-12-11_1622.pcap",
  "map": "精绝古城",
  "family": "UN",
  "style": "多层（按 y 聚类）",
@@ -43,7 +43,7 @@
   "dragon": 0,
   "shop": 1,
   "jar": 47,
-  "mech": 1,
+  "mech": 22,
   "gate": 4,
   "site": 0
  },

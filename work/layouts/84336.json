@@ -1,7 +1,7 @@
 {
  "spaceId": 84336,
  "time": "2026-12-11 17:20:23",
- "source": "/private/tmp/claude-501/s/129855843032/scratchpad/qs.pcap",
+ "source": "logs/pcap/2026-12-11_1622.pcap",
  "map": "秦陵龙宫",
  "family": "QS",
  "style": "多层（按 y 聚类）",
@@ -58,9 +58,9 @@
   "dragon": 0,
   "shop": 1,
   "jar": 56,
-  "mech": 1,
+  "mech": 26,
   "gate": 4,
-  "site": 24
+  "site": 25
  },
  "room_types": {
   "QS_LargeHallwayModern02_Map (804037)": 20,
@@ -86,7 +86,7 @@
   "QS_EndRoom_Map(804003)": 1
  },
  "warn": [
-  "几何靠推测（没有轨迹 / 门位佐证）: QS_EndRoomModern_Map, QS_StartRoom_Map"
+  "几何靠推测（没有轨迹 / 门位佐证）: QS_EndRoomModern_Map"
  ],
  "entities": 2274,
  "preview": "work/layouts/84336_preview.png"
