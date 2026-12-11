@@ -253,6 +253,10 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
 #chest-list .it .d{font-size:13px;font-weight:700;color:var(--txt)}
 #h-near{display:none!important}
 /* 宝箱也用卡片（和物品一样：图 + 字），每段一个 3 列网格 */
+#cstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:2px 0 7px}
+#cstat div{padding:5px 4px 6px;border:1px solid var(--line2);border-radius:8px;background:rgba(0,0,0,.18);text-align:center;font-size:11px;color:var(--dim);line-height:14px}
+#cstat b{display:block;font-size:22px;line-height:26px;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}
+#cstat .g b{color:var(--gold)}#cstat small{font-size:11px;color:var(--dim);font-weight:400}
 #chest-list .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #chest-list .cgrid .it{position:relative;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:1px;min-height:0;padding:6px 3px 5px;white-space:normal;text-align:center;background:linear-gradient(180deg,rgba(var(--tc,255,207,64),.18),rgba(0,0,0,.14));border-color:rgba(var(--tc,255,207,64),.6)}
 #chest-list .cgrid .it .st{width:40px;height:40px}
@@ -363,6 +367,7 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
   <section id="chest-box" class="card gold" style="display:none">
     <h4 class="fold" data-k="chest" title="点击折叠 / 展开；点某一行 = 切到那层并居中"><span>宝箱</span><span id="chest-sum" class="sum"></span></h4>
     <div class="fbody">
+      <div id="cstat"><div><b id="cs-n">–</b>确定的宝箱</div><div><b id="cs-o">–</b>已开</div><div class="g" title="我手上拿着的物品总价；小字是已经入柜的"><b id="cs-w">–</b><span id="cs-c">我手上</span></div></div>
       <div id="h-near"></div>
       <div id="nuo-row" style="display:none"></div>
       <div id="chest-list"></div>
@@ -2148,6 +2153,7 @@ function renderNext() {
   if (dist._h !== d) { dist._h = d; dist.innerHTML = d; }
   dist.style.color = n && n.kind === 'purple' ? 'var(--purple)' : n && n.kind === 'exit' ? 'var(--cyan)' : 'var(--gold)';
   if (ic._u !== img) { ic._u = img; ic.style.backgroundImage = img ? `url(${img})` : 'none'; }
+  if ($('cs-w')._v !== w.hand + '/' + w.cab) { $('cs-w')._v = w.hand + '/' + w.cab; $('cs-w').textContent = '¥' + fmt(w.hand); $('cs-c').textContent = w.cab ? `我手上 · 入柜 ¥${fmt(w.cab)}` : '我手上'; }
   const wt = `手上 <b>¥${fmt(w.hand)}</b> · 入柜 <b>¥${fmt(w.cab)}</b>`; if ($('nx-wallet')._h !== wt) { $('nx-wallet')._h = wt; $('nx-wallet').innerHTML = wt; }
   const bar = $('nx-bar'); bar.style.display = QUOTA > 0 ? 'block' : 'none';
   if (QUOTA > 0) { bar.firstElementChild.style.width = Math.min(100, w.all / QUOTA * 100) + '%'; bar.classList.toggle('short', w.all < QUOTA); bar.title = `已有 ¥${fmt(w.all)} / 目标 ¥${fmt(QUOTA)}`; }
@@ -2300,6 +2306,7 @@ function renderChests() {
   const nOpen = rows.filter(r => r.op).length, nDuo = rows.filter(r => r.m.duo).length;
   const nHid = rows.filter(r => r.hd).length, nUns = rows.filter(r => unsure(r.m)).length;
   const nNo = ((L && L.marks.chest) || []).filter(noBox).length, nReal = rows.filter(r => r.sec === 0).length, nClosed = rows.filter(r => r.sec === 0 && !r.op).length;
+  { const cf = rows.filter(r => !unsure(r.m) && !r.hd), o = cf.filter(r => r.op).length; $('cs-n').textContent = cf.length; $('cs-o').innerHTML = `${o}<small> / ${cf.length}</small>`; }
   $('chest-sum').innerHTML = `有箱 <b>${nReal}</b>` + (nUns ? ` / 待定 ${nUns}` : '') + (nNo ? ` · 排除 ${nNo}` : '');
   $('chest-sum').title = `已刷出（实际）${nReal} 口，其中未开 ${nClosed}；刷新点（可能）${nUns}` + (nNo ? `；本局没刷 ${nNo}` : '') + (nHid ? `；隐藏 ${nHid}` : '') + (nDuo ? `；双人棺 ${nDuo}` : '') + (boxTot ? `。服务器开局下发 ${boxTot} 口箱，还有 ${boxPend} 口没给坐标` : '');
   const groups = chestGroups(rows);
