@@ -14,7 +14,8 @@
   "pois / sketch.pois 的 sprite = maps/prop_render/meta.json 的键（模型俯视图，按真实尺寸画）。王座是从 qs_endroom_map 里名字含 Throne 的 5 个网格单独渲染的（台阶朝 -x = 朝入口，和示意框朝向一致）。",
   "sketch.img = maps/scene_render/<名>.png（work/roomdb/render_endroom.py 从 qs_endroom_map 渲染：只留 x -6..100 / z ±52 / y -12..9 的三角形，8 px/m）；rel 由渲染的 pivot/ppm 反算。84071 局我的轨迹 3248 点有 99.7% 落在图上有地面的像素。z<0 一半是古代、z>0 一半是现代（现代那半缺贴图，灰色）。pois 的 txt=true 只写字。",
   "walls：门位上的封墙实体（墙体 / 小墙体 / 小墙体2 / 博物馆大小墙体，配置表贴图是图标 ui_icon_TS_BlueWall）。有它 = 这个门口被石头堵死。half 是估的（秦陵房间贴图是实心矩形、门洞量不出来：大墙体 3.0、小墙体 1.6），mark = 另外发给前端画醒目的“堵死”标记（底图上的蓝灰墙线和地面颜色太近，看不出来）。",
-  "wall_rgb / wall_tol：墙在房间贴图里的颜色（RGB）和容差（三通道差的绝对值之和）。秦陵 31 张贴图几乎全不透明（墙和地面都画了），外圈 4px 里这个颜色占 41%~96%（其余是门洞），内部 2%~18%。只给寻路用：按颜色建墙体掩膜，墙格不可走；不进迷雾 / 连通分区 / 底图。"
+  "wall_rgb / wall_tol：墙在房间贴图里的颜色（RGB）和容差（三通道差的绝对值之和）。秦陵 31 张贴图几乎全不透明（墙和地面都画了），外圈 4px 里这个颜色占 41%~96%（其余是门洞），内部 2%~18%。只给寻路用：按颜色建墙体掩膜，墙格不可走；不进迷雾 / 连通分区 / 底图。",
+  "walls 的 fit：不按 half 画线，改由 basemap._fit_wall 在图上找门洞缺口并用旁边墙的颜色 / 粗细补齐（需要家族的 wall_rgb）；找不到墙行才退回画 half × w 的线。mark（前端另画标记）已停用。"
  ],
  "layer_h": 15.0,
  "far": [
@@ -116,33 +117,33 @@
  "walls": {
   "804200": {
    "half": 3.0,
-   "w": 1.2,
+   "w": 0.3,
    "red": false,
-   "mark": true
+   "fit": true
   },
   "804201": {
    "half": 3.0,
-   "w": 1.2,
+   "w": 0.3,
    "red": false,
-   "mark": true
+   "fit": true
   },
   "804202": {
    "half": 1.6,
-   "w": 1.2,
+   "w": 0.3,
    "red": false,
-   "mark": true
+   "fit": true
   },
   "804203": {
    "half": 1.6,
-   "w": 1.2,
+   "w": 0.3,
    "red": false,
-   "mark": true
+   "fit": true
   },
   "804235": {
    "half": 1.6,
-   "w": 1.2,
+   "w": 0.3,
    "red": false,
-   "mark": true
+   "fit": true
   }
  },
  "wall_rgb": [

@@ -15,21 +15,16 @@
   },
   {
    "label": "B1",
-   "y": -170.0,
-   "rooms": 3
-  },
-  {
-   "label": "B2",
    "y": -185.0,
    "rooms": 15
   },
   {
-   "label": "B3",
+   "label": "B2",
    "y": -200.0,
-   "rooms": 48
+   "rooms": 51
   },
   {
-   "label": "B4",
+   "label": "B3",
    "y": -215.0,
    "rooms": 5
   },
@@ -79,8 +74,7 @@
   "QS_EndRoom_Map(804003)": 1
  },
  "warn": [
-  "几何靠推测（没有轨迹 / 门位佐证）: QS_EndRoomModern_Map",
-  "几何配置里还没有的房型（按贴图尺寸 + 家族默认摆，跑 work/roomdb/calib_geom.py 核对）: QS_Terracotta_Map"
+  "几何靠推测（没有轨迹 / 门位佐证）: QS_EndRoomModern_Map"
  ],
  "entities": 2422,
  "preview": "work/layouts/84014_preview.png"

@@ -569,7 +569,7 @@ def floor_layers(rooms, blockers, f):
         if b['k'].startswith('ov:'):
             rs.append({'id': None, 'name': b['k'][3:], 'x': b['x'], 'z': b['z'], 'yaw': b['yaw']})
         else:
-            bl.append({k: b[k] for k in ('pid', 'k', 'x', 'z', 'yaw', 'h', 'w') if k in b})
+            bl.append({k: b[k] for k in ('pid', 'k', 'x', 'z', 'yaw', 'h', 'w', 'fit') if k in b})
     return rs, bl
 
 def bounds_floors(rooms, marks):
@@ -729,7 +729,7 @@ def set_layout_floors(msg, raw=None, src='live'):
                 PXW = 8; X0, X1, Z0, Z1 = bb; k = PXW / FG.CELL
                 gw, gh = int(math.ceil((X1 - X0) / FG.CELL)), int(math.ceil((Z1 - Z0) / FG.CELL))
                 T = np.array([[k, 0, -X0 * k], [0, -k, Z1 * k], [0, 0, 1.]])
-                bgr, al = BM.compose(floor_layers(rooms, blockers, f)[0], [], T, gw * PXW, gh * PXW)
+                bgr, al = BM.compose(*floor_layers(rooms, blockers, f), T, gw * PXW, gh * PXW)       # 带封墙：补上的门洞也算墙
                 d = np.abs(bgr.astype(np.int16) - np.array(wrgb[::-1], np.int16)).sum(-1)
                 w = ((d < (RD.GEOM[fam].get('wall_tol', 45))) & (al > 0.5)).astype(np.uint8)
                 return (w.reshape(gh, PXW, gw, PXW).sum(axis=(1, 3)) >= PXW).astype(np.uint8)

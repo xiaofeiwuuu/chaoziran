@@ -50,6 +50,7 @@ ARM, HALF, DOOR_W = 2.95, 3.35, 0.4
 WALL_BLUE, WALL_RED = (140, 128, 115, 255), (116, 118, 127, 255)   # BGRA
 
 WALL_HALF = {}                                        # 通用封墙 prefab -> 墙线半长（米）；没登记的用 HALF
+WALL_FIT = {}                                         # 封墙 prefab -> [r, g, b, 容差]：不画估出来的线，改成在图上找门洞缺口、用旁边墙的颜色和粗细补齐（秦陵）
 WALL_W = {}                                           # 封墙 prefab -> 墙线宽（米）。登记了的：线居中压在实体位置上（两侧房间贴图的门洞缺口一起盖住）；没登记的照旧（DOOR_W，偏向门内侧）
 
 def blocker_kinds(cfg_records):
@@ -70,6 +71,10 @@ def blocker_kinds(cfg_records):
     for i, w in RD.geom_walls().items():              # 家族几何配置里登记的封墙（昆仑秘境：贴图是图标 ui_icon_TS_BlueWall，上面的规则认不出）
         out[i] = 'door' + ('R' if w.get('red') else 'B'); WALL_HALF[i] = w.get('half', HALF)
         if w.get('w'): WALL_W[i] = w['w']
+    for d in RD.GEOM.values():
+        if d.get('wall_rgb'):
+            for i, w in d.get('walls', {}).items():
+                if w.get('fit'): WALL_FIT[int(i)] = list(d['wall_rgb']) + [int(d.get('wall_tol', 45))]
     if not out: out = {i: 'area' for i in HIDE_FALLBACK}
     return out
 
@@ -85,6 +90,7 @@ def extract_blockers(msg, kinds, v3, with_y=False):
         if with_y: out[-1]['y'] = round(p[1], 2)       # 多层关卡按 y 归层；旧关卡不带（缓存键不变）
         if pid in WALL_HALF: out[-1]['h'] = WALL_HALF[pid]   # 只有通用封墙带（地宫的封堵实体不带，缓存键不变）
         if pid in WALL_W: out[-1]['w'] = WALL_W[pid]
+        if pid in WALL_FIT: out[-1]['fit'] = WALL_FIT[pid]
     return out
 
 def room_T(r):
@@ -119,6 +125,31 @@ def _prep_overlays(rooms, bg):
         im = core.tile(n)[0]; dark = (im[:, :, :3].max(2) < 60) & (im[:, :, 3] > 0)
         im[dark, :3] = bg; _OV_DONE.add(n)
 
+def _fit_wall(out, alpha, b, T, reach=6.3, side=0.9, min_gap=0.5):
+    """把一个门洞补成墙：沿墙线方向（过封墙实体、垂直于朝向）在两侧 side 米内逐行找“墙行”（这一行里墙色像素够多），
+    每个墙行里把过中心的那段缺口用该行墙色的中位数填上。结果 = 和两边的墙同色同粗细。一行墙都没找到返回 False（调用方退回画线）"""
+    H, W = out.shape[:2]; rgb = np.array(b['fit'][:3][::-1], np.int16); tol = b['fit'][3]
+    t = np.deg2rad(b['yaw']); f = np.array([np.sin(t), np.cos(t)]); tg = np.array([f[1], -f[0]])
+    c = np.array(_pt(T, np.array([b['x'], b['z']]))); dt = np.array(_pt(T, np.array([b['x'], b['z']]) + tg)) - c; dn = np.array(_pt(T, np.array([b['x'], b['z']]) + f)) - c
+    s = float(np.hypot(*dt)) or 1.0; dt = dt / s; dn = dn / (float(np.hypot(*dn)) or 1.0)
+    n = int(reach * s); js = np.arange(-n, n + 1); done = False
+    for o in range(-int(side * s), int(side * s) + 1):
+        xs = np.rint(c[0] + dt[0] * js + dn[0] * o).astype(int); ys = np.rint(c[1] + dt[1] * js + dn[1] * o).astype(int)
+        ok = (xs >= 0) & (xs < W) & (ys >= 0) & (ys < H)
+        if ok.sum() < len(js) * 0.6: continue
+        px = out[ys[ok], xs[ok]].astype(np.int16); wl = np.zeros(len(js), bool)
+        wl[ok] = (np.abs(px - rgb).sum(1) < tol) & (alpha[ys[ok], xs[ok]] > 0.5)
+        if wl.sum() < len(js) * 0.25 or wl[n]: continue             # 不是墙行 / 中心本来就是墙
+        l = n
+        while l > 0 and not wl[l - 1]: l -= 1
+        r = n
+        while r < 2 * n and not wl[r + 1]: r += 1
+        if l == 0 or r == 2 * n or (r - l + 1) < min_gap * s: continue   # 缺口一直开到尽头：不是门洞（走廊敞口另算）
+        seg = np.zeros(len(js), bool); seg[l:r + 1] = True; seg &= ok
+        col = np.median(out[ys[wl & ok], xs[wl & ok]], axis=0).astype(np.uint8)
+        out[ys[seg], xs[seg]] = col; done = True
+    return done
+
 def compose(rooms, blockers, T, W, H, bg=(20, 16, 14), rules=True):
     """返回 (BGR uint8, alpha float 0..1)。T: 世界(x,z,1) -> 画布像素"""
     _prep_overlays(rooms, bg)
@@ -141,6 +172,7 @@ def compose(rooms, blockers, T, W, H, bg=(20, 16, 14), rules=True):
         lw = max(2, int(round(DOOR_W * T[0, 0]))); ln = np.zeros((H, W, 3), np.uint8); lm = np.zeros((H, W), np.uint8)
         for b in blockers:
             if not b['k'].startswith('door'): continue
+            if b.get('fit') and _fit_wall(out, alpha, b, T): continue
             t = np.deg2rad(b['yaw']); f = np.array([np.sin(t), np.cos(t)]); tg = np.array([f[1], -f[0]])
             p = np.array([b['x'], b['z']]) - (0 if 'w' in b else f * DOOR_W / 2)
             a, c = [tuple(int(v) for v in _pt(T, p + s * tg * b.get('h', HALF)).round()) for s in (-1, 1)]

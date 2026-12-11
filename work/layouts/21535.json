@@ -1,0 +1,38 @@
+{
+ "spaceId": 21535,
+ "time": "2026-12-11 22:10:05",
+ "source": "logs/pcap/2026-12-11_1622.pcap",
+ "map": "蜀道入口",
+ "family": "DG",
+ "style": "蜀道式（门连接表）",
+ "doors": 31,
+ "rooms": 28,
+ "floors": null,
+ "stairs": 0,
+ "marks": {
+  "chest": 2,
+  "trap": 4,
+  "entrance": 2,
+  "mound": 10,
+  "dragon": 1,
+  "shop": 1,
+  "jar": 10,
+  "mech": 0,
+  "gate": 2,
+  "site": 0
+ },
+ "room_types": {
+  "DG_PassageD(800009)": 14,
+  "DG_PassageB(800007)": 6,
+  "DG_PlatformRoom(800013)": 3,
+  "DG_MainRoom(800004)": 1,
+  "DG_Nuclear(800005)": 1,
+  "DG_Stash(800015)": 1,
+  "DG_ComputerRoom(800001)": 1,
+  "DG_PassageA(800006)": 1
+ },
+ "unknown_room_prefabs": {},
+ "warn": [],
+ "entities": 1327,
+ "preview": "work/layouts/21535_preview.png"
+}
