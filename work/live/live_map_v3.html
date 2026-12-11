@@ -474,7 +474,7 @@ const fogShade = document.createElement('canvas');   // 屏幕大小的遮罩层
 const FOG_FEAT = new URLSearchParams(location.search).get('fog') === '1';      // 迷雾功能已按要求去掉（按钮、遮罩、探索百分比都不显示）；URL 加 ?fog=1 还能临时打开
 const hasFog = () => FOG_FEAT && !!(multi() && L.fog);
 // 楼梯（布局带 stairs 数组时才有）+ 指向宝箱的箭头
-const STAIR_UP = '#6cc5ff', STAIR_DN = '#6cc5ff';       // 上楼 / 下楼统一一个颜色（靠字区分），以前下楼是橙色
+const STAIR_UP = '#6cc5ff', STAIR_DN = '#ffa94d';       // 只有两种：上楼 = 蓝，下楼 = 橙（所有楼梯口一致，不再每条楼梯一个颜色）
 // on 总开关；mode all=每个宝箱都画（最近的加粗，其余半透明）/ near=只画最近的；opened 已开的宝箱也指；fog 迷雾开着时未探索处的宝箱也指
 let AR = {on: false, mode: 'all', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
 // 出口指路：on 开关；sel = 指定去哪个出口（布局实体 id），null = 自动选最近的；cur = 当前实际指向的那个
@@ -1366,7 +1366,7 @@ function ovLinkGeom() {
 function ovDrawLinks() {       // 线画在底图之上、标记之下
   const act = hoverPair || selPair;
   for (const k of ovLinks) {
-    const on = act === k.st; if (!on) continue;      // 楼梯连线默认不画（太乱）：只有鼠标停在 / 点中某个楼梯口时画它那一条
+    const on = act === k.st; if (!on) continue; k.col = hovStair && hovStair.stair === k.st ? (hovStair.o.f < hovStair.f ? STAIR_UP : STAIR_DN) : k.col;      // 线的颜色跟着鼠标停的那个口（上楼蓝 / 下楼橙）。楼梯连线默认不画（太乱）：只有鼠标停在 / 点中某个楼梯口时画它那一条
     ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = on ? 1 : act ? 0.22 : 0.8;
     for (const [c, w] of [['rgba(0,0,0,.65)', on ? 8 : 5], [k.col, on ? 4 : 2.2]]) {
       ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(k.A[0], k.A[1]); ctx.bezierCurveTo(k.C1[0], k.C1[1], k.C2[0], k.C2[1], k.B[0], k.B[1]); ctx.stroke();
