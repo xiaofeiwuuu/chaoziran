@@ -1212,7 +1212,7 @@ for (const n of ['ui_icon_minimap2_rukou', 'ui_icon_minimap2_baoxiang_opened', '
 // 所有带房间的楼层从高到低排成一排（或一列），每层按自己的包围盒裁出来，只沿排布方向平移：
 // 另一个方向仍是同一条世界坐标轴，所以上下层同一位置的东西在屏幕上对齐，楼梯连线近似水平（竖排时近似竖直）。
 const PAIR_COL = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#60a5fa', '#f87171', '#2dd4bf', '#e879f9'];
-const OV_GAP = 132, OV_GAP_COL = 84, OV_HEAD = 30;   // 层间距（“适应窗口”缩放下的屏幕 px：横排要放得下“B3-1 ↔ B2-2”）；层标题占的高度
+const OV_GAP = 22, OV_GAP_COL = 40, OV_HEAD = 30;   // 层间距（“适应窗口”缩放下的屏幕 px。楼梯连线默认不画之后不用再给连线标签留地方，层与层挨着放；竖排要留出层标题）；层标题占的高度
 const FONT = '-apple-system,"PingFang SC",sans-serif';
 const THEME_BG = '#2b303b', THEME_MAP = '#232832';      // 页面底色 / 地图块底色（和 CSS 的 --bg / --map 一致）
 function useFloor(f) { const s = OV && ovL && ovL.slots[f]; OX = s ? s.ox : 0; OY = s ? s.oy : 0; }
@@ -1249,7 +1249,7 @@ function ovBuild() {           // 排版：横排 / 竖排各算一次“适应�
     const sum = R.reduce((t, r) => t + r[m], 0), lo = Math.min(...R.map(r => r[c0])), hi = Math.max(...R.map(r => r[c0] + r[c]));
     const s = Math.max(0.01, Math.min((am - (n - 1) * g) / sum, ac / (hi - lo)));
     // 间距：至少 g 屏幕 px；受另一个方向限制（排布方向有富余）时把富余分给间距，最多 2 倍
-    const gap = n > 1 ? Math.max(g / s, Math.min((am / s - sum) / (n - 1), 2 * g / s)) : 0;
+    const gap = n > 1 ? g / s : 0;                 // 固定间距：有富余也不再摊给间距（各层挨近，整体居中）
     return {row, s, lo, hi, gap};
   };
   const a = cand(true), b = cand(false), best = b.s > a.s * 1.05 ? b : a;
