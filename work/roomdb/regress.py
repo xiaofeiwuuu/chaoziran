@@ -11,7 +11,9 @@ out_path = sys.argv[1]; argv = sys.argv[2:]; sys.argv = sys.argv[:1]
 import live_map_v2 as V
 
 SRC = [ROOT + '/work/capture/info.bin', ROOT + '/work/capture/layout_20773.bin',
-       ROOT + '/work/layouts/40248.bin', '/tmp/live.pcap', ROOT + '/logs/udp.pcap', ROOT + '/work/capture/test.pcap']
+       ROOT + '/work/layouts/40248.bin', ROOT + '/work/layouts/40112.bin', ROOT + '/work/layouts/40256.bin', ROOT + '/work/layouts/40080.bin',
+       ROOT + '/work/layouts/62134.bin',       # 原来是 /tmp/live.pcap（12-10 晚的精绝 x3 + 昆仑），那份抓包 2026-12-11 按用户要求删了，改用提取好的布局
+       ROOT + '/logs/udp.pcap', ROOT + '/work/capture/test.pcap']
 
 def scan_pcap(path):
     got = []; orig = V.set_layout

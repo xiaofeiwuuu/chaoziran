@@ -1248,11 +1248,17 @@ def _hist_scan():
             if p and os.path.exists(p) and os.path.realpath(p) not in [os.path.realpath(q) for q in paths]: paths.append(p)
         files = [{'path': p, 'name': os.path.basename(p), 'live': p == STAT.get('src'), 'games': None} for p in paths]
         with HIST['lock']: HIST['files'] = files
+        # logs/pcap/.hist_from（可选，一行 epoch 秒）：早于它的对局不进目录——用户清掉旧对局后，正在抓的文件里可能还留着那几局
+        try: cut = float(open(ROOT + '/logs/pcap/.hist_from').read().strip())
+        except Exception: cut = 0
+        seen = set()              # 正在抓的文件和它的归档副本内容相同：同一局（spaceId + 布局包时刻）只列一次，先到先得（正在抓的排第一）
         for f in files:
             try: d = HI.index(f['path'], LP.decode_bytes, _hist_meta, CACHE)
             except Exception as e:
                 print('[hist] %s 建目录失败: %r' % (f['name'], e), flush=True); d = {'games': [], 'last': 0}
-            with HIST['lock']: f['games'] = d['games']; f['last'] = d.get('last', 0)
+            gs = [g for g in d['games'] if g['t'] >= cut and (g['space'], int(g['t'])) not in seen]
+            seen.update((g['space'], int(g['t'])) for g in gs)
+            with HIST['lock']: f['games'] = gs; f['last'] = d.get('last', 0)
     finally: HIST['busy'] = False
 def hist_list(rescan):
     """对局目录（后台扫，扫完之前 games = null）。rescan = 打开面板时重扫一遍：没变的文件走缓存，正在抓的只补扫新增部分"""
