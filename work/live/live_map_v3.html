@@ -242,6 +242,15 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 #chest-list .it .n{flex:1 1 auto;min-width:4.5em}#chest-list .it .r{margin-left:auto}#chest-list .it .x2{padding-left:34px}
 #chest-list .it .d{font-size:13px;font-weight:700;color:var(--txt)}
 #h-near{display:none!important}
+/* 宝箱也用卡片（和物品一样：图 + 字），每段一个 3 列网格 */
+#chest-list .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#chest-list .cgrid .it{position:relative;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:1px;min-height:0;padding:6px 3px 5px;white-space:normal;text-align:center;background:linear-gradient(180deg,rgba(var(--tc,255,207,64),.18),rgba(0,0,0,.14));border-color:rgba(var(--tc,255,207,64),.6)}
+#chest-list .cgrid .it .st{width:40px;height:40px}
+#chest-list .cgrid .it .n{flex:none;min-width:0;max-width:100%;font-size:12px;line-height:15px;white-space:normal;overflow:visible}
+#chest-list .cgrid .it .r{margin:0;justify-content:center}#chest-list .cgrid .it .d{min-width:0;text-align:center;font-size:12px}
+#chest-list .cgrid .it .x2{flex:none;padding:0;justify-content:center;flex-wrap:wrap;gap:2px}#chest-list .cgrid .it .x2 .duo{font-size:10px;padding:0 3px;line-height:14px}
+#chest-list .cgrid .it>.duo{position:absolute;right:2px;top:2px;font-size:10px;padding:0 3px;line-height:14px}
+#chest-list .cgrid .it.gone{background:rgba(0,0,0,.12);border-color:var(--line2)}#chest-list .cgrid .it.maybe{background:rgba(0,0,0,.12);border-color:rgba(var(--tc,255,207,64),.45)}
 #chest-list .sec.fl{font-size:12px;color:var(--fg,#ddd);padding-top:8px}#chest-list .sec.fl b{color:var(--gold);margin-right:4px}#chest-list .sec.fl em{font-style:normal;font-weight:700}
 #chest-list .sec{font-size:11px;color:var(--dim);padding:6px 6px 2px;border-top:1px solid var(--line2);margin-top:4px;letter-spacing:.3px}#chest-list .sec:first-child{border-top:none;margin-top:0;color:var(--gold)}
 #chest-list .it.maybe{border-style:dashed;border-color:var(--line2);opacity:.75}#chest-list .it.maybe .st{filter:grayscale(.8)}
@@ -2056,7 +2065,7 @@ function renderChests() {
   box.textContent = ''; chestOrder = chestKey(groups);
   // 每行：状态点（金 = 未开 / 空心灰 = 已开）· 名字 · 需2人红标 ……  楼层 · 距离
   const SEC = ['有箱', '待定（可能有）', '隐藏'], secTip = ['布局里本来就有的箱子，加上已经现身的箱子，加上按朝向确认有箱、只是还没走近的生成点', '朝向相同的几个生成点里只有一部分有箱（标着几率，如“有箱 67%”“红33% 金33%”），走到约 30m 内才知道是哪个；天宫奖励房进去之后才刷', '走近了也没有箱子实体 / 本局的箱子已全部定位在别处 / 开场被服务器移除'];
-  let lastSec = -1, lastFk = null;
+  let lastSec = -1, lastFk = null, grid = null;
   for (const grp of groups) {
     const {m, op, hd, q, nb, sec} = grp.rows[0], many = grp.rows.length;
     const fk = grp.rows[0].fk;
@@ -2074,9 +2083,9 @@ function renderChests() {
         const n = rows.filter(r => r.sec === sec);
         h.className = 'sec'; h.title = secTip[sec]; h.textContent = SEC[sec] + ' ' + (sec === 0 ? `未开 ${n.filter(r => !r.op).length} / ${n.length}` : n.length);
       }
-      box.append(h);
+      box.append(h); grid = document.createElement('div'); grid.className = 'cgrid'; box.append(grid);
     }
-    const d = document.createElement('div'); d.className = 'it' + (op || nb ? ' gone' : '') + (many > 1 ? ' grp' : '') + (unsure(m) ? ' maybe' : ''); d.dataset.id = m.id;   // 合并行没有路程（都是“—”）：不占那一格
+    const d = document.createElement('div'); d.style.setProperty('--tc', TIER[tierOf(m)].rgb); d.className = 'it' + (op || nb ? ' gone' : '') + (many > 1 ? ' grp' : '') + (unsure(m) ? ' maybe' : ''); d.dataset.id = m.id;   // 合并行没有路程（都是“—”）：不占那一格
     d.title = `${cName(m)} · ${chestState(m, op, hd)}` + (hd ? '（开场被服务器移除：等机关触发才出现，或本局不刷）' : parked.has(m.id) ? '（实体位置被停在场外：疑似要先激活机关才现身）' : '') + (multi() && m.f != null ? ` · ${flLabel(m.f)}` : '') + (many > 1 ? ` · 同类 ${many} 个（没有走过去的路线，合并显示）· 点击依次定位` : ' · 点击定位');
     const st = document.createElement('span'); st.className = 'st';
     { const base = m.ic || 'ui_icon_minimap2_baoxiang'; st.style.backgroundImage = `url(/icon/${base}${op ? '_opened' : ''}.png), url(/icon/${base}.png)`; }
@@ -2101,7 +2110,7 @@ function renderChests() {
       if (!OV && multi() && m.f != null && m.f !== viewFloor) pickFloor(m.f);
       centerOn(m.x, m.z, 0.6, m.f); flash = {f: m.f, x: m.x, z: m.z, until: performance.now() + 2400};
     };
-    box.append(d);
+    (grid || box).append(d);
   }
 }
 // 距离每 0.5s 原地刷新；只有顺序变了才重建 DOM（免得正要点的那行跳走）
