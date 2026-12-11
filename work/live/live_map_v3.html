@@ -791,6 +791,7 @@ function tickFloor() {         // 手动保持到期 -> 切回自己所在层
 }
 // ---------------------------------------------------------------- 楼梯 / 指向宝箱
 // 楼梯口列表：每条楼梯两个口（下层口 k=0 / 上层口 k=1）。o = 对面那个口的原始数据，oe = 对面那个口的节点
+const stairS = e => { const p = w2s(e.x, e.z); p[0] += e.dx || 0; return p; };      // 楼梯口的屏幕位置（含错开量）
 function stairEnds() {
   if (!L || !L.stairs) return [];
   if (!L._ends) {
@@ -801,6 +802,12 @@ function stairEnds() {
     if (out.some(e => e.tag == null)) {
       const by = {}; for (const e of out) (by[e.f] = by[e.f] || []).push(e);
       for (const k in by) by[k].sort((a, b) => (b.z - a.z) || (a.x - b.x) || (a.stair.id - b.stair.id)).forEach((e, i) => { e.n = i + 1; e.tag = flLabel(e.f) + '-' + (i + 1); });
+    }
+    // 同一层、同一位置的几个楼梯口（戏楼中间那层：上楼和下楼都取房间中心）会叠在一起：左右错开画（屏幕像素 dx），上楼在左
+    for (const e of out) {
+      if (e.dx != null) continue;
+      const g = out.filter(q => q.f === e.f && Math.hypot(q.x - e.x, q.z - e.z) < 4).sort((a, b) => (a.o.f - b.o.f) || (a.si - b.si));
+      g.forEach((q, i) => q.dx = g.length > 1 ? (i - (g.length - 1) / 2) * 58 : 0);
     }
     L._ends = out;
   }
@@ -1116,7 +1123,7 @@ function drawArrows(me) {
 function drawStairs(ts) {      // 楼梯口图标 + “↑B2 / ↓B3”；不受迷雾影响
   for (const e of stairEnds()) {
     if (multi() && e.f !== viewFloor) continue;
-    const [sx, sy] = w2s(e.x, e.z), up = e.o.f < e.f, col = up ? STAIR_UP : STAIR_DN, r = 11;
+    const [sx, sy] = stairS(e), up = e.o.f < e.f, col = up ? STAIR_UP : STAIR_DN, r = 11;
     ctx.fillStyle = 'rgba(8,10,14,.9)'; ctx.strokeStyle = col; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 1.8; ctx.lineJoin = 'miter'; ctx.beginPath();          // 台阶
@@ -1135,7 +1142,7 @@ function drawStairs(ts) {      // 楼梯口图标 + “↑B2 / ↓B3”；不受
 }
 function nearestStair(cx, cy) {
   let best = null, bd = 16;
-  for (const e of stairEnds()) { if (multi() && e.f !== viewFloor) continue; const s = w2s(e.x, e.z), d = Math.hypot(s[0] - cx, s[1] - cy); if (d < bd) { bd = d; best = e; } }
+  for (const e of stairEnds()) { if (multi() && e.f !== viewFloor) continue; const s = stairS(e), d = Math.hypot(s[0] - cx, s[1] - cy); if (d < bd) { bd = d; best = e; } }
   return best;
 }
 function renderArrowUI() {
@@ -1567,7 +1574,7 @@ function drawMroomPanel(ts, me) {
     g.save(); g.beginPath(); g.rect(x0, y0, TW, TH); g.clip(); g.fillStyle = '#10141c'; g.fillRect(x0, y0, TW, TH);
     const im = baseImgs[f], fl = L.floors[f];
     if (im) { const b = fl.ib || [L.X0, L.X1, L.Z0, L.Z1], p0 = P(b[0], b[3]); g.globalCompositeOperation = 'lighten'; g.imageSmoothingQuality = 'high'; g.drawImage(im, p0[0], p0[1], (b[1] - b[0]) * k, (b[3] - b[2]) * k); g.globalCompositeOperation = 'source-over'; }
-    for (const e of stairEnds()) if (e.f === f && inBB(e, r.bb)) { const p = P(e.x, e.z); g.fillStyle = '#3b82c4'; g.strokeStyle = '#dbeafe'; g.lineWidth = 1; g.beginPath(); g.arc(p[0], p[1], 7, 0, 6.2832); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = `700 10px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e.o && e.o.f < e.f ? '↑' : '↓', p[0], p[1] + 0.5); }
+    for (const e of stairEnds()) if (e.f === f && inBB(e, r.bb)) { const p = P(e.x, e.z); p[0] += (e.dx || 0) * 0.3; g.fillStyle = '#3b82c4'; g.strokeStyle = '#dbeafe'; g.lineWidth = 1; g.beginPath(); g.arc(p[0], p[1], 7, 0, 6.2832); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = `700 10px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e.o && e.o.f < e.f ? '↑' : '↓', p[0], p[1] + 0.5); }
     for (const m of s.cs) {
       const p = P(m.x, m.z), op = opened.has(m.id) || hid.has(m.id), T = TIER[tierOf(m)], R = op ? 7 : 11, ic = icons[m.ic || 'ui_icon_minimap2_baoxiang'] || icons.ui_icon_minimap2_baoxiang;
       g.save(); if (op) g.globalAlpha = 0.5; if (!op && unsure(m)) g.setLineDash([3, 3]);
@@ -1854,7 +1861,7 @@ function drawLayer(ts, me) {
   // 文字标签：先把所有图标（宝箱 / 出口 / 楼梯口连同它的字 / 有字的物品 / 箭头文字）登记成障碍，再按 宝箱 > 出口 > 物品价值高 → 低 的顺序依次找位置：
   // 下 → 上 → 右 → 左，第一个不压任何东西的位置；都压：must（宝箱、出口、≥10,000 的物品）仍画在下方，其余（≥5,000 的物品、已开宝箱）这一帧不写字（悬停 / 列表里仍看得到）
   const obs = arrowBoxes.slice();
-  for (const e of stairEnds()) if (!multi() || e.f === viewFloor) { const q = w2s(e.x, e.z); obs.push({x: q[0] - 20, y: q[1] - 12, w: 40, h: 42}); }
+  for (const e of stairEnds()) if (!multi() || e.f === viewFloor) { const q = stairS(e); obs.push({x: q[0] - 20, y: q[1] - 12, w: 40, h: 42}); }
   for (const l of LB) obs.push({x: l.sx - l.r, y: l.sy - l.r, w: l.r * 2, h: l.r * 2});
   for (const l of LB.sort((a, b) => b.pr - a.pr)) {
     ctx.font = `${l.bold === true ? 700 : l.bold || 400} ${l.size}px ${FONT}`;
