@@ -1474,10 +1474,15 @@ function drawOverview(ts, me) {
   if (fogOn && hasFog()) ovFog();
   for (const s of ovL.parts) {                // 边框 + 标题（我所在的那块：绿色）。小块的标题 = 楼层名 + 房间名（“楼上 · 戏楼”）
     const [x, y, w, h] = R(s), f = s.f, fl = L.floors[f], mine = f === myFloor && (!me || partOf(f, me.x, me.z) === s), small = s.inset || s.split;
-    ctx.strokeStyle = mine ? '#5be39a' : small ? '#8aa0c8' : '#2a3140'; ctx.lineWidth = mine ? 2 : small ? 1.5 : 1; if (small && !mine) ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
-    const name = fl.label + (s.name ? ' · ' + s.name : '');
+    if (mine && small) {       // 我在这个小块里：绿色粗框 + 发光 + 一圈往外扩的呼吸框 + 淡绿底，一眼找得到
+      const ph = (ts / 1100) % 1;
+      ctx.save(); ctx.fillStyle = 'rgba(91,227,154,.10)'; ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = `rgba(91,227,154,${0.75 * (1 - ph)})`; ctx.lineWidth = 2; ctx.strokeRect(x - 3 - ph * 10, y - 3 - ph * 10, w + 6 + ph * 20, h + 6 + ph * 20);
+      ctx.shadowColor = '#5be39a'; ctx.shadowBlur = 14; ctx.strokeStyle = '#5be39a'; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); ctx.restore();
+    } else { ctx.strokeStyle = mine ? '#5be39a' : small ? '#8aa0c8' : '#2a3140'; ctx.lineWidth = mine ? 2 : small ? 1.5 : 1; if (small && !mine) ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]); }
+    const name = fl.label + (s.name ? ' · ' + s.name : '') + (mine && small ? ' · 我在这里' : '');
     ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = `700 ${small ? 13 : 17}px ${FONT}`;
-    if (small) { const tw = ctx.measureText(name).width; ctx.fillStyle = 'rgba(12,15,22,.9)'; ctx.fillRect(x, y - 18, tw + 10, 18); ctx.fillStyle = mine ? '#5be39a' : '#dde1e8'; ctx.fillText(name, x + 5, y - 3); continue; }
+    if (small) { const tw = ctx.measureText(name).width; ctx.fillStyle = mine ? '#5be39a' : 'rgba(12,15,22,.9)'; ctx.fillRect(x, y - 18, tw + 10, 18); ctx.fillStyle = mine ? '#06301c' : '#dde1e8'; ctx.fillText(name, x + 5, y - 3); continue; }
     ctx.fillStyle = mine ? '#5be39a' : '#dde1e8'; ctx.fillText(name, x + 1, y - 5);
     const tw = ctx.measureText(name).width;
     ctx.font = `12px ${FONT}`; ctx.fillStyle = mine ? '#5be39a' : '#8d97a8';
