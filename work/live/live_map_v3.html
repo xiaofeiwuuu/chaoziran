@@ -735,7 +735,7 @@ function setLayout(lay) {
 function setBase(ver, url, f) {
   loadImg(url, im => {
     if (!L || L.ver !== ver) return;
-    if (f == null) { baseImg = im; baseVer = ver; } else { baseImgs[f] = im; ensureBB(); }
+    if (f == null) { baseImg = im; baseVer = ver; } else { baseImgs[f] = im; ensureBB(); ovL = null; }      // 底图到了：总览按底图里真正有内容的范围重排
   });
 }
 // ---------------------------------------------------------------- 楼层
@@ -1259,6 +1259,29 @@ function imgBB(im) {           // 旧服务端没给每层包围盒：从底图�
   const m = k * L.W / im.width / L.S, pad = 3;         // 1 个缩略像素 = 多少米
   return [Math.max(L.X0, L.X0 + x0 * m - pad), Math.min(L.X1, L.X0 + (x1 + 1) * m + pad), Math.max(L.Z0, L.Z1 - (y1 + 1) * m - pad), Math.min(L.Z1, L.Z1 - y0 * m + pad)];
 }
+// 这层“真正有内容”的范围：服务端的包围盒 bb 是房间占地的并集，但有的房间占地比画出来的贴图大得多（虫谷湖房：占地 140x196m，
+// 贴图下半截是全黑的水面）→ 总览里主层下面一大片黑。这里从底图里量出有像素的范围，再并上这层的标记，裁在 bb 以内。量不出来就用 bb
+function fbb(f) {
+  const fl = L.floors[f]; if (!fl || !fl.bb) return fl && fl.bb; const im = baseImgs[f]; if (!im) return fl.bb;
+  if (fl._cb && fl._cbIm === im) return fl._cb;
+  let cb = null;
+  try {
+    const b = fl.ib || [L.X0, L.X1, L.Z0, L.Z1], k = 8, w = Math.ceil(im.width / k), h = Math.ceil(im.height / k), c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
+    let x0 = w, x1 = -1, y0 = h, y1 = -1;
+    for (let y = 0; y < h; y++) { let n = 0; for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (Math.max(d[i], d[i + 1], d[i + 2]) > 56) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; } } if (n >= 2) { if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 >= 0 && y1 >= 0) {
+      const mx = (b[1] - b[0]) / w, mz = (b[3] - b[2]) / h, P = 4; cb = [b[0] + x0 * mx - P, b[0] + (x1 + 1) * mx + P, b[3] - (y1 + 1) * mz - P, b[3] - y0 * mz + P];
+      const add = (x, z) => { cb[0] = Math.min(cb[0], x - 8); cb[1] = Math.max(cb[1], x + 8); cb[2] = Math.min(cb[2], z - 8); cb[3] = Math.max(cb[3], z + 8); };
+      for (const k2 in L.marks) for (const m of L.marks[k2]) if (m.f === f && !(k2 === 'chest' && noBox(m))) add(m.x, m.z);
+      for (const e of stairEnds()) if (e.f === f) add(e.x, e.z);
+      for (const it of items) if (it.f === f && it.st === 0) add(it.x, it.z);
+      cb = [Math.max(fl.bb[0], cb[0]), Math.min(fl.bb[1], cb[1]), Math.max(fl.bb[2], cb[2]), Math.min(fl.bb[3], cb[3])];
+      if (!(cb[1] - cb[0] > 10 && cb[3] - cb[2] > 10)) cb = null;
+    }
+  } catch (e) { cb = null; }
+  fl._cb = cb || fl.bb; fl._cbIm = im; return fl._cb;
+}
 function ensureBB() {
   if (!multi()) return;
   for (const f of L.floors) if (!f.bb && f.rooms && baseImgs[f.i]) { try { f.bb = imgBB(baseImgs[f.i]); } catch (e) {} ovL = null; if (fitMode && !OV && f.i === viewFloor) fit(); }
@@ -1271,7 +1294,7 @@ function ovArea() {            // 总览可用的屏幕区域：避开左边的 
 function ovPack(R, mainR, A, sOld) {
   const PX = L.S, GAP_M = 20, PADM = 4, fpx = b => ({sx: (b[0] - L.X0) * PX, sy: (L.Z1 - b[3]) * PX, w: (b[1] - b[0]) * PX, h: (b[3] - b[2]) * PX});
   const mk = (f, b, extra) => Object.assign({f, bbw: b}, fpx(b), extra);
-  const main = mk(mainR.f, L.floors[mainR.f].bb), parts = [];
+  const main = mk(mainR.f, fbb(mainR.f)), parts = [];
   for (const r of R) {
     if (r === mainR) continue;
     const rc = L.floors[r.f].rects.map(q => ({b: q.slice(), g: -1})); let ng = 0;
@@ -1312,7 +1335,7 @@ function ovPack(R, mainR, A, sOld) {
 }
 function ovBuild() {           // 排版：横排 / 竖排各算一次“适应窗口”的缩放，取大的（相差 5% 以内取横排）
   ovL = null; if (!multi()) return;
-  const R = L.floors.filter(f => f.bb && !f.zone).map(f => ({f: f.i, sx: (f.bb[0] - L.X0) * L.S, sy: (L.Z1 - f.bb[3]) * L.S, w: (f.bb[1] - f.bb[0]) * L.S, h: (f.bb[3] - f.bb[2]) * L.S}));
+  const R = L.floors.filter(f => f.bb && !f.zone).map(f => { const b = fbb(f.i); return {f: f.i, sx: (b[0] - L.X0) * L.S, sy: (L.Z1 - b[3]) * L.S, w: (b[1] - b[0]) * L.S, h: (b[3] - b[2]) * L.S}; });
   const n = R.length; if (!n) return;
   const A = ovArea();
   const cand = row => {
@@ -1339,7 +1362,7 @@ function ovBuild() {           // 排版：横排 / 竖排各算一次“适应�
       put(mainR, 0, Math.max(0, (colH - mainR.h) / 2));
       for (const r of side) { put(r, mainR.w + gx, y); y += r.h + gy; }
       for (const r of R) order.push(r.f);
-      for (const f in slots) slots[f].bbw = L.floors[f].bb;
+      for (const f in slots) slots[f].bbw = fbb(+f);
       ovL = {row: true, side: true, s: ss, slots, order, parts: order.map(f => slots[f]), A, W: mainR.w + gx + mw, H: Math.max(mainR.h, colH)}; return;
     }
   }
@@ -1348,7 +1371,7 @@ function ovBuild() {           // 排版：横排 / 竖排各算一次“适应�
     slots[r.f] = {f: r.f, x, y, w: r.w, h: r.h, sx: r.sx, sy: r.sy, ox: x - r.sx, oy: y - r.sy};
     order.push(r.f); p += (best.row ? r.w : r.h) + best.gap;
   }
-  for (const f in slots) slots[f].bbw = L.floors[f].bb;
+  for (const f in slots) slots[f].bbw = fbb(+f);
   ovL = {row: best.row, s: best.s, slots, order, parts: order.map(f => slots[f]), A, W: best.row ? p - best.gap : best.hi - best.lo, H: best.row ? best.hi - best.lo : p - best.gap};
 }
 function ovFit() {
