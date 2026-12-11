@@ -388,6 +388,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 会切到出口所在的层并画出路线（同层直指，跨层经楼梯，规则和宝箱箭头相同）。也可以直接点地图上的出口图标">出口</button>
   <button id="b-pal" class="txt" style="display:none" title="指路到祭坛（快捷键 t）：切到祭坛所在的层，画出到“祭坛面具台”的路线和距离。
 面具台放傩面“激活”后，在旁边的祭坛“传送”进天宫；人已经在天宫里时改指“传回祭坛”。再点一次关闭">天宫</button>
+  <button id="b-mech" class="txt" title="机关 / 陷阱（地刺、连弩、孢子陷阱、冰块、冰雕怪、刷怪口…）：显示或隐藏。快捷键 j">机关：显</button>
   <button id="b-fog" class="txt" title="迷雾：只点亮走过的地方（和游戏内地图一致）；关掉 = 全貌图。快捷键 m" style="display:none">迷雾：开</button>
   <span id="h-view" style="display:none" title="单层：一次看一层（左侧楼层卡切层）
 全层总览：所有楼层排在一屏，楼梯之间连线并编号（B3-1 ↔ B2-2）；双击某层回到该层的单层视图。快捷键 o"></span>
@@ -433,6 +434,7 @@ let ovLinks = [], selPair = null, hoverPair = null, hovStair = null;   // 楼梯
 const onFloor = f => !multi() || f == null || f === viewFloor;
 const flLabel = f => multi() && L.floors[f] ? L.floors[f].label : '';
 // 迷雾（布局带 fog 键时才有；服务端维护每层的已探索掩膜，这里只负责画）
+let mechOn = true;            // 机关 / 陷阱标记显示开关（localStorage lm_mech）
 let fogOn = true;             // 默认开，和游戏一致
 let fogL = {};                // 楼层下标 -> {mask: 已探索位图画布(1 格 = L.fog.cell 米), soft: 羽化后的, pct: 探索百分比}
 const FOG_SHADE = 'rgba(37,42,52,.80)';   // 颜色 = 底图背景色：压暗只作用在房间上，背景不变
@@ -1133,6 +1135,7 @@ function renderFogBtn() {
   const b = $('b-fog'); b.style.display = hasFog() ? '' : 'none';
   b.textContent = '迷雾：' + (fogOn ? '开' : '关'); b.classList.toggle('on', fogOn);
 }
+function setMech(on) { mechOn = on; try { localStorage.setItem('lm_mech', on ? '1' : '0'); } catch (e) {} const b = $('b-mech'); b.textContent = '机关：' + (on ? '显' : '隐'); b.classList.toggle('on', on); }
 function setFog(on) { fogOn = on; try { localStorage.setItem('lm_fog', on ? '1' : '0'); } catch (e) {} renderFogBtn(); }
 for (const n of ['ui_icon_minimap2_rukou', 'ui_icon_minimap2_baoxiang_opened', 'ui_icon_minimap2_baoxiang', 'ui_icon_minimap2_chukou', 'icon_lianlu', 'icon_guaiwuchushengdian', 'ui_icon_pvpmap_box2', 'ui_icon_pvpmap_box2_opened', 'trap_spore', 'ui_icon_minimap_Puppet_2'])
   loadImg('/icon/' + n + '.png', im => icons[n] = im);
@@ -1505,14 +1508,14 @@ function drawLayer(ts, me) {
   const held = new Set(items.filter(i => i.st !== 0).map(i => i.id));
   const mk = {}; for (const k in L.marks) mk[k] = multi() ? L.marks[k].filter(m => onFloor(m.f)) : L.marks[k];
   for (const m of mk.mound) drawSprite('mound', m, dug.has(m.id) ? 0.3 : 1);
-  for (const kind of ['jar', 'trap', 'shop']) for (const m of mk[kind]) drawSprite(kind, m, 1);
+  for (const kind of ['jar', 'trap', 'shop']) if (kind !== 'trap' || mechOn) for (const m of mk[kind]) drawSprite(kind, m, 1);
   for (const m of mk.dragon) if (!held.has(m.id)) drawSprite('dragon', m, 1);
   if (!mk.gate) for (const m of mk.entrance) {     // 旧服务端：只有不分出 / 入的 entrance
     if (!drawIcon('ui_icon_minimap2_rukou', m.x, m.z, 46)) {
       const [sx, sy] = w2s(m.x, m.z); ctx.fillStyle = '#50bee1'; ctx.fillRect(sx - 8, sy - 8, 16, 16);
     }
   }
-  for (const m of mk.mech || []) {                 // 机关：连弩 = 游戏小地图的红色连弩图标；其它 = 紫色菱形
+  for (const m of mechOn ? mk.mech || [] : []) {                 // 机关：连弩 = 游戏小地图的红色连弩图标；其它 = 紫色菱形
     const [sx, sy] = w2s(m.x, m.z);
     if (m.t === 'xbow') {
       const s = Math.max(28, 56 * sc), im = icons.icon_lianlu;
@@ -1524,8 +1527,8 @@ function drawLayer(ts, me) {
       for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; ctx[i ? 'lineTo' : 'moveTo'](sx + r * Math.cos(a), sy + r * Math.sin(a)); }
       ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = 'rgba(40,110,160,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(sx - r * .45, sy - r * .1); ctx.lineTo(sx, sy + r * .35); ctx.lineTo(sx + r * .4, sy - r * .4); ctx.stroke();
-    } else if (m.t === 'trap' && (m.n || '').includes('孢子') && icons.trap_spore) {      // 孢子陷阱：游戏没有它的 2D 图标，用模型渲染的蘑菇 + 官方陷阱图标那种暗红菱形底
-      const s = Math.max(28, 56 * sc); ctx.drawImage(icons.trap_spore, sx - s / 2, sy - s / 2, s, s);
+    } else if (m.t === 'trap' && (m.n || '').includes('孢子') && icons.trap_spore) {      // 孢子陷阱：游戏没有它的 2D 图标，用模型渲染的蘑菇（不加框）
+      const s = Math.max(22, 44 * sc); ctx.drawImage(icons.trap_spore, sx - s / 2, sy - s / 2, s, s);
     } else if (m.t === 'icemon' && icons.ui_icon_minimap_Puppet_2) {      // 冰雕怪生成点：游戏里这种怪的小地图头像 + 冰蓝圈
       const r = Math.max(7, 17 * sc); ctx.fillStyle = 'rgba(16,40,70,.92)'; ctx.strokeStyle = '#7fd4ff'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(sx, sy, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.drawImage(icons.ui_icon_minimap_Puppet_2, sx - r * .82, sy - r * .82, r * 1.64, r * 1.64);
@@ -2256,11 +2259,11 @@ function hoverTxt(cx, cy) {      // 一层之内的悬停提示文字
         (q.t === 'mask' ? ` · 进度 ${nuoTxt()}` + (NUO && NUO.src ? `（已放 ${NUO.placed} · 手里 ${NUO.mine + NUO.held} · 地上 ${NUO.ground}）` : '') : '') +
         (q.t === 'slamp' ? ` · 现在${lampOn(q) ? '亮着' : '灭着'}（协议 LightState）` + (NUO && NUO.loop && NUO.loop.includes(q.id) ? ' · 在本局 GhostLoopInfo 点名的灯里' : '') : '') +
         (q.hid ? ' · 【疑似隐藏门】依据：' + q.ev.map((e, i) => `${'①②③④'[i]}${e}`).join('；') + (hid.has(q.id) ? '；另：本局开场服务器就把这扇门的实体移除了（LifeState=4）→ 本局未现身：要么这局不开放，要么等触发（游戏文案“磁场异动，隐域显现”），没实测' : '；另：本局这扇门的实体在场（有的对局开场就被服务器移除）→ 可以直接去找') : '') + (q.to ? ` · 传送到 ${siteTo(q)}` + (q.to.f != null ? `（${flLabel(q.to.f)} ${q.to.x.toFixed(0)}, ${q.to.z.toFixed(0)}）· 点击跳到对面` : '') : '');
-    else if ((q = nearest(L.marks.mech || [], cx, cy, Math.max(16, 30 * sc)))) txt = q.n + ({xbow: '（机关：自动转向瞄准，靠近会射箭）', ice: '（能打碎的冰块；游戏小地图不显示）', icemon: '（游戏小地图不显示）', spawn: '（怪物从这里刷出来）'}[q.t] || '（机关 / 陷阱）');
+    else if (mechOn && (q = nearest(L.marks.mech || [], cx, cy, Math.max(16, 30 * sc)))) txt = q.n + ({xbow: '（机关：自动转向瞄准，靠近会射箭）', ice: '（能打碎的冰块；游戏小地图不显示）', icemon: '（游戏小地图不显示）', spawn: '（怪物从这里刷出来）'}[q.t] || '（机关 / 陷阱）');
     else {
       const m = nearest(L.marks.mound, cx, cy, Math.max(16, 40 * sc));
       if (m) txt = (m.n || '可疑的土堆') + (dug.has(m.id) ? '（已挖）' : '');
-      else if (nearest(L.marks.trap, cx, cy, Math.max(16, 40 * sc))) txt = '陷阱地刺';
+      else if (mechOn && nearest(L.marks.trap, cx, cy, Math.max(16, 40 * sc))) txt = '陷阱地刺';
       else if (nearest(L.marks.jar, cx, cy, 14)) txt = '杂物罐';
     }
   }
@@ -2276,6 +2279,7 @@ $('b-follow').onclick = () => {
 };
 $('b-replay').onclick = () => fetch('/restart').catch(() => {});
 $('b-fog').onclick = () => setFog(!fogOn);
+$('b-mech').onclick = () => setMech(!mechOn);
 $('b-exit').onclick = () => exitClick();
 $('b-pal').onclick = () => palClick();
 $('nuo-row').onclick = () => { const p = palace(); if (p && p.mask) { if (OV) setView(false); jumpTo(p.mask.f, p.mask.x, p.mask.z); } };
@@ -2286,6 +2290,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'f') $('b-follow').click();
   else if (e.key === '0') $('b-fit').click();
   else if (e.key === 'm' && hasFog()) $('b-fog').click();
+  else if (e.key === 'j') $('b-mech').click();
   else if (e.key === 'c') $('h-arrow').firstChild.click();
   else if (e.key === 'x') exitClick();
   else if (e.key === 't') palClick();
@@ -2310,6 +2315,7 @@ if (QS.get('follow')) { follow = true; fitMode = false; if (!QS.get('z')) sc = 0
   let f = QS.get('flt'); if (f == null) { try { f = localStorage.getItem('lm_flt'); } catch (e) {} }
   setFilter((f || '').split(',').map(x => ({gold: 'lv2', purple: 'lv1', white: 'lv0', 金: 'lv2', 紫: 'lv1', 白: 'lv0'})[x.trim()] || x.trim()));
 }
+{ let f = QS.get('mech'); if (f == null) { try { f = localStorage.getItem('lm_mech'); } catch (e) {} } setMech(!(f === '0' || f === 'off')); }
 { let f = QS.get('fog'); if (f == null) { try { f = localStorage.getItem('lm_fog'); } catch (e) {} } fogOn = !(f === '0' || f === 'off'); renderFogBtn(); }
 // 指向宝箱：上次的选择（localStorage lm_arrow）< URL ?arrow=0|1 ?amode=all|near ?aopen=0|1 ?afog=0|1
 { try { Object.assign(AR, JSON.parse(localStorage.getItem('lm_arrow') || '{}')); } catch (e) {}
