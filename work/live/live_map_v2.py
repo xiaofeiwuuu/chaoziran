@@ -1531,4 +1531,7 @@ def main():
     srv.serve_forever()
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try: rc = main()
+    except KeyboardInterrupt:           # Ctrl+C：正常停止，不刷一屏调用栈
+        print('\n已停止', flush=True); rc = 0
+    sys.exit(rc)
