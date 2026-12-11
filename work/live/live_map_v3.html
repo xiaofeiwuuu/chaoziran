@@ -665,9 +665,23 @@ function layWarn() {
     el.innerHTML = `当前显示的是缓存布局（spaceId=${L.spaceId}${L.map ? '，' + L.map : ''}），可能不是你这一局<small>本次抓包里没有布局包；收到新的布局包后会自动换掉</small>`;
   } else { el.className = ''; el.innerHTML = ''; }
 }
+// 楼层改名：房间最多的那层 = “主层”，它上面的叫 楼上（再上面 楼上2层…），下面的叫 楼下 / 楼下2层。地面 / 天宫 / 悬魂梯不变。
+// 服务端给的 B1 / B2 / B3 留在 f.code 里（?floor=B2 还认）。楼梯口写“上楼 / 下楼”，不用再记 B 几在上在下
+function nameFloors(lay) {
+  if (!lay.floors || lay.floors.some(f => f.code)) return;
+  const body = lay.floors.filter(f => !f.zone && !f.ground && f.rooms), main = body.slice().sort((a, b) => b.rooms - a.rooms)[0];
+  for (const f of lay.floors) {
+    f.code = f.label; if (!main || !body.includes(f)) continue;
+    const d = body.indexOf(f) - body.indexOf(main);          // 下标小 = 位置高
+    f.rel = d; f.label = d === 0 ? '主层' : (d < 0 ? '楼上' : '楼下') + (Math.abs(d) > 1 ? Math.abs(d) + '层' : '');
+  }
+}
+// 楼梯口的字：上楼 / 下楼；去的不是紧挨着的“楼上 / 楼下”时带上目的地（“下楼→主层”）
+const stairTxt = e => { const up = e.o.f < e.f, w = up ? '上楼' : '下楼', d = flLabel(e.o.f); return d === (up ? '楼上' : '楼下') ? w : `${w}→${d}`; };
 function setLayout(lay) {
   if (!lay) { layWarn(); return; }
   const first = !L || L.ver !== lay.ver;
+  nameFloors(lay);
   L = lay; ovL = null;
   if (first) { views = {}; selPair = hoverPair = null; if (!multi()) OV = false; EX.on = false; EX.sel = EX.cur = null; exRoute = null; }
   if (first) { baseImg = null; baseImgs = {}; outImgs = {}; outSel = null; fogL = {}; if (!follow && !QS.get('z')) { fitMode = true; fit(); } }
@@ -681,7 +695,7 @@ function setLayout(lay) {
     if (first || viewFloor == null || !lay.floors[viewFloor]) {
       // 初始看哪层：URL ?floor=（并关掉自动）> 自己所在层 > 房间最多的一层
       const q = QS.get('floor');
-      const byQ = q == null ? null : lay.floors.find(f => String(f.i) === q || f.label === q);
+      const byQ = q == null ? null : lay.floors.find(f => String(f.i) === q || f.label === q || f.code === q);
       if (byQ) { viewFloor = byQ.i; autoFloor = false; }
       else if (myFloor != null && lay.floors[myFloor]) viewFloor = myFloor;
       else viewFloor = lay.floors.reduce((a, b) => b.rooms > a.rooms ? b : a).i;
@@ -753,7 +767,7 @@ function renderFloors() {
       const s = document.createElement('span'); s.textContent = `楼梯${ends.length}`; d.append(s);
       for (const e of ends) {
         const a = document.createElement('a'), up = e.o.f < e.f; a.className = up ? 'up' : 'dn';
-        a.textContent = (up ? '↑' : '↓') + flLabel(e.o.f); a.title = stairTip(e) + '\n点击：切到 ' + flLabel(e.f) + ' 并定位到这个楼梯口';
+        a.textContent = up ? '↑上楼' : '↓下楼'; a.title = `去 ${flLabel(e.o.f)}\n` + stairTip(e) + '\n点击：切到 ' + flLabel(e.f) + ' 并定位到这个楼梯口';
         a.onclick = () => { if (OV) selPair = e.stair; jumpTo(e.f, e.x, e.z); }; d.append(a);
       }
       box.append(d);
@@ -1107,8 +1121,8 @@ function drawStairs(ts) {      // 楼梯口图标 + “↑B2 / ↓B3”；不受
     ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 1.8; ctx.lineJoin = 'miter'; ctx.beginPath();          // 台阶
     ctx.moveTo(sx - 6, sy + 5); ctx.lineTo(sx - 2, sy + 5); ctx.lineTo(sx - 2, sy + 1); ctx.lineTo(sx + 2, sy + 1); ctx.lineTo(sx + 2, sy - 3); ctx.lineTo(sx + 6, sy - 3); ctx.stroke();
-    if (OV) label(e.tag + (up ? '↑' : '↓'), sx, sy + r + 2, PAIR_COL[e.si % PAIR_COL.length], 13, true);   // 总览：自己的编号，颜色 = 这条楼梯连线的颜色
-    else label((up ? '↑' : '↓') + flLabel(e.o.f) + statTxt(e.o.f), sx, sy + r + 2, col, 13, true);     // 楼梯对面那层还剩几个箱子 / 金物品
+    if (OV) label(stairTxt(e), sx, sy + r + 2, col, 12, true);
+    else label(stairTxt(e) + statTxt(e.o.f), sx, sy + r + 2, col, 13, true);     // 楼梯对面那层还剩几个箱子 / 金物品
   }
   if (flash) {
     const left = flash.until - performance.now();
@@ -2529,7 +2543,7 @@ try { if (localStorage.getItem('lm_def') !== '2') {
   if (QS.get('amode')) AR.mode = QS.get('amode') === 'near' ? 'near' : 'all';
   renderArrowUI(); }
 // ?pick=B3：页面打开 1.5s 后模拟一次手动点楼层（自测“手动优先 10 秒再自动切回”用）
-if (QS.get('pick')) setTimeout(() => { const f = multi() && L.floors.find(f => f.label === QS.get('pick') || String(f.i) === QS.get('pick')); if (f) pickFloor(f.i); }, 1500);
+if (QS.get('pick')) setTimeout(() => { const f = multi() && L.floors.find(f => f.label === QS.get('pick') || f.code === QS.get('pick') || String(f.i) === QS.get('pick')); if (f) pickFloor(f.i); }, 1500);
 connect(); requestAnimationFrame(draw); setInterval(updateHud, 100);
 </script>
 </body>
