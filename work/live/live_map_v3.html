@@ -1915,8 +1915,10 @@ function drawLayer(ts, me) {
       ctx.save(); ctx.strokeStyle = `rgba(255,143,216,${1 - ph})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(sx, sy, R * 1.2 + ph * 26, 0, 6.283); ctx.stroke();
       ctx.fillStyle = on ? 'rgba(255,143,216,.45)' : 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.arc(sx, sy, R * 1.55, 0, 6.283); ctx.fill(); ctx.restore();
     }
-    if (m.to && m.t !== 'altar') {       // 祭坛 → 天宫的紫色虚线和“传送：天宫 ≈1.9km”标签不画了（按要求；悬停提示里还有）
-      const same = !multi() || (m.to.f != null && m.to.f === viewFloor);
+    const tpSame = m.to && (!multi() || (m.to.f != null && m.to.f === viewFloor));
+    // 通往别处的紫色虚线 + “传送：天宫 / 悬魂梯 ≈…”标签不画了（按要求；悬停提示里还有）。只留两种：对面就在这层的连线、独立区域里“传回”的那条
+    if (m.to && m.t !== 'altar' && (tpSame || m.act === '传回')) {
+      const same = tpSame;
       let bx, by;
       if (same) [bx, by] = w2s(m.to.x, m.to.z);
       else {
