@@ -18,7 +18,9 @@ Unity 手游《超自然行动组》（`com.pi.czrxdfirst`，IL2CPP + HybridCLR 
 ## 常用命令（在项目根执行）
 
 ```bash
-# 实时地图：先抓包（只支持经典 pcap，不支持 pcapng），再跟读
+# 一键启动（Mac）：找热点接口 → 抓包写进 logs/pcap/<日期_时刻>.pcap → 起服务 → 开浏览器；再跑一次 = 打开 / 停止
+work/live/start.sh            # --stop / --status / --install（生成可双击的 实时地图.app）
+# 实时地图（手动）：先抓包（只支持经典 pcap，不支持 pcapng），再跟读
 sudo tcpdump -i <热点接口> -U -w /tmp/live.pcap 'udp or tcp'
 .venv/bin/python work/live/live_map_v2.py --follow /tmp/live.pcap --uid 27042035
 open http://127.0.0.1:8878

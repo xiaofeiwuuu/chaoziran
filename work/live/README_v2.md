@@ -1758,3 +1758,8 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - `maps/prop_icons` 删了 177 张 3D 模型贴图（`DG_* / AF_* / Ugc_*` 的 _D/_N/_C，73MB，阶段 1 导出道具时顺带出来的）：实时地图只经 `/icon/<名>.png` 取 `ui_* / icon_* / trap_*`（留下 217 张 5.9MB）。`claude_props/`、`claude_map2/render_icons.py` 这些一次性脚本要重跑的话从 git 历史取回。`room_tiles` 没压：有损压缩会改底图 md5，改尺寸会让 roomdb 推错占地。
 
 - `maps/` 再清一轮：删了 `levels/ runs/ shudao_rooms/ map_art/` 和根下的 `catalog_* / shudao_* / claude_map* / prop_*sheet / preview` 等早期分析产物（约 23MB）。留下 `room_tiles`、`item_icons`、`prop_icons`、`prop_render`（/sprite 用）、`room_table.json`、`tex_index.json`、`room_tiles_index.json`。删前后 `regress.py` 8 份布局 0 差异。旧报告（README.md、REPORT_shudao.md、claude_map.md 的引用）里的图片链接会失效，文件在 git 历史里。
+
+### 一键启动 `start.sh` / `实时地图.app`（2026-12-11）
+- `work/live/start.sh`：找热点接口（成员是 apN 且 active 的 bridge）→ 用系统密码弹窗起 `tcpdump -Z <自己>`，直接写 `logs/pcap/<日期_时刻>.pcap` → 起 `--follow` 服务（日志 `logs/live/server.log`）→ 打开浏览器。已在运行时再点 = 弹“打开页面 / 停止”。已有 tcpdump 在写文件就直接跟那个文件。`--install` 用 osacompile 生成项目根的 `实时地图.app`（不进 git）。
+- 已测（不弹窗模式 `NO_GUI=1`）：接口识别 bridge102、没抓包时的提示、已运行分支、`--stop`、生成 app。**没测：密码弹窗起 tcpdump 那一步**（需要用户输密码）和 `-Z` 降权后文件归属。
+- 注意：抓包现在直接进 `logs/pcap/`，`state_regress.py` 默认回放这个目录 → 打过新对局后基线局数会变，改代码前后的两次回归之间不要打新对局（或在命令后面给定 pcap 路径）。
