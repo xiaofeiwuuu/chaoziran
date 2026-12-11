@@ -713,6 +713,11 @@ def set_layout_floors(msg, raw=None, src='live'):
         for q in probs: print('[stairs] 配对互验有出入: %s' % q, flush=True)
         if masks:
             nav = ST.Nav(b, masks, {f: ST.door_lines([q for q in blockers if q['f'] == f], BM.HALF, BM.DOOR_W) for f in masks}, FG.CELL, fps)
+            def zone_nav(f):                  # 独立区域只为寻路建掩膜（不进迷雾 / 连通分区，那两样的输出不变）
+                if f not in zf or f not in bbs: return None
+                return ST.Nav(bbs[f], {f: FG.floor_mask(BM.compose, *floor_layers(rooms, blockers, f), bbs[f])},
+                              {f: ST.door_lines([q for q in blockers if q['f'] == f], BM.HALF, BM.DOOR_W)}, FG.CELL, None)
+            nav.zone_src = zone_nav
             for s in stairs:
                 for e in s['ends']: e['c'] = nav.comp(e['f'], e['x'], e['z'])
             for ms in marks.values():

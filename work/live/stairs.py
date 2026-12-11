@@ -163,7 +163,13 @@ class Nav:
         非地面格也能走但很贵（×25）—— 掩膜上的细缝 / 端点不在地面上时不至于无路，真正隔开的地方代价高到会绕行。
         返回前做一遍视线化简（两点之间整段都在地面上就拉直），不然是一格一格的锯齿"""
         lab = self.lab.get(f)
-        if lab is None: return None
+        if lab is None:                   # 独立区域（博物馆…）不在主掩膜里：第一次问到时单独建一份（zone_src 由 set_layout_floors 给），建不出来返回 None
+            if not hasattr(self, '_zone'): self._zone = {}
+            if f not in self._zone:
+                try: self._zone[f] = self.zone_src(f) if getattr(self, 'zone_src', None) else None
+                except Exception as e: print('[path] 区域 %s 的地面掩膜建不出来: %r' % (f, e), flush=True); self._zone[f] = None
+            z = self._zone[f]
+            return z.path(f, x0, z0, x1, z1, limit) if z is not None and f in z.lab else None
         g = self._grid.get(f) if hasattr(self, '_grid') else None
         if g is None:
             if not hasattr(self, '_grid'): self._grid = {}
