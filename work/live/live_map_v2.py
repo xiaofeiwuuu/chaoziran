@@ -107,6 +107,12 @@ class Game:
         self.my_comp = None           # 自己所在的连通分区号（多层关卡；离开楼面时保持上一次的）
         self.mv = {}                  # 运行期实体 id -> {lid,x,y,z,val,holder,cab}
         self.real = set()             # 服务器确实发来过宝箱实体的生成点（布局 id）；不在这里的只是“生成点”，本局不一定有箱子
+        self.near = {}                # 宝箱生成点（布局 id）-> 我第一次走进 SPAWN_NEAR 米内的抓包时间
+        self.empty = set()            # 走近了仍没有箱子实体的生成点 = 本局这里没刷
+        self.boxes = set()            # 本局运行期刷出来的箱子实体 id（实体被移除后也留着：总数用）
+        self.rname = {}               # 生成点（布局 id）-> 实际刷在这里的箱子名（虫谷宝椁 / 金椁 / 红椁）
+        self.yaw_miss = False         # 本局出现过朝向对不上任何生成点的箱子实体（只计一次）
+        self.batch = False            # 见过开局那批“停在场外”的箱子实体（没见过 = 抓包是中途开始的，不能按数量推断）
         self.opened = set()           # 协议判定已开的宝箱（布局实体 id）
         self.manual = {}              # 手动覆盖 id -> bool
         self.dug = set()
@@ -129,7 +135,7 @@ GAME = Game()
 STAT = {'last_pkt_wall': 0.0, 'last_pkt_ts': 0.0, 'pkts': 0, 'msgs': 0, 'mode': '', 'src': '', 'done': False,
         'session': None}
 UID = 27042035
-NET_KEYS = ('decode_fail', 'frag_lost', 'zstd_fail', 'tcp_evict_busy')   # 发给页面的丢弃计数（非 0 才发）：解不了的 852 / 丢片 / 解压失败 / 被挤掉的在收 ZIP 的 TCP 流
+NET_KEYS = ('decode_fail', 'frag_lost', 'zstd_fail', 'tcp_evict_busy', 'chest_yaw_miss')   # 发给页面的丢弃计数（非 0 才发）：解不了的 852 / 丢片 / 解压失败 / 被挤掉的在收 ZIP 的 TCP 流
 CFG_VER = CF.version_check()          # cfg/ 快照与手机镜像的资源版本是否一致（不一致 = 配置表过期）
 FOG_OPT = {'r': FG.R_DEFAULT, 'room': False}   # --fog-r / --fog-room
 
@@ -168,7 +174,7 @@ for _i, _pf in RD.PREFAB.items():
     elif _k == 72 and _n == '杂物罐': MARK_PID.setdefault(_i, 'jar')
     elif _k == 57 and '地刺' in _n: MARK_PID.setdefault(_i, 'trap')
     elif _k == 136 and '雪堆' in _n: MARK_PID.setdefault(_i, 'mound')          # 昆仑：可疑的雪堆（和土堆同类型，能挖）
-    elif _k == 146 and '宝箱生成点' in _n: MARK_PID.setdefault(_i, 'chest')    # 昆仑：宝椁不是布局实体，游戏小地图把宝椁图标画在“宝箱生成点”上（对照截图 2/2）
+    elif _k == 146 and '宝箱生成点' in _n: MARK_PID.setdefault(_i, 'chest')    # 生成点不是箱子（配置表里它没有小地图图标）：箱子是运行期实体，刷在其中一部分生成点上。标记带 spawn=1，有没有箱由 chest_snapshot 的 real / none / sure 说
 # ---- 按配置表名字 / 图标自动归类的新标记（不写死 prefab id）：
 #   chest  名字带“椁”的可开容器（精绝宝椁 / 古蜀金椁 / 精绝金椁 / 巨型宝椁 …）。“X椁宝箱怪”(f12==33) 是怪、“…生成点”是刷新点，不算
 #   mech   机关：t=xbow 连弩（名字带“弩”）/ trap 其它陷阱（名字带“陷阱”，地刺已在 trap 里）/ mech 名字带“机关”的其它东西
@@ -836,7 +842,7 @@ def _apply_actor(g, rid, lid, attrs, ts, now_ms):
 def _apply_item(g, rid, lid, attrs, ts):
     """运行期物件（MoveItem / Item）：位置、价值、拾取 / 入柜、宝箱开启、土堆挖掘、灯、面具台 …"""
     m = g.mv.get(rid)
-    if m is None: m = g.mv[rid] = {'lid': lid}
+    if m is None: m = g.mv[rid] = {'lid': lid, 't': ts}
     if lid: m['lid'] = lid
     if m['lid'] in g.hidden:
         g.hidden.discard(m['lid']); g.chest_dirty = True
@@ -853,6 +859,11 @@ def _apply_item(g, rid, lid, attrs, ts):
             if p:
                 m['x'], m['y'], m['z'] = p; g.chest_dirty = True
                 if 'val' in m: g.items_dirty = True
+        elif k == A_ROT:
+            v = _vals(a)
+            if len(v) >= 4 and (v[1] or v[3]):
+                m['yaw'] = math.degrees(2 * math.atan2(v[1], v[3])) % 360
+                if m.get('ck'): g.chest_dirty = True
         elif k == A_LIFE:
             v = _vals(a)
             if v and v[0] == 4: m['dead'] = 1
@@ -893,15 +904,87 @@ def _apply_item(g, rid, lid, attrs, ts):
         cid = m['lid'] if any(c['id'] == m['lid'] for c in g.layout['marks'].get('chest', [])) else _spawn_chest(g, m)
         if cid is not None:
             m['_real'] = cid
+            if cid != m['lid'] and DB.name.get(g.ent.get(m['lid'])): g.rname[cid] = DB.name[g.ent[m['lid']]]
             if cid not in g.real: g.real.add(cid); g.chest_dirty = True
+    if m.get('ck') and rid not in g.boxes and g.layout and not any(c['id'] == m['lid'] for c in g.layout['marks'].get('chest', [])):
+        g.boxes.add(rid); g.chest_dirty = True
+        if abs(m.get('x', 0)) >= 5000: g.batch = True
 
+
+# 生成点 ≠ 箱子：虫谷大图 16~22 个主体生成点，每局只有 11~15 口箱（18 局实测）。箱子实体开局一次发完、停在场外 (10000,0,0)，
+# 我走到水平 30~44m 时服务器才给真实坐标（150+ 次里最小 30.0m；更远的是被别人开掉时给的）。两条线索把箱子对到具体生成点：
+#   1) 朝向：停在场外时位置是假的，旋转（属性 2）是真的，而且等于它所在生成点在布局里的朝向（定位到的箱子 100% 吻合，误差 ≤ 0.06°）
+#   2) 走近：走进 SPAWN_NEAR 米过了 SPAWN_WAIT 秒还没有箱子实体落在这个生成点上 = 本局这里没刷
+A_ROT = 2                             # 旋转四元数 (x, y, z, w) × 10000
+SPAWN_YAW_TOL = 0.5                   # 朝向算“同一个”的容差（度）；不同朝向之间最小也差 1.8°
+SPAWN_NEAR, SPAWN_DY, SPAWN_WAIT = 24.0, 15.0, 3.0     # 水平 / 垂直（米）/ 等待（秒）。隔层也会现身（垂直差 20m 的实测现身过），垂直放到 15m
+SPAWN_BATCH_S = 60.0                  # 开局那一批箱子实体的时间窗（秒）；之后才出现的不参与推断
+SPAWN_LATE = ('奖励房',)               # 这些生成点的箱子不在开局那批实体里（天宫奖励房：进去之后才刷），不参与推断
+SPAWN_SEAL = ('八卦房',)               # 这些生成点只刷“封印宝椁”（一下发就带隐藏状态 BoxState 阶段 6），封印宝椁也只刷在这里（22 / 22，其余 152 口无一落在八卦房）
+SEAL_S = 5.0                          # 实体下发后这么多秒内收到“隐藏”状态才算封印宝椁
+def _spawn_seen(g, x, y, z, ts):
+    """我的位置更新：记下走近过的宝箱生成点；走近后等了 SPAWN_WAIT 秒仍没有箱子实体 -> empty"""
+    if not g.layout: return
+    for c in g.layout['marks'].get('chest', []):
+        if not c.get('spawn') or c['id'] in g.empty: continue
+        t = g.near.get(c['id'])
+        if t is None:
+            if abs(c.get('y', y) - y) <= SPAWN_DY and math.hypot(c['x'] - x, c['z'] - z) <= SPAWN_NEAR: g.near[c['id']] = ts
+        elif ts - t >= SPAWN_WAIT and c['id'] not in g.real and c['id'] not in g.opened:
+            g.empty.add(c['id']); g.chest_dirty = True
+
+def _yaw_diff(a, b): return abs((a - b + 180) % 360 - 180)
+
+def spawn_deduce(g, real):
+    """哪些宝箱生成点本局有箱。-> (none, sure, guess, pname)，都只含“还没有箱子实体落位”的生成点：
+      none 肯定没有 / sure 肯定有 / guess = {id: [k, n]}：同组 n 个点里有 k 口 / pname = {id: 箱名}（sure 里能确定是哪种椁的）
+    同类（封印 / 普通）同朝向的生成点和箱子实体分成一组：组里没定位的箱子 k 口、没排除的点 n 个 -> k = 0 全没有，k >= n 全有，否则 n 选 k。
+    没抓到开局那批（中途才开始抓）或有箱子朝向对不上任何生成点时不按朝向推，只报走近排除的"""
+    none = {c for c in g.empty if c not in real}; sure, guess, pname = set(), {}, {}
+    marks = (g.layout or {}).get('marks', {}).get('chest', []); cids = {c['id'] for c in marks}
+    spn = lambda c: DB.name.get(c.get('pid')) or ''
+    sp = [c for c in marks if c.get('spawn') and not any(w in spn(c) for w in SPAWN_LATE)]
+    es = [m for m in g.mv.values() if m.get('ck') and m.get('lid') not in cids]
+    if not g.batch or not sp or not es: return none, sure, guess, pname
+    t0 = min(m.get('t', 0) for m in es)
+    es = [m for m in es if m.get('t', 0) - t0 <= SPAWN_BATCH_S]
+    if any('yaw' not in m for m in es): return none, sure, guess, pname
+    groups = []                                                      # [封印?, 朝向, [生成点…], [箱子实体…]]
+    def grp(seal, yaw):
+        for gr in groups:
+            if gr[0] == seal and _yaw_diff(gr[1], yaw) <= SPAWN_YAW_TOL: return gr
+    for c in sp:
+        seal = any(w in spn(c) for w in SPAWN_SEAL); gr = grp(seal, c.get('yaw') or 0)
+        if gr is None: gr = [seal, c.get('yaw') or 0, [], []]; groups.append(gr)
+        gr[2].append(c)
+    for m in es:
+        gr = grp(bool(m.get('seal')), m['yaw'])
+        if gr is None:                                               # 规则不成立（游戏改了？）：整局不按朝向推，页面顶栏会显示这个计数
+            if not g.yaw_miss: g.yaw_miss = True; NET['chest_yaw_miss'] += 1
+            return none, sure, guess, pname
+        gr[3].append(m)
+    for _, _, cs, ms in groups:
+        un = [m for m in ms if m.get('_real') is None]
+        rest = [c for c in cs if c['id'] not in real]
+        far = [c for c in rest if c['id'] not in g.empty]
+        if len(un) > len(far): far = rest                            # 走近排除过头了（不该发生）：这一组退回只按朝向
+        names = {DB.name.get(g.ent.get(m['lid'])) for m in un}
+        for c in rest:
+            if c not in far or not un: none.add(c['id'])
+            elif len(un) >= len(far):
+                sure.add(c['id'])
+                if len(names) == 1 and None not in names: pname[c['id']] = next(iter(names))
+            else: none.discard(c['id']); guess[c['id']] = [len(un), len(far)]
+    return none, sure, guess, pname
 
 BOX_DONE, BOX_NOSPAWN = 4, 6          # BoxState 阶段：1 开始 2 进行 4 完成 5 结束；6 且没有开箱者 = 生成点本局没刷 / 被隐藏
 def _box_state(g, rid, m, v, ts):
     """BoxState = [开箱者, 阶段, 进度%, ...]"""
     if len(v) < 2: return
     if v[1] >= BOX_NOSPAWN and not v[0]:   # [0, 6, …]：没人开、阶段 6，随后实体被移除（以前被误记成“已开”）
-        m['nospawn'] = 1; return
+        m['nospawn'] = 1
+        if ts - m.get('t', ts) <= SEAL_S and not m.get('seal'): m['seal'] = 1; g.chest_dirty = True     # 一下发就是“隐藏”状态：封印宝椁（只刷在八卦房生成点）
+        return
     if v[1] < BOX_DONE: return
     cid = m['lid']; how = ''
     if cid is None or cid in g.tpl:        # 运行期才刷出来的宝椁（昆仑 / 虫谷：布局里只有“宝箱生成点”，lid 是空的或指向模板实体）：按位置认最近的生成点
@@ -1034,6 +1117,7 @@ def _own_pos(g, x, y, z, ts, now_ms):
     g.trail.append(pt); g.pending.append(pt)
     if len(g.trail) > 6000: del g.trail[:1000]
     g.pos_times.append(now_ms); g.n_pos += 1
+    _spawn_seen(g, x, y, z, ts)
 
 _IC_CACHE = {}
 def item_icon(pid):
@@ -1069,9 +1153,15 @@ def chest_snapshot(g):
     park = sorted({m['lid'] for m in g.mv.values() if m.get('lid') in cids and abs(m.get('x', 0)) >= 5000} - op)
     # pend：箱子实体已经下发、但位置还停在场外 (10000,0,0) 的个数。开局所有生成点的箱子一次发完，走近（或被人开掉）才给真实坐标；
     # 7 局里“箱子实体数 = 主体生成点数”有 5 局严格成立 -> 前端用它判断剩下那些没定位的生成点是不是都有箱
-    pend = sum(1 for m in g.mv.values() if m.get('ck') and '_real' not in m and m.get('lid') not in cids)
-    return {'opened': sorted(op), 'auto': sorted(c for c in g.opened if c is not None), 'dug': sorted(d for d in g.dug if d is not None),
-            'hid': sorted(h for h in g.hidden if h not in op), 'park': park, 'real': sorted(g.real | op), 'pend': pend}
+    box = [m for m in g.mv.values() if m.get('ck') and m.get('lid') not in cids]       # 运行期刷出来的箱子实体（不含布局里本来就有的）
+    pend = sum(1 for m in box if '_real' not in m)
+    # 生成点：real 已刷出（箱子实体落在这里）/ none 本局没刷 / sure 肯定有、还没走近 / guess 同朝向的 n 个点里有 k 口（见 spawn_deduce）
+    real = g.real | op
+    none, sure, guess, pname = spawn_deduce(g, real)
+    return {'none': sorted(none), 'sure': sorted(sure), 'guess': {str(k): v for k, v in guess.items()}, 'pn': {str(k): v for k, v in pname.items()},
+            'tot': len(g.boxes), 'rn': {str(k): v for k, v in g.rname.items()},
+            'opened': sorted(op), 'auto': sorted(c for c in g.opened if c is not None), 'dug': sorted(d for d in g.dug if d is not None),
+            'hid': sorted(h for h in g.hidden if h not in op and h not in g.real), 'park': park, 'real': sorted(real), 'pend': pend}
 
 def stat_snapshot(g):
     now = time.time(); now_ms = now * 1000

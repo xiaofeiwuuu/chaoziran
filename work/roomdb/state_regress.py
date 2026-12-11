@@ -30,7 +30,7 @@ def snapshot():
     pos = dict(s.get('pos') or {}); pos.pop('w', None)
     trail = [None if p is None else [p[0], p[1]] + p[3:] for p in s.get('trail') or []]
     items = [{k: v for k, v in i.items() if k != 'ic'} for i in s.get('items') or []]    # ic（图标名）是展示字段，随导出的图标变，不算状态
-    chest = {k: v for k, v in (s.get('chest') or {}).items() if k not in ('real', 'pend')}; nuo = s.get('nuo') or {}
+    chest = {k: v for k, v in (s.get('chest') or {}).items() if k not in ('real', 'pend', 'none', 'sure', 'guess', 'pn', 'tot', 'rn')}; nuo = s.get('nuo') or {}
     return {'space': lay.get('spaceId'), 'map': lay.get('map'), 'floors': len(lay.get('floors') or []) or None,
             'msgs': n_msgs, 'n_pos': (s.get('stat') or {}).get('n_pos'), 'mv': n_mv,
             'pos': pos, 'trail_n': len(trail), 'trail_md5': md5(trail),
