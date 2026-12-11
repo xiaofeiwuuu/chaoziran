@@ -1301,10 +1301,21 @@ function ovPack(R, mainR, A, sOld) {
     const near = (a, b) => Math.max(a[0] - b[1], b[0] - a[1], 0) <= GAP_M && Math.max(a[2] - b[3], b[2] - a[3], 0) <= GAP_M;
     for (const q of rc) { if (q.g >= 0) continue; q.g = ng++; const st = [q]; while (st.length) { const c = st.pop(); for (const o of rc) if (o.g < 0 && near(c.b, o.b)) { o.g = c.g; st.push(o); } } }
     const fb = L.floors[r.f].bb;
+    // 两簇的外接矩形挨着 / 叠着（房间本身离得远，但一个的外框罩住了另一个的边）就并成一簇：
+    // 否则一块里会露出另一块的房间边角，另一块的标记（侧口、楼梯）也会在这块的边上被画出半个（98074 楼下：戏楼簇的外框压到祠堂簇）
+    const gbb = g => { const m = rc.filter(q => q.g === g).map(q => q.b); return m.length ? [Math.min(...m.map(q => q[0])), Math.max(...m.map(q => q[1])), Math.min(...m.map(q => q[2])), Math.max(...m.map(q => q[3]))] : null; };
+    for (let again = true; again;) {
+      again = false;
+      for (let i = 0; i < ng && !again; i++) for (let j = i + 1; j < ng && !again; j++) {
+        const a = gbb(i), b = gbb(j); if (!a || !b) continue;
+        if (near(a, b)) { for (const q of rc) if (q.g === j) q.g = i; again = true; }
+      }
+    }
     for (let g = 0; g < ng; g++) {
+      if (!gbb(g)) continue;
       const m = rc.filter(q => q.g === g).map(q => q.b), b = [Math.max(fb[0], Math.min(...m.map(q => q[0])) - PADM), Math.min(fb[1], Math.max(...m.map(q => q[1])) + PADM), Math.max(fb[2], Math.min(...m.map(q => q[2])) - PADM), Math.min(fb[3], Math.max(...m.map(q => q[3])) + PADM)];
       const mr = (L.mrooms || []).filter(o => o.fs.includes(r.f) && o.bb[0] < b[1] && o.bb[1] > b[0] && o.bb[2] < b[3] && o.bb[3] > b[2]).map(mrName);
-      parts.push(mk(r.f, b, {split: ng > 1, name: mr.slice(0, 2).join(' / '), n: m.length}));
+      parts.push(mk(r.f, b, {split: true, name: mr.slice(0, 2).join(' / '), n: m.length}));
     }
   }
   // 主层里的障碍：房间占地（外扩 3m）。小块连同上方的标题条（约 20 屏幕 px）一起找位置
