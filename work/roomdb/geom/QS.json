@@ -95,6 +95,20 @@
   "QS_EndRoomModern_Map": {
    "ok": "guess",
    "note": "贴图 EndRoom_Map1 / Map2 占地按宽高比还原成 6x3 格，没人走过"
+  },
+  "QS_Terracotta_Map": {
+   "levels": [
+    [
+     -15,
+     "ui_img_QS_Terracotta_Map1"
+    ],
+    [
+     0,
+     "ui_img_QS_Terracotta_Map2"
+    ]
+   ],
+   "ok": "trail",
+   "note": "两张贴图 = 1楼 / 2楼，实体标高是上层（-185），所以第 1 张在 -15。84014：实体 100599/100648 y=-185，占地边上的门位 804235 在 -200 和 -185 都有；玩家在两个占地内 1263 个点全在 y≈-200。之前按家族默认（实体=最低层）画成 2楼/3楼，1楼缺一块"
   }
  }
 }
