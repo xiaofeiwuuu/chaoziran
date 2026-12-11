@@ -1684,7 +1684,7 @@ function drawIcon(name, x, z, size) {
 // ---------------------------------------------------------------- 跨层房间（戏楼 / 树屋…）：当成一个空间看
 // L.mrooms = [{id, n, fs: [楼层…], bb: [x0, x1, z0, z1]}]。① 房间角上挂分层牌子（每层 箱 / 金 / 待定 各几个）② 走进去时左下角弹出这个房间每一层的小图
 const MR_CN = {OperaHouse: '戏楼', TreeHouseRoom: '树屋', CaveForkStairTile: '岔路坡道', AncestralRoom: '祠堂', SealRoom: '封印房', DollRoom: '人偶房', BaGuaRoom: '八卦房',
-  StartRoom: '起始大厅', GreatWall: '长城', EndRoom: '终点房', EndRoomModern: '终点房'};   // 配置表里没有中文名，这是按内部名直译的显示名
+  StartRoom: '起始大厅', Terracotta: '兵马俑房', Chimebells: '编钟房', Library: '藏书房', DragonFurnace: '炼丹房', SwordRoom: '剑房', GreatWall: '长城', EndRoom: '终点房', EndRoomModern: '终点房'};   // 配置表里没有中文名，这是按内部名直译的显示名
 const mrName = r => { const k = r.n.replace(/^ui_img_/, '').replace(/^[A-Z]+_/, '').replace(/_Map\d*$/, '').replace(/\d+$/, ''); return MR_CN[k] || k; };      // 秦陵的 n 是贴图名 ui_img_QS_StartRoom_Map1
 const inBB = (o, b, pad = 0) => o.x >= b[0] - pad && o.x <= b[1] + pad && o.z >= b[2] - pad && o.z <= b[3] + pad;
 // 这个房间第 f 层里有什么：box = 确定有箱且没开的，may = 带几率的生成点，gold = 地上的金物品，pur = 地上 1 万以上的紫，any = 这层有过箱子标记（含已开）
@@ -1864,19 +1864,23 @@ function drawLayer(ts, me) {
       const [sx, sy] = w2s(m.x, m.z); ctx.fillStyle = '#50bee1'; ctx.fillRect(sx - 8, sy - 8, 16, 16);
     }
   }
-  for (const b of DYN.balls || []) {            // 传送球：本局实际刷出来的（开局约 20 s 才有），写明通到哪
-    if (multi() && !onFloor(b.f)) continue;
-    const [sx, sy] = w2s(b.x, b.z), r = Math.max(7, Math.min(13, 9 * sc * 4));
-    ctx.save(); ctx.shadowColor = '#c9a2ff'; ctx.shadowBlur = 10; ctx.fillStyle = '#7b4dff'; ctx.strokeStyle = '#efe4ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
-    label('传送球→' + (b.to && b.to.f != null ? flLabel(b.to.f) : '?'), sx, sy + r + 1, '#d9c2ff', 12, true);
-  }
-  for (const b of DYN.balls || []) {            // 传送球的落点：画在目的地那一层（紫色虚线圈 + 向下箭头），写明从哪层来
-    const t = b.to; if (!t || (multi() && !onFloor(t.f))) continue;
-    const [sx, sy] = w2s(t.x, t.z), r = Math.max(8, Math.min(14, 36 * sc));
-    ctx.save(); ctx.strokeStyle = '#c9a2ff'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = '#c9a2ff'; ctx.beginPath(); ctx.moveTo(sx, sy + r * .45); ctx.lineTo(sx - r * .45, sy - r * .3); ctx.lineTo(sx + r * .45, sy - r * .3); ctx.closePath(); ctx.fill(); ctx.restore();
-    label('落点 ← ' + (b.f != null ? flLabel(b.f) : '') + '传送球', sx, sy + r + 1, '#d9c2ff', 12, true);
-  }
+  const BALL_C = ['#a06bff', '#2fd0c8', '#ff9f43', '#ff6fb1', '#8bd450'];        // 每个传送球一个字母 + 一种颜色，球和它的落点用同一套（两个博物馆并成一块时也分得清）
+  (DYN.balls || []).forEach((b, bi) => {
+    const col = BALL_C[bi % BALL_C.length], ch = String.fromCharCode(65 + bi), r = Math.max(9, Math.min(13, 36 * sc)), t = b.to;
+    const glyph = (sx, sy, fill) => { ctx.save(); ctx.font = `800 ${Math.round(r * 1.25)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = fill; ctx.fillText(ch, sx, sy + 1); ctx.restore(); };
+    if (!multi() || onFloor(b.f)) {            // 球本身：实心圆 + 字母，写明通到哪
+      const [sx, sy] = w2s(b.x, b.z);
+      ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.fillStyle = col; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
+      glyph(sx, sy, '#14161c');
+      label(`传送球${ch}→` + (t && t.f != null ? flLabel(t.f) : '?'), sx, sy + r + 1, col, 12, true);
+    }
+    if (t && (!multi() || onFloor(t.f))) {     // 落点：同色虚线圈 + 同一个字母，画在目的地那一层
+      const [sx, sy] = w2s(t.x, t.z);
+      ctx.save(); ctx.fillStyle = 'rgba(20,22,28,.85)'; ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.setLineDash([5, 3]); ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
+      glyph(sx, sy, col);
+      label(`${ch}落点 ← ` + (b.f != null ? flLabel(b.f) : ''), sx, sy + r + 1, col, 12, true);
+    }
+  });
   for (const b of DYN.fakes || []) {            // 假物品（看着是金物品，捡不了，120 s 后消失）：灰底红叉 + “假·名字”
     if (multi() && !onFloor(b.f)) continue;
     const [sx, sy] = w2s(b.x, b.z), r = 9;
