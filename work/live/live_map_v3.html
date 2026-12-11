@@ -1862,6 +1862,13 @@ function drawLayer(ts, me) {
     ctx.save(); ctx.shadowColor = '#c9a2ff'; ctx.shadowBlur = 10; ctx.fillStyle = '#7b4dff'; ctx.strokeStyle = '#efe4ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
     label('传送球→' + (b.to && b.to.f != null ? flLabel(b.to.f) : '?'), sx, sy + r + 1, '#d9c2ff', 12, true);
   }
+  for (const b of DYN.balls || []) {            // 传送球的落点：画在目的地那一层（紫色虚线圈 + 向下箭头），写明从哪层来
+    const t = b.to; if (!t || (multi() && !onFloor(t.f))) continue;
+    const [sx, sy] = w2s(t.x, t.z), r = Math.max(8, Math.min(14, 36 * sc));
+    ctx.save(); ctx.strokeStyle = '#c9a2ff'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#c9a2ff'; ctx.beginPath(); ctx.moveTo(sx, sy + r * .45); ctx.lineTo(sx - r * .45, sy - r * .3); ctx.lineTo(sx + r * .45, sy - r * .3); ctx.closePath(); ctx.fill(); ctx.restore();
+    label('落点 ← ' + (b.f != null ? flLabel(b.f) : '') + '传送球', sx, sy + r + 1, '#d9c2ff', 12, true);
+  }
   for (const b of DYN.mimic || []) {            // 宝箱怪（伪装成宝箱的怪）：红色警示
     if (multi() && !onFloor(b.f)) continue;
     const [sx, sy] = w2s(b.x, b.z);
