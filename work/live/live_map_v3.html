@@ -1340,7 +1340,7 @@ function ovFog() {             // 每层各用各的已探索掩膜，裁在自�
 function ovLinkGeom() {
   ovLinks = []; if (!L.stairs) return;
   const ends = stairEnds(), row = ovL.row, ax = row ? 0 : 1;
-  const P = e => { const s = ovL.slots[e.f]; return s ? [((e.x - L.X0) * L.S + s.ox) * sc + tx, ((L.Z1 - e.z) * L.S + s.oy) * sc + ty] : null; };
+  const P = e => { const s = ovL.slots[e.f]; return s ? [((e.x - L.X0) * L.S + s.ox) * sc + tx + (e.dx || 0), ((L.Z1 - e.z) * L.S + s.oy) * sc + ty] : null; };      // + dx：和错开后的图标对齐
   for (const lo of ends) {
     if (lo.k !== 0) continue;
     const hi = lo.oe, A = P(hi), B = P(lo); if (!A || !B) continue;
