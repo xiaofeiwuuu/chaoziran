@@ -157,6 +157,58 @@ class Nav:
 
     def _ij(self, x, z): return int((x - self.X0) / self.cell), int((self.Z1 - z) / self.cell)
 
+    def path(self, f, x0, z0, x1, z1, limit=120000):
+        """在 f 层的地面掩膜上找一条从 (x0,z0) 到 (x1,z1) 的路（世界坐标折线 [[x,z],…]，含两端）；这层没有掩膜返回 None。
+        网格 = 掩膜 2×2 合并（约 1 m 一格），8 邻域 A*。格子代价：地面 1 + 贴墙惩罚（离墙越近越贵，路会走在过道中间）；
+        非地面格也能走但很贵（×25）—— 掩膜上的细缝 / 端点不在地面上时不至于无路，真正隔开的地方代价高到会绕行。
+        返回前做一遍视线化简（两点之间整段都在地面上就拉直），不然是一格一格的锯齿"""
+        lab = self.lab.get(f)
+        if lab is None: return None
+        g = self._grid.get(f) if hasattr(self, '_grid') else None
+        if g is None:
+            if not hasattr(self, '_grid'): self._grid = {}
+            m = (lab > 0).astype(np.uint8); h, w = m.shape; h2, w2 = (h + 1) // 2, (w + 1) // 2
+            mm = np.zeros((h2 * 2, w2 * 2), np.uint8); mm[:h, :w] = m
+            fl = mm.reshape(h2, 2, w2, 2).max(axis=(1, 3))
+            d = cv2.distanceTransform(fl, cv2.DIST_L2, 3)
+            cost = np.where(fl > 0, 1.0 + 2.5 / (d + 0.6), 25.0).astype(np.float32)
+            g = self._grid[f] = (fl, cost)
+        fl, cost = g; H, W = fl.shape; c2 = self.cell * 2
+        ij = lambda x, z: (min(W - 1, max(0, int((x - self.X0) / c2))), min(H - 1, max(0, int((self.Z1 - z) / c2))))
+        (si, sj), (ti, tj) = ij(x0, z0), ij(x1, z1)
+        if (si, sj) == (ti, tj): return [[x0, z0], [x1, z1]]
+        import heapq
+        D = {(si, sj): 0.0}; P = {}; pq = [(0.0, si, sj)]; n = 0; SQ = 1.41421356
+        while pq:
+            fsc, i, j = heapq.heappop(pq); n += 1
+            if (i, j) == (ti, tj) or n > limit: break
+            d0 = D[(i, j)]
+            if fsc - math.hypot(ti - i, tj - j) > d0 + 1e-6: continue
+            for di, dj, k in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, SQ), (1, -1, SQ), (-1, 1, SQ), (-1, -1, SQ)):
+                a, b = i + di, j + dj
+                if not (0 <= a < W and 0 <= b < H): continue
+                nd = d0 + k * float(cost[b, a])
+                if nd < D.get((a, b), 1e18):
+                    D[(a, b)] = nd; P[(a, b)] = (i, j); heapq.heappush(pq, (nd + math.hypot(ti - a, tj - b), a, b))
+        if (ti, tj) not in P: return None
+        cells = [(ti, tj)]
+        while cells[-1] != (si, sj): cells.append(P[cells[-1]])
+        cells.reverse()
+        def clear(a, b):          # 两格之间的直线是否全在地面上、且不贴墙（代价 < 2.2）
+            n_ = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) * 2 + 1
+            for t in range(n_ + 1):
+                u = t / n_; i = int(round(a[0] + (b[0] - a[0]) * u)); j = int(round(a[1] + (b[1] - a[1]) * u))
+                if cost[j, i] > 2.2: return False
+            return True
+        out = [cells[0]]; k = 0
+        while k < len(cells) - 1:
+            q = min(len(cells) - 1, k + 60)
+            while q > k + 1 and not clear(cells[k], cells[q]): q -= 1
+            out.append(cells[q]); k = q
+        w2 = lambda c: [round(self.X0 + (c[0] + 0.5) * c2, 1), round(self.Z1 - (c[1] + 0.5) * c2, 1)]
+        pts = [[round(x0, 1), round(z0, 1)]] + [w2(c) for c in out[1:-1]] + [[round(x1, 1), round(z1, 1)]]
+        return pts
+
     def comp(self, f, x, z):
         """(f,x,z) 所在分区号；不在地面上就取 SNAP 格内最近的；找不到返回 None"""
         lab = self.lab.get(f)

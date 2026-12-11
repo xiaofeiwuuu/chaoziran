@@ -1,0 +1,95 @@
+{
+ "spaceId": 84066,
+ "time": "2026-12-11 20:13:51",
+ "source": "logs/pcap/2026-12-11_1622.pcap",
+ "map": "秦陵龙宫",
+ "family": "QS",
+ "style": "多层（按 y 聚类）",
+ "doors": 121,
+ "rooms": 108,
+ "floors": [
+  {
+   "label": "地面",
+   "y": -1.65,
+   "rooms": 0
+  },
+  {
+   "label": "B1",
+   "y": -155.0,
+   "rooms": 1
+  },
+  {
+   "label": "B2",
+   "y": -170.0,
+   "rooms": 7
+  },
+  {
+   "label": "B3",
+   "y": -185.0,
+   "rooms": 53
+  },
+  {
+   "label": "B4",
+   "y": -200.0,
+   "rooms": 1
+  },
+  {
+   "label": "博物馆1",
+   "y": -200.0,
+   "rooms": 30
+  },
+  {
+   "label": "博物馆2",
+   "y": -200.0,
+   "rooms": 19
+  },
+  {
+   "label": "终点房",
+   "y": -200.0,
+   "rooms": 1
+  }
+ ],
+ "stairs": 3,
+ "marks": {
+  "chest": 6,
+  "trap": 6,
+  "entrance": 1,
+  "mound": 11,
+  "dragon": 0,
+  "shop": 1,
+  "jar": 58,
+  "mech": 33,
+  "gate": 4,
+  "site": 25
+ },
+ "room_types": {
+  "QS_LargeHallwayModern03_Map(804251)": 19,
+  "QS_LargeHallwayModern02_Map (804037)": 18,
+  "QS_FallingStone_Map(804004)": 17,
+  "QS_FallingStone02_Map(804036)": 13,
+  "QS_LargeHallway02_Map(804247)": 8,
+  "QS_Passage02_Map(804248)": 5,
+  "巨脸房(804033)": 5,
+  "QS_Chimebells_Map(804001)": 3,
+  "QS_HallwayTerracotta02_Map(804246)": 3,
+  "QS_DragonFurnace02_Map(804245)": 3,
+  "巨猫房(804034)": 3,
+  "QS_Library_Map(804009)": 2,
+  "QS_EndRoomModern_Map(804017)": 2,
+  "可爱动物房(804035)": 2,
+  "QS_StartRoom_Map(804012)": 1,
+  "QS_Terracotta02_Map(804250)": 1,
+  "QS_SwordRoom02_Map(804249)": 1,
+  "QS_LargeHallway_Map(804008)": 1,
+  "秦陵龙宫宝藏房间(804258)": 1
+ },
+ "unknown_room_prefabs": {
+  "QS_EndRoom_Map(804003)": 1
+ },
+ "warn": [
+  "几何靠推测（没有轨迹 / 门位佐证）: QS_EndRoomModern_Map",
+  "几何配置里还没有的房型（按贴图尺寸 + 家族默认摆，跑 work/roomdb/calib_geom.py 核对）: QS_Terracotta02_Map"
+ ],
+ "entities": 2250,
+ "preview": "work/layouts/84066_preview.png"
+}

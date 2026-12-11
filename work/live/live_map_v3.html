@@ -1078,6 +1078,30 @@ function panels() {            // 各面板的屏幕矩形（箭头文字避开�
 const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 // b 和一组矩形的重叠面积之和（0 = 不压任何东西）。放不下的标签用它挑“压得最少”的候选位置
 const overlapArea = (list, b) => { let s = 0; for (const a of list) { const w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (w > 0 && h > 0) s += w * h; } return s; };
+// 指路箭头沿着路走：主箭头（最近的宝箱 / 物品 / 出口 / 祭坛）那几段向服务端要一条地面上的折线（/path，A*），没回来 / 这层没有地面数据时仍画直线。
+// 我在动：起点按 3 m 取整当缓存键（走出 3 m 才重新要），画的时候把折线第一个点换成我现在的位置
+const PATHS = new Map(); let pathBusy = false, pathVer = -1;
+function legPath(g) {
+  if (!multi() || g.a.f == null || g.a.f !== g.b.f || !L.stairs) return null;
+  if (pathVer !== L.ver) { PATHS.clear(); pathVer = L.ver; }
+  const qa = g.a.me ? [Math.round(g.a.x / 3) * 3, Math.round(g.a.z / 3) * 3] : [g.a.x, g.a.z];
+  const key = `${g.a.f},${qa[0].toFixed(1)},${qa[1].toFixed(1)},${g.b.x.toFixed(1)},${g.b.z.toFixed(1)}`;
+  const hit = PATHS.get(key);
+  if (hit === undefined && !pathBusy) {
+    pathBusy = true; PATHS.set(key, null);
+    if (PATHS.size > 300) for (const k of [...PATHS.keys()].slice(0, 150)) PATHS.delete(k);
+    fetch(`/path?v=${L.ver}&q=${key}`).then(r => r.json()).then(d => { if (d.paths && d.paths[0] && d.paths[0].length > 1) PATHS.set(key, d.paths[0]); }).catch(() => {}).finally(() => { pathBusy = false; });
+  }
+  let pts = hit || (g.a.me && g._last && g._last.b === g.b.key ? g._last.pts : null);       // 新的还没回来：先用上一条（同一个目标）
+  if (!pts) return null;
+  if (g.a.me) {                       // 把起点换成我现在的位置；我已经走过的拐点丢掉
+    pts = pts.slice(); let k = 0;
+    while (k < pts.length - 2 && Math.hypot(pts[k + 1][0] - g.a.x, pts[k + 1][1] - g.a.z) < 4) k++;
+    pts = [[g.a.x, g.a.z], ...pts.slice(k + 1)];
+  }
+  return pts;
+}
+const lastPath = {};
 function drawArrows(me) {
   buildRoutes(me); buildExit(me); buildPalace(me);
   if ((!routes.length && !exRoute && !pgRoute && !itRoute) || !me) return [];
@@ -1111,6 +1135,9 @@ function drawArrows(me) {
     const r = g.rs[0], prim = g.ex || g.it || (g.ri === 0 && !r.op), A = w2s(g.a.x, g.a.z), B = w2s(g.b.x, g.b.z);
     const len = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / (len || 1), uy = (B[1] - A[1]) / (len || 1);
     const pa = pad(g.a), pb = pad(g.b);
+    let wpts = null;
+    if (prim) { g._last = lastPath[g.ex ? 'x' : g.pg ? 'p' : g.it ? 'i' : 'c']; wpts = legPath(g); if (wpts && PATHS.get && g.a.me) lastPath[g.ex ? 'x' : g.pg ? 'p' : g.it ? 'i' : 'c'] = {b: g.b.key, pts: wpts}; }
+    if (wpts) g.d = wpts.reduce((t, q, i) => i ? t + Math.hypot(q[0] - wpts[i - 1][0], q[1] - wpts[i - 1][1]) : 0, 0);      // 距离也按路算
     let txt, col = g.it ? (lvN(r.dst.item.v) === 2 ? '#ffcf40' : '#c792ff') : g.pg ? PGC : g.ex ? EXC : r.op ? '#aab2bf' : '#ffcf40';
     const dm = `${g.d.toFixed(0)}m`;
     if (g.b.item) {
@@ -1130,7 +1157,24 @@ function drawArrows(me) {
         (prim || !g.a.me ? ` · ${dm}` + (g.a.me ? ` / 全程≈${r.d.toFixed(0)}m` : '') : '');
     }
     if (r.unsure) txt += '（连通未知）';
-    if (len > pa + pb + 10) {
+    if (wpts && len > pa + pb + 10) {      // 沿路画：折线 + 末端箭头；文字放在折线中段
+      const P = wpts.map(q => w2s(q[0], q[1])), n = P.length, hs = g.ex ? 14 : prim ? 12 : 9, lw = g.ex ? 4 : prim ? 3 : 2;
+      const sh = (a, b, d) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) / l * Math.min(d, l * 0.9), a[1] + (b[1] - a[1]) / l * Math.min(d, l * 0.9)]; };
+      P[0] = sh(P[0], P[1], pa); P[n - 1] = sh(P[n - 1], P[n - 2], pb);
+      const e1 = P[n - 1], e0 = P[n - 2], el = Math.hypot(e1[0] - e0[0], e1[1] - e0[1]) || 1, vx = (e1[0] - e0[0]) / el, vy = (e1[1] - e0[1]) / el;
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = 0.95;
+      if (r.unsure || r.op || !g.a.me) ctx.setLineDash([10, 7]);
+      for (const [c, w] of [['rgba(0,0,0,.6)', lw + 3], [col, lw]]) {
+        ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
+        for (let i = 1; i < n - 1; i++) ctx.lineTo(P[i][0], P[i][1]);
+        ctx.lineTo(e1[0] - vx * hs * 0.7, e1[1] - vy * hs * 0.7); ctx.stroke();
+      }
+      ctx.setLineDash([]); ctx.fillStyle = col; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(e1[0], e1[1]); ctx.lineTo(e1[0] - vx * hs - vy * hs * 0.5, e1[1] - vy * hs + vx * hs * 0.5);
+      ctx.lineTo(e1[0] - vx * hs + vy * hs * 0.5, e1[1] - vy * hs - vx * hs * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+      let bi = 0, bl = -1; for (let i = 0; i + 1 < n; i++) { const l = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (l > bl) { bl = l; bi = i; } }      // 文字挂在最长的那一段上
+      texts.push({txt, col, prim, x0: P[bi][0], y0: P[bi][1], x1: P[bi + 1][0], y1: P[bi + 1][1], alpha: 1});
+    } else if (len > pa + pb + 10) {
       const seg = clipSeg(A[0] + ux * pa, A[1] + uy * pa, B[0] - ux * pb, B[1] - uy * pb, 6);
       if (!seg) continue;
       const [x0, y0, x1, y1] = seg, hs = g.ex ? 14 : prim ? 12 : 9, lw = g.ex ? 4 : prim ? 3 : 2;

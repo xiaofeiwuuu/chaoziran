@@ -1529,7 +1529,8 @@ class QuietServer(ThreadingHTTPServer):
         if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, TimeoutError)): return
         super().handle_error(request, client_address)
 
-GUARDED = ('/toggle', '/restart', '/state', '/events', '/history', '/history/open', '/history/delete', '/history/keep')
+PATH_CACHE = {}
+GUARDED = ('/toggle', '/restart', '/state', '/events', '/path', '/history', '/history/open', '/history/delete', '/history/keep')
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def _send(self, code, ctype, body, cache='no-store'):
@@ -1563,6 +1564,19 @@ class Handler(BaseHTTPRequestHandler):
                 b = GAME.base
                 if not b: return self._send(404, 'text/plain', b'no base yet')
                 self._send(200, 'image/jpeg', b[1], 'no-store')
+            elif path == '/path':                       # 指路箭头沿着路走：?v=<布局版本>&q=f,x0,z0,x1,z1|f,…  ->  {'v', 'paths': [[[x,z],…] 或 null]}
+                out = []
+                with LOCK: nav = GAME.nav; ver = GAME.layout_ver
+                for part in (q.get('q', [''])[0].split('|'))[:12]:
+                    try:
+                        f, x0, z0, x1, z1 = part.split(','); key = (ver, part)
+                        if key not in PATH_CACHE:
+                            if len(PATH_CACHE) > 400: PATH_CACHE.clear()
+                            PATH_CACHE[key] = nav.path(int(f), float(x0), float(z0), float(x1), float(z1)) if nav else None
+                        out.append(PATH_CACHE[key])
+                    except Exception as e:
+                        out.append(None)
+                self._json({'v': ver, 'paths': out})
             elif path.startswith('/scene/'):           # 场景俯视渲染图（终点房）
                 nm = os.path.basename(path)[:-4]; f = ROOT + '/maps/scene_render/%s.png' % nm
                 if not re.fullmatch(r'[A-Za-z0-9_]+', nm) or not os.path.exists(f): return self._send(404, 'text/plain', b'')

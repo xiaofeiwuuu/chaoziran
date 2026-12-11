@@ -1,0 +1,87 @@
+{
+ "spaceId": 84001,
+ "time": "2026-12-11 20:15:50",
+ "source": "logs/pcap/2026-12-11_1622.pcap",
+ "map": "秦陵龙宫",
+ "family": "QS",
+ "style": "多层（按 y 聚类）",
+ "doors": 121,
+ "rooms": 106,
+ "floors": [
+  {
+   "label": "地面",
+   "y": -1.65,
+   "rooms": 0
+  },
+  {
+   "label": "B1",
+   "y": -170.0,
+   "rooms": 1
+  },
+  {
+   "label": "B2",
+   "y": -185.0,
+   "rooms": 11
+  },
+  {
+   "label": "B3",
+   "y": -200.0,
+   "rooms": 54
+  },
+  {
+   "label": "B4",
+   "y": -215.0,
+   "rooms": 3
+  },
+  {
+   "label": "博物馆",
+   "y": -206.05,
+   "rooms": 41
+  },
+  {
+   "label": "终点房",
+   "y": -200.0,
+   "rooms": 1
+  }
+ ],
+ "stairs": 4,
+ "marks": {
+  "chest": 5,
+  "trap": 7,
+  "entrance": 1,
+  "mound": 10,
+  "dragon": 0,
+  "shop": 1,
+  "jar": 55,
+  "mech": 33,
+  "gate": 4,
+  "site": 16
+ },
+ "room_types": {
+  "QS_LargeHallwayModern_Map(804022)": 31,
+  "QS_FallingStone_Map(804004)": 23,
+  "QS_LargeHallway_Map(804008)": 13,
+  "秦陵龙宫长走廊(804032)": 11,
+  "QS_Chimebells_Map(804001)": 9,
+  "巨脸房(804033)": 5,
+  "QS_Library_Map(804009)": 3,
+  "QS_EndRoomModern_Map(804017)": 2,
+  "可爱动物房(804035)": 2,
+  "QS_StartRoom_Map(804012)": 1,
+  "QS_GreatWall_Map(804005)": 1,
+  "QS_Terracotta_Map(804014)": 1,
+  "QS_SwordRoom_Map(804013)": 1,
+  "QS_DragonFurnace_Map(804002)": 1,
+  "QS_Passage_Map(804011)": 1,
+  "巨猫房(804034)": 1
+ },
+ "unknown_room_prefabs": {
+  "QS_EndRoom_Map(804003)": 1
+ },
+ "warn": [
+  "几何靠推测（没有轨迹 / 门位佐证）: QS_EndRoomModern_Map",
+  "几何配置里还没有的房型（按贴图尺寸 + 家族默认摆，跑 work/roomdb/calib_geom.py 核对）: QS_Terracotta_Map"
+ ],
+ "entities": 2478,
+ "preview": "work/layouts/84001_preview.png"
+}
