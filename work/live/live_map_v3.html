@@ -1859,6 +1859,10 @@ function drawLayer(ts, me) {
       if (im) ctx.drawImage(im, sx - s / 2, sy - s / 2, s, s);
       else { ctx.fillStyle = '#ff4d4d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy - s / 2); ctx.lineTo(sx + s / 2, sy + s / 2.4); ctx.lineTo(sx - s / 2, sy + s / 2.4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
       label('连弩', sx, sy + s / 2 - 2, '#ff7b7b', 11, true);
+    } else if (m.t === 'cab') {                    // 柜子：木色小方块 + 中缝（两扇门）；放大后才写“柜”字
+      const r = Math.max(5, 11 * sc); ctx.fillStyle = 'rgba(176,128,74,.92)'; ctx.strokeStyle = '#f0d9b0'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.rect(sx - r, sy - r, 2 * r, 2 * r); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx, sy + r); ctx.stroke();
+      if (sc > 0.22) label('柜', sx, sy + r + 1, '#e2bd8a', 10, true);
     } else if (m.t === 'ice') {                    // 易碎的冰块：浅蓝六边形（冰晶）
       const r = Math.max(5, 16 * sc); ctx.fillStyle = 'rgba(150,225,255,.88)'; ctx.strokeStyle = '#eafaff'; ctx.lineWidth = 1.5; ctx.beginPath();
       for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i + Math.PI / 6; ctx[i ? 'lineTo' : 'moveTo'](sx + r * Math.cos(a), sy + r * Math.sin(a)); }
@@ -2635,7 +2639,7 @@ function hoverTxt(cx, cy) {      // 一层之内的悬停提示文字
         (q.t === 'mask' ? ` · 进度 ${nuoTxt()}` + (NUO && NUO.src ? `（已放 ${NUO.placed} · 手里 ${NUO.mine + NUO.held} · 地上 ${NUO.ground}）` : '') : '') +
         (q.t === 'slamp' ? ` · 现在${lampOn(q) ? '亮着' : '灭着'}（协议 LightState）` + (NUO && NUO.loop && NUO.loop.includes(q.id) ? ' · 在本局 GhostLoopInfo 点名的灯里' : '') : '') +
         (q.hid ? ' · 【疑似隐藏门】依据：' + q.ev.map((e, i) => `${'①②③④'[i]}${e}`).join('；') + (hid.has(q.id) ? '；另：本局开场服务器就把这扇门的实体移除了（LifeState=4）→ 本局未现身：要么这局不开放，要么等触发（游戏文案“磁场异动，隐域显现”），没实测' : '；另：本局这扇门的实体在场（有的对局开场就被服务器移除）→ 可以直接去找') : '') + (q.to ? ` · 传送到 ${siteTo(q)}` + (q.to.f != null ? `（${flLabel(q.to.f)} ${q.to.x.toFixed(0)}, ${q.to.z.toFixed(0)}）· 点击跳到对面` : '') : '');
-    else if (mechOn && (q = nearest(L.marks.mech || [], cx, cy, Math.max(16, 30 * sc)))) txt = q.n + ({xbow: '（机关：自动转向瞄准，靠近会射箭）', ice: '（能打碎的冰块；游戏小地图不显示）', icemon: '（游戏小地图不显示）', spawn: '（怪物从这里刷出来）'}[q.t] || '（机关 / 陷阱）');
+    else if (mechOn && (q = nearest(L.marks.mech || [], cx, cy, Math.max(16, 30 * sc)))) txt = q.n + ({xbow: '（机关：自动转向瞄准，靠近会射箭）', ice: '（能打碎的冰块；游戏小地图不显示）', cab: '（可以打开；里面有没有东西没有实测）', icemon: '（游戏小地图不显示）', spawn: '（怪物从这里刷出来）'}[q.t] || '（机关 / 陷阱）');
     else {
       const m = nearest(L.marks.mound, cx, cy, Math.max(16, 40 * sc));
       if (m) txt = (m.n || '可疑的土堆') + (dug.has(m.id) ? '（已挖）' : '');

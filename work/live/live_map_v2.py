@@ -233,6 +233,7 @@ def _classify_extra(pid):
     n = pf['name']; k = pf['kind']; tex = ' '.join(pf['tex'])
     if k in (33, 15, 177) or '空碰撞' in n: return None                 # 怪 / 纯碰撞体 / 装饰
     if n in POI_NAMES: return 'site', {'t': 'poi', 'n': POI_NAMES[n].get('n', n), 'g': POI_NAMES[n].get('g', '★'), 'tip': POI_NAMES[n].get('tip', '')}   # 家族配置点名的固定物件（类型不限）
+    if k == 125: return 'mech', {'t': 'cab', 'n': n, 'ic': None}             # 柜子（各家族都有：DG/LY/TS/YN/QS）。能打开；里面有没有东西协议里没看出来
     if '冰块' in n and k in (143, 100): return 'mech', {'t': 'ice', 'n': n, 'ic': None}             # 昆仑：易碎的冰块（能打碎）
     if '冰雕怪生成点' in n: return 'mech', {'t': 'icemon', 'n': '冰雕怪（冻住的怪，靠近会活）', 'ic': None}
     if 'icon_guaiwuchushengdian' in tex and '昆仑' in n: return 'mech', {'t': 'spawn', 'n': n, 'ic': 'icon_guaiwuchushengdian'}   # 游戏小地图上的小红点
