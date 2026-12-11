@@ -1265,7 +1265,56 @@ def hist_list(rescan):
     with HIST['lock']:
         if rescan and not HIST['busy']:
             HIST['busy'] = True; threading.Thread(target=_hist_scan, daemon=True).start()
-        return {'busy': HIST['busy'], 'files': [{'name': f['name'], 'live': f['live'], 'games': f['games'] and [{'t': g['t'], 'space': g['space'], 'map': g['map']} for g in f['games']]} for f in HIST['files']]}
+        return {'busy': HIST['busy'], 'keep': hist_keep(), 'files': [{'name': f['name'], 'live': f['live'], 'mb': round(os.path.getsize(f['path']) / 1e6) if os.path.exists(f['path']) else 0,
+                 'del': (not f['live']) and not _pcap_busy(f['path']) and os.path.dirname(os.path.realpath(f['path'])) == os.path.realpath(PCAP_DIR), 'games': f['games'] and [{'t': g['t'], 'space': g['space'], 'map': g['map']} for g in f['games']]} for f in HIST['files']]}
+PCAP_DIR = ROOT + '/logs/pcap'
+AUTO_PCAP = __import__('re').compile(r'^\d{4}-\d{2}-\d{2}_\d{4}\.pcap$')      # start.sh 自动起名的抓包；手动归档的（带说明的名字）不会被自动清理
+def _pcap_busy(p):
+    """这个抓包是不是还在被写（别的服务 / tcpdump 正在用）：2 分钟内改过就算。这样的文件不删"""
+    try: return time.time() - os.path.getmtime(p) < 120
+    except OSError: return False
+def hist_keep(days=None):
+    """自动清理的保留天数（logs/pcap/.keep_days；0 = 不自动清）。给 days 就写入"""
+    f = PCAP_DIR + '/.keep_days'
+    if days is not None:
+        try: open(f, 'w').write('%d\n' % max(0, min(365, int(days))))
+        except Exception as e: print('[hist] 写 .keep_days 失败: %r' % e, flush=True)
+    try: return max(0, int(open(f).read().strip()))
+    except Exception: return 7
+def hist_autoclean():
+    """启动时：删掉 logs/pcap 里超过保留天数的自动抓包（只碰 start.sh 起名的文件，不碰正在跟读的那个）"""
+    days = hist_keep(); out = []
+    if days <= 0: return out
+    live = os.path.realpath(STAT.get('src') or '')
+    for p in glob.glob(PCAP_DIR + '/*.pcap'):
+        try:
+            if not AUTO_PCAP.match(os.path.basename(p)) or os.path.realpath(p) == live or _pcap_busy(p): continue
+            if time.time() - os.path.getmtime(p) < days * 86400: continue
+            os.remove(p); out.append(os.path.basename(p))
+            c = CACHE + '/hist_%s.json' % os.path.basename(p)
+            if os.path.exists(c): os.remove(c)
+        except Exception as e: print('[hist] 自动清理 %s 失败: %r' % (p, e), flush=True)
+    if out: print('[hist] 自动清理：删了 %d 个超过 %d 天的抓包 %s' % (len(out), days, out), flush=True)
+    return out
+def hist_delete(name):
+    """删一个归档抓包（name = 文件名；'*' = 全部归档）。只删 logs/pcap 目录里的、不是正在跟读的文件 -> {'ok': [文件名], 'err'}"""
+    live = os.path.realpath(STAT.get('src') or ''); ok = []; err = ''
+    for p in sorted(glob.glob(PCAP_DIR + '/*.pcap')):
+        b = os.path.basename(p)
+        if name != '*' and b != name: continue
+        if os.path.realpath(p) == live or _pcap_busy(p): err = '%s 正在抓包 / 刚写过，不能删（先停止抓包）' % b; continue
+        if os.path.dirname(os.path.realpath(p)) != os.path.realpath(PCAP_DIR): continue
+        try:
+            os.remove(p); ok.append(b)
+            c = CACHE + '/hist_%s.json' % b
+            if os.path.exists(c): os.remove(c)
+        except Exception as e: err = '%s 删不掉: %s' % (b, e)
+    if ok:
+        _hist_kill()                      # 正在回放的可能就是被删的文件
+        print('[hist] 删除抓包 %s' % ok, flush=True)
+        with HIST['lock']: HIST['files'] = [f for f in HIST['files'] if not (f['name'] in ok and not f['live'])]
+    elif not err: err = '没有这个文件'
+    return {'ok': ok, 'err': err}
 def _hist_kill():
     c = HIST['child']
     if c and c.poll() is None:
@@ -1376,7 +1425,7 @@ class QuietServer(ThreadingHTTPServer):
         if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, TimeoutError)): return
         super().handle_error(request, client_address)
 
-GUARDED = ('/toggle', '/restart', '/state', '/events', '/history', '/history/open')
+GUARDED = ('/toggle', '/restart', '/state', '/events', '/history', '/history/open', '/history/delete', '/history/keep')
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def _send(self, code, ctype, body, cache='no-store'):
@@ -1442,6 +1491,13 @@ class Handler(BaseHTTPRequestHandler):
                 RESTART.set(); self._json({'ok': True})
             elif path == '/state': self._json(hello_snapshot())
             elif path == '/history': self._json(hist_list(bool(q.get('scan'))) if not HIST['child_mode'] else {'busy': False, 'files': []})
+            elif path in ('/history/delete', '/history/keep'):
+                # 会删文件：只认本页面发来的 fetch（same-origin）或不带这个头的本机脚本；直接在地址栏敲 / 别处跳转过来的一律拒绝
+                if HIST['child_mode'] or self.headers.get('Sec-Fetch-Site') not in (None, 'same-origin'): return self._send(403, 'text/plain', b'forbidden')
+                if path == '/history/keep':
+                    try: return self._json({'keep': hist_keep(int(q['d'][0]))})
+                    except Exception: return self._json({'err': '参数不对'})
+                r = hist_delete((q.get('name') or [''])[0]); self._json(r)
             elif path == '/history/open':
                 if HIST['child_mode']: return self._json({'err': '回放页面里不能再开回放'})
                 try: fi, gi, pace = int(q['f'][0]), int(q['g'][0]), max(0.0, min(200.0, float(q.get('pace', ['0'])[0])))
@@ -1502,6 +1558,7 @@ def main():
     FOG_OPT['r'] = max(1.0, a.fog_r); FOG_OPT['room'] = a.fog_room
     STAT['mode'] = 'replay' if a.replay else 'follow'; STAT['src'] = src
     HIST['seek'] = a.seek; HIST['child_mode'] = a.child is not None; HIST['title'] = a.child or ''
+    if a.follow and not HIST['child_mode']: hist_autoclean()      # 只在真正跟读抓包时清（回放 / 测试不删东西）
     if HIST['child_mode']:                            # 子回放服务：主服务没了（被 kill 也算）就自己退出，不留孤儿进程
         def _watch_parent():
             while os.getppid() != 1: time.sleep(2)

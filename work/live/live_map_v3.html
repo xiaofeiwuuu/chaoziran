@@ -177,6 +177,8 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
 #h-exit{position:fixed;right:calc(var(--rw) + var(--gap)*2);bottom:calc(var(--gap) + 44px);z-index:3;max-width:min(560px,calc(100vw - var(--lw) - var(--rw) - var(--gap)*4));
   box-sizing:border-box;padding:5px 10px;border-radius:7px;border:1px solid #1d8ea3;background:rgba(6,24,30,.9);font-size:12px;color:var(--cyan);white-space:normal;display:none}
 #hist{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);width:560px;max-height:70vh;overflow:auto;display:none;z-index:40;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#hist .hdel{float:right;cursor:pointer;color:#ff8a8a;font-weight:400;padding:0 8px;border:1px solid rgba(255,138,138,.4);border-radius:7px}#hist .hdel:hover{background:rgba(255,90,90,.15)}
+#hist .hclean{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}#hist .hclean .hdel{margin-left:auto}#hist .hclean select{background:var(--panel);color:var(--txt);border:1px solid var(--line2);border-radius:6px;padding:1px 4px}
 #hist h4{margin:10px 0 6px;font-size:12px;color:var(--dim);font-weight:600}#hist h4:first-child{margin-top:0}#hist .hg{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;border:1px solid var(--line2);margin-top:4px;font-size:13px}
 #hist .hg:hover{background:var(--hover)}#hist .hg .tm{font-variant-numeric:tabular-nums;color:var(--dim);flex:0 0 auto}#hist .hg .nm{flex:1 1 auto;font-weight:600}#hist .hg a{cursor:pointer;padding:2px 9px;border-radius:7px;border:1px solid var(--line2);color:var(--gold);font-size:12px;white-space:nowrap}#hist .hg a:hover{border-color:var(--gold)}#hist .hint{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
 #mroom{position:fixed;left:calc(var(--gap)*2 + var(--lw));bottom:64px;display:none;z-index:30;background:rgba(14,17,24,.94);border:1px solid rgba(255,207,64,.6);border-radius:10px;padding:7px 9px 9px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -2615,7 +2617,10 @@ let histTimer = 0;
 function histRender(d) {
   const box = $('hist'); box.textContent = '';
   for (const [fi, f] of (d.files || []).entries()) {
-    const h = document.createElement('h4'); h.textContent = (f.live ? '当前抓包 · ' : '归档 · ') + f.name + (f.games ? `（${f.games.length} 局）` : '（正在建目录…）'); box.append(h);
+    const h = document.createElement('h4'); h.textContent = (f.live ? '当前抓包 · ' : '归档 · ') + f.name + (f.games ? `（${f.games.length} 局` : '（正在建目录…') + (f.mb ? ` · ${f.mb >= 1000 ? (f.mb / 1000).toFixed(1) + ' GB' : f.mb + ' MB'}）` : '）');
+    if (f.del) { const a = document.createElement('a'); a.className = 'hdel'; a.textContent = '删除'; a.title = '从磁盘删掉这个抓包文件（里面的对局都没了，不能恢复）';
+      a.onclick = () => { if (confirm(`删除 ${f.name}？\n里面的 ${f.games ? f.games.length : '?'} 局对局记录会从磁盘删掉，不能恢复。`)) histDel(f.name); }; h.append(a); }
+    box.append(h);
     for (const [gi, g] of [...(f.games || []).entries()].reverse()) {
       const r = document.createElement('div'); r.className = 'hg';
       const t = new Date(g.t * 1000), p2 = n => String(n).padStart(2, '0');
@@ -2638,8 +2643,19 @@ function histRender(d) {
     }
   }
   if (!(d.files || []).length) { const e = document.createElement('div'); e.className = 'hint'; e.textContent = d.busy ? '正在找抓包文件…' : '没有找到抓包文件'; box.append(e); }
+  { const row = document.createElement('div'); row.className = 'hclean';
+    const lab = document.createElement('span'); lab.textContent = '自动清理：启动时删掉超过';
+    const sel = document.createElement('select'); for (const [v, t] of [[0, '不清理'], [1, '1 天'], [3, '3 天'], [7, '7 天'], [30, '30 天']]) { const o = document.createElement('option'); o.value = v; o.textContent = t; if (v === d.keep) o.selected = true; sel.append(o); }
+    sel.onchange = () => fetch('/history/keep?d=' + sel.value).then(() => histLoad());
+    const lab2 = document.createElement('span'); lab2.textContent = '的自动抓包'; lab2.title = '只清一键启动自动起名的抓包（日期_时刻.pcap）；手动归档、名字带说明的不会被自动删';
+    row.append(lab, sel, lab2);
+    const n = (d.files || []).filter(f => f.del).length;
+    if (n) { const a = document.createElement('a'); a.className = 'hdel'; a.textContent = `清空全部归档（${n} 个文件）`;
+      a.onclick = () => { if (confirm(`清空全部 ${n} 个归档抓包？\n所有历史对局都会从磁盘删掉，不能恢复。正在抓的这一份不受影响。`)) histDel('*'); }; row.append(a); }
+    box.append(row); }
   const e = document.createElement('div'); e.className = 'hint'; e.textContent = '每局在新标签页打开；同时只保留一个回放，再开一局会替换上一局。归档的抓包在 logs/pcap/。'; box.append(e);
 }
+function histDel(name) { fetch('/history/delete?name=' + encodeURIComponent(name)).then(x => x.json()).then(j => { if (j.err && !(j.ok || []).length) alert(j.err); histLoad(true); }).catch(() => histLoad(true)); }
 function histLoad(scan) { fetch('/history' + (scan === true ? '?scan=1' : '')).then(x => { if (!x.ok) throw 0; return x.json(); }).then(d => { histRender(d); clearTimeout(histTimer); if (d.busy && $('hist').style.display === 'block') histTimer = setTimeout(histLoad, 1200); }).catch(() => { $('hist').textContent = '读不到历史目录：这个服务还是旧版代码，重启 live_map_v2.py 之后才有历史功能。'; }); }
 $('b-hist').onclick = () => { const b = $('hist'), on = b.style.display !== 'block'; b.style.display = on ? 'block' : 'none'; $('b-hist').classList.toggle('on', on); if (on) { b.textContent = '读取中…'; histLoad(true); } };
 $('b-fog').onclick = () => setFog(!fogOn);
