@@ -1319,7 +1319,7 @@ function ovLinkGeom() {
 function ovDrawLinks() {       // 线画在底图之上、标记之下
   const act = hoverPair || selPair;
   for (const k of ovLinks) {
-    const on = act === k.st;
+    const on = act === k.st; if (!on) continue;      // 楼梯连线默认不画（太乱）：只有鼠标停在 / 点中某个楼梯口时画它那一条
     ctx.save(); ctx.lineCap = 'round'; ctx.globalAlpha = on ? 1 : act ? 0.22 : 0.8;
     for (const [c, w] of [['rgba(0,0,0,.65)', on ? 8 : 5], [k.col, on ? 4 : 2.2]]) {
       ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(k.A[0], k.A[1]); ctx.bezierCurveTo(k.C1[0], k.C1[1], k.C2[0], k.C2[1], k.B[0], k.B[1]); ctx.stroke();
@@ -1330,7 +1330,7 @@ function ovDrawLinks() {       // 线画在底图之上、标记之下
 function ovDrawLinkLabels(ts) {   // 标签和高亮圈画在最上面
   const act = hoverPair || selPair, ph = (ts / 700) % 1;
   for (const k of ovLinks) {
-    const on = act === k.st, x = k.lx - k.lw / 2, y = k.ly - k.lh / 2;
+    const on = act === k.st, x = k.lx - k.lw / 2, y = k.ly - k.lh / 2; if (!on) continue;
     ctx.globalAlpha = on ? 1 : act ? 0.4 : 0.95;
     ctx.fillStyle = on ? k.col : 'rgba(8,10,14,.9)'; ctx.strokeStyle = k.col; ctx.lineWidth = on ? 2 : 1.2;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, k.lw, k.lh, 5) : ctx.rect(x, y, k.lw, k.lh); ctx.fill(); ctx.stroke();
