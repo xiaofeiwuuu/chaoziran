@@ -13,7 +13,7 @@
 
 说明文档: work/live/README_v2.md
 """
-import sys, os, io, time, json, struct, threading, argparse, datetime, hashlib, zipfile, queue, math, collections
+import re, sys, os, io, time, json, struct, threading, argparse, datetime, hashlib, zipfile, queue, math, collections
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -470,7 +470,8 @@ def make_zoner(msg):
                 if sk and hit:            # 画不出来的房间（配置没填贴图）：按读包量出来的范围画一个示意框，rel / pois 都相对 near 实体
                     ex, ez = hit[0]; r4 = sk['rel']
                     z['sketch'] = {'box': [round(ex + r4[0], 1), round(ex + r4[1], 1), round(ez + r4[2], 1), round(ez + r4[3], 1)], 'n': sk.get('n', rule['label']),
-                                   'pois': [{'n': q['n'], 'x': round(ex + q['dx'], 1), 'z': round(ez + q['dz'], 1), 'sp': 'm%s' % q['sprite'] if q.get('sprite') else None, 'yaw': q.get('yaw', 0)} for q in sk.get('pois', ())]}
+                                   'pois': [{'n': q['n'], 'x': round(ex + q['dx'], 1), 'z': round(ez + q['dz'], 1), 'sp': 'm%s' % q['sprite'] if q.get('sprite') else None, 'yaw': q.get('yaw', 0), 'txt': bool(q.get('txt'))} for q in sk.get('pois', ())]}
+                    if sk.get('img') and os.path.exists(ROOT + '/maps/scene_render/%s.png' % sk['img']): z['sketch']['img'] = '/scene/%s.png' % sk['img']
                 break
             out.append(z)
         cnt = collections.Counter(z['label'] for z in out if z.get('named'))
@@ -1554,6 +1555,10 @@ class Handler(BaseHTTPRequestHandler):
                 b = GAME.base
                 if not b: return self._send(404, 'text/plain', b'no base yet')
                 self._send(200, 'image/jpeg', b[1], 'no-store')
+            elif path.startswith('/scene/'):           # 场景俯视渲染图（终点房）
+                nm = os.path.basename(path)[:-4]; f = ROOT + '/maps/scene_render/%s.png' % nm
+                if not re.fullmatch(r'[A-Za-z0-9_]+', nm) or not os.path.exists(f): return self._send(404, 'text/plain', b'')
+                self._send(200, 'image/png', open(f, 'rb').read(), 'max-age=3600')
             elif path.startswith('/sprite/'):
                 key = path[8:].split('.')[0]; iso = key.endswith('_iso'); m = META.get(key[:-4] if iso else key)
                 f = ROOT + '/maps/prop_render/%s%s.png' % (m['file'], '_iso' if iso else '') if m else None

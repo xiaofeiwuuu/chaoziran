@@ -11,7 +11,8 @@
   "far 规则的 overview = 这个区域也放进前端的全层总览；sketch = 房间画不出来时的示意框（rel [x0,x1,z0,z1] 和 pois 的 dx/dz 都相对 near 实体，米）。",
   "  终点房的 sketch：读 qs_endroom_map 包量的——近处 294 个物体的 2%~98% 范围 x 0..94 / z -51..50，王座 QS_QKThrone 在 (72, 0)；实体 yaw=0，金椁在 +78m，方向对得上。没有轨迹核对。",
   "room_names：贴图名关键词 -> 地图上的房间名（直译；巨脸房 / 巨猫房 / 可爱动物房是配置表原名）。pois：实体名 -> 地图上的固定标记。",
-  "pois / sketch.pois 的 sprite = maps/prop_render/meta.json 的键（模型俯视图，按真实尺寸画）。王座是从 qs_endroom_map 里名字含 Throne 的 5 个网格单独渲染的（台阶朝 -x = 朝入口，和示意框朝向一致）。"
+  "pois / sketch.pois 的 sprite = maps/prop_render/meta.json 的键（模型俯视图，按真实尺寸画）。王座是从 qs_endroom_map 里名字含 Throne 的 5 个网格单独渲染的（台阶朝 -x = 朝入口，和示意框朝向一致）。",
+  "sketch.img = maps/scene_render/<名>.png（work/roomdb/render_endroom.py 从 qs_endroom_map 渲染：只留 x -6..100 / z ±52 / y -12..9 的三角形，8 px/m）；rel 由渲染的 pivot/ppm 反算。84071 局我的轨迹 3248 点有 99.7% 落在图上有地面的像素。z<0 一半是古代、z>0 一半是现代（现代那半缺贴图，灰色）。pois 的 txt=true 只写字。"
  ],
  "layer_h": 15.0,
  "far": [
@@ -23,20 +24,33 @@
    "note": "终点房：独立场景，靠“走廊传终点房传送门”进出",
    "sketch": {
     "rel": [
-     -2,
-     96,
-     -50,
-     50
+     -2.21,
+     99.92,
+     -53.95,
+     57.93
     ],
-    "n": "终点房（示意，没有小地图贴图）",
+    "n": "终点房",
     "pois": [
      {
       "n": "王座",
       "dx": 70.5,
-      "dz": 0,
-      "sprite": "throne"
+      "dz": 9,
+      "txt": true
+     },
+     {
+      "n": "现代区",
+      "dx": 30,
+      "dz": 44,
+      "txt": true
+     },
+     {
+      "n": "古代区",
+      "dx": 30,
+      "dz": -44,
+      "txt": true
      }
-    ]
+    ],
+    "img": "QS_EndRoom"
    }
   },
   {

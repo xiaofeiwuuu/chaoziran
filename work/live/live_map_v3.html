@@ -1831,10 +1831,18 @@ function drawRoomNames() {      // 特殊房间的名字（服务端 rnames，�
 function drawSketch() {         // 画不出来的房间（终点房：配置里没有小地图贴图）：按读包量的范围画一个示意框 + 里面的固定物
   const fl = multi() && L.floors[viewFloor], k = fl && fl.sketch; if (!k) return;
   const p0 = w2s(k.box[0], k.box[3]), p1 = w2s(k.box[1], k.box[2]);
+  if (k.img && !k._im) { k._im = 1; loadImg(k.img, im => { k._im = im; }); }
+  if (k._im && k._im !== 1) {       // 有场景渲染图：直接铺上去（调暗一点，和别的底图一个亮度），只写文字标注
+    ctx.save(); ctx.globalAlpha = 0.72; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(k._im, p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); ctx.globalAlpha = 1;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(10,12,16,.6)';
+    for (const q of k.pois || []) { const [sx, sy] = w2s(q.x, q.z); ctx.font = `600 ${Math.max(10, Math.min(15, 2.2 * L.S * sc))}px ${FONT}`; ctx.strokeText(q.n, sx, sy); ctx.fillStyle = 'rgba(236,226,206,.8)'; ctx.fillText(q.n, sx, sy); }
+    ctx.restore(); return;
+  }
   ctx.save(); ctx.fillStyle = 'rgba(120,96,80,.20)'; ctx.fillRect(p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]);
   ctx.setLineDash([7, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,226,206,.55)'; ctx.strokeRect(p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); ctx.setLineDash([]);
   ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(236,226,206,.7)'; ctx.fillText(k.n || '', p0[0] + 6, p0[1] + 5);
   for (const q of k.pois || []) {
+    if (q.txt) continue;
     const [sx, sy] = w2s(q.x, q.z);
     if (q.sp && sprites[q.sp]) { drawSprite(q.sp, q, 1); ctx.fillStyle = '#e8d9b0'; ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(q.n, sx, sy - Math.max(10, 5.2 * L.S * sc)); continue; }
     ctx.fillStyle = 'rgba(8,12,14,.9)'; ctx.strokeStyle = '#e8d9b0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(sx - 9, sy - 9, 18, 18); ctx.fill(); ctx.stroke();
