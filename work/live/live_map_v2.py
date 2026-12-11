@@ -34,6 +34,7 @@ import roomdb as RD                  # 自动房间表（UGC2PrefabConfig -> 房
 import itemicons as IC               # 物品图标（配置表图标名 -> maps/item_icons/*.png）
 import netcap as NC                  # 抓包层：pcap 读取 / TCP 重组找布局 ZIP / JeUdp 下行帧重组
 from netcap import pcap_records, parse_ip, Down, NET
+import history as HI, subprocess, socket, atexit, glob
 
 CACHE = HERE + '/cache'
 # 前端：默认 v3（图标卡片 + 小地图 + 按“宝箱 → 金 → 紫”指路）；老页面留在 /v2。LIVE_MAP_HTML 可指到另一份前端（开发时不影响正在用的页面）
@@ -1169,7 +1170,7 @@ def stat_snapshot(g):
     return {'now': round(now_ms, 1), 'pkt_age': round(now - STAT['last_pkt_wall'], 2) if STAT['last_pkt_wall'] else -1,
             'cap': datetime.datetime.fromtimestamp(STAT['last_pkt_ts']).strftime('%H:%M:%S') if STAT['last_pkt_ts'] else '',
             'hz': round(hz, 1), 'n_pos': g.n_pos, 'pkts': STAT['pkts'], 'msgs': STAT['msgs'],
-            'mode': STAT['mode'], 'done': STAT['done'], 'uid': UID,
+            'mode': STAT['mode'], 'done': STAT['done'], 'uid': UID, 'hist': not HIST['child_mode'], 'title': HIST['title'],
             'net': {k: NET[k] for k in NET_KEYS if NET[k]}, 'cfgwarn': CFG_VER['warn']}
 
 def hello_snapshot():
@@ -1221,6 +1222,63 @@ CATCHUP_MAX = 96 << 20        # 攒的 UDP 超过这么多字节（一直没见�
 RESTART = threading.Event()
 FAST_START = True             # --full-scan 关掉
 
+# ---------------------------------------------------------------- 历史对局（目录在 history.py；点一局 = 另起一个只回放那一局的子服务）
+HIST = {'lock': threading.Lock(), 'files': [], 'busy': False, 'child': None, 'port': None, 'child_mode': False, 'title': '', 'seek': 0}
+def _hist_meta(msg):
+    return {'space': first(msg, F_SPACE), 'map': RD.guess_map(placed_pids(msg), needs_floors(msg))['name']}
+def _hist_scan():
+    try:
+        paths = []
+        for p in [STAT.get('src')] + sorted(glob.glob(ROOT + '/logs/pcap/*.pcap'), reverse=True):
+            if p and os.path.exists(p) and os.path.realpath(p) not in [os.path.realpath(q) for q in paths]: paths.append(p)
+        files = [{'path': p, 'name': os.path.basename(p), 'live': p == STAT.get('src'), 'games': None} for p in paths]
+        with HIST['lock']: HIST['files'] = files
+        for f in files:
+            try: d = HI.index(f['path'], LP.decode_bytes, _hist_meta, CACHE)
+            except Exception as e:
+                print('[hist] %s 建目录失败: %r' % (f['name'], e), flush=True); d = {'games': [], 'last': 0}
+            with HIST['lock']: f['games'] = d['games']; f['last'] = d.get('last', 0)
+    finally: HIST['busy'] = False
+def hist_list(rescan):
+    """对局目录（后台扫，扫完之前 games = null）。rescan = 打开面板时重扫一遍：没变的文件走缓存，正在抓的只补扫新增部分"""
+    with HIST['lock']:
+        if rescan and not HIST['busy']:
+            HIST['busy'] = True; threading.Thread(target=_hist_scan, daemon=True).start()
+        return {'busy': HIST['busy'], 'files': [{'name': f['name'], 'live': f['live'], 'games': f['games'] and [{'t': g['t'], 'space': g['space'], 'map': g['map']} for g in f['games']]} for f in HIST['files']]}
+def _hist_kill():
+    c = HIST['child']
+    if c and c.poll() is None:
+        c.terminate()
+        try: c.wait(3)
+        except Exception: c.kill()
+    HIST['child'] = None
+atexit.register(_hist_kill)
+def hist_open(fi, gi, pace):
+    """另起一个子服务回放第 fi 个文件的第 gi 局 -> {'port'} 或 {'err'}。同时只留一个子服务"""
+    with HIST['lock']:
+        try: f = HIST['files'][fi]; g = f['games'][gi]
+        except Exception: return {'err': '没有这一局（目录还没扫完？）'}
+        _hist_kill()
+        s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+        title = '%s %s #%s' % (datetime.datetime.fromtimestamp(g['t']).strftime('%m-%d %H:%M'), g['map'] or '', g['space'])
+        cmd = [sys.executable, os.path.abspath(__file__), '--replay', f['path'], '--uid', str(UID), '--port', str(port), '--pace', '%g' % pace,
+               '--seek', str(g['off']), '--from', '%.3f' % (g['t'] - 5), '--child', title, '--no-cache']
+        if g.get('end'): cmd += ['--until', '%.3f' % (g['end'] - 6)]
+        log = open(CACHE + '/hist_child.log', 'w')
+        HIST['child'] = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT); HIST['port'] = port
+    for _ in range(150):                               # 等子服务开始监听（导入配置表要 2~3 秒）
+        if HIST['child'] is None or HIST['child'].poll() is not None: return {'err': '回放服务没起来，看 work/live/cache/hist_child.log'}
+        try: socket.create_connection(('127.0.0.1', port), 0.2).close(); return {'port': port, 'title': title}
+        except OSError: time.sleep(0.2)
+    return {'err': '回放服务启动超时'}
+
+def _clock(v, day, first_ts):
+    """--from / --until：HH:MM:SS（抓包第一天的钟点，比第一个包早就算第二天）或抓包时间戳（秒，小数）"""
+    if ':' not in v: return float(v)
+    hh, mm, ss = [int(x) for x in v.split(':')]
+    t = datetime.datetime.combine(day, datetime.time(hh, mm, ss)).timestamp()
+    return t + 86400 if t < first_ts else t
+
 def feed(path, replay, pace, from_hms, loop, until_hms=None):
     first = True
     while True:
@@ -1245,7 +1303,7 @@ def feed(path, replay, pace, from_hms, loop, until_hms=None):
                 if body_: apply_852(body_, ts_, key_)
             held.clear(); held_bytes = 0; STAT['last_pkt_wall'] = time.time()
             print('[follow] %s：%.2fs，跳过了 %d 份旧布局，补放最后一局的 UDP %d 个' % (why, time.time() - t_start, max(0, CATCHUP['n'] - 1), n), flush=True)
-        for rec in pcap_records(path, not replay, RESTART):
+        for rec in pcap_records(path, not replay, RESTART, HIST['seek']):
             if rec is None:                          # 读到文件末尾
                 if CATCHUP['on']: flush('已追上抓包文件末尾')
                 elif not replay and t_start: print('[follow] 已追上抓包文件末尾：%.2fs（全量处理）' % (time.time() - t_start), flush=True)
@@ -1255,14 +1313,8 @@ def feed(path, replay, pace, from_hms, loop, until_hms=None):
             ts, link, pkt = rec
             if day is None:
                 day = datetime.date.fromtimestamp(ts)
-                if from_hms:
-                    hh, mm, ss = [int(x) for x in from_hms.split(':')]
-                    from_ts = datetime.datetime.combine(day, datetime.time(hh, mm, ss)).timestamp()
-                    if from_ts < ts: from_ts += 86400      # 抓包跨了午夜：比第一个包还早的钟点指第二天
-                if until_hms:
-                    hh, mm, ss = [int(x) for x in until_hms.split(':')]
-                    until_ts = datetime.datetime.combine(day, datetime.time(hh, mm, ss)).timestamp()
-                    if until_ts < ts: until_ts += 86400
+                if from_hms: from_ts = _clock(from_hms, day, ts)
+                if until_hms: until_ts = _clock(until_hms, day, ts)
             r = parse_ip(link, pkt)
             if not r: continue
             proto, key, seq, pay = r
@@ -1303,7 +1355,7 @@ class QuietServer(ThreadingHTTPServer):
         if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, TimeoutError)): return
         super().handle_error(request, client_address)
 
-GUARDED = ('/toggle', '/restart', '/state', '/events')
+GUARDED = ('/toggle', '/restart', '/state', '/events', '/history', '/history/open')
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def _send(self, code, ctype, body, cache='no-store'):
@@ -1368,6 +1420,12 @@ class Handler(BaseHTTPRequestHandler):
             elif path == '/restart':
                 RESTART.set(); self._json({'ok': True})
             elif path == '/state': self._json(hello_snapshot())
+            elif path == '/history': self._json(hist_list(bool(q.get('scan'))) if not HIST['child_mode'] else {'busy': False, 'files': []})
+            elif path == '/history/open':
+                if HIST['child_mode']: return self._json({'err': '回放页面里不能再开回放'})
+                try: fi, gi, pace = int(q['f'][0]), int(q['g'][0]), max(0.0, min(200.0, float(q.get('pace', ['0'])[0])))
+                except Exception: return self._json({'err': '参数不对'})
+                self._json(hist_open(fi, gi, pace))
             else: self._send(404, 'text/plain', b'not found')
         except (BrokenPipeError, ConnectionResetError):
             self.close_connection = True
@@ -1400,8 +1458,10 @@ def main():
     ap.add_argument('--uid', type=int, default=27042035)
     ap.add_argument('--port', type=int, default=8878)
     ap.add_argument('--pace', type=float, default=1.0, help='回放倍速；0 = 不等待一口气放完')
-    ap.add_argument('--from', dest='from_', default=None, help='回放起点 HH:MM:SS')
-    ap.add_argument('--until', default=None, help='回放终点 HH:MM:SS（到点停住，状态保留）')
+    ap.add_argument('--from', dest='from_', default=None, help='回放起点 HH:MM:SS，或抓包时间戳（秒）')
+    ap.add_argument('--until', default=None, help='回放终点 HH:MM:SS 或抓包时间戳（到点停住，状态保留）')
+    ap.add_argument('--seek', type=int, default=0, help='从 pcap 的这个字节偏移开始读（记录边界；历史对局用，见 history.py）')
+    ap.add_argument('--child', default=None, metavar='标题', help='作为“历史对局”的子服务运行：页面显示这个标题，不再提供历史按钮')
     ap.add_argument('--loop', action='store_true', help='回放结束后自动重播')
     ap.add_argument('--layout', default=None, help='初始布局 info.bin（可选；正常由 TCP ZIP 自动获得）')
     ap.add_argument('--fog-r', type=float, default=FG.R_DEFAULT, help='迷雾揭示半径（米，默认 %g；多层关卡）' % FG.R_DEFAULT)
@@ -1420,6 +1480,12 @@ def main():
     UID = a.uid
     FOG_OPT['r'] = max(1.0, a.fog_r); FOG_OPT['room'] = a.fog_room
     STAT['mode'] = 'replay' if a.replay else 'follow'; STAT['src'] = src
+    HIST['seek'] = a.seek; HIST['child_mode'] = a.child is not None; HIST['title'] = a.child or ''
+    if HIST['child_mode']:                            # 子回放服务：主服务没了（被 kill 也算）就自己退出，不留孤儿进程
+        def _watch_parent():
+            while os.getppid() != 1: time.sleep(2)
+            os._exit(0)
+        threading.Thread(target=_watch_parent, daemon=True).start()
     print('[cfg] 物品名 %d 条，带价值的 prefab %d 个' % (len(DB.name), len(DB.value)), flush=True)
     if CFG_VER['warn']: print('[cfg] 警告：%s' % CFG_VER['warn'], flush=True)
     if a.layout and os.path.exists(a.layout):

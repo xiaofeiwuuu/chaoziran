@@ -168,6 +168,9 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 #h-view a.on{color:var(--ok);background:rgba(40,74,58,.92);font-weight:600}
 #h-exit{position:fixed;right:calc(var(--rw) + var(--gap)*2);bottom:calc(var(--gap) + 44px);z-index:3;max-width:min(560px,calc(100vw - var(--lw) - var(--rw) - var(--gap)*4));
   box-sizing:border-box;padding:5px 10px;border-radius:7px;border:1px solid #1d8ea3;background:rgba(6,24,30,.9);font-size:12px;color:var(--cyan);white-space:normal;display:none}
+#hist{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);width:560px;max-height:70vh;overflow:auto;display:none;z-index:40;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#hist h4{margin:10px 0 6px;font-size:12px;color:var(--dim);font-weight:600}#hist h4:first-child{margin-top:0}#hist .hg{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;border:1px solid var(--line2);margin-top:4px;font-size:13px}
+#hist .hg:hover{background:var(--hover)}#hist .hg .tm{font-variant-numeric:tabular-nums;color:var(--dim);flex:0 0 auto}#hist .hg .nm{flex:1 1 auto;font-weight:600}#hist .hg a{cursor:pointer;padding:2px 9px;border-radius:7px;border:1px solid var(--line2);color:var(--gold);font-size:12px;white-space:nowrap}#hist .hg a:hover{border-color:var(--gold)}#hist .hint{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
 #tip{max-width:560px;white-space:normal;line-height:1.5;position:fixed;pointer-events:none;display:none;background:rgba(0,0,0,.86);border:1px solid var(--line2);
   border-radius:6px;padding:4px 8px;font-size:12px;white-space:normal;width:max-content;z-index:5}
 #conn{position:fixed;left:50%;top:calc(var(--top) + var(--gap)*2);transform:translateX(-50%);display:none;color:var(--bad);padding:6px 12px;z-index:6}
@@ -374,6 +377,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
   </section>
 </aside>
 <div id="conn" class="panel">⚠ 与本地服务断开，重连中…</div>
+<div id="hist"></div>
 <div id="tip"></div>
 <div id="keys" class="panel">
   <span><kbd>o</kbd>单层 / 全层总览</span><span><kbd>[</kbd><kbd>]</kbd>上 / 下一层</span>
@@ -384,6 +388,7 @@ body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #bt
 </div>
 <div id="h-exit"></div>
 <div id="btns">
+  <button id="b-hist" class="txt" title="历史对局：列出抓包里的每一局，点一局在新标签页里回放">历史</button>
   <button id="b-replay" class="txt" title="重新回放" style="display:none">↻ 重播</button>
   <button id="b-exit" class="txt" style="display:none" title="指路到出口（快捷键 x）：第一次点 = 最近的出口；有正门 + 侧口两个时再点依次切换 正门 → 侧口 → 关。
 会切到出口所在的层并画出路线（同层直指，跨层经楼梯，规则和宝箱箭头相同）。也可以直接点地图上的出口图标">出口</button>
@@ -447,7 +452,8 @@ let fogOn = true;             // 默认开，和游戏一致
 let fogL = {};                // 楼层下标 -> {mask: 已探索位图画布(1 格 = L.fog.cell 米), soft: 羽化后的, pct: 探索百分比}
 const FOG_SHADE = 'rgba(37,42,52,.80)';   // 颜色 = 底图背景色：压暗只作用在房间上，背景不变
 const fogShade = document.createElement('canvas');   // 屏幕大小的遮罩层，每帧 2 次 drawImage，不重算掩膜
-const hasFog = () => !!(multi() && L.fog);
+const FOG_FEAT = new URLSearchParams(location.search).get('fog') === '1';      // 迷雾功能已按要求去掉（按钮、遮罩、探索百分比都不显示）；URL 加 ?fog=1 还能临时打开
+const hasFog = () => FOG_FEAT && !!(multi() && L.fog);
 // 楼梯（布局带 stairs 数组时才有）+ 指向宝箱的箭头
 const STAIR_UP = '#6cc5ff', STAIR_DN = '#ffa94d';
 // on 总开关；mode all=每个宝箱都画（最近的加粗，其余半透明）/ near=只画最近的；opened 已开的宝箱也指；fog 迷雾开着时未探索处的宝箱也指
@@ -1100,7 +1106,7 @@ function renderArrowUI() {
   if (!AR.on) return;
   mk(a, AR.mode === 'all' ? '全部' : '仅最近', true, '全部：每个宝箱都画（最近的加粗，其余半透明）\n仅最近：只画最近的一个', () => set('mode', AR.mode === 'all' ? 'near' : 'all'));
   mk(b, '含已开', AR.opened, '已开的宝箱也画箭头（灰色虚线）', () => set('opened', !AR.opened));
-  mk(b, '未探索也指', AR.fog, '迷雾开着时，还没探索到的地方的宝箱也画箭头（默认是：这张图就是用来找东西的）', () => set('fog', !AR.fog));
+  if (FOG_FEAT) mk(b, '未探索也指', AR.fog, '迷雾开着时，还没探索到的地方的宝箱也画箭头（默认是：这张图就是用来找东西的）', () => set('fog', !AR.fog));
 }
 
 // ---------------------------------------------------------------- 迷雾
@@ -1412,6 +1418,8 @@ function setStat(s) {
   const off = performance.now() - s.now;
   if (clockOff == null || off < clockOff) clockOff = off;
   $('b-replay').style.display = s.mode === 'replay' ? '' : 'none';
+  $('b-hist').style.display = s.hist === false ? 'none' : '';
+  if (s.title && document.title.indexOf(s.title) < 0) document.title = '回放 ' + s.title;
   // 协议 / 配置异常（老版本的服务不发 net / cfgwarn：不显示）。解不了的 852 一直涨 = 游戏更新后 schema 变了
   const n = s.net || {}, tips = [];
   if (n.decode_fail) tips.push(`解不了的 852 消息 ${n.decode_fail} 条（一直涨 = 游戏更新、协议 schema 变了）`);
@@ -2312,6 +2320,38 @@ $('b-follow').onclick = () => {
   if (follow) { fitMode = false; if (sc < 0.45) sc = 0.6; }
 };
 $('b-replay').onclick = () => fetch('/restart').catch(() => {});
+// 历史对局：面板列出每个抓包文件里的每一局；“看结果”= 一口气放完停在终局，“回放”= 按倍速重放（新标签页，另一个端口上的子服务）
+let histTimer = 0;
+function histRender(d) {
+  const box = $('hist'); box.textContent = '';
+  for (const [fi, f] of (d.files || []).entries()) {
+    const h = document.createElement('h4'); h.textContent = (f.live ? '当前抓包 · ' : '归档 · ') + f.name + (f.games ? `（${f.games.length} 局）` : '（正在建目录…）'); box.append(h);
+    for (const [gi, g] of [...(f.games || []).entries()].reverse()) {
+      const r = document.createElement('div'); r.className = 'hg';
+      const t = new Date(g.t * 1000), p2 = n => String(n).padStart(2, '0');
+      const tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = `${p2(t.getMonth() + 1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`;
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = `${g.map || '未知地图'} #${g.space}`;
+      r.append(tm, nm);
+      for (const [txt, pace, tip] of [['看结果', 0, '一口气放完，停在这局结束时的样子'], ['回放 ×10', 10, '按 10 倍速重放这一局（页面上有“重播”）'], ['×30', 30, '按 30 倍速重放']]) {
+        const a = document.createElement('a'); a.textContent = txt; a.title = tip;
+        a.onclick = () => {
+          const w = window.open('about:blank'); a.textContent = '启动中…';
+          fetch(`/history/open?f=${fi}&g=${gi}&pace=${pace}`).then(x => x.json()).then(j => {
+            a.textContent = txt;
+            if (j.port) { if (w) w.location = `http://127.0.0.1:${j.port}/`; else location.href = `http://127.0.0.1:${j.port}/`; }
+            else { if (w) w.close(); a.textContent = j.err || '失败'; }
+          }).catch(() => { if (w) w.close(); a.textContent = '失败'; });
+        };
+        r.append(a);
+      }
+      box.append(r);
+    }
+  }
+  if (!(d.files || []).length) { const e = document.createElement('div'); e.className = 'hint'; e.textContent = d.busy ? '正在找抓包文件…' : '没有找到抓包文件'; box.append(e); }
+  const e = document.createElement('div'); e.className = 'hint'; e.textContent = '每局在新标签页打开；同时只保留一个回放，再开一局会替换上一局。归档的抓包在 logs/pcap/。'; box.append(e);
+}
+function histLoad(scan) { fetch('/history' + (scan === true ? '?scan=1' : '')).then(x => { if (!x.ok) throw 0; return x.json(); }).then(d => { histRender(d); clearTimeout(histTimer); if (d.busy && $('hist').style.display === 'block') histTimer = setTimeout(histLoad, 1200); }).catch(() => { $('hist').textContent = '读不到历史目录：这个服务还是旧版代码，重启 live_map_v2.py 之后才有历史功能。'; }); }
+$('b-hist').onclick = () => { const b = $('hist'), on = b.style.display !== 'block'; b.style.display = on ? 'block' : 'none'; $('b-hist').classList.toggle('on', on); if (on) { b.textContent = '读取中…'; histLoad(true); } };
 $('b-fog').onclick = () => setFog(!fogOn);
 $('b-mech').onclick = () => setMech(!mechOn);
 $('b-ghost').onclick = () => setGhost(!ghostOn);

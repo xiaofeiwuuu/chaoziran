@@ -75,6 +75,7 @@ tcpdump pcap ──► live_map_v2.py ──SSE(JSON)──► live_map_v2.html�
 |---|---|
 | `live_map_v2.py` | 布局 → 前端 JSON / 底图、`apply_852`（按实体种类分给 `_apply_game/_apply_actor/_apply_item`）更新 `Game` 状态、`Hub` SSE 推送、HTTP 服务。再导出 `netcap` / `cfgdb` 的名字：23 个脚本 `import live_map_v2 as V` 并直接改 `V.CACHE`、`V.set_layout`、`V.GAME`，这些名字不能挪走 |
 | `netcap.py` | 抓包层，不碰对局状态：pcap 增量读取、`TcpWatch`（TCP 重组找布局 ZIP，流表 LRU）、`Down`（JeUdp 分片按 seq 重组、去重）、`UdpFlows`、丢弃计数 `NET`（经 stat 事件显示在页面顶栏） |
+| `history.py` | 历史对局目录：扫 pcap 里每份布局包的时刻和字节偏移（带缓存）。页面“历史”按钮经 `/history`、`/history/open` 用它另起一个 `--seek … --child` 的子回放服务 |
 | `itemicons.py` | 物品图标：配置表图标名 → 从本地 icon 包导出 `maps/item_icons/*.png`（直接运行 = 导出缺的；`--report` 看覆盖率）。服务端经 `/itemicon/<名>.png` 提供，items 里的 `ic` 字段是图标名 |
 | `cfgdb.py` | 配置表读取 `cfg_records` / `ItemDB`、`version_check()`（cfg 快照 vs 手机镜像的 `assetsversion.json`） |
 | `roomdb.py` | 自动房间表：全部从 `UGC2PrefabConfig` + 贴图尺寸推 prefab → 贴图/占地格数/家族格距。**不要再加手写 prefab 表** |

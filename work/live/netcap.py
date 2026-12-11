@@ -11,9 +11,10 @@ NET = collections.Counter()           # frag_lost 分片链断了（丢片）/ f
                                       # tcp_evict 淘汰的 TCP 流 / tcp_evict_busy 其中正在收 ZIP 的 / udp_evict 淘汰的 UDP 流
 
 # ---------------------------------------------------------------- pcap 读取（增量 tail）
-def pcap_records(path, follow, stop):
+def pcap_records(path, follow, stop, start=0):
     """增量读取：只读新追加的字节（v1 每 0.3s 把整个文件重读一遍）。
-    yield (时间戳, 链路类型, 包字节)；follow 模式第一次读到文件末尾时 yield 一次 None（启动追赶结束的哨兵）"""
+    yield (时间戳, 链路类型, 包字节)；follow 模式第一次读到文件末尾时 yield 一次 None（启动追赶结束的哨兵）。
+    start > 24：读完文件头后直接跳到这个字节偏移（必须是记录边界，history.py 的对局目录给的）"""
     while not os.path.exists(path):
         if stop.is_set(): return
         time.sleep(0.2)
@@ -54,6 +55,7 @@ def pcap_records(path, follow, stop):
             else: raise SystemExit('不是 pcap 文件（pcapng 请用 tcpdump -w 或 editcap -F pcap 转换）: %r' % magic)
             nano = magic in (b'\x4d\x3c\xb2\xa1', b'\xa1\xb2\x3c\x4d')
             link = struct.unpack(endian + 'I', buf[20:24])[0]; off = 24
+            if start > 24: f.seek(start); buf = bytearray(); start = 0; continue
         n = len(buf)
         while off + 16 <= n:
             ts, tu, incl, _ = struct.unpack_from(endian + 'IIII', buf, off)
