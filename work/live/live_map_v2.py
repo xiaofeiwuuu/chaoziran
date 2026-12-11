@@ -1250,11 +1250,14 @@ def items_snapshot(g):
 def dyn_snapshot(g):
     """秦陵这类图的运行期点位：传送球（刷在哪、通到哪）、红门开没开、开过的柜子、宝箱怪"""
     fl = lambda p: FL.floor_at(g.floors, p[0], p[1], p[2]) if g.floors else None
+    def cp(p):            # 连通分区号（前端选路用）；独立区域 / 没有分区数据 -> None（前端当通配）
+        try: return g.nav.comp(fl(p), p[0], p[2]) if g.nav and fl(p) is not None else None
+        except Exception: return None
     balls = []
     for rid, m in g.mv.items():
         if m.get('to') and 'x' in m and abs(m['x']) < 5000:
-            t = m['to']; balls.append({'id': rid, 'n': (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('name', '传送球'), 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z'])),
-                                       'to': {'x': round(t[0], 1), 'z': round(t[2], 1), 'f': fl(t)}})
+            t = m['to']; balls.append({'id': rid, 'n': (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('name', '传送球'), 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z'])), 'c': cp((m['x'], m['y'], m['z'])),
+                                       'to': {'x': round(t[0], 1), 'z': round(t[2], 1), 'f': fl(t), 'c': cp(t)}})
     doors = [d['id'] for d in (g.layout or {}).get('marks', {}).get('site', []) if d.get('n') == REDDOOR_NAME and any(math.hypot(d['x'] - x, d['z'] - z) < 4 for x, z in g.panel_gone)]
     fakes = [{'id': rid, 'n': DB.name.get(g.ent.get(m['lid'])) or '?', 'v': m.get('val') or 0, 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z']))}
              for rid, m in sorted(g.mv.items()) if g.ent.get(m.get('lid')) in FAKE_PID and 'x' in m and abs(m['x']) < 5000 and not m.get('dead')]

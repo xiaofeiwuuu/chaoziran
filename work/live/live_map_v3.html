@@ -863,11 +863,28 @@ function explored(m) {         // 宝箱是否在已探索区域（看它周围 
 //   一条楼梯的两个口之间：固定折算 L.stairCost 米
 // 所以：同层同分区 -> 直指；跨层 / 同层不连通 -> 自动找“总路程最短”的楼梯组合（可连续走多段楼梯）
 const fOf = o => multi() ? o.f : 0;
+// 传送球也是路：球 -> 落点（单向，折算 TP_COST 米）。节点和楼梯口长得一样（o = 对端的楼层），所以画箭头 / 写文字的代码能直接用
+const TP_COST = 20;
+function ballNodes() {
+  if (DYN._nodes) return DYN._nodes;
+  const out = [];
+  (DYN.balls || []).forEach((b, i) => {
+    if (!b.to || b.f == null || b.to.f == null) return;
+    const ch = String.fromCharCode(65 + i);
+    const land = {land: b, ch, key: 'l' + b.id, f: b.to.f, x: b.to.x, z: b.to.z, c: b.to.c, o: {f: b.f, x: b.x, z: b.z}};
+    out.push({ball: b, ch, key: 'b' + b.id, f: b.f, x: b.x, z: b.z, c: b.c, tp: land, o: {f: b.to.f, x: b.to.x, z: b.to.z}}, land);
+  });
+  return DYN._nodes = out;
+}
+const hopOf = (r, q) => { const nx = r.path[r.path.indexOf(q) + 1]; return (q.oe && nx === q.oe) || (q.tp && nx === q.tp); };
+const viaOf = r => r.path.filter(q => hopOf(r, q));
+const hopW = n => n.ball || n.land ? '传送球' + n.ch : '楼梯';
 function findRoute(src, dst, strict) {
-  const N = [src, ...stairEnds(), dst], n = N.length, D = new Array(n).fill(Infinity), P = new Array(n).fill(-1), done = new Array(n).fill(false);
+  const N = [src, ...stairEnds(), ...ballNodes(), dst], n = N.length, D = new Array(n).fill(Infinity), P = new Array(n).fill(-1), done = new Array(n).fill(false);
   const cost = L.stairCost || 12;
   const w = (a, b) => {
     if (a.oe && a.oe === b) return cost;
+    if (a.tp && a.tp === b) return TP_COST;
     if (fOf(a) == null || fOf(a) !== fOf(b)) return Infinity;
     if (strict && a.c != null && b.c != null && a.c !== b.c) return Infinity;
     return Math.hypot(a.x - b.x, a.z - b.z);
@@ -897,7 +914,7 @@ function buildRoutes(me) {
     let r = findRoute(src, dst, true), unsure = false;
     if (!r) { r = findRoute(src, dst, false); unsure = !!r; }   // 按连通分区走不通：退回“只看楼层”，并标成连通未知
     if (!r) { if (!op) noRoute++; continue; }
-    r.dst = dst; r.op = op; r.unsure = unsure; r.via = r.path.filter(q => q.oe && r.path[r.path.indexOf(q) + 1] === q.oe); routes.push(r);
+    r.dst = dst; r.op = op; r.unsure = unsure; r.via = viaOf(r); routes.push(r);
   }
   routes.sort((a, b) => (a.op - b.op) || (a.d - b.d));
   const best = routes[0] && !routes[0].op ? routes[0] : null;
@@ -915,6 +932,8 @@ function buildRoutes(me) {
 function routeDesc(r) {
   const tf = multi() ? flLabel(r.dst.f) : '';
   if (!r.via.length) return multi() ? `${tf} 同层直达` : '直达';
+  const tgt = `${tf}${r.dst.item ? r.dst.item.n : r.dst.gate ? gateCn(r.dst.gate) : r.dst.site ? r.dst.site.n : '宝箱'}`;
+  if (r.via.some(q => q.ball)) return '没有楼梯直达，经 ' + r.via.map(q => q.ball ? `传送球${q.ch}→${flLabel(q.o.f)}` : `${flLabel(q.f)}楼梯${q.o.f < q.f ? '↑' : '↓'}`).join(' → ') + ' → ' + tgt;
   const e = r.via[0], dir = e.o.f < e.f ? '↑' : '↓', hop = `经 ${flLabel(e.f)}楼梯${dir}` + (e.o.f === r.dst.f && r.via.length === 1 ? '' : flLabel(e.o.f));
   return (r.dst.f === myFloor ? '同层不连通，' : '') + `${hop}${r.via.length > 1 ? `（共 ${r.via.length} 段楼梯）` : ''} → ${tf}${r.dst.item ? r.dst.item.n : r.dst.gate ? gateCn(r.dst.gate) : r.dst.site ? r.dst.site.n : '宝箱'}`;
 }
@@ -937,7 +956,7 @@ function buildExit(me) {
     const dst = {gate: g, key: 'g' + g.id, f: g.f, x: g.x, z: g.z, c: g.c};
     let r = src && findRoute(src, dst, true), unsure = false;
     if (src && !r) { r = findRoute(src, dst, false); unsure = !!r; }
-    if (r) { r.dst = dst; r.ex = true; r.op = false; r.unsure = unsure; r.via = r.path.filter(q => q.oe && r.path[r.path.indexOf(q) + 1] === q.oe); }
+    if (r) { r.dst = dst; r.ex = true; r.op = false; r.unsure = unsure; r.via = viaOf(r); }
     return {g, r: r || null};
   });
   let pick = EX.sel != null ? cs.find(c => c.g.id === EX.sel) : null;
@@ -972,7 +991,7 @@ function buildPalace(me) {
   const dst = {site: g, key: 's' + g.id, f: g.f, x: g.x, z: g.z, c: g.c};
   let r = src && findRoute(src, dst, true), unsure = false;
   if (src && !r) { r = findRoute(src, dst, false); unsure = !!r; }
-  if (r) { r.dst = dst; r.ex = true; r.pg = true; r.op = false; r.unsure = unsure; r.via = r.path.filter(q => q.oe && r.path[r.path.indexOf(q) + 1] === q.oe); pgRoute = r; }
+  if (r) { r.dst = dst; r.ex = true; r.pg = true; r.op = false; r.unsure = unsure; r.via = viaOf(r); pgRoute = r; }
   const where = `${multi() ? flLabel(g.f) + ' ' : ''}(${g.x.toFixed(0)}, ${g.z.toFixed(0)})`;
   const dist = r ? `${routeDesc(r)} · ${r.via.length ? '全程≈' : ''}${r.d.toFixed(0)}m` + (unsure ? '（连通未知）' : '')
     : !me ? '等待我的坐标' : onGround ? '我在地面，先从入口下去' : '从我这里找不到可达路径';
@@ -1067,7 +1086,7 @@ function drawArrows(me) {
   const addLegs = (r, ri) => {
     for (let i = 0; i + 1 < r.path.length; i++) {
       const a = r.path[i], b = r.path[i + 1];
-      if (a.oe === b || (multi() && a.f !== viewFloor)) continue;
+      if (a.oe === b || a.tp === b || (multi() && a.f !== viewFloor)) continue;
       const key = (r.it ? 'i' : r.pg ? 'p' : r.ex ? 'x' : '') + a.key + '>' + b.key; let g = legs.get(key);
       if (!g) legs.set(key, g = {a, b, rs: [], ri, ex: !!r.ex, pg: !!r.pg, it: !!r.it, d: Math.hypot(a.x - b.x, a.z - b.z)});
       g.rs.push(r);
@@ -1095,19 +1114,19 @@ function drawArrows(me) {
     let txt, col = g.it ? (lvN(r.dst.item.v) === 2 ? '#ffcf40' : '#c792ff') : g.pg ? PGC : g.ex ? EXC : r.op ? '#aab2bf' : '#ffcf40';
     const dm = `${g.d.toFixed(0)}m`;
     if (g.b.item) {
-      txt = g.a.me ? `${g.b.item.n} ${fmt(g.b.item.v)} · ${dm}` : `自 ${flLabel(g.a.o.f)} 楼梯 → ${g.b.item.n} ${dm}`;
+      txt = g.a.me ? `${g.b.item.n} ${fmt(g.b.item.v)} · ${dm}` : `自 ${flLabel(g.a.o.f)} ${hopW(g.a)} → ${g.b.item.n} ${dm}`;
     } else if (g.b.site) {
       const nm = g.b.site.n;
-      txt = g.a.me ? `${nm} ${dm}` : `自 ${flLabel(g.a.o.f)} 楼梯 → ${nm} ${dm}`;
+      txt = g.a.me ? `${nm} ${dm}` : `自 ${flLabel(g.a.o.f)} ${hopW(g.a)} → ${nm} ${dm}`;
     } else if (g.b.gate) {
       const nm = gateCn(g.b.gate);
-      txt = g.a.me ? `${nm} ${dm}` : `自 ${flLabel(g.a.o.f)} 楼梯 → ${nm} ${dm}`;
+      txt = g.a.me ? `${nm} ${dm}` : `自 ${flLabel(g.a.o.f)} ${hopW(g.a)} → ${nm} ${dm}`;
     } else if (g.b.chest) {
       const st = r.op ? '已开' : '未开';
-      txt = g.a.me ? (prim ? `宝箱·${st} ${dm}` : (r.op ? '已开 ' : '') + dm) : `自 ${flLabel(g.a.o.f)} 楼梯 → 宝箱·${st} ${dm}`;
+      txt = g.a.me ? (prim ? `宝箱·${st} ${dm}` : (r.op ? '已开 ' : '') + dm) : `自 ${flLabel(g.a.o.f)} ${hopW(g.a)} → 宝箱·${st} ${dm}`;
     } else {
       const n = g.rs.length;
-      txt = (g.a.me ? routeDesc(r) : `→ ${flLabel(g.b.f)}楼梯${g.b.o.f < g.b.f ? '↑' : '↓'}${flLabel(g.b.o.f)}`) + (n > 1 ? ` 等${n}个` : '') +
+      txt = (g.a.me ? routeDesc(r) : (g.b.ball ? `→ 传送球${g.b.ch}（传到${flLabel(g.b.o.f)}）` : `→ ${flLabel(g.b.f)}楼梯${g.b.o.f < g.b.f ? '↑' : '↓'}${flLabel(g.b.o.f)}`)) + (n > 1 ? ` 等${n}个` : '') +
         (prim || !g.a.me ? ` · ${dm}` + (g.a.me ? ` / 全程≈${r.d.toFixed(0)}m` : '') : '');
     }
     if (r.unsure) txt += '（连通未知）';
@@ -2186,7 +2205,8 @@ function voiceTick() {
   if (key === VOICE.key && (t - VOICE.at < VOICE_EVERY || Math.abs(leg - VOICE.d) < 3)) return;      // 没换目标：隔 20 秒、且确实走动了才重报
   VOICE.key = key; VOICE.at = t; VOICE.d = leg;
   const dir = bearingCn(me, nx.x, nx.z), m = Math.round(leg);
-  say(stair ? `${what}。先去楼梯，${dir}，${m}米，${nx.o.f < nx.f ? '上' : '下'}到${floorCn(nx.o.f)}。全程约${Math.round(r.d)}米`
+  say(stair && nx.ball ? `${what}。没有楼梯直达，先去传送球${nx.ch}，${dir}，${m}米。全程约${Math.round(r.d)}米`
+    : stair ? `${what}。先去楼梯，${dir}，${m}米，${nx.o.f < nx.f ? '上' : '下'}到${floorCn(nx.o.f)}。全程约${Math.round(r.d)}米`
             : `${what}，${dir}，${m}米` + (nx0.duo ? '，双人棺' : ''));
 }
 $('b-voice').onclick = () => setVoice(!voiceOn);
@@ -2199,7 +2219,7 @@ renderVoiceBtn();
 let QUOTA = 0; try { QUOTA = Math.max(0, +localStorage.getItem('lm_quota') || 0); } catch (e) {}
 let NEXT = null, itRoute = null, nextAt = -1e9;
 const mySrc = me => ({me: true, key: 'me', f: myFloor, x: me.x, z: me.z, c: pos ? pos.c : null});
-function routeTo(me, node) { const a = mySrc(me), r = findRoute(a, node, true) || findRoute(a, node, false); if (r) { r.dst = node; r.op = false; r.via = r.path.filter(q => q.oe && r.path[r.path.indexOf(q) + 1] === q.oe); } return r; }
+function routeTo(me, node) { const a = mySrc(me), r = findRoute(a, node, true) || findRoute(a, node, false); if (r) { r.dst = node; r.op = false; r.via = viaOf(r); } return r; }
 function wallet() { let hand = 0, cab = 0; for (const i of items) { if (i.demo) continue; if (i.st === 2) cab += i.v; else if (i.st === 1 && i.mine) hand += i.v; } return {hand, cab, all: hand + cab}; }
 function pickNext(me) {
   itRoute = null;
