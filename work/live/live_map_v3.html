@@ -1664,6 +1664,7 @@ function renderPos() {
 // ---------------------------------------------------------------- 绘制
 function drawSprite(kind, m, alpha) {
   const im = sprites[kind], sp = L.sprites[kind];
+  if (im && sp && sp.icon) { const [ix, iy] = w2s(m.x, m.z), z = Math.max(18, 4.2 * L.S * sc); ctx.globalAlpha = alpha; ctx.drawImage(im, ix - z / 2, iy - z / 2, z, z); ctx.globalAlpha = 1; return; }      // 固定画法的图标（柜子：斜视图）
   const [sx, sy] = w2s(m.x, m.z);
   if (!im || !sp) {
     const col = {chest: '#e8bc3e', trap: '#d73232', mound: '#966e3c', dragon: '#f0cd3c', shop: '#eb8c3c', jar: '#aaaaaa'}[kind];
@@ -1833,7 +1834,9 @@ function drawSketch() {         // 画不出来的房间（终点房：配置里
   ctx.setLineDash([7, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(236,226,206,.55)'; ctx.strokeRect(p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]); ctx.setLineDash([]);
   ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = 'rgba(236,226,206,.7)'; ctx.fillText(k.n || '', p0[0] + 6, p0[1] + 5);
   for (const q of k.pois || []) {
-    const [sx, sy] = w2s(q.x, q.z); ctx.fillStyle = 'rgba(8,12,14,.9)'; ctx.strokeStyle = '#e8d9b0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(sx - 9, sy - 9, 18, 18); ctx.fill(); ctx.stroke();
+    const [sx, sy] = w2s(q.x, q.z);
+    if (q.sp && sprites[q.sp]) { drawSprite(q.sp, q, 1); ctx.fillStyle = '#e8d9b0'; ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(q.n, sx, sy - Math.max(10, 5.2 * L.S * sc)); continue; }
+    ctx.fillStyle = 'rgba(8,12,14,.9)'; ctx.strokeStyle = '#e8d9b0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(sx - 9, sy - 9, 18, 18); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#e8d9b0'; ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(q.n[0], sx, sy + 1);
     ctx.textBaseline = 'bottom'; ctx.fillText(q.n, sx, sy - 12);
   }
@@ -1860,6 +1863,7 @@ function drawLayer(ts, me) {
       else { ctx.fillStyle = '#ff4d4d'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy - s / 2); ctx.lineTo(sx + s / 2, sy + s / 2.4); ctx.lineTo(sx - s / 2, sy + s / 2.4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
       label('连弩', sx, sy + s / 2 - 2, '#ff7b7b', 11, true);
     } else if (m.t === 'cab') {                    // 柜子：木色小方块 + 中缝（两扇门）；放大后才写“柜”字
+      if (sprites.cab && L.sprites.cab) { drawSprite('cab', m, 1); continue; }
       const r = Math.max(5, 11 * sc); ctx.fillStyle = 'rgba(176,128,74,.92)'; ctx.strokeStyle = '#f0d9b0'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.rect(sx - r, sy - r, 2 * r, 2 * r); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx, sy - r); ctx.lineTo(sx, sy + r); ctx.stroke();
       if (sc > 0.22) label('柜', sx, sy + r + 1, '#e2bd8a', 10, true);
@@ -2002,6 +2006,7 @@ function drawLayer(ts, me) {
   for (const m of mk.site || []) {
     const lamp = m.t === 'slamp', lit = lamp && lampOn(m), away = m.hid && hid.has(m.id);
     if (m.t === 'mask') continue;   // 面具台不单独画了（它就在祭坛旁边几米）：傩面进度写在祭坛的标签上
+    if (m.t === 'poi' && m.sp && sprites[m.sp]) { drawSprite(m.sp, m, 1); const q = w2s(m.x, m.z); label(m.n, q[0], q[1] + Math.max(10, 3 * L.S * sc), '#ffcf40', 11, true); continue; }      // 有模型图的固定物件（大棺椁）
     if (away) continue;          // 隐藏门本局没出现（开场被服务器移除）：整个不画。出现了的就当普通传送门画，不再写“疑似 / 本局在场”
     const [sx, sy] = w2s(m.x, m.z), R = siteR() * (lamp ? 0.72 : 1), S0 = m.hid ? {c: HIDC} : lamp && !lit ? {c: '#8d96a5'} : SITE[m.t] || SITE.tp, tgt = m === pgT;
     if (m.wall) {                // 疑似隐藏门贴着的那块堵门片：橙色虚线 + ?（普通封墙是底图上的实线）

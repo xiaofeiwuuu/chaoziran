@@ -548,5 +548,275 @@
    " part DG_BrandNewCarPaper02_MD (4)[0] MeshRenderer v=32 tri=20 size=[0.47, 0.54, 0.06] mat=DG_BrandNewCarItem01_M shader=unity-compatible/pbr-scene-car tex=_BaseMap=DG_BrandNewCarItem01_D col=[0.83, 0.76, 0.76, 1.0] cut=False transp=False",
    " part DG_BrandNewCar03B_MD[0] MeshRenderer v=120 tri=100 size=[2.46, 3.25, 1.57] mat=DG_BrandNewCar03_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=DG_BrandNewCar03_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
   ]
+ },
+ "804110": {
+  "prefab": 804110,
+  "name": "柜子",
+  "file": "柜子_秦陵",
+  "res": "QS_QKAntiqueCabinet_01A_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/qingshihuang/items/qs_qkantiquecabinet_01a_md.ab_u_5cc9c3508b523dc994804d811b088d51",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 1,
+  "ppm": 190.33965132884114,
+  "pivot": [
+   256.0,
+   131.16397112492655
+  ],
+  "size_m": [
+   2.626883029937744,
+   3.5688337112078443,
+   1.4528791904449463
+  ],
+  "coverage": 0.903195285467128,
+  "log": [
+   "root=QS_QKAntiqueCabinet_01A_MD transforms=23 roots=1",
+   "  material fail QS_QKAntiqueCabinet_01A_MD[0]: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   " part QS_QKAntiqueCabinet_01A_MD[0] MeshRenderer v=548 tri=344 size=[2.63, 3.57, 1.45] mat=(none) shader= tex=None col=[0.7, 0.7, 0.7, 1.0] cut=False transp=False",
+   " renderer fail: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   " renderer fail: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items"
+  ]
+ },
+ "804111": {
+  "prefab": 804111,
+  "name": "柜子",
+  "file": "柜子_博物馆",
+  "res": "QS_CabinetAModern_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/qingshihuang/items/qs_cabinetamodern_md.ab_u_047f02fa68253d36c08f3587e980ef35",
+  "source": "prefab",
+  "parts": 1,
+  "untextured": 1,
+  "ppm": 195.45182913622332,
+  "pivot": [
+   256.0,
+   118.50452488756771
+  ],
+  "size_m": [
+   2.5581750869750977,
+   3.5548109072261727,
+   1.3104046455693819
+  ],
+  "coverage": 0.8877681902985075,
+  "log": [
+   "root=QS_CabinetAModern_MD transforms=23 roots=1",
+   " renderer fail: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   " renderer fail: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   "  material fail QS_QKModemCabinet_01A_MD[0]: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   " part QS_QKModemCabinet_01A_MD[0] MeshRenderer v=530 tri=294 size=[2.56, 3.55, 1.31] mat=(none) shader= tex=None col=[0.7, 0.7, 0.7, 1.0] cut=False transp=False"
+  ]
+ },
+ "804243": {
+  "prefab": 804243,
+  "name": "龙珠房大棺椁",
+  "file": "龙珠房大棺椁",
+  "res": "QS_BronzeCoffin01_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/qingshihuang/items/qs_bronzecoffin01_md.ab_u_62463e8de76b4e9068b7c2db79a3e87b",
+  "source": "prefab",
+  "parts": 8,
+  "untextured": 0,
+  "ppm": 46.866225702792285,
+  "pivot": [
+   256.0,
+   103.53951557754617
+  ],
+  "size_m": [
+   10.668663680553436,
+   4.928930727017253,
+   4.162463918328282
+  ],
+  "coverage": 0.6440972222222222,
+  "log": [
+   "root=QS_BronzeCoffin01_MD transforms=26 roots=1",
+   "  skin fail DG_BronzeCoffin02E_MD: cannot reshape array of size 1 into shape (1602,newaxis)",
+   " part DG_BronzeCoffin02E_MD[0] SkinnedMeshRenderer v=1602 tri=1428 size=[3.36, 3.33, 0.99] mat=QS_BronzeCoffin02 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_BronzeCoffin02A_MD: cannot reshape array of size 1 into shape (3815,newaxis)",
+   " part DG_BronzeCoffin02A_MD[0] SkinnedMeshRenderer v=3815 tri=3546 size=[10.67, 4.39, 3.45] mat=QS_BronzeCoffin02 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_BronzeCoffin01B_MD: cannot reshape array of size 1 into shape (603,newaxis)",
+   " part DG_BronzeCoffin01B_MD[0] SkinnedMeshRenderer v=603 tri=432 size=[8.61, 3.21, 3.49] mat=QS_BronzeCoffin01 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_BronzeCoffin02C_MD: cannot reshape array of size 1 into shape (1288,newaxis)",
+   " part DG_BronzeCoffin02C_MD[0] SkinnedMeshRenderer v=1288 tri=1104 size=[9.0, 1.05, 0.5] mat=QS_BronzeCoffin02 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_BronzeCoffin01A_MD: cannot reshape array of size 1 into shape (904,newaxis)",
+   " part DG_BronzeCoffin01A_MD[0] SkinnedMeshRenderer v=904 tri=696 size=[8.32, 1.52, 3.2] mat=QS_BronzeCoffin01 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_BronzeCoffin02F_MD: cannot reshape array of size 1 into shape (1620,newaxis)",
+   " part DG_BronzeCoffin02F_MD[0] SkinnedMeshRenderer v=1620 tri=1432 size=[3.36, 3.33, 0.99] mat=QS_BronzeCoffin02 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin02_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_BronzeCoffin01E_MD: cannot reshape array of size 1 into shape (36,newaxis)",
+   " part DG_BronzeCoffin01E_MD[0] SkinnedMeshRenderer v=36 tri=32 size=[1.36, 1.36, 0.17] mat=QS_BronzeCoffin01 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   "  skin fail DG_BronzeCoffin01F_MD: cannot reshape array of size 1 into shape (36,newaxis)",
+   " part DG_BronzeCoffin01F_MD[0] SkinnedMeshRenderer v=36 tri=32 size=[1.36, 1.36, 0.17] mat=QS_BronzeCoffin01 shader=unity-compatible/pbr-scene-standard tex=_BaseMap=QS_BronzeCoffin01_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "804102": {
+  "prefab": 804102,
+  "name": "走廊传终点房传送门",
+  "file": "传送门",
+  "res": "UGC_Portal",
+  "icon": null,
+  "ok": false,
+  "bundle": "game-data/files/bundles/data/scene/inside/qingshihuang/ugc_portal.ab_u_5d375cd15edbf7abaf2a5d4758cf138e",
+  "source": "prefab",
+  "error": "RuntimeError: no renderable mesh parts",
+  "log": [
+   "root=UGC_Portal transforms=3 roots=1",
+   " renderer fail: FileNotFoundError File unity default resources not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang",
+   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 85, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+  ]
+ },
+ "804103": {
+  "prefab": 804103,
+  "name": "终点房传走廊传送门",
+  "file": "传送门_现代",
+  "res": "UGC_PortalModern",
+  "icon": null,
+  "ok": false,
+  "bundle": "game-data/files/bundles/data/scene/inside/qingshihuang/modern/ugc_portalmodern.ab_u_ad0b18c99b9fce69fd6aedc8338abbbf",
+  "source": "prefab",
+  "error": "RuntimeError: no renderable mesh parts",
+  "log": [
+   "root=UGC_PortalModern transforms=3 roots=1",
+   " renderer fail: FileNotFoundError File unity default resources not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/modern",
+   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 85, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+  ]
+ },
+ "11004": {
+  "prefab": 11004,
+  "name": "柜子",
+  "file": "柜子_蜀道",
+  "res": "DG_CabinetA_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_cabineta_md.ab_u_e0b99dd7eae4bb97b51d1fe36cdfe05b",
+  "source": "prefab",
+  "parts": 3,
+  "untextured": 0,
+  "ppm": 196.28819579152918,
+  "pivot": [
+   256.1801316988866,
+   120.00514900389852
+  ],
+  "size_m": [
+   2.5472749290081227,
+   3.5404685052126945,
+   1.3125962164217864
+  ],
+  "coverage": 0.9331597222222222,
+  "log": [
+   "root=DG_CabinetA_MD transforms=21 roots=1",
+   " part DG_CabinetA_MD[0] MeshRenderer v=160 tri=88 size=[2.55, 3.54, 1.31] mat=UN_CabinetA_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=UN_CabinetA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_CabinetA_DoorLeft_MD[0] MeshRenderer v=627 tri=514 size=[0.93, 3.09, 0.29] mat=UN_CabinetA_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=UN_CabinetA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_CabinetA_DoorRight_MD[0] MeshRenderer v=627 tri=514 size=[0.92, 3.09, 0.29] mat=UN_CabinetA_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=UN_CabinetA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "810329": {
+  "prefab": 810329,
+  "name": "柜子",
+  "file": "柜子_虫谷",
+  "res": "YN_Prop_Cabinet01A_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/yunnan/items/yn_prop_cabinet01a_md.ab_u_a3569b0cfdf1614183033c8589274b29",
+  "source": "prefab",
+  "parts": 9,
+  "untextured": 0,
+  "ppm": 160.84033405274926,
+  "pivot": [
+   255.99862421151875,
+   116.84975396590335
+  ],
+  "size_m": [
+   3.108672976493694,
+   3.9981530204245512,
+   1.4917844173813615
+  ],
+  "coverage": 0.9025452628968254,
+  "log": [
+   "root=YN_Prop_Cabinet01A_MD transforms=29 roots=1",
+   " part YN_Prop_Cabinet01A_MD_LOD1[0] MeshRenderer v=984 tri=616 size=[3.11, 4.0, 1.49] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01ADoorRight_MD_LOD0[0] MeshRenderer v=754 tri=596 size=[0.96, 3.19, 0.28] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01A_MD_LOD0[0] MeshRenderer v=1252 tri=846 size=[3.11, 4.0, 1.49] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01ADoorRight_MD_LOD2[0] MeshRenderer v=164 tri=82 size=[0.96, 3.19, 0.28] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01A_MD_LOD2[0] MeshRenderer v=634 tri=406 size=[3.11, 3.99, 1.49] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01ADoorLeft_MD_LOD1[0] MeshRenderer v=284 tri=146 size=[0.95, 3.19, 0.27] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01ADoorLeft_MD_LOD2[0] MeshRenderer v=156 tri=78 size=[0.95, 3.19, 0.27] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01ADoorRight_MD_LOD1[0] MeshRenderer v=292 tri=150 size=[0.96, 3.19, 0.28] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part YN_Prop_Cabinet01ADoorLeft_MD_LOD0[0] MeshRenderer v=763 tri=596 size=[0.95, 3.19, 0.27] mat=YN_Prop_Cabinet01A_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=YN_Prop_Cabinet01A_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "810146": {
+  "prefab": 810146,
+  "name": "柜子",
+  "file": "柜子_天池",
+  "res": "DG_CabinetA_MD",
+  "icon": null,
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/items/dg_cabineta_md.ab_u_e0b99dd7eae4bb97b51d1fe36cdfe05b",
+  "source": "prefab",
+  "parts": 3,
+  "untextured": 0,
+  "ppm": 196.28819579152918,
+  "pivot": [
+   256.1801316988866,
+   120.00514900389852
+  ],
+  "size_m": [
+   2.5472749290081227,
+   3.5404685052126945,
+   1.3125962164217864
+  ],
+  "coverage": 0.9331597222222222,
+  "log": [
+   "root=DG_CabinetA_MD transforms=21 roots=1",
+   " part DG_CabinetA_MD[0] MeshRenderer v=160 tri=88 size=[2.55, 3.54, 1.31] mat=UN_CabinetA_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=UN_CabinetA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_CabinetA_DoorLeft_MD[0] MeshRenderer v=627 tri=514 size=[0.93, 3.09, 0.29] mat=UN_CabinetA_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=UN_CabinetA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False",
+   " part DG_CabinetA_DoorRight_MD[0] MeshRenderer v=627 tri=514 size=[0.92, 3.09, 0.29] mat=UN_CabinetA_M shader=unity-compatible/pbr-scene-standard tex=_BaseMap=UN_CabinetA_D col=[1.0, 1.0, 1.0, 1.0] cut=False transp=False"
+  ]
+ },
+ "1500111": {
+  "prefab": 1500111,
+  "name": "柜子",
+  "file": "柜子_洛阳",
+  "res": "LY_Prop_Cabinet01A_MD",
+  "icon": null,
+  "ok": false,
+  "error": "FileNotFoundError: no bundle named LY_Prop_Cabinet01A_MD in asset_index",
+  "log": [
+   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 82, in <module>\n    if not cands: raise FileNotFoundError(f'no bundle named {res} in asset_index')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: no bundle named LY_Prop_Cabinet01A_MD in asset_index\n"
+  ]
+ },
+ "throne": {
+  "prefab": "throne",
+  "name": "王座",
+  "file": "王座",
+  "res": "QS_QKThrone_01A_MD",
+  "ok": true,
+  "bundle": "game-data/files/bundles/data/scene/inside/qingshihuang/qs_endroom_map.ab_u_a47d3fa41b219bc34748d6187afaed2e",
+  "source": "终点房场景包里名字含 Throne 的网格",
+  "parts": 5,
+  "untextured": 0,
+  "log": [],
+  "ppm": 57.01336134412728,
+  "pivot": [
+   250.0,
+   256.0
+  ],
+  "size_m": [
+   8.561122339321642,
+   9.742181396461092,
+   8.769874082358468
+  ],
+  "coverage": 0.750640625,
+  "pivot_scene": [
+   -3768.9279696114345,
+   259.42080160418675
+  ],
+  "center_m": [
+   70.5,
+   0.1
+  ]
  }
 }

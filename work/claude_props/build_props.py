@@ -7,6 +7,10 @@ import prefabcfg
 from PIL import Image
 OUT = ROOT + 'maps/prop_render/'; os.makedirs(OUT, exist_ok=True)
 ai = json.load(open(ROOT + 'asset_index.json')); cfg = prefabcfg.load()
+import glob
+for f in glob.glob(ROOT + 'game-data/files/bundles/data/scene/inside/**/*.ab_u_*', recursive=True):      # 索引建好之后才从手机补拉的包（秦陵 items）：按文件名补进来
+    k = os.path.relpath(f, ROOT + 'game-data/files/bundles/data').rsplit('.ab_u_', 1)[0]
+    ai.setdefault(k, f)
 BASE = {}
 for k, v in ai.items(): BASE.setdefault(k.rsplit('/', 1)[-1], []).append(k)
 # prefab id -> (file name, fallback icon, explicit index key or None, options)
@@ -28,6 +32,15 @@ PROPS = {
     10091: ('门框', None, None, {}),
     10177: ('维修台', None, None, {}),
     10023: ('载具', None, None, {}),
+    804110: ('柜子_秦陵', None, None, {}),
+    804111: ('柜子_博物馆', None, None, {}),
+    804243: ('龙珠房大棺椁', None, None, {}),
+    804102: ('传送门', None, None, {}),
+    804103: ('传送门_现代', None, None, {}),
+    11004: ('柜子_蜀道', None, None, {}),
+    810329: ('柜子_虫谷', None, None, {}),
+    810146: ('柜子_天池', None, None, {}),
+    1500111: ('柜子_洛阳', None, None, {}),
 }
 
 

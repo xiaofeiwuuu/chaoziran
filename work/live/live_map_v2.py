@@ -216,7 +216,11 @@ for _r in cfg_records('UGC2ItemConfig'):
     if isinstance(_i, int) and isinstance(_a, str): ITEM_ACT[_i] = _a
     if isinstance(_i, int) and isinstance(_n, str): ITEM_NAME2[_i] = _n
 POI_NAMES = {}                        # 实体名 -> {'n' 显示名, 'g' 图标字, 'tip'}：各家族几何配置 pois 的并集（地图上值得标出来的固定物件，如秦陵的龙珠房大棺椁）
-for _fam in RD.load_geom().values(): POI_NAMES.update(_fam.get('pois') or {})
+EXTRA_SPRITES = set(); CAB_SPRITE = '11004'
+for _fam in RD.load_geom().values():
+    POI_NAMES.update(_fam.get('pois') or {})
+    EXTRA_SPRITES.update(str(q['sprite']) for q in (_fam.get('pois') or {}).values() if q.get('sprite'))
+    EXTRA_SPRITES.update(str(q['sprite']) for r in _fam.get('far') or () for q in (r.get('sketch') or {}).get('pois', ()) if q.get('sprite'))
 NUO_NEED = 1                          # 一个面具台放几个傩面：配置 / 布局里每个祭坛只有 1 个面具台、1 种傩面，查不到数量字段 → 按 1 个写。
                                       # 2026-12-11 以前是 3（当时用户的印象），用户确认那是误会；实际放几个才开天宫还没有实测
 NUO_PID = {i for i, n in DB.name.items() if n == '傩面'}       # 傩面物品 prefab（100254）：按名字认
@@ -232,7 +236,7 @@ def _classify_extra(pid):
     if not pf: return None
     n = pf['name']; k = pf['kind']; tex = ' '.join(pf['tex'])
     if k in (33, 15, 177) or '空碰撞' in n: return None                 # 怪 / 纯碰撞体 / 装饰
-    if n in POI_NAMES: return 'site', {'t': 'poi', 'n': POI_NAMES[n].get('n', n), 'g': POI_NAMES[n].get('g', '★'), 'tip': POI_NAMES[n].get('tip', '')}   # 家族配置点名的固定物件（类型不限）
+    if n in POI_NAMES: return 'site', {'t': 'poi', 'n': POI_NAMES[n].get('n', n), 'g': POI_NAMES[n].get('g', '★'), 'tip': POI_NAMES[n].get('tip', ''), 'sp': 'm%s' % POI_NAMES[n]['sprite'] if POI_NAMES[n].get('sprite') else None}   # 家族配置点名的固定物件（类型不限）
     if k == 125: return 'mech', {'t': 'cab', 'n': n, 'ic': None}             # 柜子（各家族都有：DG/LY/TS/YN/QS）。能打开；里面有没有东西协议里没看出来
     if '冰块' in n and k in (143, 100): return 'mech', {'t': 'ice', 'n': n, 'ic': None}             # 昆仑：易碎的冰块（能打碎）
     if '冰雕怪生成点' in n: return 'mech', {'t': 'icemon', 'n': '冰雕怪（冻住的怪，靠近会活）', 'ic': None}
@@ -352,6 +356,12 @@ def sprite_info():
         if not m or not m.get('ok'): continue
         if not os.path.exists(ROOT + '/maps/prop_render/%s.png' % m['file']): continue
         out[kind] = {'url': '/sprite/%d.png' % pid, 'ppm': m['ppm'], 'piv': m['pivot'], 'k': SPRITE_SCALE.get(kind, 1.0)}
+    for key in sorted(EXTRA_SPRITES):          # 家族配置点名的模型图（大棺椁 / 王座）：键 = 'm' + meta.json 的键，按真实尺寸和朝向画
+        m = META.get(key)
+        if m and m.get('ok') and os.path.exists(ROOT + '/maps/prop_render/%s.png' % m['file']):
+            out['m' + key] = {'url': '/sprite/%s.png' % key, 'ppm': m['ppm'], 'piv': m['pivot'], 'k': 1.0}
+    m = META.get(CAB_SPRITE)                    # 柜子：俯视是一块木板，认不出来 -> 用斜视图当固定大小的图标（各家族共用蜀道那只，秦陵的柜子贴图包本地没有）
+    if m and m.get('ok') and os.path.exists(ROOT + '/maps/prop_render/%s_iso.png' % m['file']): out['cab'] = {'url': '/sprite/%s_iso.png' % CAB_SPRITE, 'icon': True}
     return out
 
 def extract_layout(msg):
@@ -451,7 +461,7 @@ def make_zoner(msg):
                 if sk and hit:            # 画不出来的房间（配置没填贴图）：按读包量出来的范围画一个示意框，rel / pois 都相对 near 实体
                     ex, ez = hit[0]; r4 = sk['rel']
                     z['sketch'] = {'box': [round(ex + r4[0], 1), round(ex + r4[1], 1), round(ez + r4[2], 1), round(ez + r4[3], 1)], 'n': sk.get('n', rule['label']),
-                                   'pois': [{'n': q['n'], 'x': round(ex + q['dx'], 1), 'z': round(ez + q['dz'], 1)} for q in sk.get('pois', ())]}
+                                   'pois': [{'n': q['n'], 'x': round(ex + q['dx'], 1), 'z': round(ez + q['dz'], 1), 'sp': 'm%s' % q['sprite'] if q.get('sprite') else None, 'yaw': q.get('yaw', 0)} for q in sk.get('pois', ())]}
                 break
             out.append(z)
         cnt = collections.Counter(z['label'] for z in out if z.get('named'))
@@ -1505,8 +1515,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not b: return self._send(404, 'text/plain', b'no base yet')
                 self._send(200, 'image/jpeg', b[1], 'no-store')
             elif path.startswith('/sprite/'):
-                m = META.get(path[8:].split('.')[0])
-                f = ROOT + '/maps/prop_render/%s.png' % m['file'] if m else None
+                key = path[8:].split('.')[0]; iso = key.endswith('_iso'); m = META.get(key[:-4] if iso else key)
+                f = ROOT + '/maps/prop_render/%s%s.png' % (m['file'], '_iso' if iso else '') if m else None
                 if not f or not os.path.exists(f): return self._send(404, 'text/plain', b'')
                 self._send(200, 'image/png', open(f, 'rb').read(), 'max-age=86400')
             elif path.startswith('/icon/'):
