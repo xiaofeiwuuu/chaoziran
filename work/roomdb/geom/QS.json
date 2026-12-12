@@ -61,7 +61,8 @@
    "has": "Modern",
    "label": "博物馆",
    "overview": true,
-   "note": "博物馆（现代区）：独立场景，靠传送进出"
+   "note": "博物馆（现代区）：独立场景，靠传送进出",
+   "split": 40
   }
  ],
  "room_names": {

@@ -2363,9 +2363,9 @@ renderVoiceBtn();
 let QUOTA = 0; try { QUOTA = Math.max(0, +localStorage.getItem('lm_quota') || 0); } catch (e) {}
 let NEXT = null, itRoute = null, nextAt = -1e9;
 // ---------------------------------------------------------------- 值得去：这局哪一堆东西值得跑一趟、从我这儿怎么过去
-// 地上的金 / 紫物品 + 确定的未开宝箱，同层且相距 ≤ HOT_LINK 米的连成一堆（不依赖房间表：走廊里的也能成堆），名字取堆附近的特殊房间名。
+// 地上的金 / 紫物品 + 确定的未开宝箱，按大区汇总（独立区域 = 博物馆1 / 2 / …，主体 = 每层），按总价排。
 // 终点房单列在最前：7 局样本里终点房都有一口布局里写死的棺椁（6 局秦陵金椁、1 局神龙宝椁），路线指向最近的“红门”
-const HOT_LINK = 14, HOT_BOX = 30000, HOT_MAX = 6;
+const HOT_BOX = 30000, HOT_MAX = 8;
 let HOT = [], hotPin = null, hotSig = '';
 const endGold = () => { const e = endInfo(); return e && !e.done ? cName(e.chest) : ''; };
 const endDoor = m => /传终点房传送门$/.test(m.n || '');
@@ -2380,15 +2380,14 @@ function buildHot(me) {
   const ei = endInfo(), pts = [];
   for (const i of items) if (i.st === 0 && !i.demo && i.x != null && i.f != null && lvN(i.v) >= 1) pts.push({f: i.f, x: i.x, z: i.z, v: i.v, gold: lvN(i.v) === 2, node: {item: i, key: 'i' + i.id, f: i.f, x: i.x, z: i.z}});
   for (const m of L.marks.chest) if (!opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m) && !(ei && m.f === ei.f)) pts.push({f: m.f, x: m.x, z: m.z, v: HOT_BOX, box: true, node: {chest: m, key: 'c' + m.id, f: m.f, x: m.x, z: m.z, c: m.c}});
-  const g = pts.map((_, i) => i), find = i => g[i] === i ? i : (g[i] = find(g[i]));
-  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (pts[i].f === pts[j].f && Math.hypot(pts[i].x - pts[j].x, pts[i].z - pts[j].z) <= HOT_LINK) g[find(i)] = find(j);
-  const cl = new Map(); pts.forEach((p, i) => { const k = find(i); (cl.get(k) || cl.set(k, []).get(k)).push(p); });
-  for (const m of cl.values()) {
+  // 按大区分：独立区域（博物馆1 / 2 / …）各一行，主体每层一行。行里再列出东西集中在哪几个小房间
+  const cl = new Map(); for (const p of pts) (cl.get(p.f) || cl.set(p.f, []).get(p.f)).push(p);
+  for (const [f, m] of cl) {
     const v = m.reduce((a, p) => a + p.v, 0), gold = m.filter(p => p.gold).length, box = m.filter(p => p.box).length;
     if (!gold && !box && v < 20000) continue;                  // 零散的紫不算“值得专门跑”
-    const top = m.reduce((a, p) => p.v > a.v ? p : a), x = m.reduce((a, p) => a + p.x * p.v, 0) / v, z = m.reduce((a, p) => a + p.z * p.v, 0) / v, f = m[0].f;
-    let rn = null; for (const r of L.rnames || []) { if (r.f !== f) continue; const d = Math.hypot(r.x - x, r.z - z); if (d < 18 && (!rn || d < rn.d)) rn = {d, n: r.n}; }
-    HOT.push({key: top.node.key, f, x, z, v, gold, purple: m.length - gold - box, box, node: top.node, name: rn ? rn.n : ''});
+    const top = m.reduce((a, p) => p.v > a.v ? p : a), sub = new Map();
+    for (const p of m) { let rn = null; for (const r of L.rnames || []) { if (r.f !== f) continue; const d = Math.hypot(r.x - p.x, r.z - p.z); if (d < 18 && (!rn || d < rn.d)) rn = {d, n: r.n}; } if (rn) sub.set(rn.n, (sub.get(rn.n) || 0) + p.v); }
+    HOT.push({key: 'f' + f, f, x: top.x, z: top.z, v, gold, purple: m.length - gold - box, box, node: top.node, name: flLabel(f), sub: [...sub].sort((a, b) => b[1] - a[1]).slice(0, 3).map(q => q[0]).join(' / ')});
   }
   HOT.sort((a, b) => b.v - a.v); HOT = HOT.slice(0, HOT_MAX);
   if (me && myFloor != null) for (const h of HOT) h.r = routeTo(me, h.node);
@@ -2414,7 +2413,7 @@ function renderHot() {
   const rows = HOT.map((h, i) => {
     const k = h.end ? '★' : (i + (HOT[0].end ? 0 : 1));
     const what = h.end ? `${cName(h.chest)}（固定有）` : [h.gold ? `金${h.gold}` : '', h.purple ? `紫${h.purple}` : '', h.box ? `箱${h.box}` : ''].filter(Boolean).join(' ');
-    return `<div class="h${h.end ? ' end' : ''}${hotPin === h.key ? ' pin' : ''}" data-k="${h.key}"><span class="k">${k}</span><span class="n">${h.name || '走廊'} <small style="color:var(--dim);font-weight:400">${h.end ? '' : flLabel(h.f)} ${what}</small></span>${h.end ? '' : `<span class="v">¥${fmt(h.v)}</span>`}<span class="w">${hotWay(h)}</span></div>`;
+    return `<div class="h${h.end ? ' end' : ''}${hotPin === h.key ? ' pin' : ''}" data-k="${h.key}"><span class="k">${k}</span><span class="n">${h.name} <small style="color:var(--dim);font-weight:400">${what}</small></span>${h.end ? '' : `<span class="v">¥${fmt(h.v)}</span>`}<span class="w">${h.sub ? h.sub + '<br>' : ''}${hotWay(h)}</span></div>`;
   }).join('');
   if (rows === hotSig) return; hotSig = rows;
   const box = $('hot-list'); box.innerHTML = rows; $('hot-sum').textContent = hotPin ? '箭头只指选中的 · 再点取消' : '点一行 = 定位 + 指路';

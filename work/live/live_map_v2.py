@@ -464,8 +464,21 @@ def make_zoner(msg):
         for i in ids: groups.setdefault(find(i), []).append(i)
         gs = sorted(groups.values(), key=len, reverse=True)
         pad = lambda q: [q[0] - ZONE_PAD, q[1] + ZONE_PAD, q[2] - ZONE_PAD, q[3] + ZONE_PAD]
-        out = []
-        for g in gs[1:]:                           # 最大的一簇是主体，其余各成一区
+        out = []; far_gs = []
+        for g in gs[1:]:                  # 规则带 split 的远区（秦陵博物馆：几座之间隔 100~200 m 空地，互不相通，< ZONE_FAR 会被并成一座）按 split 米再拆
+            sp = next((float(r['split']) for r in far if r.get('split') and r.get('has') and any(r['has'] in rname.get(i, '') for i in g)), None)
+            if sp is None: far_gs.append(g); continue
+            rt = {i: i for i in g}
+            def fd(i):
+                while rt[i] != i: rt[i] = rt[rt[i]]; i = rt[i]
+                return i
+            for k, i in enumerate(g):
+                for j in g[k + 1:]:
+                    if gap(fp[i], fp[j]) <= sp: rt[fd(i)] = fd(j)
+            sub = {}
+            for i in g: sub.setdefault(fd(i), []).append(i)
+            far_gs.extend(sub.values())
+        for g in far_gs:                           # 最大的一簇是主体，其余各成一区
             q = [min(fp[i][0] for i in g), max(fp[i][1] for i in g), min(fp[i][2] for i in g), max(fp[i][3] for i in g)]
             z = {'ids': set(g), 'label': '远区%d' % (len(out) + 1), 'box': pad(q), 'yr': None, 'note': '离主体很远的独立区域'}
             for rule in far:              # 家族几何配置给远区起名（秦陵：终点房 / 博物馆），见 geom/QS.json 的 far
