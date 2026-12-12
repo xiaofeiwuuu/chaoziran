@@ -116,6 +116,13 @@ def verify(rooms, floors, cells, cell_m, footprint, off=None):
     return pairs, problems
 
 
+class _Pred:
+    """_search 的前驱表：内部按整数编号存，对外仍按 (i, j) 查"""
+    __slots__ = ('P', 'W')
+    def __init__(self, P, W): self.P = P; self.W = W
+    def __contains__(self, t): return t[1] * self.W + t[0] in self.P
+    def __getitem__(self, t): v = self.P[t[1] * self.W + t[0]]; return (v % self.W, v // self.W)
+
 class Nav:
     """每层的连通分区标号。masks: 楼层下标 -> 地面掩膜(0/1)；doors: 楼层下标 -> [((x,z),(x,z))] 封堵墙线（世界坐标）；
     fps: 楼层下标 -> [(x0,x1,z0,z1)] 房间占地（用来并掉“整块落在一个房间里的孤岛”）"""
@@ -233,54 +240,69 @@ class Nav:
         return out
 
     def _search(self, cost, s0, ts, limit, astar, dmax=float('inf')):
-        """-> 前驱表 {格: 上一格}。astar = 单终点带启发；否则 Dijkstra 到 ts 全部定下来为止"""
+        """-> 前驱表（按 (i, j) 查上一格）。astar = 单终点带启发；否则 Dijkstra 到 ts 全部定下来为止。
+        内圈不碰 numpy：代价表摊平成 Python 列表（每张网格只转一次），格子用 j * W + i 的整数编号 —— 逐格取 numpy 标量 + 元组作键要慢 3 倍以上"""
         import heapq
         H, W = cost.shape; si, sj = s0; ti, tj = ts[0]
         INF = float('inf'); NEAR = 3      # 端点落在墙格里 / 贴着墙（宝箱靠墙放）：端点 NEAR 格以内的墙格按 25 算，不然起步就无路
-        ends = [s0] + list(ts)
-        def cst(a, b):
-            c = float(cost[b, a])
-            if c == INF:
-                for ei, ej in ends:
-                    if abs(a - ei) <= NEAR and abs(b - ej) <= NEAR: return 25.0
-            return c
-        D = {(si, sj): 0.0}; P = {}; pq = [(0.0, si, sj)]; n = 0; SQ = 1.41421356; left = set(ts) - {s0}
-        hyp = math.hypot
+        fc = getattr(self, '_flat', None)
+        if fc is None: fc = self._flat = {}
+        ent = fc.get(id(cost))
+        if ent is None or ent[0] is not cost:
+            if len(fc) > 64: fc.clear()
+            ent = fc[id(cost)] = (cost, cost.ravel().tolist())
+        cl = ent[1]; ov = {}
+        for ei, ej in [s0] + list(ts):
+            for b in range(max(0, ej - NEAR), min(H, ej + NEAR + 1)):
+                for a in range(max(0, ei - NEAR), min(W, ei + NEAR + 1)):
+                    if cl[b * W + a] == INF: ov[b * W + a] = 25.0
+        us = sj * W + si
+        D = {us: 0.0}; P = {}; pq = [(0.0, si, sj)]; n = 0; SQ = 1.41421356; left = {t[1] * W + t[0] for t in ts} - {us}
+        hyp = math.hypot; pop = heapq.heappop; push = heapq.heappush; Dget = D.get; ovget = ov.get
+        NB = ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, SQ), (1, -1, SQ), (-1, 1, SQ), (-1, -1, SQ))
         while pq:
-            fsc, i, j = heapq.heappop(pq); n += 1
+            fsc, i, j = pop(pq); n += 1
             if n > limit: break
-            d0 = D[(i, j)]
+            u = j * W + i; d0 = D[u]
             if astar:
-                if (i, j) == (ti, tj): break
+                if i == ti and j == tj: break
                 if fsc - hyp(ti - i, tj - j) > d0 + 1e-6: continue
             else:
                 if fsc > d0 + 1e-6: continue
                 if d0 > dmax: break
-                if (i, j) in left:
-                    left.discard((i, j))
+                if u in left:
+                    left.discard(u)
                     if not left: break
-            for di, dj, k in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, SQ), (1, -1, SQ), (-1, 1, SQ), (-1, -1, SQ)):
-                a, b = i + di, j + dj
-                if not (0 <= a < W and 0 <= b < H): continue
-                c = cst(a, b)
-                if c == INF: continue
-                if di and dj and (cost[j, a] == INF or cost[b, i] == INF): continue       # 不从两堵墙的对角缝里钻
+            for di, dj, k in NB:
+                a = i + di; b = j + dj
+                if a < 0 or a >= W or b < 0 or b >= H: continue
+                v = b * W + a; c = cl[v]
+                if c == INF:
+                    c = ovget(v, INF)
+                    if c == INF: continue
+                if di and dj and (cl[j * W + a] == INF or cl[b * W + i] == INF): continue       # 不从两堵墙的对角缝里钻
                 nd = d0 + k * c
-                if nd < D.get((a, b), 1e18):
-                    D[(a, b)] = nd; P[(a, b)] = (i, j); heapq.heappush(pq, (nd + (hyp(ti - a, tj - b) if astar else 0.0), a, b))
-        return P
+                if nd < Dget(v, 1e18):
+                    D[v] = nd; P[v] = u; push(pq, (nd + (hyp(ti - a, tj - b) if astar else 0.0), a, b))
+        return _Pred(P, W)
 
     def _trace(self, P, cost, step, s0, t, x0, z0, x1, z1):
         c2 = self.cell * step
         cells = [t]
         while cells[-1] != s0: cells.append(P[cells[-1]])
         cells.reverse()
+        ent = getattr(self, '_flat', {}).get(id(cost)); W = cost.shape[1]      # 和 _search 共用摊平的代价表（逐格取 numpy 标量很慢）
+        cl = ent[1] if ent is not None and ent[0] is cost else cost.ravel().tolist()
         thr = 2.2 if step == 2 else 3.2   # 视线化简：整段都在地面上、且不贴墙才拉直（0.5 m 格的门洞只有 3~4 格宽，阈值放宽到“不压墙”）
         def clear(a, b):
-            n_ = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) * 2 + 1
+            ax, ay = a; dx = b[0] - ax; dy = b[1] - ay
+            n_ = int(max(abs(dx), abs(dy))) * 2 + 1
+            for t_ in range(0, n_ + 1, 6):       # 先稀疏地扫一遍：拉不直的线段（占绝大多数）在这里就被否掉；判定结果和逐点扫完全一样
+                u = t_ / n_
+                if cl[int(round(ay + dy * u)) * W + int(round(ax + dx * u))] > thr: return False
             for t_ in range(n_ + 1):
-                u = t_ / n_; i = int(round(a[0] + (b[0] - a[0]) * u)); j = int(round(a[1] + (b[1] - a[1]) * u))
-                if cost[j, i] > thr: return False
+                u = t_ / n_
+                if cl[int(round(ay + dy * u)) * W + int(round(ax + dx * u))] > thr: return False
             return True
         out = [cells[0]]; k = 0; far = 60 * (2 // step if step == 1 else 1)
         while k < len(cells) - 1:

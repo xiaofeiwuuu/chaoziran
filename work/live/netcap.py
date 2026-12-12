@@ -122,7 +122,7 @@ class TcpWatch:
                 seg = f['segs'].pop(f['next']); f['buf'] += seg; f['next'] = (f['next'] + len(seg)) & 0xffffffff
         elif (seq - f['next']) & 0xffffffff < 0x40000000:
             f['segs'][seq] = pay
-            if len(f['segs']) > 3000: del self.flows[key]
+            if len(f['segs']) > 3000: del self.flows[key]; NET['tcp_gap'] += 1      # 抓包丢了一个段，这条流卡死：复位并记一笔（其间的布局 ZIP 会丢）
             return
         else:
             return                                   # 重传的旧段
@@ -148,16 +148,17 @@ class TcpWatch:
                 f['scan'] = eocd + 4
     def try_zip(self, blob):
         try:
-            z = zipfile.ZipFile(io.BytesIO(blob)); data = z.read(z.namelist()[0])
+            z = zipfile.ZipFile(io.BytesIO(blob)); name = z.namelist()[0]; data = z.read(name)
         except Exception:                            # 不是完整的 ZIP（假 EOCD / 还没收全）：换下一个 EOCD 再试
             return False
         h = hashlib.md5(data).hexdigest()
         if h in self.seen: return True
         try: msg = self.decode(data)
-        except Exception:                            # 是 ZIP 但里面不是布局（别的资源包）
-            NET['zip_not_layout'] += 1; return True
+        except Exception:                            # 是 ZIP 但里面不是布局（别的资源包）；名字就是 info.bin 却解不了 = 布局 schema 变了，要让页面看见
+            NET['layout_fail' if os.path.basename(name) == 'info.bin' else 'zip_not_layout'] += 1; return True
         if msg.get('KMMNMELFDOI'):
             self.seen.add(h); self.on_layout(msg, data)
+        elif os.path.basename(name) == 'info.bin': NET['layout_fail'] += 1
         return True
 
 # ---------------------------------------------------------------- JeUdp 下行重组

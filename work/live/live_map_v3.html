@@ -1737,7 +1737,8 @@ function drawOverview(ts, me) {
 
 function addPoint(pt) {
   if (pt === null) { trail.push(null); samples = []; return; }
-  trail.push(pt);
+  { const q = trail[trail.length - 1];      /* 抽稀：离上一个留下的点不到 0.4m（站着不动 / 慢走）就不进轨迹 —— 画出来不到 1 像素，白占每帧的遍历；插值用的 samples 照旧 */
+    if (!q || Math.hypot(pt[0] - q[0], pt[1] - q[1]) >= 0.4 || pt[3] !== q[3]) trail.push(pt); }
   const off = performance.now() - pt[2];
   // 取最小偏移 = 传输延迟最小的那次；回放积压时旧点的偏移大，不会污染
   if (clockOff == null || off < clockOff) clockOff = off; else clockOff += (off - clockOff) * 0.002;
@@ -1805,12 +1806,18 @@ function setStat(s) {
   if (n.frag_lost) tips.push(`丢片作废的分片消息 ${n.frag_lost} 条（抓包丢包）`);
   if (n.zstd_fail) tips.push(`解压失败的帧 ${n.zstd_fail} 个`);
   if (n.tcp_evict_busy) tips.push(`被挤掉的在收 ZIP 的 TCP 流 ${n.tcp_evict_busy} 条（可能丢了布局包）`);
+  if (n.apply_fail) tips.push(`处理失败的实体记录 ${n.apply_fail} 条（一直涨 = 协议字段变了）`);
+  if (n.pump_fail) tips.push(`推送失败 ${n.pump_fail} 次（服务端快照出错，看服务日志）`);
+  if (n.feed_dead) tips.push('抓包线程已退出：地图不会再更新，需要重启服务（看服务日志）');
+  if (n.layout_fail) tips.push(`解不了的布局包 ${n.layout_fail} 个（游戏更新、布局 schema 变了；现在显示的可能是上一局的缓存布局）`);
+  if (n.tcp_gap) tips.push(`卡死后复位的 TCP 流 ${n.tcp_gap} 条（抓包丢段，可能丢了布局包）`);
+  if (JSERR.n) tips.push(`页面脚本报错 ${JSERR.n} 次，最近一次：${JSERR.msg}`);
   if (s.cfgwarn) tips.push(s.cfgwarn);
   const pn = $('p-net'); pn.style.display = tips.length ? '' : 'none';
   if (tips.length) {
-    const cnt = (n.decode_fail || 0) + (n.frag_lost || 0) + (n.zstd_fail || 0) + (n.tcp_evict_busy || 0);
-    $('h-net').textContent = (s.cfgwarn ? '配置过期' : '') + (s.cfgwarn && cnt ? ' · ' : '') + (cnt ? `丢弃 ${cnt}` : '');
-    pn.className = 'pill ' + ((n.decode_fail || 0) > 20 || s.cfgwarn ? 'bad' : 'warn'); pn.title = tips.join('\n');
+    const cnt = (n.decode_fail || 0) + (n.frag_lost || 0) + (n.zstd_fail || 0) + (n.tcp_evict_busy || 0) + (n.apply_fail || 0) + (n.pump_fail || 0) + (n.feed_dead || 0) + (n.layout_fail || 0) + (n.tcp_gap || 0);
+    $('h-net').textContent = [s.cfgwarn ? '配置过期' : '', cnt ? `丢弃 ${cnt}` : '', JSERR.n ? `页面报错 ${JSERR.n}` : ''].filter(Boolean).join(' · ');
+    pn.className = 'pill ' + ((n.decode_fail || 0) > 20 || s.cfgwarn || n.feed_dead || n.layout_fail || JSERR.n ? 'bad' : 'warn'); pn.title = tips.join('\n');
   }
 }
 
@@ -1939,6 +1946,9 @@ const visItem = it => it.st === 0 && passFlt(it);
 
 // 空闲降帧：IDLE_AFTER 毫秒内既没有服务端事件、也没有鼠标 / 键盘操作 -> 每秒只画 IDLE_FPS 帧（呼吸光圈之类的动画慢一点而已）。
 // 以前不管有没有变化都按屏幕刷新率整屏重画，人站着不动时也是满帧。?fps=full 关掉这个行为（截图 / 录屏对比时用）
+const JSERR = {n: 0, msg: ''};      /* 页面脚本报错计数：绘制里抛异常时画面只是缺一块，没有任何提示 —— 记下来显示在顶栏 */
+addEventListener('error', e => { JSERR.n++; JSERR.msg = (e.message || '') + (e.lineno ? ' @' + e.lineno : ''); });
+addEventListener('unhandledrejection', e => { JSERR.n++; JSERR.msg = String(e.reason && e.reason.message || e.reason); });
 const IDLE_AFTER = 2500, IDLE_FPS = 8, IDLE_OFF = new URLSearchParams(location.search).get('fps') === 'full';
 let lastAct = performance.now(), lastFrame = -1e9, lastInput = -1e9;
 const LIVE_FPS = 30, INPUT_HOLD = 400;      /* 只有服务端事件在来（自己在走、物品在刷）时画 30 帧就够：坐标本来就按 110ms 插值；手在拖 / 滚 / 移鼠标时才放开到屏幕刷新率 */

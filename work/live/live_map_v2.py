@@ -13,6 +13,7 @@
 
 说明文档: work/live/README_v2.md
 """
+import traceback
 import re, sys, os, io, time, json, struct, threading, argparse, datetime, hashlib, zipfile, queue, math, collections
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -166,7 +167,7 @@ GAME = Game()
 STAT = {'last_pkt_wall': 0.0, 'last_pkt_ts': 0.0, 'pkts': 0, 'msgs': 0, 'mode': '', 'src': '', 'done': False,
         'session': None}
 UID = 27042035
-NET_KEYS = ('decode_fail', 'frag_lost', 'zstd_fail', 'tcp_evict_busy', 'chest_yaw_miss', 'chest_pool_miss')   # 发给页面的丢弃计数（非 0 才发）：解不了的 852 / 丢片 / 解压失败 / 被挤掉的在收 ZIP 的 TCP 流
+NET_KEYS = ('decode_fail', 'frag_lost', 'zstd_fail', 'tcp_evict_busy', 'chest_yaw_miss', 'chest_pool_miss', 'apply_fail', 'pump_fail', 'feed_dead', 'layout_fail', 'tcp_gap')   # 发给页面的丢弃计数（非 0 才发）：解不了的 852 / 丢片 / 解压失败 / 被挤掉的在收 ZIP 的 TCP 流
 CFG_VER = CF.version_check()          # cfg/ 快照与手机镜像的资源版本是否一致（不一致 = 配置表过期）
 FOG_OPT = {'r': FG.R_DEFAULT, 'room': False}   # --fog-r / --fog-room
 
@@ -940,25 +941,34 @@ def apply_852(body, ts, key):
             STAT['session'] = key
         STAT['msgs'] += 1
         for r in msg.get(F_RECS, []):
-            rid = first(r, F_RID); lid = first(r, F_LID); kind = first(r, F_KIND)
-            attrs = r.get(F_ATTRS, [])
-            if kind == K_GAME: _apply_game(g, attrs)
-            elif kind == K_ACTOR: _apply_actor(g, rid, lid, attrs, ts, now_ms)
-            elif kind in (K_MOVEITEM, K_ITEM): _apply_item(g, rid, lid, attrs, ts)
-            elif kind == K_MONSTER and g.ent.get(lid) in MIMIC_PID:
-                for a in attrs:
-                    if first(a, F_AID) == A_POS:
-                        p = _xyz(a, 1000)
-                        if p and abs(p[0]) < 5000:
-                            if rid not in g.mimic and g.layout:      # 宝箱怪蹲在某个宝箱生成点上（88091：与生成点 100524 重合，误差 0.0 m）：这个点不会再有真箱子，记成“没刷”，不参与几率推断 / 指路
-                                for c in g.layout['marks'].get('chest', []):
-                                    if c.get('spawn') and abs(c.get('y', p[1]) - p[1]) < 5 and math.hypot(c['x'] - p[0], c['z'] - p[2]) < 1.5: g.empty.add(c['id'])
-                            g.mimic[rid] = p; g.chest_dirty = True
+            try: _apply_rec(g, r, ts, now_ms)
+            except Exception as e:           # 解码器遇到线型不符不抛异常、而是塞进占位值，到这里取数才炸：按记录兜住，别让抓包线程死掉
+                NET['apply_fail'] += 1
+                if NET['apply_fail'] in DECODE_WARN_AT: print('[852] 第 %d 条处理失败的记录: %r' % (NET['apply_fail'], e), flush=True); traceback.print_exc()
         gone = []
         for v in msg.get(F_GONE, []): gone.extend(v if isinstance(v, list) else [v])
         for rid in gone:
             if g.mimic.pop(rid, None): g.chest_dirty = True
             _apply_gone(g, rid, ts)
+
+def _apply_rec(g, r, ts, now_ms):
+    """一条实体记录 -> 更新 GAME（apply_852 按记录兜住异常）"""
+    rid = first(r, F_RID); lid = first(r, F_LID); kind = first(r, F_KIND)
+    attrs = r.get(F_ATTRS, [])
+    if kind == K_GAME: _apply_game(g, attrs)
+    elif kind == K_ACTOR: _apply_actor(g, rid, lid, attrs, ts, now_ms)
+    elif kind in (K_MOVEITEM, K_ITEM): _apply_item(g, rid, lid, attrs, ts)
+    elif kind == K_MONSTER and g.ent.get(lid) in MIMIC_PID:
+        for a in attrs:
+            if first(a, F_AID) == A_POS:
+                p = _xyz(a, 1000)
+                if p and abs(p[0]) < 5000:
+                    if rid not in g.mimic and g.layout:      # 宝箱怪蹲在某个宝箱生成点上（88091：与生成点 100524 重合，误差 0.0 m）：这个点不会再有真箱子，记成“没刷”，不参与几率推断 / 指路
+                        for c in g.layout['marks'].get('chest', []):
+                            if c.get('spawn') and abs(c.get('y', p[1]) - p[1]) < 5 and math.hypot(c['x'] - p[0], c['z'] - p[2]) < 1.5: g.empty.add(c['id'])
+                    o = g.mimic.get(rid); g.mimic[rid] = p
+                    if o is None or math.hypot(o[0] - p[0], o[2] - p[2]) > 0.5 or abs(o[1] - p[1]) > 1: g.chest_dirty = True      # 追人时每个坐标包都来：挪了半米以上才值得重发
+                    else: g.mimic[rid] = o
 
 def _apply_game(g, attrs):
     """对局实体：广播 / 地图事件只记原始值（“{0}获得了傩面”“隐域显现”走的应该是这里，格式待实测）"""
@@ -1380,25 +1390,33 @@ def hello_snapshot():
 
 def pump():
     """30Hz 合并推送：坐标立即发（最多延迟 33ms），物品/宝箱变化限 5Hz，状态 1Hz"""
-    last_items = last_stat = last_fog = 0.0
+    last_items = last_stat = last_fog = last_chest = 0.0
     while True:
         time.sleep(1 / 30)
+        try: last_items, last_stat, last_fog, last_chest = _pump_once(last_items, last_stat, last_fog, last_chest)
+        except Exception as e:               # 快照算挂了不能让推送线程死掉（页面会整个不动且没有任何提示）：计数，顶栏显示
+            NET['pump_fail'] += 1
+            if NET['pump_fail'] in DECODE_WARN_AT: print('[pump] 第 %d 次推送失败: %r' % (NET['pump_fail'], e), flush=True); traceback.print_exc()
+
+def _pump_once(last_items, last_stat, last_fog, last_chest):
+    if True:
         now = time.time(); evs = []
         with LOCK:
             g = GAME
             if g.pending:
                 evs.append(('pos', {'p': g.pos, 'pts': g.pending})); g.pending = []
             if g.items_dirty and now - last_items > 0.2:
-                g.items_dirty = False; last_items = now; evs.append(('items', items_snapshot(g)))
-            if g.chest_dirty:
-                g.chest_dirty = False; evs.append(('chest', chest_snapshot(g)))
-            if g.nuo_dirty:
-                g.nuo_dirty = False; evs.append(('nuo', nuo_snapshot(g)))
+                last_items = now; evs.append(('items', items_snapshot(g))); g.items_dirty = False
+            if (g.chest_dirty or g.nuo_dirty) and now - last_chest > 0.2:      # 和物品一样限 5Hz：宝箱怪追人 / 有人背着傩面走时每个包都置脏，以前是 30Hz 全量重算
+                last_chest = now
+                if g.chest_dirty: evs.append(('chest', chest_snapshot(g))); g.chest_dirty = False
+                if g.nuo_dirty: evs.append(('nuo', nuo_snapshot(g))); g.nuo_dirty = False
             if g.fog and g.fog.dirty and now - last_fog > 0.2:      # 迷雾：只发变化的矩形，限 5Hz
                 last_fog = now; evs.append(('fog', {'ver': g.layout_ver, 'p': g.fog.patches()}))
             if now - last_stat > 1.0:
                 last_stat = now; evs.append(('stat', stat_snapshot(g)))
         for e, d in evs: HUB.publish(e, d)
+        return last_items, last_stat, last_fog, last_chest
 
 # ---------------------------------------------------------------- TCP：布局 ZIP（重组实现在 netcap.py）
 def _on_layout(msg, data):
@@ -1540,7 +1558,7 @@ def feed(path, replay, pace, from_hms, loop, until_hms=None):
             print('[replay] 重新开始', flush=True)
             with LOCK:
                 GAME.reset_dynamic(); STAT['session'] = None; STAT['pkts'] = STAT['msgs'] = 0
-                FLOWS.clear(); TCPW.flows.clear()
+                FLOWS.clear(); TCPW.flows.clear(); TCPW.seen.clear()      # seen 不清的话含多局的抓包第二遍所有布局都被去重跳过，地图停在最后一局
             HUB.publish('reset', {})
         first = False
         RESTART.clear(); STAT['done'] = False
@@ -1646,17 +1664,18 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(200, 'image/jpeg', b[1], 'no-store')
             elif path == '/path':                       # 指路箭头沿着路走：?v=<布局版本>&q=f,x0,z0,x1,z1|f,…  ->  {'v', 'paths': [[[x,z],…] 或 null]}
                 with LOCK: nav = GAME.nav; ver = GAME.layout_ver
-                parts = (q.get('q', [''])[0].split('|'))[:48]; groups = {}
-                if len(PATH_CACHE) > 1200: PATH_CACHE.clear()
+                parts = (q.get('q', [''])[0].split('|'))[:48]; groups = {}; got = {}
+                if len(PATH_CACHE) > 1200:               # 淘汰最早的一半；整表清空的话另一个请求线程刚算完的会被读成“无路”
+                    for k in list(PATH_CACHE)[:600]: PATH_CACHE.pop(k, None)
                 for part in parts:                      # 同一个起点的归成一组，一次搜完（人在动的时候二十几条箭头同一个起点）
-                    if (ver, part) in PATH_CACHE: continue
+                    if (ver, part) in PATH_CACHE: got[part] = PATH_CACHE[(ver, part)]; continue
                     try: f, x0, z0, x1, z1 = part.split(','); groups.setdefault((int(f), float(x0), float(z0)), []).append((part, float(x1), float(z1)))
-                    except Exception: PATH_CACHE[(ver, part)] = None
+                    except Exception: PATH_CACHE[(ver, part)] = got[part] = None
                 for (f, x0, z0), ts in groups.items():
                     try: res = nav.paths_from(f, x0, z0, [(t[1], t[2]) for t in ts]) if nav else [None] * len(ts)
                     except Exception as e: print('[path] 算不出: %r' % (e,), flush=True); res = [None] * len(ts)
-                    for t, r in zip(ts, res): PATH_CACHE[(ver, t[0])] = r
-                out = [PATH_CACHE.get((ver, part)) for part in parts]
+                    for t, r in zip(ts, res): PATH_CACHE[(ver, t[0])] = got[t[0]] = r
+                out = [got.get(part) for part in parts]
                 self._json({'v': ver, 'paths': out})
             elif path.startswith('/scene/'):           # 场景俯视渲染图（终点房）
                 nm = os.path.basename(path)[:-4]; f = ROOT + '/maps/scene_render/%s.png' % nm
@@ -1691,7 +1710,8 @@ class Handler(BaseHTTPRequestHandler):
                 print('[chest] 手动切换 id=%s -> %s' % (cid, '已开' if not cur else '未开'), flush=True)
                 self._json({'id': cid, 'opened': not cur})
             elif path == '/restart':
-                RESTART.set(); self._json({'ok': True})
+                if STAT['mode'] != 'replay': self._json({'ok': False, 'err': '只有回放能重播'})      # 实时跟读时 RESTART 就是读包循环的停止信号，置了抓包线程就退出
+                else: RESTART.set(); self._json({'ok': True})
             elif path == '/state': self._json(hello_snapshot())
             elif path == '/history': self._json(hist_list(bool(q.get('scan'))) if not HIST['child_mode'] else {'busy': False, 'files': []})
             elif path in ('/history/delete', '/history/keep'):
@@ -1773,7 +1793,11 @@ def main():
         try: _raw = open(a.layout, 'rb').read(); set_layout(LP.decode_bytes(_raw), _raw, 'file')
         except Exception as e: print('初始布局失败:', e)
     elif a.layout: print('--layout %s 不存在' % a.layout, flush=True)
-    threading.Thread(target=feed, args=(src, bool(a.replay), a.pace, a.from_, a.loop, a.until), daemon=True).start()
+    def feed_guard():
+        try: feed(src, bool(a.replay), a.pace, a.from_, a.loop, a.until)
+        except BaseException as e:           # 含 SystemExit（不是 pcap 文件）：非主线程里会被悄悄吞掉，这里打出来并让顶栏显示
+            NET['feed_dead'] += 1; print('[feed] 抓包线程退出: %r' % (e,), flush=True); traceback.print_exc()
+    threading.Thread(target=feed_guard, daemon=True).start()
     threading.Thread(target=pump, daemon=True).start()
     print('打开 http://127.0.0.1:%d   (%s %s, uid=%d)' % (a.port, STAT['mode'], src, UID), flush=True)
     srv = None; port = a.port
