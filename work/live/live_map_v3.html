@@ -1156,8 +1156,9 @@ function legPath(g) {
   }
   return pts;
 }
+let arBuilt = -1;
 function drawArrows(me) {
-  buildRoutes(me); buildExit(me); buildPalace(me);
+  if (arBuilt !== lastFrame) { arBuilt = lastFrame; buildRoutes(me); buildExit(me); buildPalace(me); }      // 总览一帧要画十来个区块，选路只算一次（以前每块重算一遍：每秒 2.5 万次 findRoute）
   if ((!routes.length && !exRoute && !pgRoute && !itRoute) || !me) return [];
   // 路线拆成“每层一段”；只画正在看的这层上的段。多个宝箱共用同一段（都要先走到同一个楼梯）时合并成一条
   const legs = new Map();
