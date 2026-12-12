@@ -720,7 +720,7 @@ function setLayout(lay) {
   const first = !L || L.ver !== lay.ver;
   nameFloors(lay);
   L = lay; ovL = null;
-  if (first) { views = {}; selPair = hoverPair = null; if (!multi()) OV = false; EX.on = false; EX.sel = EX.cur = null; exRoute = null; }
+  if (first) { hotPin = hotHover = null; hotSig = ''; itRoute = null; views = {}; selPair = hoverPair = null; if (!multi()) OV = false; EX.on = false; EX.sel = EX.cur = null; exRoute = null; }
   if (first) { baseImg = null; baseImgs = {}; outImgs = {}; outSel = null; fogL = {}; if (!follow && !QS.get('z')) { fitMode = true; fit(); } }
   for (const k in lay.sprites) if (!sprites[k]) loadImg(lay.sprites[k].url, im => sprites[k] = im);
   for (const e of document.querySelectorAll('#legend img[data-sp]')) { const sp = lay.sprites && lay.sprites[e.dataset.sp]; if (sp && e.getAttribute('src') !== sp.url) e.src = sp.url; }   // 图例里的土堆 / 罐子 / 地刺 / 商店用和地图上同一张贴图
@@ -964,7 +964,7 @@ function buildRoutes(me) {
     : `从${multi() ? flLabel(myFloor) : '当前位置'}没有楼梯可达`);
   setNear(txt);
   if (AR.mode === 'near') routes = routes.slice(0, 1);
-  if (hotPin || hotHover) routes = [];        // “值得去”里选了 / 鼠标停在一行：箭头只指它
+  { const hk = hotHover || hotPin, hh = hk && HOT.find(q => q.key === hk); if (hh && hh.r) routes = []; }        // “值得去”里选了 / 鼠标停在一行：箭头只指它
 }
 // “同层直达” / “经 B2楼梯↓ → B3宝箱” / “同层不连通，经 B2楼梯↓B3 绕行”
 function routeDesc(r) {
@@ -1196,7 +1196,7 @@ function drawArrows(me) {
     let wpts = null;
     wpts = legPath(g);                 // 所有箭头都沿路画（不只是主箭头）
     if (wpts) g.d = wpts.reduce((t, q, i) => i ? t + Math.hypot(q[0] - wpts[i - 1][0], q[1] - wpts[i - 1][1]) : 0, 0);      // 距离也按路算
-    let txt, col = g.it ? (lvN(r.dst.item.v) === 2 ? '#ffcf40' : '#c792ff') : g.pg ? PGC : g.ex ? EXC : r.op ? '#aab2bf' : '#ffcf40';
+    let txt, col = g.it ? (!r.dst.item || lvN(r.dst.item.v) === 2 ? '#ffcf40' : '#c792ff') : g.pg ? PGC : g.ex ? EXC : r.op ? '#aab2bf' : '#ffcf40';
     const dm = `${g.d.toFixed(0)}m`;
     if (g.b.item) {
       txt = g.a.me ? `${g.b.item.n} ${fmt(g.b.item.v)} · ${dm}` : `自 ${flLabel(g.a.o.f)} ${hopW(g.a)} → ${g.b.item.n} ${dm}`;
@@ -1760,7 +1760,7 @@ function makeDemo() {
   demoItems = [2999, 3000, 15000, 15001, 20000, 150000].map((v, i) => (
     {id: 'demo' + i, n: '演示', v, x: cx + (i - 2.5) * step, z: cz, st: 0, demo: true}));
 }
-function reset() { DYN = {balls: [], dopen: [], cab: [], mimic: []}; cabOpen = new Set(); doorOpen = new Set(); trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; PC = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
+function reset() { hotPin = hotHover = null; HOT = []; hotSig = ''; itRoute = null; nextAt = -1e9; DYN = {balls: [], dopen: [], cab: [], mimic: []}; cabOpen = new Set(); doorOpen = new Set(); trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; PC = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
 
 function connect() {
   const es = new EventSource('/events');
@@ -1940,12 +1940,14 @@ const visItem = it => it.st === 0 && passFlt(it);
 // 空闲降帧：IDLE_AFTER 毫秒内既没有服务端事件、也没有鼠标 / 键盘操作 -> 每秒只画 IDLE_FPS 帧（呼吸光圈之类的动画慢一点而已）。
 // 以前不管有没有变化都按屏幕刷新率整屏重画，人站着不动时也是满帧。?fps=full 关掉这个行为（截图 / 录屏对比时用）
 const IDLE_AFTER = 2500, IDLE_FPS = 8, IDLE_OFF = new URLSearchParams(location.search).get('fps') === 'full';
-let lastAct = performance.now(), lastFrame = -1e9;
+let lastAct = performance.now(), lastFrame = -1e9, lastInput = -1e9;
+const LIVE_FPS = 30, INPUT_HOLD = 400;      /* 只有服务端事件在来（自己在走、物品在刷）时画 30 帧就够：坐标本来就按 110ms 插值；手在拖 / 滚 / 移鼠标时才放开到屏幕刷新率 */
 const touch = () => { lastAct = performance.now(); };
-for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'resize', 'focus']) addEventListener(ev, touch, {capture: true, passive: true});
+for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'resize', 'focus']) addEventListener(ev, () => { lastAct = lastInput = performance.now(); }, {capture: true, passive: true});
 function draw(ts) {
   requestAnimationFrame(draw);
   if (!IDLE_OFF && ts - lastAct > IDLE_AFTER && ts - lastFrame < 1000 / IDLE_FPS) return;
+  if (!IDLE_OFF && ts - lastInput > INPUT_HOLD && ts - lastFrame < 1000 / LIVE_FPS - 4) return;
   lastFrame = ts;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.fillStyle = THEME_BG; ctx.fillRect(0, 0, VW, VH);
@@ -2400,7 +2402,7 @@ function endInfo() {
   return all.length ? {f: fi, chest: cs[0] || all[0], done: !cs.length} : null;
 }
 function buildHot(me) {
-  HOT = []; if (!L || !multi()) return;
+  HOT = []; if (!L || !multi()) { hotPin = hotHover = null; return; }
   const ei = endInfo(), pts = [];
   for (const i of items) if (i.st === 0 && !i.demo && i.x != null && i.f != null && lvN(i.v) >= (hotGold ? 2 : 1)) pts.push({f: i.f, x: i.x, z: i.z, v: i.v, gold: lvN(i.v) === 2, node: {item: i, key: 'i' + i.id, f: i.f, x: i.x, z: i.z}});
   for (const m of L.marks.chest) if (!opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m) && !(ei && m.f === ei.f)) pts.push({f: m.f, x: m.x, z: m.z, v: HOT_BOX, box: true, node: {chest: m, key: 'c' + m.id, f: m.f, x: m.x, z: m.z, c: m.c}});
@@ -2424,7 +2426,8 @@ function buildHot(me) {
     const d0 = b && b.d || (L.marks.site || []).find(endDoor), nd = b && b.r ? b.r.dst : d0 ? {site: d0, key: 's' + d0.id, f: d0.f, x: d0.x, z: d0.z, c: d0.c} : null;
     if (nd) HOT.unshift({end: true, key: 'end', f: nd.f, x: nd.x, z: nd.z, v: 0, node: nd, r: b && b.r, name: '终点房', chest: ei.chest, door: b && b.d || d0, onEnd});
   }
-  if (hotPin && !HOT.some(h => h.key === hotPin)) hotPin = null;      // 那堆东西拿完了 / 箱子开了：自动取消
+  if (hotPin && !HOT.some(h => h.key === hotPin)) hotPin = null;
+  if (hotHover && !HOT.some(h => h.key === hotHover)) { hotHover = null; flash = null; }      /* 鼠标停着的那行没了：行被重建不会触发 mouseleave，这里自己清 */      // 那堆东西拿完了 / 箱子开了：自动取消
 }
 function hotWay(h) {
   if (!h.r) return '<span>暂时算不出怎么去</span>';
@@ -2447,7 +2450,7 @@ function renderHot() {
     box.onmouseover = e => { const r = e.target.closest('.h'); hov(r ? r.dataset.k : null); };
     box.onmouseleave = () => hov(null);
   } $('hot-sum').textContent = hotPin ? '再点取消' : '点一行指路';
-  for (const e of box.children) e.onclick = () => { const h = HOT.find(q => q.key === e.dataset.k); if (!h) return; hotPin = hotPin === h.key ? null : h.key; hotSig = ''; jumpTo(h.f, h.x, h.z); };
+  if (!box.onclick) box.onclick = ev => { const e = ev.target.closest('.h'), h = e && HOT.find(q => q.key === e.dataset.k); if (!h) return; const off = hotPin === h.key; hotPin = off ? null : h.key; hotSig = ''; if (!off) jumpTo(h.f, h.x, h.z); };      /* 挂在容器上：走动时列表每秒重建几次，挂在行上会点不中；再点取消时不跳转 */
 }
 function drawHot() {             // 地图上的排名牌：和左边“值得去”一一对应
   if (!HOT.length) return;
@@ -3047,6 +3050,7 @@ addEventListener('resize', resize);
   const sync = () => { const on = !!cur(); b.textContent = on ? '⛶ 退出全屏' : '⛶ 全屏'; b.classList.toggle('on', on); resize(); };
   document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync); }
 addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;      /* Cmd+C / Cmd+F 这类系统快捷键不当成页面快捷键；按住不重复触发 */
   if (e.key === ' ') { $('b-me').click(); e.preventDefault(); }
   else if (e.key === 'f') $('b-follow').click();
   else if (e.key === 'i') toggleLoot();
