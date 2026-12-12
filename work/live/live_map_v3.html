@@ -379,7 +379,7 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
       <div id="cstat"><div><b id="cs-n">–</b>确定的宝箱</div><div><b id="cs-o">–</b>已开</div><div class="g" title="我手上拿着的物品总价；小字是已经入柜的"><b id="cs-w">–</b><span id="cs-c">我手上</span></div></div>
       <div id="h-near"></div>
       <div id="hot-card" style="display:none" title="把地上的金 / 紫物品和确定的未开宝箱按“同层、挨得近”归成堆，按总价排（宝箱按 3 万一口估）；第二排是从我这儿过去怎么走。&#10;点一行 = 跳过去看 + 箭头只指它（再点一次取消）">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:0 2px 4px"><b style="color:var(--gold)">值得去</b><span id="hot-sum"></span></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:0 2px 4px"><b style="color:var(--gold)">值得去</b><label style="cursor:pointer;color:#c3cad6" title="勾上：只统计金色物品和确定的宝箱（默认）&#10;不勾：紫色物品也算进总价和排名"><input type="checkbox" id="hot-gold" style="vertical-align:-2px;margin:0 3px 0 0">只看金和箱</label><span id="hot-sum"></span></div>
         <div id="hot-list"></div>
       </div>
       <div id="nuo-row" style="display:none"></div>
@@ -2366,7 +2366,8 @@ let NEXT = null, itRoute = null, nextAt = -1e9;
 // 地上的金 / 紫物品 + 确定的未开宝箱，按大区汇总（独立区域 = 博物馆1 / 2 / …，主体 = 每层），按总价排。
 // 终点房单列在最前：7 局样本里终点房都有一口布局里写死的棺椁（6 局秦陵金椁、1 局神龙宝椁），路线指向最近的“红门”
 const HOT_BOX = 30000, HOT_MAX = 8;
-let HOT = [], hotPin = null, hotSig = '';
+let HOT = [], hotPin = null, hotSig = '', hotGold = true;
+try { hotGold = localStorage.getItem('lm_hotgold') !== '0'; } catch (e) {}
 const endGold = () => { const e = endInfo(); return e && !e.done ? cName(e.chest) : ''; };
 const endDoor = m => /传终点房传送门$/.test(m.n || '');
 function endInfo() {
@@ -2378,7 +2379,7 @@ function endInfo() {
 function buildHot(me) {
   HOT = []; if (!L || !multi()) return;
   const ei = endInfo(), pts = [];
-  for (const i of items) if (i.st === 0 && !i.demo && i.x != null && i.f != null && lvN(i.v) >= 1) pts.push({f: i.f, x: i.x, z: i.z, v: i.v, gold: lvN(i.v) === 2, node: {item: i, key: 'i' + i.id, f: i.f, x: i.x, z: i.z}});
+  for (const i of items) if (i.st === 0 && !i.demo && i.x != null && i.f != null && lvN(i.v) >= (hotGold ? 2 : 1)) pts.push({f: i.f, x: i.x, z: i.z, v: i.v, gold: lvN(i.v) === 2, node: {item: i, key: 'i' + i.id, f: i.f, x: i.x, z: i.z}});
   for (const m of L.marks.chest) if (!opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m) && !(ei && m.f === ei.f)) pts.push({f: m.f, x: m.x, z: m.z, v: HOT_BOX, box: true, node: {chest: m, key: 'c' + m.id, f: m.f, x: m.x, z: m.z, c: m.c}});
   // 按大区分：独立区域（博物馆1 / 2 / …）各一行，主体每层一行。行里再列出东西集中在哪几个小房间
   const cl = new Map(); for (const p of pts) (cl.get(p.f) || cl.set(p.f, []).get(p.f)).push(p);
@@ -2409,14 +2410,15 @@ function hotWay(h) {
 }
 function renderHot() {
   const card = $('hot-card'); if (!card) return;
-  card.style.display = HOT.length ? '' : 'none'; if (!HOT.length) { hotSig = ''; return; }
+  const cb = $('hot-gold'); if (!cb.onchange) { cb.checked = hotGold; cb.onchange = () => { hotGold = cb.checked; try { localStorage.setItem('lm_hotgold', hotGold ? '1' : '0'); } catch (e) {} hotSig = ''; nextAt = -1e9; }; }
+  card.style.display = HOT.length || !hotGold ? '' : 'none'; if (!HOT.length) { hotSig = ''; $('hot-list').textContent = ''; return; }
   const rows = HOT.map((h, i) => {
     const k = h.end ? '★' : (i + (HOT[0].end ? 0 : 1));
     const what = h.end ? `${cName(h.chest)}（固定有）` : [h.gold ? `金${h.gold}` : '', h.purple ? `紫${h.purple}` : '', h.box ? `箱${h.box}` : ''].filter(Boolean).join(' ');
     return `<div class="h${h.end ? ' end' : ''}${hotPin === h.key ? ' pin' : ''}" data-k="${h.key}"><span class="k">${k}</span><span class="n">${h.name} <small style="color:var(--dim);font-weight:400">${what}</small></span>${h.end ? '' : `<span class="v">¥${fmt(h.v)}</span>`}<span class="w">${h.sub ? h.sub + '<br>' : ''}${hotWay(h)}</span></div>`;
   }).join('');
   if (rows === hotSig) return; hotSig = rows;
-  const box = $('hot-list'); box.innerHTML = rows; $('hot-sum').textContent = hotPin ? '箭头只指选中的 · 再点取消' : '点一行 = 定位 + 指路';
+  const box = $('hot-list'); box.innerHTML = rows; $('hot-sum').textContent = hotPin ? '再点取消' : '点一行指路';
   for (const e of box.children) e.onclick = () => { const h = HOT.find(q => q.key === e.dataset.k); if (!h) return; hotPin = hotPin === h.key ? null : h.key; hotSig = ''; jumpTo(h.f, h.x, h.z); };
 }
 function drawHot() {             // 地图上的排名牌：和左边“值得去”一一对应
