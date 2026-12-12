@@ -57,7 +57,7 @@ body.noL #left,body.noR #right{display:none}
 h4.fold{cursor:pointer;user-select:none;-webkit-user-select:none}
 h4.fold>span:first-child::before{content:'▾';display:inline-block;width:14px;color:var(--dim);font-weight:400}
 h4.fold.off>span:first-child::before{content:'▸'}
-h4.fold.off+.fbody{display:none}
+h4.fold.off+.fbody{display:none!important}
 /* 左栏：图例在上、楼层卡贴底（margin-top:auto）；放不下时图例先缩（内部滚动），楼层卡最后 */
 #legend-card{flex-shrink:12}#floors-card{flex-shrink:1;margin-top:auto}
 /* 楼层卡 */
