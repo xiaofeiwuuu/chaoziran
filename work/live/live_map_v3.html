@@ -58,6 +58,10 @@ h4.fold{cursor:pointer;user-select:none;-webkit-user-select:none}
 h4.fold>span:first-child::before{content:'▾';display:inline-block;width:14px;color:var(--dim);font-weight:400}
 h4.fold.off>span:first-child::before{content:'▸'}
 h4.fold.off+.fbody{display:none!important}
+#fake-warn{display:none;margin:6px 0 2px;padding:6px 8px;border:1px solid #ff4d4f;border-radius:8px;background:rgba(90,16,18,.55);color:#ffb3b3;font-size:12px;line-height:1.5}
+#fake-warn b{display:block;color:#ff6b6b}
+#fake-warn a{display:block;cursor:pointer;color:#ffd6d6;text-decoration:underline dotted}
+#fake-warn a:hover{color:#fff}
 /* 左栏：图例在上、楼层卡贴底（margin-top:auto）；放不下时图例先缩（内部滚动），楼层卡最后 */
 #legend-card{flex-shrink:12}#floors-card{flex-shrink:1;margin-top:auto}
 /* 楼层卡 */
@@ -403,6 +407,7 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
       <label class="lv0"><input type="checkbox" data-c="lv0">白</label>
     </div>
     <div id="flt-hint"></div>
+    <div id="fake-warn" title="怪物变出来的假物品：看着是值钱的东西，其实拿不了，出现约 2 分钟后消失。已经从物品列表、总额和指路里去掉。点一下在地图上定位"></div>
     <div id="loot-sum2"></div>
     <div id="loot-list"><span class="dim">暂无</span></div>
     <div id="loot-scroll">
@@ -1748,7 +1753,15 @@ function addPoint(pt) {
 }
 let DYN = {balls: [], dopen: [], cab: [], mimic: []}, cabOpen = new Set(), doorOpen = new Set();
 function setChest(c) { DYN = c.dyn || {balls: [], dopen: [], cab: [], mimic: []}; cabOpen = new Set(DYN.cab || []); doorOpen = new Set(DYN.dopen || []); opened = new Set(c.opened); autoOpened = new Set(c.auto); dug = new Set(c.dug); hid = new Set(c.hid || []); parked = new Set(c.park || []); real = c.real ? new Set(c.real) : null; none = new Set(c.none || []); RN = c.rn || {}; GUESS = c.guess || {}; PN = c.pn || {}; PC = c.pc || {}; boxTot = c.tot == null ? null : c.tot; boxPend = c.pend == null ? null : c.pend;
-  if (c.sure) byCount = new Set(c.sure); else calcByCount(c.pend); nextAt = -1e9; renderChests(); floorsSoon(); }
+  if (c.sure) byCount = new Set(c.sure); else calcByCount(c.pend); nextAt = -1e9; renderChests(); renderFakes(); floorsSoon(); }
+function renderFakes() {      /* 物品列顶上的红条：本局现在有哪些假物品、在哪层；点一下跳过去 */
+  const box = $('fake-warn'), fs = DYN.fakes || []; if (!box) return;
+  const sig = fs.map(b => b.id + ':' + b.f).join(); if (box.dataset.sig === sig) return; box.dataset.sig = sig;
+  box.style.display = fs.length ? 'block' : 'none'; box.textContent = '';
+  if (!fs.length) return;
+  const h = document.createElement('b'); h.textContent = `⚠ 假物品 ${fs.length} 件（怪物变的，别捡）`; box.appendChild(h);
+  for (const b of fs) { const a = document.createElement('a'); a.textContent = b.n + (b.v ? ' ' + b.v.toLocaleString() : '') + (multi() && b.f != null ? ' · ' + flLabel(b.f) : ''); a.onclick = () => jumpTo(b.f, b.x, b.z); box.appendChild(a); }
+}
 function calcByCount(pend) {
   byCount = new Set(); if (!L || !real || pend == null) return;
   const rest = L.marks.chest.filter(m => m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !inZone(m));
@@ -2076,10 +2089,13 @@ function drawLayer(ts, me) {
   });
   for (const b of DYN.fakes || []) {            // 假物品（看着是金物品，捡不了，120 s 后消失）：灰底红叉 + “假·名字”
     if (multi() && !onFloor(b.f)) continue;
-    const [sx, sy] = w2s(b.x, b.z), r = 9;
-    ctx.save(); ctx.fillStyle = 'rgba(30,32,40,.9)'; ctx.strokeStyle = '#ff5d5d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sx - 5, sy - 5); ctx.lineTo(sx + 5, sy + 5); ctx.moveTo(sx + 5, sy - 5); ctx.lineTo(sx - 5, sy + 5); ctx.stroke(); ctx.restore();
-    label('假·' + b.n, sx, sy + r + 1, '#ff8a8a', 12, true);
+    const [sx, sy] = w2s(b.x, b.z), r = 15, pu = 0.5 + 0.5 * Math.sin(ts / 220), im = itemImg(b.ic);      /* 以前只有 9px 的小红叉，混在物品图标里看不出来：放大 + 物品图标压暗打叉 + 红圈呼吸 + 带金额 */
+    ctx.save();
+    ctx.strokeStyle = `rgba(255,77,79,${0.25 + 0.45 * pu})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx, sy, r + 4 + 5 * pu, 0, 6.283); ctx.stroke();
+    ctx.fillStyle = 'rgba(40,10,12,.92)'; ctx.strokeStyle = '#ff4d4f'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx, sy, r, 0, 6.283); ctx.fill(); ctx.stroke();
+    if (im) { ctx.globalAlpha = 0.5; ctx.drawImage(im, sx - 11, sy - 11, 22, 22); ctx.globalAlpha = 1; }
+    ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx - 8, sy - 8); ctx.lineTo(sx + 8, sy + 8); ctx.moveTo(sx + 8, sy - 8); ctx.lineTo(sx - 8, sy + 8); ctx.stroke(); ctx.restore();
+    label('假·' + b.n + (b.v ? ' ' + b.v.toLocaleString() : '') + ' · 别捡', sx, sy + r + 2, '#ff6b6b', 13, true);
   }
   for (const b of DYN.mimic || []) {            // 宝箱怪（伪装成宝箱的怪）：红色警示
     if (multi() && !onFloor(b.f)) continue;

@@ -1349,7 +1349,7 @@ def dyn_snapshot(g):
             t = m['to']; balls.append({'id': rid, 'n': (RD.PREFAB.get(g.ent.get(m['lid'])) or {}).get('name', '传送球'), 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z'])), 'c': cp((m['x'], m['y'], m['z'])),
                                        'to': {'x': round(t[0], 1), 'z': round(t[2], 1), 'f': fl(t), 'c': cp(t)}})
     doors = [d['id'] for d in (g.layout or {}).get('marks', {}).get('site', []) if d.get('n') == REDDOOR_NAME and any(math.hypot(d['x'] - x, d['z'] - z) < 4 for x, z in g.panel_gone)]
-    fakes = [{'id': rid, 'n': DB.name.get(g.ent.get(m['lid'])) or '?', 'v': m.get('val') or 0, 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z']))}
+    fakes = [{'id': rid, 'n': DB.name.get(g.ent.get(m['lid'])) or '?', 'v': m.get('val') or 0, 'x': round(m['x'], 1), 'z': round(m['z'], 1), 'f': fl((m['x'], m['y'], m['z'])), 'ic': item_icon(g.ent.get(m['lid']))}
              for rid, m in sorted(g.mv.items()) if g.ent.get(m.get('lid')) in FAKE_PID and 'x' in m and abs(m['x']) < 5000 and not m.get('dead')]
     return {'fakes': fakes, 'balls': sorted(balls, key=lambda b: b['id']), 'dopen': sorted(doors), 'cab': sorted(c for c in g.cab_open if c is not None),
             'mimic': [{'id': r, 'x': round(p[0], 1), 'z': round(p[2], 1), 'f': fl(p)} for r, p in sorted(g.mimic.items())]}
