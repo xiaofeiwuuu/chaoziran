@@ -191,18 +191,61 @@ class Nav:
         ij = lambda x, z: (min(W - 1, max(0, int((x - self.X0) / c2))), min(H - 1, max(0, int((self.Z1 - z) / c2))))
         (si, sj), (ti, tj) = ij(x0, z0), ij(x1, z1)
         if (si, sj) == (ti, tj): return [[x0, z0], [x1, z1]]
+        P = self._search(cost, (si, sj), [(ti, tj)], limit, True)
+        if (ti, tj) not in P: return None
+        return self._trace(P, cost, step, (si, sj), (ti, tj), x0, z0, x1, z1)
+
+    def paths_from(self, f, x0, z0, targets, limit=900000):
+        """同一个起点到多个终点：只搜一次（Dijkstra，终点全到了就停），比逐条 A* 快一个量级。-> 与 targets 等长的 [折线 或 None]。
+        箭头多的大图（秦陵 20+ 条）逐条算要几秒，人一动又得全部重算，请求越积越多"""
+        lab = self.lab.get(f)
+        if not targets: return []
+        if lab is None:                   # 独立区域：让 path() 把那份掩膜建出来，再整批交给它
+            first = self.path(f, x0, z0, targets[0][0], targets[0][1]); z = getattr(self, '_zone', {}).get(f)
+            return z.paths_from(f, x0, z0, targets, limit) if z is not None and f in z.lab else [first] + [None] * (len(targets) - 1)
+        if not hasattr(self, '_grid') or f not in self._grid:
+            self.path(f, x0, z0, targets[0][0], targets[0][1])              # 借它把这层的网格建出来
+        fl, cost, step = self._grid[f]; H, W = fl.shape; c2 = self.cell * step
+        ij = lambda x, z: (min(W - 1, max(0, int((x - self.X0) / c2))), min(H - 1, max(0, int((self.Z1 - z) / c2))))
+        s0 = ij(x0, z0); ts = [ij(x, z) for x, z in targets]
+        # 搜到“代价 > 最远目标直线距离的 4 倍 + 200”为止：走不到的目标（隔断的分区）不设上限会把整张网格连同场外都淹一遍（几十万格，十几秒）
+        far = max(math.hypot(t[0] - s0[0], t[1] - s0[1]) for t in ts)
+        P = self._search(cost, s0, ts, limit, False, 4.0 * far + 200)
+        out = []; slow = 0
+        for t, (x1, z1) in zip(ts, targets):
+            if t == s0: out.append([[x0, z0], [x1, z1]])
+            elif t in P: out.append(self._trace(P, cost, step, s0, t, x0, z0, x1, z1))
+            elif slow < 2: slow += 1; out.append(self.path(f, x0, z0, x1, z1, 150000))      # 没搜到的：最多补两条定向搜索，其余当作无路
+            else: out.append(None)
+        return out
+
+    def _search(self, cost, s0, ts, limit, astar, dmax=float('inf')):
+        """-> 前驱表 {格: 上一格}。astar = 单终点带启发；否则 Dijkstra 到 ts 全部定下来为止"""
         import heapq
+        H, W = cost.shape; si, sj = s0; ti, tj = ts[0]
         INF = float('inf'); NEAR = 3      # 端点落在墙格里 / 贴着墙（宝箱靠墙放）：端点 NEAR 格以内的墙格按 25 算，不然起步就无路
+        ends = [s0] + list(ts)
         def cst(a, b):
             c = float(cost[b, a])
-            if c == INF and (max(abs(a - si), abs(b - sj)) <= NEAR or max(abs(a - ti), abs(b - tj)) <= NEAR): return 25.0
+            if c == INF:
+                for ei, ej in ends:
+                    if abs(a - ei) <= NEAR and abs(b - ej) <= NEAR: return 25.0
             return c
-        D = {(si, sj): 0.0}; P = {}; pq = [(0.0, si, sj)]; n = 0; SQ = 1.41421356
+        D = {(si, sj): 0.0}; P = {}; pq = [(0.0, si, sj)]; n = 0; SQ = 1.41421356; left = set(ts) - {s0}
+        hyp = math.hypot
         while pq:
             fsc, i, j = heapq.heappop(pq); n += 1
-            if (i, j) == (ti, tj) or n > limit: break
+            if n > limit: break
             d0 = D[(i, j)]
-            if fsc - math.hypot(ti - i, tj - j) > d0 + 1e-6: continue
+            if astar:
+                if (i, j) == (ti, tj): break
+                if fsc - hyp(ti - i, tj - j) > d0 + 1e-6: continue
+            else:
+                if fsc > d0 + 1e-6: continue
+                if d0 > dmax: break
+                if (i, j) in left:
+                    left.discard((i, j))
+                    if not left: break
             for di, dj, k in ((1, 0, 1), (-1, 0, 1), (0, 1, 1), (0, -1, 1), (1, 1, SQ), (1, -1, SQ), (-1, 1, SQ), (-1, -1, SQ)):
                 a, b = i + di, j + dj
                 if not (0 <= a < W and 0 <= b < H): continue
@@ -211,16 +254,19 @@ class Nav:
                 if di and dj and (cost[j, a] == INF or cost[b, i] == INF): continue       # 不从两堵墙的对角缝里钻
                 nd = d0 + k * c
                 if nd < D.get((a, b), 1e18):
-                    D[(a, b)] = nd; P[(a, b)] = (i, j); heapq.heappush(pq, (nd + math.hypot(ti - a, tj - b), a, b))
-        if (ti, tj) not in P: return None
-        cells = [(ti, tj)]
-        while cells[-1] != (si, sj): cells.append(P[cells[-1]])
+                    D[(a, b)] = nd; P[(a, b)] = (i, j); heapq.heappush(pq, (nd + (hyp(ti - a, tj - b) if astar else 0.0), a, b))
+        return P
+
+    def _trace(self, P, cost, step, s0, t, x0, z0, x1, z1):
+        c2 = self.cell * step
+        cells = [t]
+        while cells[-1] != s0: cells.append(P[cells[-1]])
         cells.reverse()
         thr = 2.2 if step == 2 else 3.2   # 视线化简：整段都在地面上、且不贴墙才拉直（0.5 m 格的门洞只有 3~4 格宽，阈值放宽到“不压墙”）
         def clear(a, b):
             n_ = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]))) * 2 + 1
-            for t in range(n_ + 1):
-                u = t / n_; i = int(round(a[0] + (b[0] - a[0]) * u)); j = int(round(a[1] + (b[1] - a[1]) * u))
+            for t_ in range(n_ + 1):
+                u = t_ / n_; i = int(round(a[0] + (b[0] - a[0]) * u)); j = int(round(a[1] + (b[1] - a[1]) * u))
                 if cost[j, i] > thr: return False
             return True
         out = [cells[0]]; k = 0; far = 60 * (2 // step if step == 1 else 1)
@@ -234,8 +280,7 @@ class Nav:
             if (bx - ax) * (cy - by) == (by - ay) * (cx - bx) and (bx - ax) * (cx - bx) + (by - ay) * (cy - by) > 0: del out[k]
             else: k += 1
         w2 = lambda c: [round(self.X0 + (c[0] + 0.5) * c2, 1), round(self.Z1 - (c[1] + 0.5) * c2, 1)]
-        pts = [[round(x0, 1), round(z0, 1)]] + [w2(c) for c in out[1:-1]] + [[round(x1, 1), round(z1, 1)]]
-        return pts
+        return [[round(x0, 1), round(z0, 1)]] + [w2(c) for c in out[1:-1]] + [[round(x1, 1), round(z1, 1)]]
 
     def comp(self, f, x, z):
         """(f,x,z) 所在分区号；不在地面上就取 SNAP 格内最近的；找不到返回 None"""

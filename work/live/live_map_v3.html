@@ -1081,12 +1081,22 @@ const overlapArea = (list, b) => { let s = 0; for (const a of list) { const w = 
 // 指路箭头沿着路走：主箭头（最近的宝箱 / 物品 / 出口 / 祭坛）那几段向服务端要一条地面上的折线（/path，A*），没回来 / 这层没有地面数据时仍画直线。
 // 我在动：起点按 3 m 取整当缓存键（走出 3 m 才重新要），画的时候把折线第一个点换成我现在的位置
 const PATHS = new Map(), pathQ = new Set(), lastPath = new Map(); let pathBusy = false, pathVer = -1;
-function pathFlush() {               // 一次最多要 12 条；回来后接着要剩下的
+const pathMe = new Set();       // 排过队的“从我出发”的请求键
+function pathFlush() {               // 一次一批；回来后接着要剩下的
   if (pathBusy || !pathQ.size) return;
-  const keys = [...pathQ].slice(0, 12), ver = L.ver; keys.forEach(k => pathQ.delete(k)); pathBusy = true;
+  // “从我出发”的只要最新位置那一批（同一个起点，服务端一次搜完）；更早位置的还在排队就作废 —— 人一直在动，旧起点的路算出来也没用，只会把队列堵死
+  const all = [...pathQ], st = k => k.split(',').slice(0, 3).join(','), meK = all.filter(k => pathMe.has(k));
+  const cur = meK.length ? st(meK[meK.length - 1]) : null;
+  for (const k of meK) if (st(k) !== cur) { pathQ.delete(k); PATHS.delete(k); pathMe.delete(k); }
+  const keys = [...meK.filter(k => st(k) === cur).slice(-32), ...all.filter(k => !pathMe.has(k)).slice(0, cur ? 3 : 8)], ver = L.ver;      // 不从我出发的（落点 → 箱子等）不随我移动，慢慢补；有我的那批时少带几条，别拖慢它
+  keys.forEach(k => pathQ.delete(k)); pathBusy = true;
   fetch(`/path?v=${ver}&q=${keys.join('|')}`).then(r => r.json()).then(d => {
     if (ver !== L.ver || !d.paths) return;
-    keys.forEach((k, i) => PATHS.set(k, d.paths[i] && d.paths[i].length > 1 ? d.paths[i] : false));      // false = 服务端算不出（这层没有地面数据）：不再重问
+    keys.forEach((k, i) => {
+      const p = d.paths[i] && d.paths[i].length > 1 ? d.paths[i] : false;      // false = 服务端算不出（这层没有地面数据）：不再重问
+      PATHS.set(k, p);
+      if (p && pathMe.has(k)) { const a = k.split(','); lastPath.set(`${a[0]},${a[3]},${a[4]}`, p); }      // 回来时我多半已经挪了几米：按目标记下，画的时候把起点换成我现在的位置
+    });
   }).catch(() => keys.forEach(k => PATHS.delete(k))).finally(() => { pathBusy = false; pathFlush(); });
 }
 function legPath(g) {
@@ -1097,7 +1107,8 @@ function legPath(g) {
   const hit = PATHS.get(key), bk = `${g.b.f},${g.b.x.toFixed(1)},${g.b.z.toFixed(1)}`;
   if (hit === undefined) {
     if (PATHS.size > 600) for (const k of [...PATHS.keys()].slice(0, 300)) PATHS.delete(k);
-    PATHS.set(key, null); pathQ.add(key); pathFlush();
+    if (g.a.me) { pathMe.add(key); if (pathMe.size > 1500) for (const k of [...pathMe].slice(0, 700)) { pathMe.delete(k); pathQ.delete(k); PATHS.delete(k); } }
+    PATHS.set(key, null); pathQ.add(key); setTimeout(pathFlush, 0);      // 等这一帧的箭头都登记完再发：同一个起点的凑成一批
   }
   let pts = hit || (g.a.me ? lastPath.get(bk) : null);       // 新的还没回来：先用上一条（同一个目标）
   if (!pts) return null;

@@ -1628,17 +1628,18 @@ class Handler(BaseHTTPRequestHandler):
                 if not b: return self._send(404, 'text/plain', b'no base yet')
                 self._send(200, 'image/jpeg', b[1], 'no-store')
             elif path == '/path':                       # 指路箭头沿着路走：?v=<布局版本>&q=f,x0,z0,x1,z1|f,…  ->  {'v', 'paths': [[[x,z],…] 或 null]}
-                out = []
                 with LOCK: nav = GAME.nav; ver = GAME.layout_ver
-                for part in (q.get('q', [''])[0].split('|'))[:12]:
-                    try:
-                        f, x0, z0, x1, z1 = part.split(','); key = (ver, part)
-                        if key not in PATH_CACHE:
-                            if len(PATH_CACHE) > 400: PATH_CACHE.clear()
-                            PATH_CACHE[key] = nav.path(int(f), float(x0), float(z0), float(x1), float(z1)) if nav else None
-                        out.append(PATH_CACHE[key])
-                    except Exception as e:
-                        out.append(None)
+                parts = (q.get('q', [''])[0].split('|'))[:48]; groups = {}
+                if len(PATH_CACHE) > 1200: PATH_CACHE.clear()
+                for part in parts:                      # 同一个起点的归成一组，一次搜完（人在动的时候二十几条箭头同一个起点）
+                    if (ver, part) in PATH_CACHE: continue
+                    try: f, x0, z0, x1, z1 = part.split(','); groups.setdefault((int(f), float(x0), float(z0)), []).append((part, float(x1), float(z1)))
+                    except Exception: PATH_CACHE[(ver, part)] = None
+                for (f, x0, z0), ts in groups.items():
+                    try: res = nav.paths_from(f, x0, z0, [(t[1], t[2]) for t in ts]) if nav else [None] * len(ts)
+                    except Exception as e: print('[path] 算不出: %r' % (e,), flush=True); res = [None] * len(ts)
+                    for t, r in zip(ts, res): PATH_CACHE[(ver, t[0])] = r
+                out = [PATH_CACHE.get((ver, part)) for part in parts]
                 self._json({'v': ver, 'paths': out})
             elif path.startswith('/scene/'):           # 场景俯视渲染图（终点房）
                 nm = os.path.basename(path)[:-4]; f = ROOT + '/maps/scene_render/%s.png' % nm
