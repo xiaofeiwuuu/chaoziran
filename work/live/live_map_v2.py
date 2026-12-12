@@ -138,6 +138,7 @@ class Game:
         self.rname = {}               # 生成点（布局 id）-> 实际刷在这里的箱子名（虫谷宝椁 / 金椁 / 红椁）
         self.pcand = {}               # 生成点 -> [{箱名: 口数}, 同组点数]：同朝向的几个点里有哪几种箱（还分不出哪口在哪个点）
         self.yaw_miss = False         # 本局出现过朝向对不上任何生成点的箱子实体（只计一次）
+        self.pool_miss = False        # 本局有箱子落在别的“箱池”的生成点上（spawn_pools 规则不成立，只计一次）
         self.batch = False            # 见过开局那批“停在场外”的箱子实体（没见过 = 抓包是中途开始的，不能按数量推断）
         self.opened = set()           # 协议判定已开的宝箱（布局实体 id）
         self.manual = {}              # 手动覆盖 id -> bool
@@ -164,7 +165,7 @@ GAME = Game()
 STAT = {'last_pkt_wall': 0.0, 'last_pkt_ts': 0.0, 'pkts': 0, 'msgs': 0, 'mode': '', 'src': '', 'done': False,
         'session': None}
 UID = 27042035
-NET_KEYS = ('decode_fail', 'frag_lost', 'zstd_fail', 'tcp_evict_busy', 'chest_yaw_miss')   # 发给页面的丢弃计数（非 0 才发）：解不了的 852 / 丢片 / 解压失败 / 被挤掉的在收 ZIP 的 TCP 流
+NET_KEYS = ('decode_fail', 'frag_lost', 'zstd_fail', 'tcp_evict_busy', 'chest_yaw_miss', 'chest_pool_miss')   # 发给页面的丢弃计数（非 0 才发）：解不了的 852 / 丢片 / 解压失败 / 被挤掉的在收 ZIP 的 TCP 流
 CFG_VER = CF.version_check()          # cfg/ 快照与手机镜像的资源版本是否一致（不一致 = 配置表过期）
 FOG_OPT = {'r': FG.R_DEFAULT, 'room': False}   # --fog-r / --fog-room
 
@@ -1064,6 +1065,18 @@ def _spawn_seen(g, x, y, z, ts):
 
 def _yaw_diff(a, b): return abs((a - b + 180) % 360 - 180)
 
+_POOL = None
+def spawn_pool(pid):
+    """prefab（生成点或箱子）属于哪个“箱池”：家族配置 spawn_pools = {池名: {spawn: [生成点 prefab…], chest: [箱子 prefab…]}}。
+    池里的箱子只刷在池里的生成点上，池外的箱子只刷在池外的点上（秦陵博物馆：7 局 30 口无一例外）。没配的都是 None"""
+    global _POOL
+    if _POOL is None:
+        _POOL = {}
+        for cfg in RD.load_geom().values():
+            for name, q in ((cfg or {}).get('spawn_pools') or {}).items():
+                for x in list(q.get('spawn', [])) + list(q.get('chest', [])): _POOL[int(x)] = name
+    return _POOL.get(pid)
+
 def spawn_deduce(g, real):
     """哪些宝箱生成点本局有箱。-> (none, sure, guess, pname)，都只含“还没有箱子实体落位”的生成点：
       none 肯定没有 / sure 肯定有 / guess = {id: [k, n]}：同组 n 个点里有 k 口 / pname = {id: 箱名}（sure 里能确定是哪种椁的）
@@ -1078,16 +1091,21 @@ def spawn_deduce(g, real):
     t0 = min(m.get('t', 0) for m in es)
     es = [m for m in es if m.get('t', 0) - t0 <= SPAWN_BATCH_S]
     if any('yaw' not in m for m in es): return none, sure, guess, pname
-    groups = []                                                      # [封印?, 朝向, [生成点…], [箱子实体…]]
+    cpool = lambda c: spawn_pool(c.get('pid')); mpool = lambda m: spawn_pool(g.ent.get(m['lid']))
+    byid = {c['id']: c for c in marks}
+    if any(m.get('_real') in byid and byid[m['_real']].get('spawn') and cpool(byid[m['_real']]) != mpool(m) for m in es):
+        if not g.pool_miss: g.pool_miss = True; NET['chest_pool_miss'] += 1      # 箱池规则被这一局打破：本局不分池，退回只按朝向
+        cpool = mpool = lambda _: None
+    groups = []                                                      # [(封印?, 箱池), 朝向, [生成点…], [箱子实体…]]
     def grp(seal, yaw):
         for gr in groups:
             if gr[0] == seal and _yaw_diff(gr[1], yaw) <= SPAWN_YAW_TOL: return gr
     for c in sp:
-        seal = any(w in spn(c) for w in SPAWN_SEAL); gr = grp(seal, c.get('yaw') or 0)
+        seal = (any(w in spn(c) for w in SPAWN_SEAL), cpool(c)); gr = grp(seal, c.get('yaw') or 0)
         if gr is None: gr = [seal, c.get('yaw') or 0, [], []]; groups.append(gr)
         gr[2].append(c)
     for m in es:
-        gr = grp(bool(m.get('seal')), m['yaw'])
+        gr = grp((bool(m.get('seal')), mpool(m)), m['yaw'])
         if gr is None:                                               # 规则不成立（游戏改了？）：整局不按朝向推，页面顶栏会显示这个计数
             if not g.yaw_miss: g.yaw_miss = True; NET['chest_yaw_miss'] += 1
             return none, sure, guess, pname
