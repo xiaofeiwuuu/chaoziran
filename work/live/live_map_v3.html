@@ -539,7 +539,7 @@ let GUESS_ = 0;      // 服务端按朝向推的：GUESS = 生成点 id -> [k, n
 const guessTxt = m => GUESS[m.id] ? `有箱 ${pct(GUESS[m.id][0], GUESS[m.id][1])}` : '';
 // 箱子档次的配色：按实际箱名（已现身的 RN / 按朝向确认的 PN）。红椁 = 红字 + 更强的呼吸灯；金椁 = 原来的金色；宝椁 = 青色；不知道是哪种的（别的图的布局宝箱、巨椁）保持金色
 const TIER = {red: {c: '#ff5d5d', rgb: '255,93,93', bg: 'rgba(70,12,14,.94)', mm: '#5c0f12'}, gold: {c: '#ffcf40', rgb: '255,207,64', bg: 'rgba(58,42,6,.94)', mm: '#6b4a00'}, plain: {c: '#6fd6ff', rgb: '111,214,255', bg: 'rgba(8,40,58,.94)', mm: '#0b3c55'}};
-const tierOf = m => { const n = RN[m.id] || PN[m.id] || ''; if (!n && candTop(m)) return candTop(m); return n.includes('红椁') ? 'red' : n.includes('金椁') ? 'gold' : n.includes('宝椁') ? 'plain' : 'gold'; };
+const tierOf = m => { const n = RN[m.id] || PN[m.id] || (m.spawn ? '' : m.n) || '';      /* 布局里直接给出的固定棺（古蜀 / 精绝宝椁、神龙宝椁）名字在 m.n；生成点的 m.n 只是占位名，不能拿来定级 */ if (!n && candTop(m)) return candTop(m); return n.includes('红椁') ? 'red' : n.includes('金椁') ? 'gold' : n.includes('宝椁') ? 'plain' : 'gold'; };
 const cName = m => RN[m.id] || PN[m.id] || m.n || '宝箱';      // 已刷出的显示实际箱名（虫谷金椁 / 红椁 …），否则是生成点的名字
 const unsure = m => !!real && !!m.spawn && !real.has(m.id) && !opened.has(m.id) && !hid.has(m.id) && !byCount.has(m.id) && !none.has(m.id);     // 只是“生成点”，还没见到箱子实体
 const nuoNeed = m => (NUO && NUO.need) || (m && m.need) || 1;
