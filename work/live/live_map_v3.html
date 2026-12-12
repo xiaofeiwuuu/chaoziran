@@ -1486,7 +1486,7 @@ function ovPack(R, mainR, A, sOld) {
     }
     if (best) { p.inset = true; p.X = best[0]; p.Y = best[1]; obs.push([best[0] - mg, best[1] - head - mg, best[0] + p.w + mg, best[1] + p.h + mg]); } else left.push(p);
   }
-  if (!parts.some(p => p.inset)) return false;                   // 一块都塞不进去：用原来的排法
+  if (!parts.some(p => p.inset) && parts.length < 4) return false;                   // 一块都塞不进去：用原来的排法。块多（秦陵 88060：主层没有空白，另有 8 块）时原来的排法是一字排开，小得看不清，仍走下面的分列
   left.sort((a, b) => (a.f - b.f) || (a.sy - b.sy));
   // 放不进主层空白处的块排在主层右边：一列放不下（秦陵：2 楼 / -1 楼 / 两个博物馆 / 终点房 5 块）就分成几列，取缩放最大的列数。
   // 分列 = 从高到矮依次放进当前最矮的那一列（各列高度尽量平均），列内再按楼层顺序排

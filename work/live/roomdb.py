@@ -106,6 +106,7 @@ def adopt(cells_dict):
     CELLS = cells_dict
 
 
+CROP = {}        # 贴图键 -> (x0, y0, x1, y1) 像素；basemap 按几何配置填
 def image(key):
     """贴图（BGRA uint8）。本地没有 -> 先试着从 bundle 导出；还没有 -> 248px 的占位块（半透明灰底 + 边框 + 问号），并登记进 PLACEHOLDER"""
     import cv2, numpy as np
@@ -122,6 +123,8 @@ def image(key):
     if im.ndim == 2: im = cv2.cvtColor(im, cv2.COLOR_GRAY2BGRA)
     elif im.shape[2] == 3: im = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)
     if key not in CELLS: _cell(key)
+    c = CROP.get(key)                # 几何配置的 crop：只用贴图里有内容的那一块（秦陵终点房传送厅：1024x512 的左半全透明）
+    if c: im = im[c[1]:c[3], c[0]:c[2]]
     return im
 
 
@@ -331,7 +334,7 @@ def geom_tiles():
             if not g.get('size') or pname not in by_name: continue
             w, dp = g['size']
             for t in by_name[pname]['tiles']:
-                out[t] = {'cells': (round(w / CELL_M, 4), round(dp / CELL_M, 4)), 'off': tuple(g.get('off', (0.0, 0.0))), 'rot': int(g.get('rot', 0))}
+                out[t] = {'cells': (round(w / CELL_M, 4), round(dp / CELL_M, 4)), 'off': tuple(g.get('off', (0.0, 0.0))), 'rot': int(g.get('rot', 0)), 'crop': g.get('crop')}
     return out
 
 

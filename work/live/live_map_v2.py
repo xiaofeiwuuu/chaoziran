@@ -463,7 +463,11 @@ def make_zoner(msg):
                 if gap(fp[i], fp[j]) <= ZONE_FAR: root[find(i)] = find(j)
         groups = {}
         for i in ids: groups.setdefault(find(i), []).append(i)
-        gs = sorted(groups.values(), key=len, reverse=True)
+        # 主体 = 最大的一簇——但规则点名的远区房型（秦陵博物馆 has=Modern）占多数的簇不算：几座博物馆相隔 < ZONE_FAR 会并成一簇，
+        # 加起来可以和主体一样大甚至更大（88060：两簇各 103 间，博物馆群被当成主体，真正的主图成了“远区1”）
+        has = [r['has'] for r in far if r.get('has')]
+        farish = lambda g: bool(has) and 2 * sum(1 for i in g if any(h in rname.get(i, '') for h in has)) > len(g)
+        gs = sorted(groups.values(), key=lambda g: (not farish(g), len(g)), reverse=True)
         pad = lambda q: [q[0] - ZONE_PAD, q[1] + ZONE_PAD, q[2] - ZONE_PAD, q[3] + ZONE_PAD]
         out = []; far_gs = []
         for g in gs[1:]:                  # 规则带 split 的远区（秦陵博物馆：几座之间隔 100~200 m 空地，互不相通，< ZONE_FAR 会被并成一座）按 split 米再拆
@@ -620,7 +624,7 @@ TIGHT_PAD = 8.0                       # 画幅只按房间算时的外扩（米�
 CANVAS_MAX_PX = 250e6                 # 兜底：没配 canvas=rooms 的地图，老算法的共用画幅超过这么多像素（浏览器基本解不动）也改成只按房间算。
                                       # 不能设低：精绝 84MP、昆仑 138MP 的画幅同样被地面标记撑大了，但它们的底图要保持逐像素不变（回归）
 BASE_MAX_PX = 3800                    # 按楼层包围盒裁的底图：长边最多这么多像素（超了就降这一层的像素/米）
-FLOOR_VER = 'fl5'                     # 多层底图的规则版本（改了就让多层缓存失效；不影响单层关卡的缓存键）
+FLOOR_VER = 'fl10'                     # 多层底图的规则版本（改了就让多层缓存失效；不影响单层关卡的缓存键）
 
 def build_base(rooms, b, blockers=(), tag='v2', s=None):
     X0, X1, Z0, Z1 = b
@@ -824,7 +828,7 @@ def set_layout_floors(msg, raw=None, src='live'):
             try: data = build_base(rs, *((ibs[f['i']][0], bl, 'v2' + FLOOR_VER, ibs[f['i']][1]) if f['i'] in ibs else (b, bl, 'v2' + FLOOR_VER)))
             except Exception as e:
                 print('[base] 楼层 %s 生成失败: %r' % (f['label'], e), flush=True); continue
-            url = '/base.jpg?v=%d&s=%s&f=%d' % (ver, space, f['i'])
+            url = '/base.jpg?v=%d&s=%s&f=%d&h=%08x' % (ver, space, f['i'], __import__('zlib').crc32(data))      # h = 内容校验：改了画法 / 几何后同一局的地址也变，浏览器不会拿旧图
             with LOCK:
                 if GAME.layout_ver != ver: return
                 GAME.bases[f['i']] = data; GAME.layout['floors'][f['i']]['base'] = url

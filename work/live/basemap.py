@@ -34,6 +34,7 @@ for _n, _g in RD.geom_tiles().items():
     RD.override(_n, _g['cells'])
     if tuple(_g['off']) != (0.0, 0.0): OFF[_n] = tuple(_g['off'])
     if _g['rot']: ROT[_n] = _g['rot']
+    if _g.get('crop'): RD.CROP[_n] = tuple(_g['crop'])
 
 
 def _tile(name):
