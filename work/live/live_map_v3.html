@@ -429,7 +429,7 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
 <div id="keys" class="panel">
   <span><kbd>o</kbd>单层 / 全层总览</span><span><kbd>[</kbd><kbd>]</kbd>上 / 下一层</span>
   <span><kbd>x</kbd>出口指路</span><span><kbd>t</kbd>天宫 / 祭坛指路</span><span><kbd>c</kbd>宝箱指路箭头</span>
-  <span><kbd>m</kbd>迷雾</span><span><kbd>f</kbd>跟随</span><span><kbd>v</kbd>语音播报</span>
+  <span><kbd>m</kbd>迷雾</span><span><kbd>f</kbd>跟随</span><span><kbd>Enter</kbd>全屏</span><span><kbd>v</kbd>语音播报</span>
   <span><kbd>空格</kbd>回到我</span><span><kbd>0</kbd>适应窗口</span>
   <span><kbd>h</kbd>收起 / 展开两侧栏</span><span><kbd>?</kbd>这张表</span>
 </div>
@@ -452,6 +452,7 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
   <button id="b-me" title="回到自己（全层总览里：聚焦我所在的那一层）。快捷键 空格">⌖</button>
   <button id="b-in" title="放大">+</button><button id="b-out" title="缩小">−</button>
   <button id="b-fit" class="txt" title="复位：把地图恢复到刚打开时的大小和位置（整张图正好放满窗口）。拖动 / 缩放之后点它，不用刷新页面。快捷键 0">⤢ 复位</button>
+  <button id="b-full" class="txt" title="全屏 / 退出全屏（快捷键 Enter；全屏时按 Esc 也能退出）">⛶ 全屏</button>
 </div>
 <script>
 'use strict';
@@ -3016,9 +3017,17 @@ $('b-pal').onclick = () => palClick();
 $('nuo-row').onclick = () => { const p = palace(); if (p && p.mask) { if (OV) setView(false); jumpTo(p.mask.f, p.mask.x, p.mask.z); } };
 for (const e of document.querySelectorAll('#legend .lgj')) e.onclick = () => siteJump(e.dataset.site);
 addEventListener('resize', resize);
+// 全屏：浏览器自带的全屏（地址栏 / 标签栏都藏起来）。只能由点击 / 按键触发；Esc 是浏览器自己处理的，所以按钮文字跟着 fullscreenchange 走
+{ const b = $('b-full'), el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, exit = document.exitFullscreen || document.webkitExitFullscreen;
+  const cur = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (!req) b.style.display = 'none';
+  b.onclick = () => { try { const r = cur() ? exit.call(document) : req.call(el); if (r && r.catch) r.catch(() => {}); } catch (e) {} };
+  const sync = () => { const on = !!cur(); b.textContent = on ? '⛶ 退出全屏' : '⛶ 全屏'; b.classList.toggle('on', on); resize(); };
+  document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync); }
 addEventListener('keydown', e => {
   if (e.key === ' ') { $('b-me').click(); e.preventDefault(); }
   else if (e.key === 'f') $('b-follow').click();
+  else if (e.key === 'Enter' && !/^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(e.target.tagName)) $('b-full').click();
   else if (e.key === '0') $('b-fit').click();
   else if (e.key === 'm' && hasFog()) $('b-fog').click();
   else if (e.key === 'j') $('b-mech').click();
