@@ -2071,7 +2071,16 @@ function drawSketch() {         // 画不出来的房间（终点房：配置里
   }
   ctx.restore();
 }
+// 图挤的时候（秦陵那种 9 块排一屏，每米不到 3 屏幕 px）把标记整体缩小：物品图标、宝箱、文字一起按 MK_K 缩，位置不变；放大地图后自动回到原大小。
+// 做法：画标记这一段把画布缩 k 倍，同时把 sc / tx / ty 除以 k——w2s 算出的位置和按 sc 算的“按实际尺寸画”的东西都不变，只有写死屏幕 px 的图标和字变小。?mk=1 关掉
+const MK_OFF = new URLSearchParams(location.search).get('mk') === '1', MK_FULL = 3.0, MK_MIN = 0.7;
+const mkK = () => MK_OFF || !L ? 1 : Math.max(MK_MIN, Math.min(1, sc * L.S / MK_FULL));
 function drawLayer(ts, me) {
+  const k = mkK(); if (k > 0.985) return drawLayer0(ts, me);
+  const o = [sc, tx, ty]; ctx.save(); ctx.scale(k, k); sc /= k; tx /= k; ty /= k;
+  try { drawLayer0(ts, me); } finally { sc = o[0]; tx = o[1]; ty = o[2]; ctx.restore(); }
+}
+function drawLayer0(ts, me) {
   drawSketch(); drawWalls(); drawRoomNames();
   // 静态标记（多层关卡只画正在看的这层）
   const held = new Set(items.filter(i => i.st !== 0).map(i => i.id));
