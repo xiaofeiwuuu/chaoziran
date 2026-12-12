@@ -2125,3 +2125,8 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - 改动（只动 `live_map_v3.html`）：`drawLayer` 外包一层。缩放系数 `k = clamp(sc·L.S / 3.0, 0.7, 1)`（每米 ≥3 px 不缩，最多缩到 0.7）；画标记期间 `ctx.scale(k)` 并把 `sc / tx / ty` 除以 k，所以位置和按实际尺寸画的东西不变，只有写死屏幕 px 的图标、圆圈、文字变小。放大地图自动恢复。`?mk=1` 关掉。
 - 不受影响：楼梯图标、“值得去”排名牌、各块标题、我的位置标记；点击命中半径没跟着缩（比画出来的略大）。
 - 验证：88060 全图截图（k=0.62 时），标记位置不变、重叠明显减少、页面报错 0。0.7 是目测取的，没有在视网膜屏以外的屏幕上看过字是否够清楚。
+
+## 2026-12-12 配置表字段名：`work/dll/cfgschema.py`
+
+`DataConfig.<表名>` 类的字段名没被混淆，字段号在 `Unmarshal` 的 switch 里（第 i 个跳转目标 = 字段号 i+1，目标处第一条引用的字段就是它）。`cfgschema.schema(name)` → `{字段号: (字段名, 类型)}`，`named_records(name)` → 按字段名的记录；命令行 `cfgschema.py [--dump] <表名>...`。结果缓存在 `work/dll/cache/cfg_schema.json`。
+已核对：GunItemConfig / AmmoItemConfig / GameObjDataConfig / UGC2ItemConfig / ObjectConfig 的字段名和数值对得上游戏内说明（如短管猎枪 Chamber 2、腰包 ExtraBagCapacity 6）。没处理的情况：嵌套消息字段只给出外层名；非 switch 的稀疏字段号按 beq / bne 链解析，没有逐类验证。
