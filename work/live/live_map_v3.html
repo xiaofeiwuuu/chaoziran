@@ -964,7 +964,7 @@ function buildRoutes(me) {
     : `从${multi() ? flLabel(myFloor) : '当前位置'}没有楼梯可达`);
   setNear(txt);
   if (AR.mode === 'near') routes = routes.slice(0, 1);
-  if (hotPin) routes = [];        // “值得去”里选了一行：箭头只指它
+  if (hotPin || hotHover) routes = [];        // “值得去”里选了 / 鼠标停在一行：箭头只指它
 }
 // “同层直达” / “经 B2楼梯↓ → B3宝箱” / “同层不连通，经 B2楼梯↓B3 绕行”
 function routeDesc(r) {
@@ -1175,7 +1175,7 @@ function drawArrows(me) {
     }
   };
   routes.forEach(addLegs);
-  if (itRoute && (AR.on || hotPin)) addLegs(itRoute, -1);   // 物品路线（宝箱都开完之后：金 → 紫）：金 / 紫色
+  if (itRoute && (AR.on || hotPin || hotHover)) addLegs(itRoute, -1);   // 物品路线（宝箱都开完之后：金 → 紫）：金 / 紫色
   if (exRoute) addLegs(exRoute, -1);          // 出口路线：单独一组（青色），最后画 = 在最上面
   if (pgRoute) addLegs(pgRoute, -1);          // 祭坛路线：淡紫色
   const pad = n => n.me ? 15 : n.item ? 16 : n.chest ? chestR(n.chest) + 5 : n.gate ? gateR() + 5 : n.site ? siteR() + 5 : 15;
@@ -2383,7 +2383,7 @@ let NEXT = null, itRoute = null, nextAt = -1e9;
 // 地上的金 / 紫物品 + 确定的未开宝箱，按大区汇总（独立区域 = 博物馆1 / 2 / …，主体 = 每层），按总价排。
 // 终点房单列在最前：7 局样本里终点房都有一口布局里写死的棺椁（6 局秦陵金椁、1 局神龙宝椁），路线指向最近的“红门”
 const HOT_BOX = 30000, HOT_MAX = 8;
-let HOT = [], hotPin = null, hotSig = '', hotGold = true;
+let HOT = [], hotPin = null, hotHover = null, hotSig = '', hotGold = true;      // hotHover：鼠标停在哪一行（临时指路，移开就没；优先于点选的 hotPin）
 try { hotGold = localStorage.getItem('lm_hotgold') !== '0'; } catch (e) {}
 const endGold = () => { const e = endInfo(); return e && !e.done ? cName(e.chest) : ''; };
 const endDoor = m => /传终点房传送门$/.test(m.n || '');
@@ -2435,7 +2435,12 @@ function renderHot() {
     return `<div class="h${h.end ? ' end' : ''}${hotPin === h.key ? ' pin' : ''}" data-k="${h.key}"><span class="k">${k}</span><span class="n">${h.name} <small style="color:var(--dim);font-weight:400">${what}</small></span>${h.end ? '' : `<span class="v">¥${fmt(h.v)}</span>`}<span class="w">${h.sub ? h.sub + '<br>' : ''}${hotWay(h)}</span></div>`;
   }).join('');
   if (rows === hotSig) return; hotSig = rows;
-  const box = $('hot-list'); box.innerHTML = rows; $('hot-sum').textContent = hotPin ? '再点取消' : '点一行指路';
+  const box = $('hot-list'); box.innerHTML = rows;
+  if (!box.onmouseover) {      // 鼠标移到某一行：地图上马上画出去那儿的箭头，目标处闪圈；不移动、不缩放地图。移开恢复
+    const hov = k => { if (k === hotHover) return; hotHover = k; nextAt = -1e9; const h = k && HOT.find(q => q.key === k); if (h) flash = {f: h.f, x: h.x, z: h.z, until: performance.now() + 60000}; else if (flash && flash.until > performance.now() + 4000) flash = null; if (L && pos) { const me = renderPos(); buildRoutes(me); pickNext(me); } };
+    box.onmouseover = e => { const r = e.target.closest('.h'); hov(r ? r.dataset.k : null); };
+    box.onmouseleave = () => hov(null);
+  } $('hot-sum').textContent = hotPin ? '再点取消' : '点一行指路';
   for (const e of box.children) e.onclick = () => { const h = HOT.find(q => q.key === e.dataset.k); if (!h) return; hotPin = hotPin === h.key ? null : h.key; hotSig = ''; jumpTo(h.f, h.x, h.z); };
 }
 function drawHot() {             // 地图上的排名牌：和左边“值得去”一一对应
@@ -2453,7 +2458,7 @@ function routeTo(me, node) { const a = mySrc(me), r = findRoute(a, node, true) |
 function wallet() { let hand = 0, cab = 0; for (const i of items) { if (i.demo) continue; if (i.st === 2) cab += i.v; else if (i.st === 1 && i.mine) hand += i.v; } return {hand, cab, all: hand + cab}; }
 function pickNext(me) {
   const n = pickNext0(me); buildHot(me);
-  const h = hotPin && me ? HOT.find(q => q.key === hotPin) : null;
+  const hk = hotHover || hotPin, h = hk && me ? HOT.find(q => q.key === hk) : null;
   if (h && h.r) { h.r.it = true; itRoute = h.r; }
   return n;
 }
