@@ -130,7 +130,7 @@ body:not(.multi) #legend .mf{display:none}
 #keys.on{display:grid}#keys span{white-space:nowrap}
 kbd{font:inherit;border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:#e9edf3;background:var(--panel2);margin-right:2px}
 /* ---- 右侧：只放物品 ---- */
-#loot{max-height:100%}
+#loot{max-height:calc(100% - 50px)}       /* 底下留一行给靠右的按钮栏 */
 #loot-hide{flex:none;cursor:pointer;margin-left:6px;padding:0 6px;border-radius:5px;color:var(--dim);font-weight:700}#loot-hide:hover{background:var(--hover);color:#fff}
 body.noLoot{--rw:30px}body.noLoot #loot>:not(h4){display:none!important}body.noLoot #loot{cursor:pointer}
 body.noLoot #loot>h4{flex-direction:column;height:auto;padding:8px 0;gap:6px;justify-content:flex-start}body.noLoot #loot>h4>span:first-child{writing-mode:vertical-rl;letter-spacing:3px}body.noLoot #loot-sum{display:none}body.noLoot #loot-hide{margin:0;padding:0}
@@ -169,8 +169,8 @@ body.noLoot #loot>h4{flex-direction:column;height:auto;padding:8px 0;gap:6px;jus
 .gone{opacity:.42;text-decoration:line-through}
 #chest-list .gone{text-decoration:none}
 /* ---- 操作区：地图区域右下角（物品栏左侧），出口指路文字在它正上方 ---- */
-#btns{position:fixed;right:calc(var(--rw) + var(--gap)*2);bottom:var(--gap);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:3;
-  max-width:calc(100vw - var(--lw) - var(--rw) - var(--gap)*4)}
+#btns{position:fixed;right:var(--gap);bottom:var(--gap);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:3;
+  max-width:calc(100vw - var(--lw) - var(--gap)*3)}
 body.noR #btns,body.noR #h-exit{right:var(--gap)}
 body.noR #btns{max-width:calc(100vw - var(--lw) - var(--gap)*3)}body.noL.noR #btns{max-width:calc(100vw - var(--gap)*2)}body.noL #btns{max-width:calc(100vw - var(--rw) - var(--gap)*3)}
 #btns button{min-width:36px;height:36px;padding:0 10px;font-size:17px;background:var(--panel2);color:var(--txt);border:1px solid var(--line2);border-radius:7px;cursor:pointer;white-space:nowrap}
