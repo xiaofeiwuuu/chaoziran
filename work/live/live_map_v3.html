@@ -490,7 +490,7 @@ const hasFog = () => FOG_FEAT && !!(multi() && L.fog);
 // 楼梯（布局带 stairs 数组时才有）+ 指向宝箱的箭头
 const STAIR_UP = '#6cc5ff', STAIR_DN = '#eef2f8';       // 只有两种：上楼 = 蓝，下楼 = 白（原来是橙，和金色物品 / 金椁太像）（所有楼梯口一致，不再每条楼梯一个颜色）
 // on 总开关；mode all=每个宝箱都画（最近的加粗，其余半透明）/ near=只画最近的；opened 已开的宝箱也指；fog 迷雾开着时未探索处的宝箱也指
-let AR = {on: false, mode: 'near', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
+let AR = {on: false, mode: 'near', pri: 'sure', opened: false, fog: true, big: false};   // big：宝箱全放大（默认关 = 所有宝箱都是“≥10,000 档”大小）
 // 出口指路：on 开关；sel = 指定去哪个出口（布局实体 id），null = 自动选最近的；cur = 当前实际指向的那个
 let EX = {on: false, sel: null, cur: null};
 let exRoute = null, exTxt = null, exBtn = null;
@@ -916,7 +916,15 @@ function buildRoutes(me) {
     if (!r) { if (!op) noRoute++; continue; }
     r.dst = dst; r.op = op; r.unsure = unsure; r.via = viaOf(r); routes.push(r);
   }
-  routes.sort((a, b) => (a.op - b.op) || (a.d - b.d));
+  // 先去哪个（AR.pri，面板里切）：sure 确定有箱的优先，概率点排后面 / scan 概率点优先，按“路程 ÷ 走到那儿能顺带排查几个点”排（SCAN_R 米内的概率点走近就会现身或排除）/ dist 只看路程
+  const SCAN_R = 24, probs = L.marks.chest.filter(m => unsure(m));
+  for (const r of routes) {
+    const m = r.dst.chest; r.prob = unsure(m);
+    r.k = r.prob ? Math.max(1, probs.filter(q => q.f === m.f && Math.hypot(q.x - m.x, q.z - m.z) <= SCAN_R).length) : 1;
+  }
+  const pri = AR.pri || 'sure', grp = r => pri === 'sure' ? +r.prob : pri === 'scan' ? +!r.prob : 0, sc = r => pri === 'scan' && r.prob ? r.d / r.k : r.d;
+  const byPri = (a, b) => (a.op - b.op) || (grp(a) - grp(b)) || (sc(a) - sc(b));
+  routes.sort(byPri);
   // “最近”按真正要走的路程排，不按直线：隔一堵墙的箱子直线很近，绕过去可能比远处直通的那个还远。
   // 直线最近的 8 个去问服务端要路（同一个起点，一次搜完），第一段换成实际路程；还没回来的 / 排在后面的先按直线 × 1.3 估（实测平均 1.34），免得“没算出来的”反而占便宜
   if (multi()) {
@@ -926,7 +934,7 @@ function buildRoutes(me) {
       const real = p ? p.reduce((t, q, k) => k ? t + Math.hypot(q[0] - p[k - 1][0], q[1] - p[k - 1][1]) : 0, 0) : st * 1.3;
       r.d += real - st; r.walk = !!p;
     });
-    routes.sort((a, b) => (a.op - b.op) || (a.d - b.d));
+    routes.sort(byPri);
   }
   const best = routes[0] && !routes[0].op ? routes[0] : null;
   if (best) {
@@ -1275,6 +1283,9 @@ function renderArrowUI() {
   mk(b, '宝箱全放大', AR.big, '关（默认）：宝箱和“≥10,000”档物品标记差不多大，双人棺略大\n开：所有宝箱都用放大的金色大圆盘', () => set('big', !AR.big));
   if (!AR.on) return;
   mk(a, AR.mode === 'all' ? '全部' : '仅最近', true, '全部：每个宝箱都画（最近的加粗，其余半透明）\n仅最近：只画最近的一个', () => set('mode', AR.mode === 'all' ? 'near' : 'all'));
+  { const P = {sure: ['有箱优先', '先去确定有箱的（按路程），概率刷新点排在后面'], scan: ['排查优先', '先去概率刷新点，按“路程 ÷ 走到那儿能顺带排查几个点”排：一趟能看清的点越多越靠前；确定的箱子排在后面'], dist: ['只看路程', '不分确定 / 概率，谁路程近先去谁']};
+    const cur = P[AR.pri] ? AR.pri : 'sure', nx = {sure: 'scan', scan: 'dist', dist: 'sure'}[cur];
+    mk(a, P[cur][0], true, P[cur][1] + '\n点一下切到：' + P[nx][0], () => set('pri', nx)); }
   mk(b, '含已开', AR.opened, '已开的宝箱也画箭头（灰色虚线）', () => set('opened', !AR.opened));
   if (FOG_FEAT) mk(b, '未探索也指', AR.fog, '迷雾开着时，还没探索到的地方的宝箱也画箭头（默认是：这张图就是用来找东西的）', () => set('fog', !AR.fog));
 }
