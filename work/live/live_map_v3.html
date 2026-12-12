@@ -131,6 +131,9 @@ body:not(.multi) #legend .mf{display:none}
 kbd{font:inherit;border:1px solid var(--line2);border-radius:4px;padding:0 5px;color:#e9edf3;background:var(--panel2);margin-right:2px}
 /* ---- 右侧：只放物品 ---- */
 #loot{max-height:100%}
+#loot-hide{flex:none;cursor:pointer;margin-left:6px;padding:0 6px;border-radius:5px;color:var(--dim);font-weight:700}#loot-hide:hover{background:var(--hover);color:#fff}
+body.noLoot{--rw:30px}body.noLoot #loot>:not(h4){display:none!important}body.noLoot #loot{cursor:pointer}
+body.noLoot #loot>h4{flex-direction:column;height:auto;padding:8px 0;gap:6px;justify-content:flex-start}body.noLoot #loot>h4>span:first-child{writing-mode:vertical-rl;letter-spacing:3px}body.noLoot #loot-sum{display:none}body.noLoot #loot-hide{margin:0;padding:0}
 #flt{flex:none;display:flex;gap:4px;padding:0 8px 8px}
 #flt label{flex:1 1 0;text-align:center;height:24px;line-height:22px;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;font-size:12px;font-weight:600;
   cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;background:var(--panel2);opacity:.6;color:var(--txt)}
@@ -391,7 +394,7 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
     </div>
   </section>
   <section id="loot" class="card">
-    <h4 title="按价值拆成四个独立列表：金 >15,000 · 紫 10,000~15,000 · 紫 3,000~9,999 · 白 <3,000；筛选先生效，再分组"><span>物品</span><span id="loot-sum" class="sum"></span></h4>
+    <h4 title="按价值拆成四个独立列表：金 >15,000 · 紫 10,000~15,000 · 紫 3,000~9,999 · 白 <3,000；筛选先生效，再分组"><span>物品</span><span id="loot-sum" class="sum"></span><a id="loot-hide" title="把物品这一列收到右边（再点一下展开）。快捷键 i">»</a></h4>
     <div id="flt" title="按颜色筛选，可多选（取并集）；地图标记和下面的列表一起筛">
       <label class="all"><input type="checkbox" data-c="" checked>全部</label>
       <label class="lv2"><input type="checkbox" data-c="lv2">金</label>
@@ -3018,6 +3021,13 @@ $('b-pal').onclick = () => palClick();
 $('nuo-row').onclick = () => { const p = palace(); if (p && p.mask) { if (OV) setView(false); jumpTo(p.mask.f, p.mask.x, p.mask.z); } };
 for (const e of document.querySelectorAll('#legend .lgj')) e.onclick = () => siteJump(e.dataset.site);
 addEventListener('resize', resize);
+// 物品列整列收到右边：只剩一条 30px 的竖条（--rw 跟着变，顶栏 / 按钮栏 / 地图可用区域都会让出来）。记在 lm_noloot
+{ const set = on => { document.body.classList.toggle('noLoot', on); $('loot-hide').textContent = on ? '«' : '»'; try { localStorage.setItem('lm_noloot', on ? '1' : '0'); } catch (e) {} if (VW) relayout(); };
+  let on = false; try { on = localStorage.getItem('lm_noloot') === '1'; } catch (e) {}
+  if (on) set(true);
+  $('loot-hide').onclick = e => { e.stopPropagation(); set(!document.body.classList.contains('noLoot')); };
+  $('loot').addEventListener('click', () => { if (document.body.classList.contains('noLoot')) set(false); });
+  window.toggleLoot = () => $('loot-hide').click(); }
 // 全屏：浏览器自带的全屏（地址栏 / 标签栏都藏起来）。只能由点击 / 按键触发；Esc 是浏览器自己处理的，所以按钮文字跟着 fullscreenchange 走
 { const b = $('b-full'), el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen, exit = document.exitFullscreen || document.webkitExitFullscreen;
   const cur = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -3028,6 +3038,7 @@ addEventListener('resize', resize);
 addEventListener('keydown', e => {
   if (e.key === ' ') { $('b-me').click(); e.preventDefault(); }
   else if (e.key === 'f') $('b-follow').click();
+  else if (e.key === 'i') toggleLoot();
   else if (e.key === 'Enter' && !/^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(e.target.tagName)) $('b-full').click();
   else if (e.key === '0') $('b-fit').click();
   else if (e.key === 'm' && hasFog()) $('b-fog').click();

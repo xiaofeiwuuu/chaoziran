@@ -2024,3 +2024,9 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - 改动：`drawArrows` 用 `lastFrame` 做帧标记，一帧只算一次。
 - 结果：`drawOverview` 106 -> 65 ms/s，`findRoute` 25,278 -> 3,107 次/s，`drawArrows` 48 -> 6 ms/s。右侧面板合计 < 5 ms/s，没动。
 - 另：加了全屏按钮（`b-full`，快捷键 Enter）。空闲降帧（`IDLE_FPS`）早就有，没再动。
+
+### 物品列可整列收到右边（2026-12-12，用户要求）
+
+- 物品卡片标题右端加“»”（快捷键 i）：收起后只剩 30 px 的竖条“物品 «”，点竖条任意处展开。实现 = `body.noLoot` 把 `--rw` 改成 30px，顶栏 / 按钮栏 / 地图可用区域跟着让位并重排；记在 `lm_noloot`。
+- 同时修了物品各分组（金 / 紫 / 白）标题折叠不生效：`#loot .grp .fbody{display:grid}` 盖过了 `h4.fold.off+.fbody{display:none}`，后者加 `!important`。
+- 验证：88091 回放截图 noloot.png，物品列 274 -> 32 px，地图自动放大；所有可折叠标题逐个点过。已知：收起后顶栏变窄，状态条折成三行。
