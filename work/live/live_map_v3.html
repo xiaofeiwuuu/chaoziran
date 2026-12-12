@@ -2046,7 +2046,6 @@ function drawLayer(ts, me) {
     ctx.beginPath(); ctx.moveTo(sx - 5, sy - 5); ctx.lineTo(sx + 5, sy + 5); ctx.moveTo(sx + 5, sy - 5); ctx.lineTo(sx - 5, sy + 5); ctx.stroke(); ctx.restore();
     label('假·' + b.n, sx, sy + r + 1, '#ff8a8a', 12, true);
   }
-  drawHot();
   for (const b of DYN.mimic || []) {            // 宝箱怪（伪装成宝箱的怪）：红色警示
     if (multi() && !onFloor(b.f)) continue;
     const [sx, sy] = w2s(b.x, b.z);
