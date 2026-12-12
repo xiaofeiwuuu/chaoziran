@@ -228,6 +228,11 @@ class Nav:
             q = min(len(cells) - 1, k + far)
             while q > k + 1 and not clear(cells[k], cells[q]): q -= 1
             out.append(cells[q]); k = q
+        k = 1                              # 贴墙走的一段拉不直，会留下一格一个点：同方向的连续点并掉（折线形状不变，只是点少）
+        while k < len(out) - 1:
+            (ax, ay), (bx, by), (cx, cy) = out[k - 1], out[k], out[k + 1]
+            if (bx - ax) * (cy - by) == (by - ay) * (cx - bx) and (bx - ax) * (cx - bx) + (by - ay) * (cy - by) > 0: del out[k]
+            else: k += 1
         w2 = lambda c: [round(self.X0 + (c[0] + 0.5) * c2, 1), round(self.Z1 - (c[1] + 0.5) * c2, 1)]
         pts = [[round(x0, 1), round(z0, 1)]] + [w2(c) for c in out[1:-1]] + [[round(x1, 1), round(z1, 1)]]
         return pts

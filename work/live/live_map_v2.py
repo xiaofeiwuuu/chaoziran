@@ -32,6 +32,7 @@ import fog as FG                     # 战争迷雾（已探索区域，多层�
 import stairs as ST                  # 楼梯 / 跨层通道配对 + 各层连通分区（多层关卡用）
 import roomdb as RD                  # 自动房间表（UGC2PrefabConfig -> 房间 prefab / 贴图 / 占地 / 地图名猜测）
 import itemicons as IC               # 物品图标（配置表图标名 -> maps/item_icons/*.png）
+import colnav as CN                  # 房间碰撞体可走图 -> 寻路用的墙体栅格
 import netcap as NC                  # 抓包层：pcap 读取 / TCP 重组找布局 ZIP / JeUdp 下行帧重组
 from netcap import pcap_records, parse_ip, Down, NET
 import history as HI, subprocess, socket, atexit, glob
@@ -733,12 +734,22 @@ def set_layout_floors(msg, raw=None, src='live'):
                 bgr, al = BM.compose(*floor_layers(rooms, blockers, f), T, gw * PXW, gh * PXW)       # 带封墙：补上的门洞也算墙
                 d = np.abs(bgr.astype(np.int16) - np.array(wrgb[::-1], np.int16)).sum(-1)
                 w = ((d < (RD.GEOM[fam].get('wall_tol', 45))) & (al > 0.5)).astype(np.uint8)
-                return (w.reshape(gh, PXW, gw, PXW).sum(axis=(1, 3)) >= PXW).astype(np.uint8)
+                w = (w.reshape(gh, PXW, gw, PXW).sum(axis=(1, 3)) >= PXW).astype(np.uint8)
+                # 有碰撞体可走图的房间（work/roomdb/nav/，colnav.py）以碰撞体为准；没有的（终点房等）留着按颜色认的结果
+                cw, cov, n = CN.wall_grid(rooms, f, bb, FG.CELL, float(RD.GEOM[fam].get('layer_h', 15.0)))
+                if n:
+                    w = np.where(cov > 0, cw, w).astype(np.uint8)
+                    for (ax, az), (bx, bz) in ST.door_lines([q for q in blockers if q['f'] == f], BM.HALF, BM.DOOR_W):      # 封门墙是服务端实体，不在房间模型里：照封堵线补回去
+                        cv2.line(w, (int((ax - X0) / FG.CELL), int((Z1 - az) / FG.CELL)), (int((bx - X0) / FG.CELL), int((Z1 - bz) / FG.CELL)), 1, 1)
+                COLNAV[f] = n
+                return w
+            COLNAV = {}
             if wrgb:
                 nav.walls = {}
                 for f in masks:
                     try: nav.walls[f] = wall_mask(f, b)
                     except Exception as e: print('[path] 楼层 %s 的墙体掩膜建不出来: %r' % (f, e), flush=True)
+                if COLNAV: print('[path] 墙体栅格：%d 个房间用碰撞体可走图，其余按贴图颜色' % sum(COLNAV.values()), flush=True)
             def zone_nav(f):                  # 独立区域只为寻路建掩膜（不进迷雾 / 连通分区，那两样的输出不变）
                 if f not in zf or f not in bbs: return None
                 z = ST.Nav(bbs[f], {f: FG.floor_mask(BM.compose, *floor_layers(rooms, blockers, f), bbs[f])},
