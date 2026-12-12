@@ -1686,6 +1686,7 @@ function drawOverview(ts, me) {
     ctx.globalCompositeOperation = 'source-over';
   }
   if (fogOn && hasFog()) ovFog();
+  const ovTitles = [];
   for (const s of ovL.parts) {                // 边框 + 标题（我所在的那块：绿色）。小块的标题 = 楼层名 + 房间名（“楼上 · 戏楼”）
     const [x, y, w, h] = R(s), f = s.f, fl = L.floors[f], mine = f === myFloor && (!me || partOf(f, me.x, me.z) === s), small = s.inset || s.split;
     if (mine && small) {       // 我在这个小块里：绿色粗框 + 发光 + 一圈往外扩的呼吸框 + 淡绿底，一眼找得到
@@ -1694,13 +1695,7 @@ function drawOverview(ts, me) {
       ctx.strokeStyle = `rgba(91,227,154,${0.75 * (1 - ph)})`; ctx.lineWidth = 2; ctx.strokeRect(x - 3 - ph * 10, y - 3 - ph * 10, w + 6 + ph * 20, h + 6 + ph * 20);
       ctx.shadowColor = '#5be39a'; ctx.shadowBlur = 14; ctx.strokeStyle = '#5be39a'; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); ctx.restore();
     } else { ctx.strokeStyle = mine ? '#5be39a' : small ? '#8aa0c8' : '#2a3140'; ctx.lineWidth = mine ? 2 : small ? 1.5 : 1; if (small && !mine) ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]); }
-    const name = fl.label + (s.name ? ' · ' + s.name : '') + (mine && small ? ' · 我在这里' : '');
-    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.font = `700 ${small ? 13 : 17}px ${FONT}`;
-    if (small) { const tw = ctx.measureText(name).width; ctx.fillStyle = mine ? '#5be39a' : 'rgba(12,15,22,.9)'; ctx.fillRect(x, y - 18, tw + 10, 18); ctx.fillStyle = mine ? '#06301c' : '#dde1e8'; ctx.fillText(name, x + 5, y - 3); continue; }
-    ctx.fillStyle = mine ? '#5be39a' : '#dde1e8'; ctx.fillText(name, x + 1, y - 5);
-    const tw = ctx.measureText(name).width;
-    ctx.font = `12px ${FONT}`; ctx.fillStyle = mine ? '#5be39a' : '#8d97a8';
-    ctx.fillText((baseImgs[f] ? `${fl.rooms}间` : '底图生成中…') + (mine ? ' · 我在这层' : ''), x + tw + 9, y - 7);
+    ovTitles.push([x, y, f, s, mine, small]);
   }
   ovLinkGeom(); ovDrawLinks();
   const vf = viewFloor, multiPart = ovL.parts.length > ovL.order.length, pad = Math.max(6, Math.min(40, 9 * L.S * sc));
@@ -1712,6 +1707,16 @@ function drawOverview(ts, me) {
     }
   }
   finally { viewFloor = vf; OX = OY = 0; }
+  for (const [x, y, f, s, mine, small] of ovTitles) { const fl = L.floors[f];
+    // 标题压在框的上边线上、靠左（2026-12-12），所有标记画完之后再画，不会被盖住：区名放大 + “保底 ¥…” = 这一区地上已经看得到的物品总价（跟“只看金和箱”走；宝箱里的不算）
+    const name = fl.label + (s.name ? ' · ' + s.name : '') + (mine ? (small ? ' · 我在这里' : ' · 我在这层') : '');
+    let sure = 0; for (const it of items) if (it.st === 0 && !it.demo && it.x != null && it.f === f && lvN(it.v) >= (hotGold ? 2 : 1)) sure += it.v;
+    const inset = s.inset || (s.split && !fl.zone), fs = inset ? 14 : 20, bh = fs + 8;      // 嵌在主层里的小块（跨层房间）：小字、不写保底，免得盖住主层的东西 ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `800 ${fs}px ${FONT}`;
+    const tw = ctx.measureText(name).width, st = sure && !inset ? `保底 ¥${fmt(sure)}` : ''; ctx.font = `700 ${fs - 4}px ${FONT}`; const sw = st ? ctx.measureText(st).width + 10 : 0;
+    ctx.fillStyle = mine ? '#5be39a' : 'rgba(12,15,22,.88)'; ctx.fillRect(x + 10, y - bh / 2, tw + sw + 14, bh); ctx.strokeStyle = mine ? '#5be39a' : '#8aa0c8'; ctx.lineWidth = 1; ctx.strokeRect(x + 10, y - bh / 2, tw + sw + 14, bh);
+    ctx.font = `800 ${fs}px ${FONT}`; ctx.fillStyle = mine ? '#06301c' : '#eef1f6'; ctx.fillText(name, x + 17, y + 1);
+    if (st) { ctx.font = `700 ${fs - 4}px ${FONT}`; ctx.fillStyle = mine ? '#06301c' : '#ffcf40'; ctx.fillText(st, x + 17 + tw + 10, y + 1); }
+  }
   ovDrawLinkLabels(ts); ovDrawBallLinks(ts);
 }
 
