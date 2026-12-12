@@ -146,7 +146,7 @@ class Game:
         self.dug = set()
         self.cab_open = set()         # 打开过的柜子（布局实体 id）
         self.panel_gone = []          # 被打掉的终点房门板位置 [(x, z)]
-        self.mimic = {}               # 宝箱怪 rid -> (x, y, z)（没有样本验证过）
+        self.mimic = {}               # 宝箱怪 rid -> (x, y, z)（88091 一个样本：开局 20 s 下发，带真实坐标，与距离无关）
         self.hidden = set()           # 被服务器从场景里移除的布局实体 / 宝箱生成点（LifeState=4 后进了移除列表；开场就没刷出来，或等机关触发）
         self.open_log = []            # [(宝箱 id, 抓包时间, x, y, z)]：最近开的棺材（傩面出自哪口棺材用）
         self.bags = {}                # 玩家 rid -> 背包（ActorBag）里的运行期实体 id 列表
@@ -936,7 +936,11 @@ def apply_852(body, ts, key):
                 for a in attrs:
                     if first(a, F_AID) == A_POS:
                         p = _xyz(a, 1000)
-                        if p and abs(p[0]) < 5000: g.mimic[rid] = p; g.chest_dirty = True
+                        if p and abs(p[0]) < 5000:
+                            if rid not in g.mimic and g.layout:      # 宝箱怪蹲在某个宝箱生成点上（88091：与生成点 100524 重合，误差 0.0 m）：这个点不会再有真箱子，记成“没刷”，不参与几率推断 / 指路
+                                for c in g.layout['marks'].get('chest', []):
+                                    if c.get('spawn') and abs(c.get('y', p[1]) - p[1]) < 5 and math.hypot(c['x'] - p[0], c['z'] - p[2]) < 1.5: g.empty.add(c['id'])
+                            g.mimic[rid] = p; g.chest_dirty = True
         gone = []
         for v in msg.get(F_GONE, []): gone.extend(v if isinstance(v, list) else [v])
         for rid in gone:
