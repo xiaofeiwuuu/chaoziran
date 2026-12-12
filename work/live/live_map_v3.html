@@ -562,7 +562,7 @@ function renderNuo() {
 }
 const siteR = () => Math.max(12, 30 * sc);
 const siteTo = m => m.to ? (m.to.n || (m.to.f != null && flLabel(m.to.f)) || '别处') : '';
-const siteLb = m => /传终点房传送门$/.test(m.n || '') ? (endGold() ? '★ 终点房·' + endGold() + ' · 红门' : '红门→终点房 · ') + (doorOpen.has(m.id) ? '已开' : '未开') : /^终点房传.*传送门$/.test(m.n || '') ? '回走廊' : m.t === 'mask' ? `祭台 ${nuoTxt()}` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? m.n : m.t === 'altar' ? '祭坛' + (NUO && NUO.src ? ` ${NUO.have}/${NUO.need}` : '') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
+const siteLb = m => /传终点房传送门$/.test(m.n || '') ? '终点房' : /^终点房传.*传送门$/.test(m.n || '') ? '回走廊' : m.t === 'mask' ? `祭台 ${nuoTxt()}` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? m.n : m.t === 'altar' ? '祭坛' + (NUO && NUO.src ? ` ${NUO.have}/${NUO.need}` : '') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
 let PG = {on: false}, pgRoute = null, pgBtn = null, siteChips = [], lgSeq = {};
 function palace() {            // 祭坛（能传送去别处的那个）+ 离它最近的面具台 + 对面的传回点；没有祭坛的地图返回 null
   if (!L) return null;
@@ -2246,15 +2246,16 @@ function drawLayer(ts, me) {
         siteChips.push({m, x: cx - w / 2, y: cy - h / 2, w, h, f: viewFloor});
       }
     }
-    if (endDoor(m) && endGold()) {       // 通往终点房的红门：里面那口固定棺椁还没开 -> 金色双环 + 呼吸光
-      const ph = (ts / 1400) % 1; ctx.save(); ctx.shadowColor = '#ffcf40'; ctx.shadowBlur = 16; ctx.strokeStyle = '#ffcf40'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(sx, sy, R + 5, 0, 6.283); ctx.stroke();
-      ctx.shadowBlur = 0; ctx.strokeStyle = `rgba(255,207,64,${0.75 - 0.7 * ph})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx, sy, R + 8 + ph * 16, 0, 6.283); ctx.stroke(); ctx.restore();
+    const C0 = endDoor(m) ? '#ff4d4f' : S0.c;
+    if (endDoor(m) && endGold()) {       // 通往终点房的红门：里面那口固定棺椁还没开 -> 红色双环 + 呼吸光
+      const ph = (ts / 1400) % 1; ctx.save(); ctx.shadowColor = '#ff4d4f'; ctx.shadowBlur = 16; ctx.strokeStyle = '#ff4d4f'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(sx, sy, R + 5, 0, 6.283); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.strokeStyle = `rgba(255,77,79,${0.75 - 0.7 * ph})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx, sy, R + 8 + ph * 16, 0, 6.283); ctx.stroke(); ctx.restore();
     }
     if (tgt) { const ph = (ts / 900) % 1; ctx.strokeStyle = `rgba(217,166,255,${0.9 - 0.8 * ph})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, R * 1.35 + ph * 18, 0, 6.283); ctx.stroke(); }
     ctx.save(); if (m.t === 'altar' || m.t === 'mask' || lit) { ctx.shadowColor = S0.c; ctx.shadowBlur = lit ? 14 : 9; }
-    ctx.fillStyle = lit ? 'rgba(92,66,8,.96)' : away ? 'rgba(8,12,14,.6)' : 'rgba(8,12,14,.93)'; ctx.strokeStyle = S0.c; ctx.lineWidth = tgt ? 3.5 : 2.5; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = S0.c; ctx.font = `700 ${Math.round(R * 1.05)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(siteGlyph(m), sx, sy + 1);
-    if (!/生成点/.test(m.n || '')) LB.push({txt: siteLb(m), sx, sy, r: R, gap: 2, col: endDoor(m) && endGold() ? '#ffcf40' : S0.c, size: lamp ? 11 : 12, bold: !lamp, must: !lamp && (m.t !== 'bagua' || m.sub !== '阳'), pr: lamp ? 1e9 : 1.9e9});
+    ctx.fillStyle = lit ? 'rgba(92,66,8,.96)' : away ? 'rgba(8,12,14,.6)' : 'rgba(8,12,14,.93)'; ctx.strokeStyle = C0; ctx.lineWidth = tgt ? 3.5 : 2.5; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = C0; ctx.font = `700 ${Math.round(R * 1.05)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(siteGlyph(m), sx, sy + 1);
+    if (!/生成点/.test(m.n || '')) LB.push({txt: siteLb(m), sx, sy, r: R, gap: 2, col: C0, size0: 0, size: lamp ? 11 : endDoor(m) ? 14 : 12, bold: !lamp, must: !lamp && (m.t !== 'bagua' || m.sub !== '阳'), pr: lamp ? 1e9 : 1.9e9});
   }
   for (const m of mk.chest) if (!opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m)) chestDisc(m);
   // 文字标签：先把所有图标（宝箱 / 出口 / 楼梯口连同它的字 / 有字的物品 / 箭头文字）登记成障碍，再按 宝箱 > 出口 > 物品价值高 → 低 的顺序依次找位置：
