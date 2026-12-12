@@ -81,6 +81,13 @@ h4.fold.off+.fbody{display:none}
 .card.gold{border-color:#9a7a1c;box-shadow:0 0 0 1px rgba(255,207,64,.12),0 0 14px rgba(255,190,40,.10)}
 .card.gold>h4>span:first-child{color:var(--gold)}
 .card.gold>h4 .sum b{color:var(--gold);font-weight:700}
+#hot-list .h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:5px 7px;margin-bottom:4px;border-radius:8px;background:rgba(0,0,0,.18);border:1.5px solid var(--line2);cursor:pointer;font-size:12px}
+#hot-list .h:hover{background:var(--hover)}#hot-list .h.pin{border-color:#5aeb96;box-shadow:0 0 0 1px #5aeb96 inset}
+#hot-list .h.end{border-color:rgba(255,207,64,.9);background:rgba(92,66,8,.35)}
+#hot-list .h .k{flex:none;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--gold);color:#1a1300;font-weight:800}
+#hot-list .h .n{flex:1 1 auto;min-width:0;font-weight:700;color:#eef1f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hot-list .h .v{flex:none;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+#hot-list .h .w{flex:0 0 100%;color:var(--dim);font-size:11px;line-height:15px;white-space:normal}#hot-list .h .w b{color:#9fe8c0;font-weight:600}
 #h-near{font-size:12px;color:var(--gold);white-space:normal;margin:0 2px 6px;line-height:17px;height:34px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 #chest-list .it{display:flex;align-items:center;gap:6px;height:28px;padding:0 6px;border-radius:5px;cursor:pointer;white-space:nowrap}
 #chest-list .it:hover{background:var(--hover)}
@@ -371,6 +378,10 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
     <div class="fbody">
       <div id="cstat"><div><b id="cs-n">–</b>确定的宝箱</div><div><b id="cs-o">–</b>已开</div><div class="g" title="我手上拿着的物品总价；小字是已经入柜的"><b id="cs-w">–</b><span id="cs-c">我手上</span></div></div>
       <div id="h-near"></div>
+      <div id="hot-card" style="display:none" title="把地上的金 / 紫物品和确定的未开宝箱按“同层、挨得近”归成堆，按总价排（宝箱按 3 万一口估）；第二排是从我这儿过去怎么走。&#10;点一行 = 跳过去看 + 箭头只指它（再点一次取消）">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:0 2px 4px"><b style="color:var(--gold)">值得去</b><span id="hot-sum"></span></div>
+        <div id="hot-list"></div>
+      </div>
       <div id="nuo-row" style="display:none"></div>
       <div id="chest-list"></div>
       <div class="opts"><span class="k" title="从我指向宝箱的箭头；宝箱在别的层（或同层但不连通）时指向该走的楼梯。快捷键 c">指路箭头</span><span id="h-arrow"></span><span id="h-arrow2"></span></div>
@@ -551,7 +562,7 @@ function renderNuo() {
 }
 const siteR = () => Math.max(12, 30 * sc);
 const siteTo = m => m.to ? (m.to.n || (m.to.f != null && flLabel(m.to.f)) || '别处') : '';
-const siteLb = m => /传终点房传送门$/.test(m.n || '') ? '红门→终点房 · ' + (doorOpen.has(m.id) ? '已开' : '未开') : /^终点房传.*传送门$/.test(m.n || '') ? '回走廊' : m.t === 'mask' ? `祭台 ${nuoTxt()}` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? m.n : m.t === 'altar' ? '祭坛' + (NUO && NUO.src ? ` ${NUO.have}/${NUO.need}` : '') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
+const siteLb = m => /传终点房传送门$/.test(m.n || '') ? (endGold() ? '★ 终点房·' + endGold() + ' · 红门' : '红门→终点房 · ') + (doorOpen.has(m.id) ? '已开' : '未开') : /^终点房传.*传送门$/.test(m.n || '') ? '回走廊' : m.t === 'mask' ? `祭台 ${nuoTxt()}` : m.t === 'slamp' ? (lampOn(m) ? '灯·亮' : '灯·灭') : m.hid ? m.n : m.t === 'altar' ? '祭坛' + (NUO && NUO.src ? ` ${NUO.have}/${NUO.need}` : '') : m.t === 'back' ? `传回${siteTo(m) || ''}` : m.t === 'bagua' ? '八卦阵' + (m.sub ? '·' + m.sub : '') : m.t === 'lamp' ? '点灯处' : m.n;
 let PG = {on: false}, pgRoute = null, pgBtn = null, siteChips = [], lgSeq = {};
 function palace() {            // 祭坛（能传送去别处的那个）+ 离它最近的面具台 + 对面的传回点；没有祭坛的地图返回 null
   if (!L) return null;
@@ -946,6 +957,7 @@ function buildRoutes(me) {
     : `从${multi() ? flLabel(myFloor) : '当前位置'}没有楼梯可达`);
   setNear(txt);
   if (AR.mode === 'near') routes = routes.slice(0, 1);
+  if (hotPin) routes = [];        // “值得去”里选了一行：箭头只指它
 }
 // “同层直达” / “经 B2楼梯↓ → B3宝箱” / “同层不连通，经 B2楼梯↓B3 绕行”
 function routeDesc(r) {
@@ -1155,7 +1167,7 @@ function drawArrows(me) {
     }
   };
   routes.forEach(addLegs);
-  if (itRoute && AR.on) addLegs(itRoute, -1);   // 物品路线（宝箱都开完之后：金 → 紫）：金 / 紫色
+  if (itRoute && (AR.on || hotPin)) addLegs(itRoute, -1);   // 物品路线（宝箱都开完之后：金 → 紫）：金 / 紫色
   if (exRoute) addLegs(exRoute, -1);          // 出口路线：单独一组（青色），最后画 = 在最上面
   if (pgRoute) addLegs(pgRoute, -1);          // 祭坛路线：淡紫色
   const pad = n => n.me ? 15 : n.item ? 16 : n.chest ? chestR(n.chest) + 5 : n.gate ? gateR() + 5 : n.site ? siteR() + 5 : 15;
@@ -2034,6 +2046,7 @@ function drawLayer(ts, me) {
     ctx.beginPath(); ctx.moveTo(sx - 5, sy - 5); ctx.lineTo(sx + 5, sy + 5); ctx.moveTo(sx + 5, sy - 5); ctx.lineTo(sx - 5, sy + 5); ctx.stroke(); ctx.restore();
     label('假·' + b.n, sx, sy + r + 1, '#ff8a8a', 12, true);
   }
+  drawHot();
   for (const b of DYN.mimic || []) {            // 宝箱怪（伪装成宝箱的怪）：红色警示
     if (multi() && !onFloor(b.f)) continue;
     const [sx, sy] = w2s(b.x, b.z);
@@ -2233,11 +2246,15 @@ function drawLayer(ts, me) {
         siteChips.push({m, x: cx - w / 2, y: cy - h / 2, w, h, f: viewFloor});
       }
     }
+    if (endDoor(m) && endGold()) {       // 通往终点房的红门：里面那口固定棺椁还没开 -> 金色双环 + 呼吸光
+      const ph = (ts / 1400) % 1; ctx.save(); ctx.shadowColor = '#ffcf40'; ctx.shadowBlur = 16; ctx.strokeStyle = '#ffcf40'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(sx, sy, R + 5, 0, 6.283); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.strokeStyle = `rgba(255,207,64,${0.75 - 0.7 * ph})`; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(sx, sy, R + 8 + ph * 16, 0, 6.283); ctx.stroke(); ctx.restore();
+    }
     if (tgt) { const ph = (ts / 900) % 1; ctx.strokeStyle = `rgba(217,166,255,${0.9 - 0.8 * ph})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx, sy, R * 1.35 + ph * 18, 0, 6.283); ctx.stroke(); }
     ctx.save(); if (m.t === 'altar' || m.t === 'mask' || lit) { ctx.shadowColor = S0.c; ctx.shadowBlur = lit ? 14 : 9; }
     ctx.fillStyle = lit ? 'rgba(92,66,8,.96)' : away ? 'rgba(8,12,14,.6)' : 'rgba(8,12,14,.93)'; ctx.strokeStyle = S0.c; ctx.lineWidth = tgt ? 3.5 : 2.5; ctx.beginPath(); ctx.arc(sx, sy, R, 0, 6.283); ctx.fill(); ctx.stroke(); ctx.restore();
     ctx.fillStyle = S0.c; ctx.font = `700 ${Math.round(R * 1.05)}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(siteGlyph(m), sx, sy + 1);
-    if (!/生成点/.test(m.n || '')) LB.push({txt: siteLb(m), sx, sy, r: R, gap: 2, col: S0.c, size: lamp ? 11 : 12, bold: !lamp, must: !lamp && (m.t !== 'bagua' || m.sub !== '阳'), pr: lamp ? 1e9 : 1.9e9});
+    if (!/生成点/.test(m.n || '')) LB.push({txt: siteLb(m), sx, sy, r: R, gap: 2, col: endDoor(m) && endGold() ? '#ffcf40' : S0.c, size: lamp ? 11 : 12, bold: !lamp, must: !lamp && (m.t !== 'bagua' || m.sub !== '阳'), pr: lamp ? 1e9 : 1.9e9});
   }
   for (const m of mk.chest) if (!opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m)) chestDisc(m);
   // 文字标签：先把所有图标（宝箱 / 出口 / 楼梯口连同它的字 / 有字的物品 / 箭头文字）登记成障碍，再按 宝箱 > 出口 > 物品价值高 → 低 的顺序依次找位置：
@@ -2345,10 +2362,87 @@ renderVoiceBtn();
 // 走不到的宝箱（天宫之类要先传送的独立区域）不挡后面的阶段，只在提示里说一句。
 let QUOTA = 0; try { QUOTA = Math.max(0, +localStorage.getItem('lm_quota') || 0); } catch (e) {}
 let NEXT = null, itRoute = null, nextAt = -1e9;
+// ---------------------------------------------------------------- 值得去：这局哪一堆东西值得跑一趟、从我这儿怎么过去
+// 地上的金 / 紫物品 + 确定的未开宝箱，同层且相距 ≤ HOT_LINK 米的连成一堆（不依赖房间表：走廊里的也能成堆），名字取堆附近的特殊房间名。
+// 终点房单列在最前：7 局样本里终点房都有一口布局里写死的棺椁（6 局秦陵金椁、1 局神龙宝椁），路线指向最近的“红门”
+const HOT_LINK = 14, HOT_BOX = 30000, HOT_MAX = 6;
+let HOT = [], hotPin = null, hotSig = '';
+const endGold = () => { const e = endInfo(); return e && !e.done ? cName(e.chest) : ''; };
+const endDoor = m => /传终点房传送门$/.test(m.n || '');
+function endInfo() {
+  if (!L || !multi()) return null;
+  const fi = L.floors.findIndex(f => f.zone && /终点房/.test(f.label)); if (fi < 0) return null;
+  const all = L.marks.chest.filter(m => m.f === fi && !m.spawn && !hid.has(m.id)), cs = all.filter(m => !opened.has(m.id));
+  return all.length ? {f: fi, chest: cs[0] || all[0], done: !cs.length} : null;
+}
+function buildHot(me) {
+  HOT = []; if (!L || !multi()) return;
+  const ei = endInfo(), pts = [];
+  for (const i of items) if (i.st === 0 && !i.demo && i.x != null && i.f != null && lvN(i.v) >= 1) pts.push({f: i.f, x: i.x, z: i.z, v: i.v, gold: lvN(i.v) === 2, node: {item: i, key: 'i' + i.id, f: i.f, x: i.x, z: i.z}});
+  for (const m of L.marks.chest) if (!opened.has(m.id) && !hid.has(m.id) && !noBox(m) && !unsure(m) && !(ei && m.f === ei.f)) pts.push({f: m.f, x: m.x, z: m.z, v: HOT_BOX, box: true, node: {chest: m, key: 'c' + m.id, f: m.f, x: m.x, z: m.z, c: m.c}});
+  const g = pts.map((_, i) => i), find = i => g[i] === i ? i : (g[i] = find(g[i]));
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (pts[i].f === pts[j].f && Math.hypot(pts[i].x - pts[j].x, pts[i].z - pts[j].z) <= HOT_LINK) g[find(i)] = find(j);
+  const cl = new Map(); pts.forEach((p, i) => { const k = find(i); (cl.get(k) || cl.set(k, []).get(k)).push(p); });
+  for (const m of cl.values()) {
+    const v = m.reduce((a, p) => a + p.v, 0), gold = m.filter(p => p.gold).length, box = m.filter(p => p.box).length;
+    if (!gold && !box && v < 20000) continue;                  // 零散的紫不算“值得专门跑”
+    const top = m.reduce((a, p) => p.v > a.v ? p : a), x = m.reduce((a, p) => a + p.x * p.v, 0) / v, z = m.reduce((a, p) => a + p.z * p.v, 0) / v, f = m[0].f;
+    let rn = null; for (const r of L.rnames || []) { if (r.f !== f) continue; const d = Math.hypot(r.x - x, r.z - z); if (d < 18 && (!rn || d < rn.d)) rn = {d, n: r.n}; }
+    HOT.push({key: top.node.key, f, x, z, v, gold, purple: m.length - gold - box, box, node: top.node, name: rn ? rn.n : ''});
+  }
+  HOT.sort((a, b) => b.v - a.v); HOT = HOT.slice(0, HOT_MAX);
+  if (me && myFloor != null) for (const h of HOT) h.r = routeTo(me, h.node);
+  if (ei && !ei.done) {
+    let b = null; const onEnd = myFloor === ei.f;
+    if (me && myFloor != null) {
+      if (onEnd) b = {r: routeTo(me, {chest: ei.chest, key: 'c' + ei.chest.id, f: ei.f, x: ei.chest.x, z: ei.chest.z, c: ei.chest.c})};
+      else for (const d of (L.marks.site || []).filter(endDoor)) { const r = routeTo(me, {site: d, key: 's' + d.id, f: d.f, x: d.x, z: d.z, c: d.c}); if (r && (!b || r.d < b.r.d)) b = {r, d}; }
+    }
+    const d0 = b && b.d || (L.marks.site || []).find(endDoor), nd = b && b.r ? b.r.dst : d0 ? {site: d0, key: 's' + d0.id, f: d0.f, x: d0.x, z: d0.z, c: d0.c} : null;
+    if (nd) HOT.unshift({end: true, key: 'end', f: nd.f, x: nd.x, z: nd.z, v: 0, node: nd, r: b && b.r, name: '终点房', chest: ei.chest, door: b && b.d || d0, onEnd});
+  }
+  if (hotPin && !HOT.some(h => h.key === hotPin)) hotPin = null;      // 那堆东西拿完了 / 箱子开了：自动取消
+}
+function hotWay(h) {
+  if (!h.r) return '<span>暂时算不出怎么去</span>';
+  if (h.end && !h.onEnd) { const d = h.door, open = d && doorOpen.has(d.id); return `<b>${h.r.via.length ? routeDesc(h.r).replace(/ → [^→]*$/, '').replace(/^(没有楼梯直达|同层不连通)，/, '') + ' → ' : ''}${flLabel(h.f)}红门</b>（${open ? '已开' : '未开'}）· ${h.r.d.toFixed(0)}m`; }
+  return `<b>${h.r.via.length ? routeDesc(h.r).replace(/ → [^→]*$/, '').replace(/^(没有楼梯直达|同层不连通)，/, '') : flLabel(h.f) === flLabel(myFloor) ? '同层直达' : '直达'}</b> · ${h.r.via.length ? '全程≈' : ''}${h.r.d.toFixed(0)}m`;
+}
+function renderHot() {
+  const card = $('hot-card'); if (!card) return;
+  card.style.display = HOT.length ? '' : 'none'; if (!HOT.length) { hotSig = ''; return; }
+  const rows = HOT.map((h, i) => {
+    const k = h.end ? '★' : (i + (HOT[0].end ? 0 : 1));
+    const what = h.end ? `${cName(h.chest)}（固定有）` : [h.gold ? `金${h.gold}` : '', h.purple ? `紫${h.purple}` : '', h.box ? `箱${h.box}` : ''].filter(Boolean).join(' ');
+    return `<div class="h${h.end ? ' end' : ''}${hotPin === h.key ? ' pin' : ''}" data-k="${h.key}"><span class="k">${k}</span><span class="n">${h.name || '走廊'} <small style="color:var(--dim);font-weight:400">${h.end ? '' : flLabel(h.f)} ${what}</small></span>${h.end ? '' : `<span class="v">¥${fmt(h.v)}</span>`}<span class="w">${hotWay(h)}</span></div>`;
+  }).join('');
+  if (rows === hotSig) return; hotSig = rows;
+  const box = $('hot-list'); box.innerHTML = rows; $('hot-sum').textContent = hotPin ? '箭头只指选中的 · 再点取消' : '点一行 = 定位 + 指路';
+  for (const e of box.children) e.onclick = () => { const h = HOT.find(q => q.key === e.dataset.k); if (!h) return; hotPin = hotPin === h.key ? null : h.key; hotSig = ''; jumpTo(h.f, h.x, h.z); };
+}
+function drawHot() {             // 地图上的排名牌：和左边“值得去”一一对应
+  if (!HOT.length) return;
+  for (let i = 0; i < HOT.length; i++) {
+    const h = HOT[i]; if (h.end || !onFloor(h.f)) continue;
+    const [sx, sy] = w2s(h.x, h.z), y = sy - 30, t = String(i + (HOT[0].end ? 0 : 1)), pin = hotPin === h.key;
+    ctx.save(); ctx.font = `800 12px ${FONT}`; const tv = '¥' + (h.v >= 10000 ? (h.v / 10000).toFixed(h.v % 10000 ? 1 : 0) + '万' : fmt(h.v)), w = ctx.measureText(tv).width + 30;
+    ctx.fillStyle = 'rgba(20,16,4,.92)'; ctx.strokeStyle = pin ? '#5aeb96' : '#ffcf40'; ctx.lineWidth = pin ? 2.5 : 1.5;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(sx - w / 2, y - 10, w, 20, 10) : ctx.rect(sx - w / 2, y - 10, w, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffcf40'; ctx.beginPath(); ctx.arc(sx - w / 2 + 10, y, 8, 0, 6.283); ctx.fill();
+    ctx.fillStyle = '#1a1300'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, sx - w / 2 + 10, y + 0.5);
+    ctx.fillStyle = '#ffe9a8'; ctx.textAlign = 'left'; ctx.fillText(tv, sx - w / 2 + 22, y + 0.5); ctx.restore();
+  }
+}
 const mySrc = me => ({me: true, key: 'me', f: myFloor, x: me.x, z: me.z, c: pos ? pos.c : null});
 function routeTo(me, node) { const a = mySrc(me), r = findRoute(a, node, true) || findRoute(a, node, false); if (r) { r.dst = node; r.op = false; r.via = viaOf(r); } return r; }
 function wallet() { let hand = 0, cab = 0; for (const i of items) { if (i.demo) continue; if (i.st === 2) cab += i.v; else if (i.st === 1 && i.mine) hand += i.v; } return {hand, cab, all: hand + cab}; }
 function pickNext(me) {
+  const n = pickNext0(me); buildHot(me);
+  const h = hotPin && me ? HOT.find(q => q.key === hotPin) : null;
+  if (h && h.r) { h.r.it = true; itRoute = h.r; }
+  return n;
+}
+function pickNext0(me) {
   itRoute = null;
   if (!L || !me || (multi() && myFloor == null)) return NEXT = null;
   const closed = L.marks.chest.filter(m => !opened.has(m.id) && !hid.has(m.id) && !noBox(m));
@@ -2478,7 +2572,7 @@ function drawMini(ts, me) {
 let lastHud = -1e9, lastMA = -1e9;
 function updateHud() {
   const t = performance.now(); if (t - lastHud < 95) return; lastHud = t;
-  tickChests(); tickLoot(); renderNext(); voiceTick();
+  tickChests(); tickLoot(); renderNext(); renderHot(); voiceTick();
   const now = srvNow(), f = $('fresh');
   if (pos && now != null) {
     const age = Math.max(0, (now - pos.w) / 1000);
