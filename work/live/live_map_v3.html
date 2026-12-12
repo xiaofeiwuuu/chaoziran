@@ -1701,7 +1701,7 @@ function drawOverview(ts, me) {
       ctx.shadowColor = '#5be39a'; ctx.shadowBlur = 14; ctx.strokeStyle = '#5be39a'; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); ctx.restore();
     } else if (!mine && fl.zone && /终点房/.test(fl.label)) { ctx.strokeStyle = '#ff4d4f'; ctx.lineWidth = 2.5; ctx.setLineDash([8, 5]); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]); }      // 终点房：红色虚线框
     else { ctx.strokeStyle = mine ? '#5be39a' : small ? '#8aa0c8' : '#2a3140'; ctx.lineWidth = mine ? 2 : small ? 1.5 : 1; if (small && !mine) ctx.setLineDash([6, 4]); ctx.strokeRect(x, y, w, h); ctx.setLineDash([]); }
-    ovTitles.push([x, y, f, s, mine, small, w]);
+    ovTitles.push([x, y, f, s, mine, small, w, h]);
   }
   ovLinkGeom(); ovDrawLinks();
   const vf = viewFloor, multiPart = ovL.parts.length > ovL.order.length, pad = Math.max(6, Math.min(40, 9 * L.S * sc));
@@ -1715,7 +1715,13 @@ function drawOverview(ts, me) {
   finally { viewFloor = vf; OX = OY = 0; }
   const sureF = new Map(); for (const it of items) if (it.st === 0 && !it.demo && it.x != null && it.f != null && lvN(it.v) >= (hotGold ? 2 : 1)) sureF.set(it.f, (sureF.get(it.f) || 0) + it.v);
   let bestF = null; for (const [f, v] of sureF) if (bestF == null || v > sureF.get(bestF)) bestF = f;      // 保底最多的那一区：右上角挂“优先”
-  for (const [x, y, f, s, mine, small, w] of ovTitles) { const fl = L.floors[f];
+  const hh = hotHover && HOT.find(q => q.key === hotHover), hovF = hh ? (hh.end ? (endInfo() || {}).f : hh.f) : null;      // 鼠标停在“值得去”的哪一区
+  for (const [x, y, f, s, mine, small, w, h] of ovTitles) { const fl = L.floors[f];
+    if (f === hovF) {      // 高亮这一区：淡金底 + 发光粗框 + 往外扩的呼吸框
+      const ph = (ts / 1000) % 1; ctx.save(); ctx.fillStyle = 'rgba(255,207,64,.10)'; ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = `rgba(255,207,64,${0.8 * (1 - ph)})`; ctx.lineWidth = 2; ctx.strokeRect(x - 3 - ph * 12, y - 3 - ph * 12, w + 6 + ph * 24, h + 6 + ph * 24);
+      ctx.shadowColor = '#ffcf40'; ctx.shadowBlur = 18; ctx.strokeStyle = '#ffcf40'; ctx.lineWidth = 3.5; ctx.strokeRect(x, y, w, h); ctx.restore();
+    }
     // 标题压在框的上边线上、靠左（2026-12-12），所有标记画完之后再画，不会被盖住：区名放大 + “保底 ¥…” = 这一区地上已经看得到的物品总价（跟“只看金和箱”走；宝箱里的不算）
     const name = fl.label + (s.name ? ' · ' + s.name : '') + (mine ? (small ? ' · 我在这里' : ' · 我在这层') : '');
     const sure = sureF.get(f) || 0;
