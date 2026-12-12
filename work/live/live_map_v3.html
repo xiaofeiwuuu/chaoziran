@@ -917,6 +917,17 @@ function buildRoutes(me) {
     r.dst = dst; r.op = op; r.unsure = unsure; r.via = viaOf(r); routes.push(r);
   }
   routes.sort((a, b) => (a.op - b.op) || (a.d - b.d));
+  // “最近”按真正要走的路程排，不按直线：隔一堵墙的箱子直线很近，绕过去可能比远处直通的那个还远。
+  // 直线最近的 8 个去问服务端要路（同一个起点，一次搜完），第一段换成实际路程；还没回来的 / 排在后面的先按直线 × 1.3 估（实测平均 1.34），免得“没算出来的”反而占便宜
+  if (multi()) {
+    routes.forEach((r, i) => {
+      const a = r.path[0], b = r.path[1]; if (!b || a.f !== b.f) return;
+      const st = Math.hypot(a.x - b.x, a.z - b.z), p = i < 8 ? legPath({a, b}) : null;
+      const real = p ? p.reduce((t, q, k) => k ? t + Math.hypot(q[0] - p[k - 1][0], q[1] - p[k - 1][1]) : 0, 0) : st * 1.3;
+      r.d += real - st; r.walk = !!p;
+    });
+    routes.sort((a, b) => (a.op - b.op) || (a.d - b.d));
+  }
   const best = routes[0] && !routes[0].op ? routes[0] : null;
   if (best) {
     txt = `最近宝箱：${routeDesc(best)} · ${best.via.length ? '全程≈' : ''}${best.d.toFixed(0)}m` + (best.unsure ? '（连通未知）' : '') + (best.dst.chest.duo ? ` · 双人棺需${best.dst.chest.duo}人` : '');

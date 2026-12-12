@@ -189,11 +189,24 @@ class Nav:
         fl, cost, step = g; H, W = fl.shape; c2 = self.cell * step
         if step == 1 and limit == 120000: limit = 500000
         ij = lambda x, z: (min(W - 1, max(0, int((x - self.X0) / c2))), min(H - 1, max(0, int((self.Z1 - z) / c2))))
-        (si, sj), (ti, tj) = ij(x0, z0), ij(x1, z1)
+        (si, sj), (ti, tj) = self._snap(cost, *ij(x0, z0)), self._snap(cost, *ij(x1, z1))
         if (si, sj) == (ti, tj): return [[x0, z0], [x1, z1]]
         P = self._search(cost, (si, sj), [(ti, tj)], limit, True)
         if (ti, tj) not in P: return None
         return self._trace(P, cost, step, (si, sj), (ti, tj), x0, z0, x1, z1)
+
+    @staticmethod
+    def _snap(cost, i, j, near=3, far=40):
+        """端点陷在墙里（跨层房间的楼梯口取的是房间中心，那一层在碰撞体图上可能是挑空的）：near 格内有地面就不动（_search 会按 25 的代价穿过去），
+        否则挪到 far 格内最近的地面格；再远就不管了（照旧，多半无路）"""
+        H, W = cost.shape
+        w = cost[max(0, j - near):j + near + 1, max(0, i - near):i + near + 1]
+        if (w < 25).any(): return i, j
+        j0, i0 = max(0, j - far), max(0, i - far); w = cost[j0:j + far + 1, i0:i + far + 1]
+        js, is_ = np.nonzero(w < 25)
+        if not len(js): return i, j
+        k = int(np.argmin((js + j0 - j) ** 2 + (is_ + i0 - i) ** 2))
+        return int(is_[k] + i0), int(js[k] + j0)
 
     def paths_from(self, f, x0, z0, targets, limit=900000):
         """同一个起点到多个终点：只搜一次（Dijkstra，终点全到了就停），比逐条 A* 快一个量级。-> 与 targets 等长的 [折线 或 None]。
@@ -207,7 +220,7 @@ class Nav:
             self.path(f, x0, z0, targets[0][0], targets[0][1])              # 借它把这层的网格建出来
         fl, cost, step = self._grid[f]; H, W = fl.shape; c2 = self.cell * step
         ij = lambda x, z: (min(W - 1, max(0, int((x - self.X0) / c2))), min(H - 1, max(0, int((self.Z1 - z) / c2))))
-        s0 = ij(x0, z0); ts = [ij(x, z) for x, z in targets]
+        s0 = self._snap(cost, *ij(x0, z0)); ts = [self._snap(cost, *ij(x, z)) for x, z in targets]
         # 搜到“代价 > 最远目标直线距离的 4 倍 + 200”为止：走不到的目标（隔断的分区）不设上限会把整张网格连同场外都淹一遍（几十万格，十几秒）
         far = max(math.hypot(t[0] - s0[0], t[1] - s0[1]) for t in ts)
         P = self._search(cost, s0, ts, limit, False, 4.0 * far + 200)
