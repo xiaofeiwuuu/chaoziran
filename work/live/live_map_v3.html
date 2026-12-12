@@ -81,6 +81,8 @@ h4.fold.off+.fbody{display:none}
 .card.gold{border-color:#9a7a1c;box-shadow:0 0 0 1px rgba(255,207,64,.12),0 0 14px rgba(255,190,40,.10)}
 .card.gold>h4>span:first-child{color:var(--gold)}
 .card.gold>h4 .sum b{color:var(--gold);font-weight:700}
+h4.fold.off+#chest-list,h4.fold.off+#hot-list{display:none!important}
+h4.sub{margin:2px 0 4px;height:26px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:500;color:var(--dim);white-space:nowrap}h4.sub>span:first-child{font-size:13px;font-weight:700;color:var(--gold)}
 #hot-list .h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:5px 7px;margin-bottom:4px;border-radius:8px;background:rgba(0,0,0,.18);border:1.5px solid var(--line2);cursor:pointer;font-size:12px}
 #hot-list .h:hover{background:var(--hover)}#hot-list .h.pin{border-color:#5aeb96;box-shadow:0 0 0 1px #5aeb96 inset}
 #hot-list .h.end{border-color:rgba(255,207,64,.9);background:rgba(92,66,8,.35)}
@@ -379,11 +381,12 @@ body:not(.single) #floors-card,body:not(.single) #b-ghost{display:none !importan
       <div id="cstat"><div><b id="cs-n">–</b>确定的宝箱</div><div><b id="cs-o">–</b>已开</div><div class="g" title="我手上拿着的物品总价；小字是已经入柜的"><b id="cs-w">–</b><span id="cs-c">我手上</span></div></div>
       <div id="h-near"></div>
       <div id="hot-card" style="display:none" title="把地上的金 / 紫物品和确定的未开宝箱按“同层、挨得近”归成堆，按总价排（宝箱按 3 万一口估）；第二排是从我这儿过去怎么走。&#10;点一行 = 跳过去看 + 箭头只指它（再点一次取消）">
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin:0 2px 4px"><b style="color:var(--gold)">值得去</b><label style="cursor:pointer;color:#c3cad6" title="勾上：只统计金色物品和确定的宝箱（默认）&#10;不勾：紫色物品也算进总价和排名"><input type="checkbox" id="hot-gold" style="vertical-align:-2px;margin:0 3px 0 0">只看金和箱</label><span id="hot-sum"></span></div>
-        <div id="hot-list"></div>
+        <h4 class="fold sub" data-k="hot" title="点击折叠 / 展开"><span>值得去</span><label onclick="event.stopPropagation()" style="cursor:pointer;color:#c3cad6" title="勾上：只统计金色物品和确定的宝箱（默认）&#10;不勾：紫色物品也算进总价和排名"><input type="checkbox" id="hot-gold" style="vertical-align:-2px;margin:0 3px 0 0">只看金和箱</label><span id="hot-sum" class="gs"></span></h4>
+        <div id="hot-list" class="fbody"></div>
       </div>
       <div id="nuo-row" style="display:none"></div>
-      <div id="chest-list"></div>
+      <h4 class="fold sub" data-k="clist" title="点击折叠 / 展开"><span>宝箱列表</span><span class="gs" id="clist-sum"></span></h4>
+      <div id="chest-list" class="fbody"></div>
       <div class="opts"><span class="k" title="从我指向宝箱的箭头；宝箱在别的层（或同层但不连通）时指向该走的楼梯。快捷键 c">指路箭头</span><span id="h-arrow"></span><span id="h-arrow2"></span></div>
     </div>
   </section>
