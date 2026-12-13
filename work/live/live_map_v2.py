@@ -1864,6 +1864,11 @@ def main():
     if a.follow and not HIST['child_mode']: hist_autoclean()      # 只在真正跟读抓包时清（回放 / 测试不删东西）
     if HIST['child_mode']:                            # 子回放服务：主服务没了（被 kill 也算）就自己退出，不留孤儿进程
         def _watch_parent():
+            if os.name == 'nt':                       # Windows：父进程死了 getppid 不会变成 1，改成等父进程句柄
+                import ctypes
+                h = ctypes.windll.kernel32.OpenProcess(0x00100000, False, os.getppid())      # SYNCHRONIZE
+                if h: ctypes.windll.kernel32.WaitForSingleObject(h, 0xFFFFFFFF)
+                os._exit(0)
             while os.getppid() != 1: time.sleep(2)
             os._exit(0)
         threading.Thread(target=_watch_parent, daemon=True).start()
@@ -1887,7 +1892,7 @@ def main():
         except OSError:
             continue
     if srv is None:
-        print('端口 %d-%d 都被占用，请先结束旧的服务：pkill -f live_map_v2.py' % (a.port, a.port + 11), flush=True)
+        print('端口 %d-%d 都被占用，请先结束旧的服务（Mac：pkill -f live_map_v2.py；Windows：任务管理器里结束 python）' % (a.port, a.port + 11), flush=True)
         return 3
     if port != a.port:
         print('端口 %d 被占用，改用 %d' % (a.port, port), flush=True)

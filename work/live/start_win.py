@@ -1,0 +1,68 @@
+#!/usr/bin/env python
+"""Windows 一键启动：抓包（wincap.py，单独弹一次管理员确认）→ 地图服务 → 打开浏览器。Mac 用 start.sh。
+
+    python work\\live\\start_win.py                 启动；这个窗口按 Ctrl+C = 全部停止
+    python work\\live\\start_win.py --ip 10.0.0.5   指定抓哪块网卡（开加速器 / VPN 时用；wincap.py --list 可列出）
+    python work\\live\\start_win.py --uid 12345     自己的内部 uid（一般不用给，会自动认）
+    python work\\live\\start_win.py --pcap x.pcap   不抓包，只跟读一个别的工具正在写的经典 pcap（比如 dumpcap -P）
+地图服务用普通权限跑，只有抓包那个小脚本要管理员。
+"""
+import argparse, ctypes, datetime, os, subprocess, sys, time, urllib.request, webbrowser
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+PORT = 8878
+
+def need(mods=('numpy', 'PIL', 'zstandard')):
+    miss = []
+    for m in mods:
+        try: __import__(m)
+        except ImportError: miss.append(m)
+    return miss
+
+def up(port):
+    try: urllib.request.urlopen('http://127.0.0.1:%d/state' % port, timeout=0.5).read(); return True
+    except Exception: return False
+
+def main():
+    ap = argparse.ArgumentParser(description='实时地图 Windows 启动器')
+    ap.add_argument('--ip'); ap.add_argument('--uid', type=int); ap.add_argument('--pcap'); ap.add_argument('--port', type=int, default=PORT)
+    a = ap.parse_args()
+    if os.name != 'nt': print('这是 Windows 的启动器；Mac 用 work/live/start.sh'); return 2
+    miss = need()
+    if miss:
+        print('缺依赖：%s\n先执行： "%s" -m pip install -r "%s"' % (' '.join(miss), sys.executable, os.path.join(ROOT, 'requirements-live.txt'))); return 2
+    env = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')      # Windows 默认 GBK：读 UTF-8 的 JSON / HTML 和打印特殊符号都会出错
+    logd = os.path.join(ROOT, 'logs', 'live'); pcapd = os.path.join(ROOT, 'logs', 'pcap')
+    os.makedirs(logd, exist_ok=True); os.makedirs(pcapd, exist_ok=True)
+    pcap = a.pcap or os.path.join(pcapd, datetime.datetime.now().strftime('%Y-%m-%d_%H%M') + '.pcap')
+    if not a.pcap:
+        args = '"%s" --out "%s"' % (os.path.join(HERE, 'wincap.py'), pcap) + (' --ip %s' % a.ip if a.ip else '')
+        # 只把抓包提权（会弹一次 UAC），单独一个窗口；cmd /k 让它出错时窗口不要一闪而过
+        r = ctypes.windll.shell32.ShellExecuteW(None, 'runas', 'cmd.exe', '/k set PYTHONUTF8=1&& "%s" %s' % (sys.executable, args), ROOT, 1)
+        if r <= 32: print('没拿到管理员权限（UAC 被取消？），抓包没启动'); return 3
+        for _ in range(40):
+            if os.path.exists(pcap): break
+            time.sleep(0.25)
+        else: print('抓包文件没出现，看弹出的那个窗口里的报错'); return 3
+    cmd = [sys.executable, os.path.join(HERE, 'live_map_v2.py'), '--follow', pcap, '--port', str(a.port)] + (['--uid', str(a.uid)] if a.uid else [])
+    log = open(os.path.join(logd, 'server.log'), 'w', encoding='utf-8')
+    srv = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+    url = 'http://127.0.0.1:%d' % a.port
+    for _ in range(120):
+        if up(a.port) or srv.poll() is not None: break
+        time.sleep(0.5)
+    if srv.poll() is not None: print('地图服务没起来，看 %s' % log.name); return 3
+    webbrowser.open(url)
+    print('已启动：%s\n抓包文件：%s\n服务日志：%s\n按 Ctrl+C 全部停止' % (url, pcap, log.name))
+    try:
+        while srv.poll() is None: time.sleep(1)
+    except KeyboardInterrupt: pass
+    finally:
+        if not a.pcap: open(pcap + '.stop', 'w').close()          # 让提权的抓包脚本自己退出
+        if srv.poll() is None: srv.terminate()
+    print('已停止')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())
