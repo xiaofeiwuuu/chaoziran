@@ -2,12 +2,14 @@
 """Pull com.pi.czrxdfirst external data to local mirror, chunked + resilient."""
 import os, subprocess, sys, time, collections
 
-ADB = "/Users/xiaofeiwu/Library/Android/sdk/platform-tools/adb"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+ADB = (_os.environ.get('ADB') or _sh.which('adb') or _os.path.expanduser('~/Library/Android/sdk/platform-tools/adb'))
 DEV = "/sdcard/Android/data/com.pi.czrxdfirst/files"
-ROOT = "/Users/xiaofeiwu/Documents/my-test/game/game-data/files"
-MAN = "/Users/xiaofeiwu/Documents/my-test/game/manifest_files.txt"
+ROOT = _ROOT + "/game-data/files"
+MAN = _ROOT + "/manifest_files.txt"
 CHUNK = 120 * 1024 * 1024
-LOG = open("/Users/xiaofeiwu/Documents/my-test/game/pull2.log", "a", buffering=1)
+LOG = open(_ROOT + "/pull2.log", "a", buffering=1)
 
 
 def log(*a):

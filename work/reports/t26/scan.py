@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """TASK26 只读扫描：每局布局 + 852 里所有“箱子 / 生成点”相关运行期实体的完整属性历史 -> pickle"""
 import sys, os, pickle, collections
-ROOT = '/Users/xiaofeiwu/Documents/my-test/game'
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '..')).replace('\\', '/')
+ROOT = _ROOT
 sys.path.insert(0, ROOT + '/work/live')
 path, out = sys.argv[1], sys.argv[2]; sys.argv = sys.argv[:1]
 import live_map_v2 as V

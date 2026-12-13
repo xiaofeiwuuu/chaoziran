@@ -3,8 +3,10 @@
 import os, re, math
 from PIL import Image, ImageDraw, ImageFont
 
-SRC = "/Users/xiaofeiwu/Documents/my-test/game/maps/room_tiles"
-OUT = "/Users/xiaofeiwu/Documents/my-test/game/maps"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+SRC = _ROOT + "/maps/room_tiles"
+OUT = _ROOT + "/maps"
 
 FONT_PATH = "/System/Library/Fonts/PingFang.ttc"
 

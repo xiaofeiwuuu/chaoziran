@@ -1,5 +1,7 @@
 """Render full Shudao map from server layout + verify against screenshot.  Run: .venv/bin/python work/claude_map2/render.py"""
-import sys; sys.path.insert(0,'/Users/xiaofeiwu/Documents/my-test/game/work/claude_map2')
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+import sys; sys.path.insert(0,_ROOT + '/work/claude_map2')
 from core import *
 from PIL import Image, ImageDraw, ImageFont
 E=D['KMMNMELFDOI']; R=rooms()

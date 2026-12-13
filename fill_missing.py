@@ -2,11 +2,13 @@
 """Fill in files missing/incomplete vs manifest, by pulling whole dirs into temp and placing them."""
 import os, sys, shutil, subprocess, tempfile, time, collections
 
-ADB = "/Users/xiaofeiwu/Library/Android/sdk/platform-tools/adb"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+ADB = (_os.environ.get('ADB') or _sh.which('adb') or _os.path.expanduser('~/Library/Android/sdk/platform-tools/adb'))
 DEV = "/sdcard/Android/data/com.pi.czrxdfirst/files"
-ROOT = "/Users/xiaofeiwu/Documents/my-test/game/game-data/files"
-MAN = "/Users/xiaofeiwu/Documents/my-test/game/manifest_files.txt"
-LOG = open("/Users/xiaofeiwu/Documents/my-test/game/fill.log", "a", buffering=1)
+ROOT = _ROOT + "/game-data/files"
+MAN = _ROOT + "/manifest_files.txt"
+LOG = open(_ROOT + "/fill.log", "a", buffering=1)
 
 
 def log(*a):

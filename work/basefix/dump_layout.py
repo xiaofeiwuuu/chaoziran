@@ -1,6 +1,8 @@
 """从 pcap 里解出布局包（TCP ZIP），存 raw + 汇总。用法: python dump_layout.py /tmp/live.pcap"""
 import sys, json, collections
-sys.path.insert(0,'/Users/xiaofeiwu/Documents/my-test/game/work/live')
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+sys.path.insert(0,_ROOT + '/work/live')
 import live_map_v2 as V
 got=[]
 V.set_layout=lambda msg: got.append(msg)
@@ -32,10 +34,10 @@ for i,msg in enumerate(got):
     print('81xxxx prefabs',dict(b))
     b=collections.Counter(e['PBNJGHJGPLN'][0] for e in E if 800000<=e['PBNJGHJGPLN'][0]<810000)
     print('80xxxx prefabs',dict(b))
-    json.dump(msg,open('/Users/xiaofeiwu/Documents/my-test/game/work/basefix/layout_%d.json'%i,'w'))
+    json.dump(msg,open(_ROOT + '/work/basefix/layout_%d.json'%i,'w'))
 # raw bytes of the matching zip
 for d in raws:
     try:
         m=V.LP.decode_bytes(d)
-        if m.get('KMMNMELFDOI'): open('/Users/xiaofeiwu/Documents/my-test/game/work/basefix/layout.bin','wb').write(d); break
+        if m.get('KMMNMELFDOI'): open(_ROOT + '/work/basefix/layout.bin','wb').write(d); break
     except Exception: pass

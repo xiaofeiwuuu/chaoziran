@@ -1,6 +1,7 @@
 #!/bin/bash
-export PATH=$PATH:/Users/xiaofeiwu/Library/Android/sdk/platform-tools
-OUT=/Users/xiaofeiwu/Documents/my-test/game/logs/shots
+export PATH=$PATH:${ANDROID_PLATFORM_TOOLS:-$HOME/Library/Android/sdk/platform-tools}
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+OUT=$ROOT/logs/shots
 mkdir -p "$OUT"
 while true; do
   TS=$(date +%H%M%S)

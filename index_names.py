@@ -3,7 +3,9 @@ import os, json, time
 from multiprocessing import Pool
 import UnityPy
 
-ROOT = "/Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+ROOT = _ROOT + "/game-data/files/bundles"
 
 
 def job(p):
@@ -24,7 +26,7 @@ def main():
     with Pool(8) as pool:
         for r in pool.imap_unordered(job, files, chunksize=20):
             idx.update(r)
-    json.dump(idx, open("/Users/xiaofeiwu/Documents/my-test/game/asset_index.json", "w"))
+    json.dump(idx, open(_ROOT + "/asset_index.json", "w"))
     print("names", len(idx), "%.0fs" % (time.time() - t))
 
 

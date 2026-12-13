@@ -1,5 +1,7 @@
 """Tolerant parse of UGC2PrefabConfig -> {id: dict(name, icon, res, size)}"""
-import sys; sys.path.insert(0,'/Users/xiaofeiwu/Documents/my-test/game')
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+import sys; sys.path.insert(0,_ROOT)
 import cfgparse, struct
 def tolerant(b):
     out={}; i=0; n=len(b)
@@ -14,7 +16,7 @@ def tolerant(b):
             out.setdefault(f,[]).append(v)
     except Exception: pass
     return out
-def load(path='/Users/xiaofeiwu/Documents/my-test/game/cfg/config__UGC2PrefabConfig.bin'):
+def load(path=_ROOT + '/cfg/config__UGC2PrefabConfig.bin'):
     b=open(path,'rb').read(); i=0; res={}
     while i+3<=len(b):
         ln=int.from_bytes(b[i:i+3],'big'); i+=3; r=tolerant(b[i:i+ln]); i+=ln

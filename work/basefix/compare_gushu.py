@@ -6,7 +6,9 @@
   截图亮区被底图覆盖的比例（与迷雾无关：截图里亮的地方我们都应该有地面）
 """
 import sys, json, numpy as np, cv2
-ROOT = '/Users/xiaofeiwu/Documents/my-test/game'
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+ROOT = _ROOT
 sys.path.insert(0, ROOT + '/work/live')
 import live_map_v2 as V, basemap as BM, layout_parse as LP, floors as FL
 from core import G

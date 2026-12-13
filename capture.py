@@ -2,9 +2,11 @@
 """Stream logcat to file with reconnect + keyword extraction."""
 import subprocess, time, os, re, sys
 
-ADB = "/Users/xiaofeiwu/Library/Android/sdk/platform-tools/adb"
-OUT = "/Users/xiaofeiwu/Documents/my-test/game/logs/logcat.txt"
-INT = "/Users/xiaofeiwu/Documents/my-test/game/logs/interesting.txt"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+ADB = (_os.environ.get('ADB') or _sh.which('adb') or _os.path.expanduser('~/Library/Android/sdk/platform-tools/adb'))
+OUT = _ROOT + "/logs/logcat.txt"
+INT = _ROOT + "/logs/interesting.txt"
 KW = re.compile(r"(seed|dunge|dungen|room|map|chest|box|蜀道|ShuDao|Generate|layout|tile)", re.I)
 
 def log(msg):

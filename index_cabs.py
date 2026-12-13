@@ -4,7 +4,9 @@ import os, sys, json, time
 from multiprocessing import Pool
 import UnityPy
 
-ROOT = "/Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+ROOT = _ROOT + "/game-data/files/bundles"
 
 
 def walk():
@@ -35,5 +37,5 @@ if __name__ == "__main__":
             idx.update(r)
             if i % 1000 == 0:
                 print(i, len(idx), "%.0fs" % (time.time() - t), flush=True)
-    json.dump(idx, open("/Users/xiaofeiwu/Documents/my-test/game/cab_index.json", "w"))
+    json.dump(idx, open(_ROOT + "/cab_index.json", "w"))
     print("done", len(idx), "%.0fs" % (time.time() - t))

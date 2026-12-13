@@ -4,8 +4,10 @@ import os, re, sys, json
 import UnityPy
 from PIL import Image
 
-ROOT = "/Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data"
-OUT = "/Users/xiaofeiwu/Documents/my-test/game/maps/room_tiles"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+ROOT = _ROOT + "/game-data/files/bundles/data"
+OUT = _ROOT + "/maps/room_tiles"
 
 PAT = re.compile(r"(ui_img_Room|Room_|_Map|Map\d|minimap)", re.I)
 

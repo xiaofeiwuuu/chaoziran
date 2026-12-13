@@ -1,6 +1,8 @@
 """Scan hash-named / apk bundles for container asset names matching patterns."""
 import json,sys,os,re,UnityPy,glob
-ROOT='/Users/xiaofeiwu/Documents/my-test/game/'
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+ROOT=_ROOT + '/'
 ai=json.load(open(ROOT+'asset_index.json'))
 pats=re.compile(sys.argv[1],re.I)
 paths=[v for k,v in ai.items() if '/' not in k]

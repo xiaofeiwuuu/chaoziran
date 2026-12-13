@@ -1,5 +1,7 @@
 import json, numpy as np, cv2, itertools
-ROOT='/Users/xiaofeiwu/Documents/my-test/game/'
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+ROOT=_ROOT + '/'
 s=open(ROOT+'work/capture/layout.json').read()
 D=json.loads(s[s.index('{'):])
 G=12.35

@@ -5,7 +5,9 @@ import UnityPy
 from UnityPy.helpers import TypeTreeHelper  # noqa
 
 INDEX = None
-CAB_INDEX_PATH = "/Users/xiaofeiwu/Documents/my-test/game/cab_index.json"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+CAB_INDEX_PATH = _ROOT + "/cab_index.json"
 
 
 def load_index():

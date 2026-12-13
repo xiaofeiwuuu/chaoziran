@@ -4,9 +4,11 @@ import os, re, json
 from multiprocessing import Pool
 import UnityPy
 
-ROOTS = ["/Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles",
-         "/Users/xiaofeiwu/Documents/my-test/game/game-data/apk_assets/assets/android/data"]
-OUT = "/Users/xiaofeiwu/Documents/my-test/game/maps/map_art"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+ROOTS = [_ROOT + "/game-data/files/bundles",
+         _ROOT + "/game-data/apk_assets/assets/android/data"]
+OUT = _ROOT + "/maps/map_art"
 PAT = re.compile(r"^ui_(shudao|kunlun|jingjue|gushuyiji|liyuan|qllg|yncg)", re.I)
 
 

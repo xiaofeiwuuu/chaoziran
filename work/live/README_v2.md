@@ -2166,3 +2166,9 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - Mac 上验证过的：把 88060 的一段抓包（155621 个包）用 `wincap.pcap_header / pcap_record / keep` 改写成链路类型 101 的文件，回放正常——布局、队伍名单、uid 自动识别（故意给 `--uid 1`）都出来了。
 - **没验证的（只能在 Windows 上试）**：① 原始套接字本身（能不能抓到、丢不丢包、本机发出的包抓不抓得到）；② UAC 提权那一步和 `.stop` 停止；③ PC 端游戏的协议是否和手机端一样（服务器地址、帧格式、是否走别的传输）；④ PC 端如果带反作弊，会不会对抓包程序有反应。
 - 备用路线：装了 Wireshark 的话 `dumpcap -i <网卡> -P -f "udp or tcp" -w x.pcap`（`-P` = 经典 pcap，不能是 pcapng），再 `start_win.py --pcap x.pcap`。
+
+## 2026-12-13 去掉写死的绝对路径
+
+- 起因：准备在别的机器 / 目录跑，发现 30 个 py、4 个 sh 里写死了 `/Users/…/game`。其中 `work/claude_map2/core.py` 被 `live/` import——换目录（包括 Windows）后实时地图会直接读不到贴图。
+- 改法：每个文件在第一处用到的地方前插一行 `_ROOT`（按 `__file__` 和所在层级推，统一成 `/` 分隔），字符串字面量换成 `_ROOT + '/…'`；adb 改成 `$ADB` → PATH → `~/Library/Android/sdk/platform-tools/adb`；shell 用 `$(dirname "$0")` 和 `$HOME`。`maps/prop_render/meta.json` 里 17 处绝对路径改成相对路径（只是记录字段）。
+- 没改：历史文档（任务书、报告）里出现的路径；一次性分析脚本里默认往 `/tmp` 写输出的地方（不在运行链路上，Windows 上要用得另给输出路径）。

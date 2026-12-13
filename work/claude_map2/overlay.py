@@ -1,4 +1,6 @@
-import sys; sys.path.insert(0,'/Users/xiaofeiwu/Documents/my-test/game/work/claude_map2')
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+import sys; sys.path.insert(0,_ROOT + '/work/claude_map2')
 from fit import *
 out=img.copy()
 for r in R:

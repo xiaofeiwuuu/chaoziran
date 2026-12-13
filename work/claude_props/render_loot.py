@@ -1,7 +1,9 @@
 """蜀道入口 loot map: verified room base (work/claude_map2/render.py) + rendered 3D prop markers.
 Run: .venv/bin/python work/claude_props/render_loot.py"""
 import sys, os, json, collections
-sys.path.insert(0, '/Users/xiaofeiwu/Documents/my-test/game/work/claude_map2')
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+sys.path.insert(0, _ROOT + '/work/claude_map2')
 from render import *          # compose, C, W, H, S, E, R, ent, G  (coordinate semantics untouched)
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 PR = ROOT + 'maps/prop_render/'; IC = ROOT + 'maps/prop_icons/'

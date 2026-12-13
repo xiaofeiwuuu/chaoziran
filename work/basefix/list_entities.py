@@ -1,7 +1,9 @@
 import json,sys
-sys.path.insert(0,'/Users/xiaofeiwu/Documents/my-test/game/work/live')
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+sys.path.insert(0,_ROOT + '/work/live')
 import layout_parse as LP
-m=json.load(open('/Users/xiaofeiwu/Documents/my-test/game/work/basefix/layout_0.json'))
+m=json.load(open(_ROOT + '/work/basefix/layout_0.json'))
 lay=LP.extract(m)
 print('rooms',len(lay['rooms']))
 for r in lay['rooms']: print(r)

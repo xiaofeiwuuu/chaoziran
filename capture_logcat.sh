@@ -1,7 +1,8 @@
 #!/bin/bash
 # capture_logcat.sh - keep a logcat stream alive across USB drops
-export PATH=$PATH:/Users/xiaofeiwu/Library/Android/sdk/platform-tools
-OUT="${1:-/Users/xiaofeiwu/Documents/my-test/game/logs/logcat.txt}"
+export PATH=$PATH:${ANDROID_PLATFORM_TOOLS:-$HOME/Library/Android/sdk/platform-tools}
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+OUT="${1:-$ROOT/logs/logcat.txt}"
 mkdir -p "$(dirname "$OUT")"
 while true; do
   if adb shell echo ok >/dev/null 2>&1; then

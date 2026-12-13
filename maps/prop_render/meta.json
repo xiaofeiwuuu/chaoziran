@@ -95,8 +95,8 @@
   "error": "RuntimeError: no renderable mesh parts",
   "log": [
    "root=DG_FloorThorns01Colider transforms=3 roots=1",
-   " renderer fail: FileNotFoundError File unity default resources not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/prop",
-   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 72, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+   " renderer fail: FileNotFoundError File unity default resources not found in game-data/files/bundles/data/scene/inside/prop",
+   "Traceback (most recent call last):\n  File \"work/claude_props/build_props.py\", line 72, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
   ]
  },
  "100025": {
@@ -139,7 +139,7 @@
   "error": "RuntimeError: no renderable mesh parts",
   "log": [
    "root=DG_Doorframe04_MD transforms=1 roots=1",
-   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 72, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+   "Traceback (most recent call last):\n  File \"work/claude_props/build_props.py\", line 72, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
   ]
  },
  "10018": {
@@ -309,7 +309,7 @@
   "ok": false,
   "error": "FileNotFoundError: no bundle named DG_Trashcan01_MD in asset_index",
   "log": [
-   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 69, in <module>\n    if not cands: raise FileNotFoundError(f'no bundle named {res} in asset_index')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: no bundle named DG_Trashcan01_MD in asset_index\n"
+   "Traceback (most recent call last):\n  File \"work/claude_props/build_props.py\", line 69, in <module>\n    if not cands: raise FileNotFoundError(f'no bundle named {res} in asset_index')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: no bundle named DG_Trashcan01_MD in asset_index\n"
   ]
  },
  "10175": {
@@ -362,8 +362,8 @@
   ],
   "coverage": 0.6415292245370371,
   "log": [
-   "  tex _BaseMap fail: FileNotFoundError File cab-40afdb53d95ffe0d9c0a79107887117e not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/s_d8",
-   "  tex _Mix fail: FileNotFoundError File cab-40afdb53d95ffe0d9c0a79107887117e not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/s_d8",
+   "  tex _BaseMap fail: FileNotFoundError File cab-40afdb53d95ffe0d9c0a79107887117e not found in game-data/files/bundles/data/s_d8",
+   "  tex _Mix fail: FileNotFoundError File cab-40afdb53d95ffe0d9c0a79107887117e not found in game-data/files/bundles/data/s_d8",
    " loose mesh Mod_Item_Flashlight_1 v=839 tri=1228 mat=Mat_Item_Flashlight_1 tex=None"
   ]
  },
@@ -573,10 +573,10 @@
   "coverage": 0.903195285467128,
   "log": [
    "root=QS_QKAntiqueCabinet_01A_MD transforms=23 roots=1",
-   "  material fail QS_QKAntiqueCabinet_01A_MD[0]: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   "  material fail QS_QKAntiqueCabinet_01A_MD[0]: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in game-data/files/bundles/data/scene/inside/qingshihuang/items",
    " part QS_QKAntiqueCabinet_01A_MD[0] MeshRenderer v=548 tri=344 size=[2.63, 3.57, 1.45] mat=(none) shader= tex=None col=[0.7, 0.7, 0.7, 1.0] cut=False transp=False",
-   " renderer fail: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
-   " renderer fail: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items"
+   " renderer fail: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   " renderer fail: FileNotFoundError File cab-653ed180b98377a647e667d0030dbb55 not found in game-data/files/bundles/data/scene/inside/qingshihuang/items"
   ]
  },
  "804111": {
@@ -603,9 +603,9 @@
   "coverage": 0.8877681902985075,
   "log": [
    "root=QS_CabinetAModern_MD transforms=23 roots=1",
-   " renderer fail: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
-   " renderer fail: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
-   "  material fail QS_QKModemCabinet_01A_MD[0]: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   " renderer fail: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   " renderer fail: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in game-data/files/bundles/data/scene/inside/qingshihuang/items",
+   "  material fail QS_QKModemCabinet_01A_MD[0]: FileNotFoundError File cab-67055eba21a0a7cc163efd5eb45f1aad not found in game-data/files/bundles/data/scene/inside/qingshihuang/items",
    " part QS_QKModemCabinet_01A_MD[0] MeshRenderer v=530 tri=294 size=[2.56, 3.55, 1.31] mat=(none) shader= tex=None col=[0.7, 0.7, 0.7, 1.0] cut=False transp=False"
   ]
  },
@@ -663,8 +663,8 @@
   "error": "RuntimeError: no renderable mesh parts",
   "log": [
    "root=UGC_Portal transforms=3 roots=1",
-   " renderer fail: FileNotFoundError File unity default resources not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang",
-   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 85, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+   " renderer fail: FileNotFoundError File unity default resources not found in game-data/files/bundles/data/scene/inside/qingshihuang",
+   "Traceback (most recent call last):\n  File \"work/claude_props/build_props.py\", line 85, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
   ]
  },
  "804103": {
@@ -679,8 +679,8 @@
   "error": "RuntimeError: no renderable mesh parts",
   "log": [
    "root=UGC_PortalModern transforms=3 roots=1",
-   " renderer fail: FileNotFoundError File unity default resources not found in /Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene/inside/qingshihuang/modern",
-   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 85, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
+   " renderer fail: FileNotFoundError File unity default resources not found in game-data/files/bundles/data/scene/inside/qingshihuang/modern",
+   "Traceback (most recent call last):\n  File \"work/claude_props/build_props.py\", line 85, in <module>\n    if not parts: raise RuntimeError('no renderable mesh parts')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: no renderable mesh parts\n"
   ]
  },
  "11004": {
@@ -785,7 +785,7 @@
   "ok": false,
   "error": "FileNotFoundError: no bundle named LY_Prop_Cabinet01A_MD in asset_index",
   "log": [
-   "Traceback (most recent call last):\n  File \"/Users/xiaofeiwu/Documents/my-test/game/work/claude_props/build_props.py\", line 82, in <module>\n    if not cands: raise FileNotFoundError(f'no bundle named {res} in asset_index')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: no bundle named LY_Prop_Cabinet01A_MD in asset_index\n"
+   "Traceback (most recent call last):\n  File \"work/claude_props/build_props.py\", line 82, in <module>\n    if not cands: raise FileNotFoundError(f'no bundle named {res} in asset_index')\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: no bundle named LY_Prop_Cabinet01A_MD in asset_index\n"
   ]
  },
  "throne": {

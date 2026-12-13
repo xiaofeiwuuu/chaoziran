@@ -18,8 +18,8 @@ Unity 手游《超自然行动组》（`com.pi.czrxdfirst`，Unity 2022.3.46f1�
 ## 环境与命令
 
 - Python 3.14 venv 在 `.venv/`（UnityPy、pillow、capstone、dnfile、androguard 等已装）。**所有命令都从本目录（项目根）执行**：`.venv/bin/python <脚本>`。
-- adb 在 `/Users/xiaofeiwu/Library/Android/sdk/platform-tools/adb`（不在 PATH 里，脚本内写死）。`./adbx.sh <adb 参数>` 是带断线重连的 adb 包装。
-- 根目录脚本几乎全部**写死了绝对路径** `/Users/xiaofeiwu/Documents/my-test/game/...`，目录搬家会全部失效。
+- adb：脚本按 `$ADB` 环境变量 → PATH 里的 `adb` → `~/Library/Android/sdk/platform-tools/adb` 的顺序找（shell 脚本用 `$ANDROID_PLATFORM_TOOLS`）。`./adbx.sh <adb 参数>` 是带断线重连的 adb 包装。
+- 脚本都按自身位置推项目根（`_ROOT`，2026-12-13 起不再写死绝对路径），目录可以整体搬家；根目录脚本不能单独挪到别的子目录。
 
 阶段 1 的复现顺序（各步产物已存在，一般不需要重跑）：
 

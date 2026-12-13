@@ -4,8 +4,10 @@ import os, sys, json, math, glob, time
 from PIL import Image, ImageDraw
 import render_scene
 
-SCENE = "/Users/xiaofeiwu/Documents/my-test/game/game-data/files/bundles/data/scene"
-OUT = "/Users/xiaofeiwu/Documents/my-test/game/maps/levels"
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)))).replace('\\', '/')
+SCENE = _ROOT + "/game-data/files/bundles/data/scene"
+OUT = _ROOT + "/maps/levels"
 
 
 def render(bundle, out_png, px=1800, margin=0.03):

@@ -1,7 +1,9 @@
 """maps/prop_render_sheet.png: enlarged overview of every prop render (top + oblique) with Chinese names."""
 import json, os
 from PIL import Image, ImageDraw, ImageFont
-ROOT = '/Users/xiaofeiwu/Documents/my-test/game/'; PR = ROOT + 'maps/prop_render/'; IC = ROOT + 'maps/prop_icons/'
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+ROOT = _ROOT + '/'; PR = ROOT + 'maps/prop_render/'; IC = ROOT + 'maps/prop_icons/'
 M = json.load(open(PR + 'meta.json'))
 def font(n): return ImageFont.truetype('/System/Library/Fonts/STHeiti Medium.ttc', n)
 ORDER = [10145, 100025, 10170, 800141, 10166, 10092, 10090, 10091, 10018, 10017, 10001, 10175, 10177, 10023, 10171, 10100, 10086]

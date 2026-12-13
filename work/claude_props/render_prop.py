@@ -4,7 +4,9 @@ top view: image right = local +x, image up = local +z (looking down -y), so it c
 """
 import sys, os, json, math
 import numpy as np
-ROOT = '/Users/xiaofeiwu/Documents/my-test/game/'
+import os as _os, shutil as _sh
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..')).replace('\\', '/')
+ROOT = _ROOT + '/'
 sys.path.insert(0, ROOT)
 import UnityPy
 from UnityPy.helpers.MeshHelper import MeshHandler
