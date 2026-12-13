@@ -911,9 +911,34 @@ def set_layout(msg, raw=None, src='live'):
 FLOWS = NC.UdpFlows()
 def udp_payload(key, pay):
     """任意 UDP 包 -> 完整的 cmd 852 消息体（不是则 None）。不按端口过滤：对局服端口每局都变。"""
+    if pay[14:19] == _UID_MAGIC and pay[1] & 0x1f == 4: _own_uid(pay)
     body = FLOWS.payload(key, pay)
     if not body or body[:4] != b'\x00\x03\x03\x54': return None
     return body
+
+# ---------------------------------------------------------------- 自己的 uid：从手机上行包里认，不用手填
+# 进对局后约 2.6 秒，手机会发一条上行 cmd 2054：protobuf 字段 1 = 自己的 uid（3 份抓包 59 局里 58 局各一条，
+# 全部来自手机、全部是同一个 uid）。上行帧头比下行多 4 字节，所以载荷在偏移 14。
+# 游戏里显示的“工号”是另一套编号，和这个内部 uid 不是一个数，所以不能让人照着游戏界面填。
+_UID_MAGIC = b'\x00\x03\x08\x06\x08'
+UID_FILE = CACHE + '/my_uid.txt'
+def _own_uid(pay):
+    global UID
+    v = 0; sh = 0
+    for c in pay[19:29]:
+        v |= (c & 0x7f) << sh; sh += 7
+        if not c & 0x80: break
+    else: return
+    if not 10000 <= v < 1 << 40 or v == UID: return
+    with LOCK:
+        print('[uid] 从上行包认出自己的 uid=%d（原来是 %s）' % (v, UID), flush=True)
+        UID = v; GAME.my_rid = None
+    if STAT['mode'] == 'follow' and not HIST['child_mode']:      # 只有实时跟读才记下来；回放别人的旧抓包不改
+        try: open(UID_FILE, 'w').write(str(v))
+        except OSError: pass
+def saved_uid():
+    try: return int(open(UID_FILE).read().strip())
+    except (OSError, ValueError): return None
 
 # ---------------------------------------------------------------- cmd 852 -> 状态
 def _vals(a):
@@ -1759,7 +1784,7 @@ def main():
     ap = argparse.ArgumentParser(description='实时地图 v2（客户端渲染 + SSE）')
     ap.add_argument('--follow', help='正在写入的 pcap（tcpdump -U -w）')
     ap.add_argument('--replay', help='回放已有 pcap')
-    ap.add_argument('--uid', type=int, default=27042035)
+    ap.add_argument('--uid', type=int, default=None, help='自己的内部 uid（不是游戏里显示的工号）。一般不用给：会从手机上行包里自动认出来并记住')
     ap.add_argument('--port', type=int, default=8878)
     ap.add_argument('--pace', type=float, default=1.0, help='回放倍速；0 = 不等待一口气放完')
     ap.add_argument('--from', dest='from_', default=None, help='回放起点 HH:MM:SS，或抓包时间戳（秒）')
@@ -1781,7 +1806,7 @@ def main():
         except ValueError: print('--inject 格式应为 PID@X,Y,Z：%s' % spec); return 2
     src = a.follow or a.replay
     if not src: print('需要 --follow 或 --replay'); return 2
-    UID = a.uid
+    UID = a.uid or saved_uid() or UID
     FOG_OPT['r'] = max(1.0, a.fog_r); FOG_OPT['room'] = a.fog_room
     STAT['mode'] = 'replay' if a.replay else 'follow'; STAT['src'] = src
     HIST['seek'] = a.seek; HIST['child_mode'] = a.child is not None; HIST['title'] = a.child or ''

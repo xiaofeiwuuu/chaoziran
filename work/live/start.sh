@@ -9,7 +9,6 @@
 # 管理员密码只在第一次启动时输一次：那一次会装一条免密规则（/etc/sudoers.d/livemap-tcpdump），只放行
 # /usr/local/sbin/livemap-tcpdump 这一个 root 所有的小脚本（参数写死：只能往本项目 logs/pcap/ 里抓 udp/tcp，抓包进程降权成自己）。
 #   work/live/start.sh --forget   撤销免密规则（要输一次密码）
-UID_GAME=27042035
 PORT=8878
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PY="$ROOT/.venv/bin/python"
@@ -65,7 +64,7 @@ restart_srv() {                  # 只重启地图服务（改了代码之后用
   f="$(cap_file)"; [ -z "$f" ] && { say "抓包没在跑，直接启动：$0"; return 1; }
   p=$(srv_pid); [ -n "$p" ] && kill "$p" 2>/dev/null; sleep 1
   cd "$ROOT" || return 1
-  nohup "$PY" work/live/live_map_v2.py --follow "$f" --uid $UID_GAME --port $PORT > "$LOGD/server.log" 2>&1 &
+  nohup "$PY" work/live/live_map_v2.py --follow "$f" --port $PORT > "$LOGD/server.log" 2>&1 &
   for _ in $(seq 1 60); do curl -s -o /dev/null "$URL/state" && break; sleep 0.5; done
   curl -s -o /dev/null "$URL/state" && say "已重启服务 $URL（抓包没动：$f）" || { say "服务没起来，看 $LOGD/server.log"; return 1; }
 }
@@ -115,7 +114,7 @@ echo "$PCAP" > "$RUN"
 
 # ---- 地图服务
 cd "$ROOT" || exit 1
-nohup "$PY" work/live/live_map_v2.py --follow "$PCAP" --uid $UID_GAME --port $PORT > "$LOGD/server.log" 2>&1 &
+nohup "$PY" work/live/live_map_v2.py --follow "$PCAP" --port $PORT > "$LOGD/server.log" 2>&1 &
 for _ in $(seq 1 60); do curl -s -o /dev/null "$URL/state" && break; sleep 0.5; done
 if curl -s -o /dev/null "$URL/state"; then say "已启动 $URL  抓包 $PCAP"; [ -n "$NO_GUI" ] || open "$URL"
 else dlg "地图服务没起来，看 $LOGD/server.log"; exit 4; fi
