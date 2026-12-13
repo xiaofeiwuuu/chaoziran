@@ -64,6 +64,6 @@ python3 pull2.py && python3 fill_missing.py      # 按 manifest_files.txt 分块
 ## 操作注意
 
 - 不要对 `game-data/`、`logs/`、`cfg/` 做全量 grep / 递归读取：体量大且多为二进制。根目录的 `manifest_files.txt`、`_manifest2.txt`、`asset_index.json`、`cab_index.json` 都是 MB 级文本，用 grep 定位、不要整读。
-- 根目录的 `*.log`、`fill*.py`、`pull*.py`/`pull_game.sh`、`repair_nesting.py` 是当时拉取数据的过程产物，不是需要维护的代码。
+- 根目录的 `pull2.py`、`fill_missing.py` 是当时拉取数据的一次性脚本，只在游戏更新后需要重新拉取时才用。
 - `capture.py` / `capture_logcat.sh` / `capture_shots.sh` 是死循环采集器（logcat、每 3 秒截屏到 `logs/shots/`），只在需要时后台起，用完要停。
 - 既有约定：实时地图只解析 `--uid` 指定的自己，不解析其他玩家坐标。

@@ -12,7 +12,7 @@ Unity 手游《超自然行动组》（`com.pi.czrxdfirst`，IL2CPP + HybridCLR 
 
 - **项目根是上一级目录**（`../`，即 `game/`），不是本目录。所有命令都从根目录执行：`.venv/bin/python work/<dir>/<script>.py`。
 - 脚本通过 `ROOT = <脚本>/../..` 找根，再读 `ROOT/cfg/`（游戏配置表）、`ROOT/maps/room_tiles/`（小地图贴图）、`ROOT/logs/`（截图、pcap）、`ROOT/game-data/`（APK 与 AssetBundle）。
-- 模块之间靠 `sys.path.insert` 互相引用（`work/proto`、`work/claude_map2`、`work/live`），不是包。少数老脚本（`live/live_map.py`、`live/replay_map.py`，都是 v1 遗留）写死了绝对路径 `/Users/xiaofeiwu/Documents/my-test/game/work/...`。
+- 模块之间靠 `sys.path.insert` 互相引用（`work/proto`、`work/claude_map2`、`work/live`），不是包。
 - 默认抓包文件是 `/tmp/live.pcap`，多处脚本和文档都按这个路径写。`/tmp` 重启会清：值得留的抓包归档到 `logs/pcap/<日期>_<说明>.pcap`（`state_regress.py` 默认回放这个目录）。
 
 ## 常用命令（在项目根执行）
@@ -55,7 +55,7 @@ open http://127.0.0.1:8878
 .venv/bin/python work/basefix/compare_gushu.py [--fit]
 ```
 
-前端截图验证：`--headless --screenshot` 在页面加载完就截，等不到 SSE 数据；`--virtual-time-budget` 会被 SSE 长连接挂住。要用 CDP 脚本（`work/stairs/cdp.mjs`、`work/live/t18/*.mjs`，Node 22 自带 WebSocket 连 `--remote-debugging-port`）。
+前端截图验证：`--headless --screenshot` 在页面加载完就截，等不到 SSE 数据；`--virtual-time-budget` 会被 SSE 长连接挂住。要用 CDP 脚本（`work/stairs/cdp.mjs`，Node 22 自带 WebSocket 连 `--remote-debugging-port`）。
 
 ## 架构
 
@@ -96,8 +96,8 @@ tcpdump pcap ──► live_map_v2.py ──SSE(JSON)──► live_map_v2.html�
 ### 其余目录
 
 - 前期逆向证据链（各有 `REPORT.md` + `evidence.txt`，结论汇总在 `FINAL_REPORT.md`）：`il2cpp/`、`dumper/`（元数据解密）、`native/`（libjelib 协议）、`dll/`（热更 DLL，`dlib.py` + `cache/*.pkl`）、`scene/`（布局实例化调用链）、`proto/`（schema 与解码器）、`capture/`（抓包脚本与样本）。
-- `claude_map2/core.py`：早期渲染核心，`CELLS` / `tile_to_world` 仍被 `live/` import（`basemap` 用 `RD.adopt` 原地更新 `core.CELLS`）。`claude_map/`、`claude_props/`、`map_parse/` 是更早的一次性产物。
-- `claude/TASK*.md` + `out*.log`：历次任务书与输出，是需求历史的唯一记录；`live/t17|t18|t23|t24/`、`*.bak` 是对应任务的一次性补丁/截图脚本，不是活代码。
+- `claude_map2/core.py`：早期渲染核心，`CELLS` / `tile_to_world` 仍被 `live/` import（`basemap` 用 `RD.adopt` 原地更新 `core.CELLS`）。`claude_props/` 是更早的一次性产物（`roomdb/render_endroom.py` 还在用它的 `render_prop`）。
+- `claude/TASK*.md` + `out*.log`：历次任务书与输出，是需求历史的唯一记录。任务书里提到的 `live/t17|t18|t23|t24|t25/`、`*.bak`、v1 的 `live_map.py` / `replay_map.py` 已在 2026-12-13 清理掉，要看去 git 历史里找。
 - `layouts/`：已提取的各地图布局样本（回归与新地图核对的输入）。
 
 ## 工作约定（来自现有文档的做法）
