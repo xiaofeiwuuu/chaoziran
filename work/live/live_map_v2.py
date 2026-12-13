@@ -130,6 +130,8 @@ class Game:
         self.trail = []               # [[x,z,w], ...]，None = 断开（传送/换层）
         self.pending = []             # 尚未推送的轨迹点
         self.my_rid = None
+        self.mates = {}               # 队友（只限大厅队伍名单里的人）：运行期 id -> {u, x, y, z, f, w}
+        self.mates_dirty = False
         self.my_floor = None          # 自己所在楼层下标（多层关卡；带迟滞）
         self.my_comp = None           # 自己所在的连通分区号（多层关卡；离开楼面时保持上一次的）
         self.mv = {}                  # 运行期实体 id -> {lid,x,y,z,val,holder,cab}
@@ -1011,12 +1013,14 @@ def _apply_game(g, attrs):
             if v != g.mapev: g.mapev = v; g.nuo_dirty = True; print('[event] MapEvents %s' % v, flush=True)
 
 def _apply_actor(g, rid, lid, attrs, ts, now_ms):
-    """玩家实体。背包所有玩家都记（傩面在谁包里）；坐标 / 朝向只处理 --uid 对应的自己，不做其他玩家"""
+    """玩家实体。背包所有玩家都记（傩面在谁包里）；坐标：自己全处理，大厅队伍名单（PARTY）里的队友只记位置，其余玩家不解析"""
     for a in attrs:
         if first(a, F_AID) == A_BAG:
             b = _bag_rids(a)
             if b != g.bags.get(rid): g.bags[rid] = b; g.nuo_dirty = True
-    if lid != UID: return
+    if lid != UID:
+        if lid in PARTY: _mate_pos(g, rid, lid, attrs, now_ms)
+        return
     g.my_rid = rid
     for a in attrs:
         k = first(a, F_AID)
@@ -1218,6 +1222,7 @@ def _box_state(g, rid, m, v, ts):
 
 def _apply_gone(g, rid, ts):
     """服务器把一个运行期实体移除了"""
+    if g.mates.pop(rid, None): g.mates_dirty = True
     m = g.mv.pop(rid, None)
     if m is None: return
     g.items_dirty = True
@@ -1320,6 +1325,48 @@ def _own_comp(g, x, y, z):
     if g.my_comp and g.my_comp[0] != f: g.my_comp = None
     if g.pos is not None: g.pos['c'] = g.my_comp[1] if g.my_comp else None
 
+# ---------------------------------------------------------------- 队友位置（只限自己大厅队伍里的人）
+# 名单来源：大厅 TCP 连接上服务器推的一条小消息（3 字节长度 + 30 00 04 00 4f + 若干 {1: uid}），内容只有 uid。
+# 3 份抓包 156 条推送，人数 1 或 2；59 局里 35 局对局内玩家 == 名单（两人组队打两人局），22 局是 4 人局、名单外另有 2~3 个
+# 匹配来的路人。名单外的玩家一律不解析坐标：既是原来的约定，也保证万一有对抗模式时不会把对手画出来。
+PARTY = set()
+_PARTY_MAGIC = b'\x30\x00\x04\x00\x4f'
+def party_scan(pay):
+    """一个 TCP 段 -> 发现队伍名单推送就更新 PARTY"""
+    i = pay.find(_PARTY_MAGIC)
+    if i < 3: return
+    end = i - 3 + int.from_bytes(pay[i - 3:i], 'big'); j = i + 5; out = set()
+    if end > len(pay) or end - j > 200: return
+    while j < end:
+        if pay[j] != 0x0a or j + 2 > end: return
+        sub = pay[j + 2:j + 2 + pay[j + 1]]; j += 2 + pay[j + 1]
+        if len(sub) < 2 or sub[0] != 0x08: return
+        v = 0; sh = 0
+        for c in sub[1:]:
+            v |= (c & 0x7f) << sh; sh += 7
+            if not c & 0x80: break
+        out.add(v)
+    if j != end or not out or out == PARTY: return
+    with LOCK:
+        PARTY.clear(); PARTY.update(out)
+        for rid in [r for r, m in GAME.mates.items() if m['u'] not in PARTY]: del GAME.mates[rid]; GAME.mates_dirty = True
+    print('[party] 队伍名单更新：%d 人' % len(out), flush=True)
+
+def _mate_pos(g, rid, lid, attrs, now_ms):
+    for a in attrs:
+        if first(a, F_AID) != A_POS: continue
+        p = _xyz(a, 1000)
+        if not p: continue
+        m = g.mates.get(rid) or {'u': lid, 'f': None}
+        m.update(x=round(p[0], 2), y=round(p[1], 2), z=round(p[2], 2), w=round(now_ms, 1))
+        if g.floors: m['f'] = FL.floor_at(g.floors, p[0], p[1], p[2], m['f'])
+        g.mates[rid] = m; g.mates_dirty = True
+
+def mates_snapshot(g):
+    """给页面的队友列表：不带 uid，只带序号（按 uid 排，局内稳定）"""
+    order = {u: i + 1 for i, u in enumerate(sorted(u for u in PARTY if u != UID))}
+    return [{'i': order.get(m['u'], 0), 'x': m['x'], 'z': m['z'], 'f': m['f'], 'w': m['w']} for m in g.mates.values() if m['u'] in order]
+
 def _own_pos(g, x, y, z, ts, now_ms):
     brk = False
     if g.pos is not None:
@@ -1415,7 +1462,7 @@ def hello_snapshot():
     with LOCK:
         g = GAME
         return {'layout': g.layout, 'pos': g.pos, 'trail': g.trail[-3000:], 'items': items_snapshot(g),
-                'chest': chest_snapshot(g), 'nuo': nuo_snapshot(g), 'stat': stat_snapshot(g), 'fog': g.fog.snapshot() if g.fog else None}
+                'chest': chest_snapshot(g), 'nuo': nuo_snapshot(g), 'mates': mates_snapshot(g), 'stat': stat_snapshot(g), 'fog': g.fog.snapshot() if g.fog else None}
 
 def pump():
     """30Hz 合并推送：坐标立即发（最多延迟 33ms），物品/宝箱变化限 5Hz，状态 1Hz"""
@@ -1427,6 +1474,7 @@ def pump():
             NET['pump_fail'] += 1
             if NET['pump_fail'] in DECODE_WARN_AT: print('[pump] 第 %d 次推送失败: %r' % (NET['pump_fail'], e), flush=True); traceback.print_exc()
 
+_MATES_AT = [0.0]
 def _pump_once(last_items, last_stat, last_fog, last_chest):
     if True:
         now = time.time(); evs = []
@@ -1440,6 +1488,8 @@ def _pump_once(last_items, last_stat, last_fog, last_chest):
                 last_chest = now
                 if g.chest_dirty: evs.append(('chest', chest_snapshot(g))); g.chest_dirty = False
                 if g.nuo_dirty: evs.append(('nuo', nuo_snapshot(g))); g.nuo_dirty = False
+            if g.mates_dirty and now - _MATES_AT[0] > 0.2:
+                _MATES_AT[0] = now; evs.append(('mates', mates_snapshot(g))); g.mates_dirty = False
             if g.fog and g.fog.dirty and now - last_fog > 0.2:      # 迷雾：只发变化的矩形，限 5Hz
                 last_fog = now; evs.append(('fog', {'ver': g.layout_ver, 'p': g.fog.patches()}))
             if now - last_stat > 1.0:
@@ -1620,6 +1670,7 @@ def feed(path, replay, pace, from_hms, loop, until_hms=None):
             if not r: continue
             proto, key, seq, pay = r
             if proto == 'tcp':                       # 布局 ZIP 不受 --from 影响，保证能拿到底图
+                if len(pay) < 300 and _PARTY_MAGIC in pay: party_scan(pay)
                 TCPW.feed(key, seq, pay); continue
             if from_ts and ts < from_ts: continue
             if until_ts and ts > until_ts: break     # --until：回放到这一刻停住（状态保留，方便对着某个瞬间看 / 截图）

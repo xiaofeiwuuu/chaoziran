@@ -604,6 +604,7 @@ let items = [], opened = new Set(), autoOpened = new Set(), dug = new Set();
 let trail = [];               // [x,z,w] | null
 let samples = [];             // 插值用 {w,x,z}
 let pos = null, heading = null;
+let mates = [];              // 队友位置（服务端只发大厅队伍名单里的人）：[{i, x, z, f, w}]
 let clockOff = null;          // performance.now() - 服务器墙钟(ms) 的最小值 ≈ 时钟差
 let stat = null, statAt = 0, connected = false;
 // 物品只按颜色分三段（地图标记 / 图例 / 筛选 / 右侧列表同一套）：v < 3000 白(lv0)，3000 ≤ v ≤ 15000 紫(lv1)，v > 15000 金(lv2)
@@ -1788,7 +1789,7 @@ function makeDemo() {
   demoItems = [2999, 3000, 15000, 15001, 20000, 150000].map((v, i) => (
     {id: 'demo' + i, n: '演示', v, x: cx + (i - 2.5) * step, z: cz, st: 0, demo: true}));
 }
-function reset() { hotPin = hotHover = null; HOT = []; hotSig = ''; itRoute = null; nextAt = -1e9; DYN = {balls: [], dopen: [], cab: [], mimic: []}; cabOpen = new Set(); doorOpen = new Set(); trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; PC = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
+function reset() { mates = []; hotPin = hotHover = null; HOT = []; hotSig = ''; itRoute = null; nextAt = -1e9; DYN = {balls: [], dopen: [], cab: [], mimic: []}; cabOpen = new Set(); doorOpen = new Set(); trail = []; samples = []; pos = null; heading = null; items = []; opened = new Set(); dug = new Set(); hid = new Set(); parked = new Set(); real = null; byCount = new Set(); none = new Set(); RN = {}; GUESS = {}; PN = {}; PC = {}; boxTot = boxPend = null; NUO = null; nuoFull = false; clockOff = null; myFloor = null; manualUntil = 0; fogL = {}; exploredCache.clear(); flash = null; renderFloors(); renderLoot(); }
 
 function connect() {
   const es = new EventSource('/events');
@@ -1800,7 +1801,7 @@ function connect() {
     // 历史轨迹的时间戳是旧的，不参与时钟估计
     trail = d.trail || []; pos = d.pos; heading = pos ? pos.hd : null;
     if (pos) samples = [{w: pos.w, x: pos.x, z: pos.z}];
-    setItems(d.items || []); setChest(d.chest); setNuo(d.nuo); setStat(d.stat); applyFog(d.fog);
+    setItems(d.items || []); setChest(d.chest); setNuo(d.nuo); setStat(d.stat); applyFog(d.fog); mates = d.mates || [];
     if (d.stat) clockOff = performance.now() - d.stat.now;
   });
   on('layout', setLayout);
@@ -1812,6 +1813,7 @@ function connect() {
   });
   on('pos', d => { for (const pt of d.pts) addPoint(pt); pos = d.p; if (pos && pos.hd != null) heading = pos.hd; if (pos) setMyFloor(pos.f); });
   on('items', setItems);
+  on('mates', d => { mates = d || []; });
   on('chest', setChest);
   on('nuo', setNuo);
   on('fog', d => applyFog(d.p, d.ver));
@@ -2354,6 +2356,22 @@ function drawLayer0(ts, me) {
     if (!box) { if (!l.must) continue; box = least ? least.b : {x: l.sx - w / 2, y: l.sy + d, w, h, cx: l.sx}; }
     obs.push(box); label(l.txt, box.cx, box.y, l.col, l.size, l.bold);
   }
+  // 队友：蓝点 + “队友 35m”；不在正在看的这层 -> 虚线圈 + 所在楼层（总览里只画在队友所在的那层）
+  for (const m of mates) {
+    const other = multi() && m.f != null && m.f !== viewFloor;
+    if (OV && other) continue;
+    const [sx, sy] = w2s(m.x, m.z), col = '#4db8ff', nm = mates.length > 1 ? '队友' + m.i : '队友';
+    if (other) {
+      ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.globalAlpha = 0.9;
+      ctx.beginPath(); ctx.arc(sx, sy, 10, 0, 6.283); ctx.stroke(); ctx.restore();
+      label(`${nm}在 ${flLabel(m.f)} ${m.f < viewFloor ? '↑' : '↓'}`, sx, sy + 14, col, 12, true);
+      continue;
+    }
+    ctx.fillStyle = col; ctx.strokeStyle = '#04243d'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(sx, sy, 7, 0, 6.283); ctx.fill(); ctx.stroke();
+    const same = me && (!multi() || m.f === myFloor);
+    label(nm + (same ? ' ' + Math.round(Math.hypot(m.x - me.x, m.z - me.z)) + 'm' : ''), sx, sy + 12, col, 12, true);
+  }
   // 自己（总览里只画在我所在的那一层）
   if (me && !(OV && myFloor !== viewFloor)) {
     const [sx, sy] = w2s(me.x, me.z);
@@ -2629,6 +2647,11 @@ function drawMini(ts, me) {
   }
   g.restore();
   g.strokeStyle = '#606b80'; g.lineWidth = 2; g.beginPath(); g.arc(R, R, R - 2, 0, 6.2832); g.stroke();
+  for (const m of mates) {          // 小地图：同层的队友画蓝点，超出范围贴在圆边上
+    if (multi() && m.f !== myFloor) continue;
+    const p = P(m.x, m.z), dx = p[0] - R, dy = p[1] - R, len = Math.hypot(dx, dy) || 1, lim = R - 7, q = len > lim ? [R + dx / len * lim, R + dy / len * lim] : p;
+    g.fillStyle = '#4db8ff'; g.strokeStyle = '#04243d'; g.lineWidth = 1.5; g.beginPath(); g.arc(q[0], q[1], len > lim ? 4 : 5, 0, 6.2832); g.fill(); g.stroke();
+  }
   if (rim) {
     const {x, y, ux, uy, col} = rim, s = 9;
     g.fillStyle = col; g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 1.5; g.beginPath();
