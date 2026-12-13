@@ -97,6 +97,7 @@ if [ -z "$PCAP" ]; then
   if [ -z "$IF" ]; then dlg "没找到热点接口。先在 系统设置 → 通用 → 共享 里打开“互联网共享”，手机连上这台 Mac 的热点，再点一次。"; exit 2; fi
   PCAP="$ROOT/logs/pcap/$(date +%Y-%m-%d_%H%M).pcap"
   if wrap_ok; then               # 已经装过免密规则：不弹密码
+    rm -f "$LOGD/tcpdump.log"      # 第一次启动时这个文件是 root 建的，自己写不进去（重定向失败 = 抓包根本没起）；目录是自己的，删得掉
     sudo -n "$WRAP" "$IF" "$(basename "$PCAP")" > "$LOGD/tcpdump.log" 2>&1 &
   else                           # 第一次（或项目搬了家）：输一次密码，装规则 + 起抓包
     CMD="/usr/sbin/tcpdump -i $IF -U -Z $(id -un) -w '$PCAP' 'udp or tcp' > '$LOGD/tcpdump.log' 2>&1 &"

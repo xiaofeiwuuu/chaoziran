@@ -2172,3 +2172,10 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - 起因：准备在别的机器 / 目录跑，发现 30 个 py、4 个 sh 里写死了 `/Users/…/game`。其中 `work/claude_map2/core.py` 被 `live/` import——换目录（包括 Windows）后实时地图会直接读不到贴图。
 - 改法：每个文件在第一处用到的地方前插一行 `_ROOT`（按 `__file__` 和所在层级推，统一成 `/` 分隔），字符串字面量换成 `_ROOT + '/…'`；adb 改成 `$ADB` → PATH → `~/Library/Android/sdk/platform-tools/adb`；shell 用 `$(dirname "$0")` 和 `$HOME`。`maps/prop_render/meta.json` 里 17 处绝对路径改成相对路径（只是记录字段）。
 - 没改：历史文档（任务书、报告）里出现的路径；一次性分析脚本里默认往 `/tmp` 写输出的地方（不在运行链路上，Windows 上要用得另给输出路径）。
+
+## 2026-12-13 实时地图.app 点了没反应：抓包日志文件是 root 的
+
+- 现象：点 app 后抓包和服务都没起，`logs/live/start.log` 末尾是 `start.sh: line 100: …/tcpdump.log: Permission denied`。
+- 根因：第一次启动（输密码那次）`tcpdump.log` 是在 `sudo sh -c` 里建的，属主 root。之后走免密规则时，重定向是用自己的身份做的，写不进这个文件 → 整条命令没执行，抓包没起。12-12 那次抓包一直跑到今天才停，所以这是装免密规则以来第一次走到这条路径。
+- 改：免密路径起抓包前先 `rm -f` 这个日志（目录是自己的，root 的文件也删得掉）。
+- 验证：`start.sh` 启动成功，抓包写 `2026-12-13_2155.pcap`，日志文件属主变成自己。
