@@ -176,6 +176,9 @@ body.noLoot #loot>h4{flex-direction:column;height:auto;padding:8px 0;gap:6px;jus
 /* 小窗精简版（?mini=1，webwin.py 用）：只留地图，顶栏、两侧栏、快捷键表都不要；鼠标移上去才露出缩放 / 跟随那几个按钮 */
 .mini #top,.mini #left,.mini #right,.mini #keys,.mini #b-full,.mini #b-hist{display:none!important}
 .mini #laywarn{top:6px;max-width:92vw;padding:4px 10px;font-size:12px!important}.mini #laywarn small{display:none}
+/* 半透明小窗（?glass=70，webwin.py --alpha 70）：页面背景透明，整张地图画布按 --glass 的不透明度显示（能透过它看到后面的游戏画面） */
+html.glass,html.glass body{background:transparent!important}
+html.glass #cv{opacity:var(--glass,.7)}
 .mini #btns{opacity:0;transition:opacity .15s}.mini:hover #btns{opacity:1}
 #btns{position:fixed;right:var(--gap);bottom:var(--gap);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:3;
   max-width:calc(100vw - var(--lw) - var(--gap)*3)}
@@ -3168,6 +3171,7 @@ addEventListener('keydown', e => {
 // ?view=all 进页面就是全层总览（默认单层；不记到 localStorage）
 const QS = new URLSearchParams(location.search), DEMO = !!QS.get('demo');
 const MINI = QS.has('mini'); if (MINI) document.documentElement.classList.add('mini');
+{ const g = +QS.get('glass'); if (g >= 20 && g < 100) { document.documentElement.classList.add('glass'); document.documentElement.style.setProperty('--glass', g / 100); } }
 if (MINI) addEventListener('load', () => setTimeout(() => { if (!follow) $('b-follow').click(); }, 1500));      // 小窗默认镜头跟随自己
 WANT_OV = ['all', 'ov', '1'].includes(QS.get('view'));
 resize();

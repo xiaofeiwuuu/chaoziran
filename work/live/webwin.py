@@ -3,6 +3,7 @@
 
     python work\\live\\webwin.py                              默认 460x420，右上角
     python work\\live\\webwin.py --size 600x500 --pos 20,20
+    python work\\live\\webwin.py --alpha 70                    半透明（20-99）：整个地图按 70% 不透明度显示，能透过它看到后面
     python work\\live\\webwin.py --selftest 6                 开 6 秒后自己关，打印页面有没有加载出来
 需要 pywebview（pip install pywebview；Windows 上用系统自带的 WebView2）。装不上时启动器会退回 miniwin.py（自己画的简版）。
 窗口是本程序自己建的，置顶是建窗口时的属性，不去找别的程序的窗口。不注入游戏、不画进游戏画面、不做鼠标穿透。
@@ -12,7 +13,7 @@ import argparse, sys, threading, time
 def main():
     ap = argparse.ArgumentParser(description='置顶小窗（内嵌地图页）')
     ap.add_argument('--url', default='http://127.0.0.1:8878'); ap.add_argument('--size', default='460x420'); ap.add_argument('--pos')
-    ap.add_argument('--selftest', type=float, default=0)
+    ap.add_argument('--selftest', type=float, default=0); ap.add_argument('--alpha', type=int, default=100)
     a = ap.parse_args()
     try: import webview
     except ImportError as e: print('没装 pywebview（%s）' % e); return 2
@@ -21,7 +22,9 @@ def main():
     else:
         try: x, y = webview.screens[0].width - w - 16, 16              # 默认贴主屏右上角
         except Exception: x = y = None
-    win = webview.create_window('wuuuyou', a.url.rstrip('/') + '/?mini=1&single=1', width=w, height=h, x=x, y=y, on_top=True, resizable=True, min_size=(220, 180), background_color='#2b303b')
+    glass = 20 <= a.alpha < 100                                         # 半透明：窗口背景透明 + 页面把地图画布按这个不透明度显示
+    win = webview.create_window('wuuuyou', a.url.rstrip('/') + '/?mini=1&single=1' + ('&glass=%d' % a.alpha if glass else ''), width=w, height=h, x=x, y=y,
+                                on_top=True, resizable=True, min_size=(220, 180), background_color='#2b303b', transparent=glass)
     def selftest():
         time.sleep(a.selftest)
         try: r = win.evaluate_js("JSON.stringify([document.title, document.documentElement.className, !!document.getElementById('cv'), innerWidth, innerHeight, document.getElementById('conn').style.display])")

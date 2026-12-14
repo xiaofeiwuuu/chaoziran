@@ -2240,3 +2240,11 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - `start_win.py` 的顺序：webwin（要 pywebview）→ miniwin（只要 tkinter）→ 浏览器。pywebview 不放进 `requirements-live.txt`：它在 Windows 上依赖 pythonnet，Python 版本太新时可能装不上，会连累 numpy 等一起装失败。
 - **验证**（Mac）：`webwin.py --selftest 6` → `置顶 True  页面 ["wuuuyou","mini",true,460,392,"none"]`；无头 Chrome 以 460x420 截 `/?mini=1&single=1`：单层、跟随生效、地图和图标正常。
 - **未验证**：Windows 上的 WebView2 后端和 pythonnet 安装。
+
+### 同日八补：小窗半透明（webwin.py --alpha）
+
+- 用户确认 webwin 小窗在 Windows 上可用，要求半透明。
+- 做法：`--alpha N`（20-99）→ pywebview 建窗时 `transparent=True`（Windows 上是 WebView2 的透明背景）+ 页面 `?glass=N`：`html / body` 背景透明，`#cv` 画布按 N% 不透明度显示。整张地图统一半透明。
+- 试过"没有地图的地方全透明、地图不透明"：把每帧开头的底色填充换成 `clearRect` 后，画布上仍然没有一个透明像素（后面还有别的整屏绘制），没继续追，已撤回。
+- **验证**（Mac）：`webwin.py --alpha 70 --selftest 6` → `置顶 True  页面 ["wuuuyou","mini glass",…]`；无头 Chrome 下 `body` 背景 `rgba(0,0,0,0)`、`#cv` opacity 0.7。
+- **未验证**：Windows 上透明窗口的实际效果（pywebview 源码里这段自己注释是 hack）。没做鼠标穿透。

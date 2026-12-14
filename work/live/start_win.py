@@ -68,7 +68,7 @@ def main():
     if not a.no_top:                                                # 置顶小窗，单独一个进程：它被关掉不影响抓包和服务
         geo = ['--url', url, '--size', a.size] + (['--pos', a.pos] if a.pos else [])
         # 先试内嵌地图页的小窗（和浏览器里一样的画面，要 pywebview）；不行再试自己画的简版（只要 Python 自带的 tkinter）
-        for name, extra in (('webwin.py', []), ('miniwin.py', ['--alpha', str(a.alpha)])):
+        for name, extra in (('webwin.py', ['--alpha', str(a.alpha)]), ('miniwin.py', ['--alpha', str(a.alpha)])):
             top = subprocess.Popen([sys.executable, os.path.join(HERE, name)] + geo + extra, cwd=ROOT, env=env)
             time.sleep(3.0)
             if top.poll() is None: print('置顶小窗：%s' % name); break
