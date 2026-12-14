@@ -6,6 +6,7 @@
     python work\\live\\start_win.py --uid 12345     自己的内部 uid（一般不用给，会自动认）
     python work\\live\\start_win.py --pcap x.pcap   不抓包，只跟读一个别的工具正在写的经典 pcap（比如 dumpcap -P）
     python work\\live\\start_win.py --size 600x500 --pos 20,20 --alpha 70    置顶小窗的大小 / 位置 / 不透明度
+    python work\\live\\start_win.py --diag          体检：地图不出来时跑，结果在 logs\\live\\diag.txt
     python work\\live\\start_win.py --no-top        不开置顶小窗，用默认浏览器打开
 地图默认开成一个固定在最上层的小窗（topwin.py）；游戏要设成「无边框窗口」，独占全屏盖不住。
 地图服务用普通权限跑，只有抓包那个小脚本要管理员。
@@ -32,7 +33,9 @@ def main():
     ap = argparse.ArgumentParser(description='%s Windows 启动器' % APP_NAME)
     ap.add_argument('--ip'); ap.add_argument('--uid', type=int); ap.add_argument('--pcap'); ap.add_argument('--port', type=int, default=PORT)
     ap.add_argument('--no-top', action='store_true'); ap.add_argument('--size', default='480x420'); ap.add_argument('--pos'); ap.add_argument('--alpha', type=int, default=100)
+    ap.add_argument('--diag', action='store_true')
     a = ap.parse_args()
+    if a.diag: return subprocess.call([sys.executable, os.path.join(HERE, 'diag.py')] + (['--pcap', a.pcap] if a.pcap else []), cwd=ROOT, env=dict(os.environ, PYTHONUTF8='1'))      # 体检：地图不出来时用
     if os.name != 'nt': print('这是 Windows 的启动器；Mac 用 work/live/start.sh'); return 2
     miss = need()
     if miss:
