@@ -31,7 +31,7 @@ def up(port):
 def main():
     ap = argparse.ArgumentParser(description='%s Windows 启动器' % APP_NAME)
     ap.add_argument('--ip'); ap.add_argument('--uid', type=int); ap.add_argument('--pcap'); ap.add_argument('--port', type=int, default=PORT)
-    ap.add_argument('--no-top', action='store_true'); ap.add_argument('--size', default='480x420'); ap.add_argument('--pos'); ap.add_argument('--alpha', type=int, default=90)
+    ap.add_argument('--no-top', action='store_true'); ap.add_argument('--size', default='480x420'); ap.add_argument('--pos'); ap.add_argument('--alpha', type=int, default=100)
     a = ap.parse_args()
     if os.name != 'nt': print('这是 Windows 的启动器；Mac 用 work/live/start.sh'); return 2
     miss = need()
@@ -62,9 +62,7 @@ def main():
     top = None
     if not a.no_top:                                                # 置顶小窗单独一个进程：它被关掉不影响抓包和服务
         top = subprocess.Popen([sys.executable, os.path.join(HERE, 'topwin.py'), '--url', url, '--size', a.size, '--alpha', str(a.alpha)] + (['--pos', a.pos] if a.pos else []), cwd=ROOT, env=env)
-        time.sleep(1.5)
-        if top.poll() is not None: top = None                       # 没有 Edge / Chrome 之类：退回普通浏览器
-    if top is None: webbrowser.open(url)
+    else: webbrowser.open(url)                                      # 小窗开不出来时 topwin.py 会自己退回默认浏览器
     try:
         while srv.poll() is None: time.sleep(1)
     except KeyboardInterrupt: pass
