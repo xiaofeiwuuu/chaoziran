@@ -47,9 +47,17 @@ def _api():
     u.SetLayeredWindowAttributes.argtypes = [W.HWND, W.DWORD, ctypes.c_ubyte, W.DWORD]
     return u, get, put, W
 
+TITLE = 'wuuuyou'            # 页面 <title>；--app 小窗的窗口标题就是它本身，普通标签页的标题后面还带 " - 浏览器名"
+
+def is_ours(title, url):
+    """是不是我们的小窗：标题正好是页面标题（页面没加载出来时标题是地址）。普通浏览器标签页不算。"""
+    t = title.strip(); host = url.split('//', 1)[-1].rstrip('/')
+    return t == TITLE or t.startswith(host) and ' - ' not in t
+
 def chrome_windows():
     """当前所有可见的 Chromium 系顶层窗口（Edge / Chrome 的窗口类名都以 Chrome_WidgetWin 开头）-> {句柄: 标题}。
-    不按进程号找：Edge 启动后常把窗口交给另一个进程，按启动的那个进程号会一个都找不到（2026-12-14 实测踩到）。"""
+    不按进程号找：浏览器已经开着时，新启动的进程把窗口交给老进程就退出了，按进程号一个都找不到（2026-12-14 实测）。
+    也不按"启动后新冒出来的窗口"找：同一天实测也没认到。现在按窗口标题认（is_ours）。"""
     u, _, _, W = _api(); out = {}
     u.GetClassNameW.argtypes = [W.HWND, W.LPWSTR, ctypes.c_int]; u.GetWindowTextW.argtypes = [W.HWND, W.LPWSTR, ctypes.c_int]
     @ctypes.WINFUNCTYPE(ctypes.c_bool, W.HWND, W.LPARAM)
@@ -88,29 +96,37 @@ def run(url, size='480x420', pos=None, alpha=100):
     w, h = (int(v) for v in size.lower().split('x'))
     if pos: x, y = (int(v) for v in pos.split(','))
     else: x, y = ctypes.windll.user32.GetSystemMetrics(0) - w - 16, 16              # 默认贴主屏右上角
-    before = set(chrome_windows())
-    # 不带 --user-data-dir：用平时的浏览器配置，和"普通网页能显示地图"的环境完全一样（独立配置目录下实测小窗是空的，2026-12-14）
+    # 不带 --user-data-dir：用平时的浏览器配置，和"普通网页能显示地图"的环境完全一样
     p = subprocess.Popen([exe, '--app=' + url, '--window-size=%d,%d' % (w, h), '--window-position=%d,%d' % (x, y)])
-    say('浏览器 %s  进程 %d  启动前已有 %d 个同类窗口' % (exe, p.pid, len(before)))
+    say('浏览器 %s  进程 %d' % (exe, p.pid))
     a = max(30, min(100, alpha)) * 255 // 100
-    mine = {}
-    for _ in range(80):                                                              # 最多等 20 秒：启动之后新冒出来的同类窗口 = 我们的小窗
-        mine = {hw: t for hw, t in chrome_windows().items() if hw not in before}
-        if mine: break
-        time.sleep(0.25)
-    if not mine: say('20 秒内没认出小窗（浏览器进程%s），改用默认浏览器打开' % ('已退出' if p.poll() is not None else '还在')); webbrowser.open(url); return 3
-    u = _api()[0]; u.IsWindow.argtypes = [ctypes.c_void_p]
-    for hw, t in mine.items(): say('小窗 句柄 %#x 标题 %r 置顶%s' % (hw, t, '成功' if pin(hw, a) else '失败（系统没接受）'))
-    say('置顶小窗已开：%dx%d @ %d,%d  不透明度 %d%%（关掉小窗即退出）' % (w, h, x, y, a * 100 // 255))
-    ok = None
-    while True:
+    u = _api()[0]
+    seen = set(); ok = None; t0 = time.time(); gone = 0
+    while True:                                                                      # 每秒按标题找一遍小窗并置顶：晚出现、被别的窗口盖住、换了句柄都不怕
         time.sleep(1.0)
-        mine = {hw: t for hw, t in mine.items() if u.IsWindow(hw)}
-        if not mine: break
-        now = all([pin(hw) for hw in mine])                                          # 别的窗口抢了最上层就再顶回去
+        allw = chrome_windows(); mine = {hw: t for hw, t in allw.items() if is_ours(t, url)}
+        if not mine:
+            if seen:
+                gone += 1
+                if gone >= 3: break                                                  # 小窗被关了
+            elif time.time() - t0 > 30:
+                say('30 秒内没认出小窗，改用默认浏览器打开。当时的浏览器窗口标题：%s' % (' | '.join(repr(t) for t in allw.values()) or '一个都没有'))
+                webbrowser.open(url); return 3
+            continue
+        gone = 0
+        for hw, t in mine.items():
+            new = hw not in seen; seen.add(hw)
+            if new: u.SetWindowPos(hw, HWND_TOPMOST, x, y, w, h, SWP_NOACTIVATE)      # 窗口交给已开着的浏览器时，命令行里的大小 / 位置会被忽略，这里再摆一次
+            r = pin(hw, a if new else None)
+            if new: say('小窗 句柄 %#x 标题 %r 置顶%s' % (hw, t, '成功' if r else '失败（系统没接受）'))
+        now = all(bool(get_top(hw)) for hw in mine)
         if now != ok: ok = now; say('置顶状态：%s' % ('在最上层' if now else '顶不上去'))
     say('小窗已关')
     return 0
+
+def get_top(h):
+    _, get, _, _ = _api()
+    return get(h, GWL_EXSTYLE) & WS_EX_TOPMOST
 
 def main():
     ap = argparse.ArgumentParser(description='地图置顶小窗（Windows）')
