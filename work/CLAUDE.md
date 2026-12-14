@@ -85,6 +85,8 @@ tcpdump pcap ──► live_map_v2.py ──SSE(JSON)──► live_map_v2.html�
 | `floors.py` | 多层关卡：按 y 聚类分层、跨层房间（f27 多张贴图，**第 1 张 = 最低层**）拆层 |
 | `fog.py` | 迷雾掩膜（0.5m 网格，连通域揭示），服务端维护，SSE 发增量矩形 |
 | `stairs.py` | 楼梯配对 + 各层连通分区（前端选路用）；`MOUTH` 是用真实轨迹标定的 |
+| `miniwin.py` | 原生置顶小窗（tkinter + pillow，自己画，不经过浏览器）：轮询 `/state`，以自己为中心画当前层底图 / 宝箱 / 物品 / 队友。Windows 启动器默认开它；`--shot` 出图、`--selftest` 自测 |
+| `wincap.py` / `start_win.py` / `diag.py` | Windows：原始套接字抓包、一键启动（根目录 `livemap.bat`）、体检（`--diag`） |
 | `layout_parse.py` | 布局 protobuf → 房间 + 标记（宝箱/陷阱/入口/土堆） |
 
 两条布局路径，由 `needs_floors(msg)` 自动选：有门连接表 `CPHMHCPHKIN` 且单标高 → `set_layout`（蜀道式单层）；否则 → `set_layout_floors`（多层，布局 JSON 带 `floors`，标记带楼层下标 `f`）。**改多层逻辑不能动单层路径的输出**——用 `regress.py` 证明底图 md5 不变。

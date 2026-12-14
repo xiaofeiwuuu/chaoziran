@@ -77,7 +77,7 @@ def main():
         say('  UDP 流（前 6）:')
         for (src, sp, dst, dp), n in r['ends'].most_common(6): say('    %s:%d -> %s:%d  %d 个' % (ip(src), sp, ip(dst), dp, n))
         say('判断: ' + verdict(r))
-    for name, n in (('server.log', 25), ('topwin.log', 15)):
+    for name, n in (('server.log', 25),):
         say('---- %s 最后 %d 行' % (name, n)); out.extend(tail(os.path.join(ROOT, 'logs', 'live', name), n))
     text = '\n'.join(out)
     os.makedirs(os.path.join(ROOT, 'logs', 'live'), exist_ok=True)
