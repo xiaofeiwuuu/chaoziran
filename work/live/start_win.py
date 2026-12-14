@@ -6,7 +6,6 @@
     python work\\live\\start_win.py --uid 12345     自己的内部 uid（一般不用给，会自动认）
     python work\\live\\start_win.py --pcap x.pcap   不抓包，只跟读一个别的工具正在写的经典 pcap（比如 dumpcap -P）
     python work\\live\\start_win.py --size 600x500 --pos 20,20 --alpha 70    置顶小窗的大小 / 位置 / 不透明度（30-100）
-    python work\\live\\start_win.py --clear         小窗镂空：没有房间的地方全透明，房间和图标照常显示
     python work\\live\\start_win.py --diag          体检：地图不出来时跑，结果在 logs\\live\\diag.txt
     python work\\live\\start_win.py --no-top        不开置顶小窗，用默认浏览器打开
 默认开一个原生置顶小窗：装了 pywebview 用 webwin.py（窗口里嵌地图页的精简版，和浏览器里一样的画面），
@@ -35,7 +34,7 @@ def up(port):
 def main():
     ap = argparse.ArgumentParser(description='%s Windows 启动器' % APP_NAME)
     ap.add_argument('--ip'); ap.add_argument('--uid', type=int); ap.add_argument('--pcap'); ap.add_argument('--port', type=int, default=PORT)
-    ap.add_argument('--no-top', action='store_true'); ap.add_argument('--size', default='420x420'); ap.add_argument('--pos'); ap.add_argument('--alpha', type=int, default=100); ap.add_argument('--clear', action='store_true')
+    ap.add_argument('--no-top', action='store_true'); ap.add_argument('--size', default='420x420'); ap.add_argument('--pos'); ap.add_argument('--alpha', type=int, default=100)
     ap.add_argument('--diag', action='store_true')
     a = ap.parse_args()
     if a.diag: return subprocess.call([sys.executable, os.path.join(HERE, 'diag.py')] + (['--pcap', a.pcap] if a.pcap else []), cwd=ROOT, env=dict(os.environ, PYTHONUTF8='1'))      # 体检：地图不出来时用
@@ -69,7 +68,7 @@ def main():
     if not a.no_top:                                                # 置顶小窗，单独一个进程：它被关掉不影响抓包和服务
         geo = ['--url', url, '--size', a.size] + (['--pos', a.pos] if a.pos else [])
         # 先试内嵌地图页的小窗（和浏览器里一样的画面，要 pywebview）；不行再试自己画的简版（只要 Python 自带的 tkinter）
-        for name, extra in (('webwin.py', ['--alpha', str(a.alpha)] + (['--clear'] if a.clear else [])), ('miniwin.py', ['--alpha', str(a.alpha)])):
+        for name, extra in (('webwin.py', ['--alpha', str(a.alpha)]), ('miniwin.py', ['--alpha', str(a.alpha)])):
             top = subprocess.Popen([sys.executable, os.path.join(HERE, name)] + geo + extra, cwd=ROOT, env=env)
             time.sleep(3.0)
             if top.poll() is None: print('置顶小窗：%s' % name); break
