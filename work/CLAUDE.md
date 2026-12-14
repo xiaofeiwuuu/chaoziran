@@ -85,6 +85,7 @@ tcpdump pcap ──► live_map_v2.py ──SSE(JSON)──► live_map_v2.html�
 | `floors.py` | 多层关卡：按 y 聚类分层、跨层房间（f27 多张贴图，**第 1 张 = 最低层**）拆层 |
 | `fog.py` | 迷雾掩膜（0.5m 网格，连通域揭示），服务端维护，SSE 发增量矩形 |
 | `stairs.py` | 楼梯配对 + 各层连通分区（前端选路用）；`MOUTH` 是用真实轨迹标定的 |
+| `webwin.py` | 置顶小窗（首选）：pywebview 建自己的原生窗口，内嵌地图页的精简版 `/?mini=1`（v3 页面里 `.mini` 那几条 CSS）。`--selftest` 自测 |
 | `miniwin.py` | 原生置顶小窗（tkinter + pillow，自己画，不经过浏览器）：轮询 `/state`，以自己为中心画当前层底图 / 宝箱 / 物品 / 队友。Windows 启动器默认开它；`--shot` 出图、`--selftest` 自测 |
 | `wincap.py` / `start_win.py` / `diag.py` | Windows：原始套接字抓包、一键启动（根目录 `livemap.bat`）、体检（`--diag`） |
 | `layout_parse.py` | 布局 protobuf → 房间 + 标记（宝箱/陷阱/入口/土堆） |

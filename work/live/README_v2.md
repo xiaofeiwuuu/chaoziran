@@ -2232,3 +2232,11 @@ TASK25 只能说“剩下 n 个点里约有 k 口”，这一节把它细化到�
 - **底图范围的坑**：多层图的底图铺满共用画幅 `[X0, X1, Z0, Z1]`，只有带 `ib` 的层才只盖 `ib`；`bb` 是内容包围盒不是底图范围。第一版按 `bb` 摆，物品和轨迹全落在房间外。
 - **验证**（Mac，回放 `2026-12-11_1622.pcap` 到 16:52）：`--shot` 出图，跟随 / 整层两种视图里轨迹沿走廊、物品落在房间内；用带 tkinter 的 Python 3.12 实际开窗 `--selftest 4`：`窗口 420x420+1004+25  最上层 True  已画 19 帧  有布局 True`。
 - **已知限制**：Windows 上仍未实测（但这次没有任何 Windows 专有调用，窗口部分只用 tkinter）；没有队友的回放里队友画法只过了代码路径，没看到真实画面；不画机关、楼梯、指路箭头，要看这些还是开浏览器页面。
+
+### 同日七补：webwin.py —— 原生窗口里嵌地图页，画面和浏览器一致
+
+- 用户反馈 `miniwin.py` 自己画的简版没有浏览器里好看。重画一套永远追不上页面，所以改成：`webwin.py` 用 pywebview 建**自己的**原生窗口（`on_top=True`），里面嵌系统网页控件（Windows = WebView2）显示 `/?mini=1&single=1`。画面、图标、逻辑都是 v3 页面本身，只有一份。
+- 页面加了 `.mini`：隐藏顶栏 / 两侧栏 / 快捷键表，按钮栏鼠标移上去才出现，布局提示条缩小；1.5 秒后自动打开"跟随"。`single` 是已有参数（只看自己所在层）。
+- `start_win.py` 的顺序：webwin（要 pywebview）→ miniwin（只要 tkinter）→ 浏览器。pywebview 不放进 `requirements-live.txt`：它在 Windows 上依赖 pythonnet，Python 版本太新时可能装不上，会连累 numpy 等一起装失败。
+- **验证**（Mac）：`webwin.py --selftest 6` → `置顶 True  页面 ["wuuuyou","mini",true,460,392,"none"]`；无头 Chrome 以 460x420 截 `/?mini=1&single=1`：单层、跟随生效、地图和图标正常。
+- **未验证**：Windows 上的 WebView2 后端和 pythonnet 安装。

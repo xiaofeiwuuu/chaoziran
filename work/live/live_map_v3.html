@@ -173,6 +173,10 @@ body.noLoot #loot>h4{flex-direction:column;height:auto;padding:8px 0;gap:6px;jus
 .gone{opacity:.42;text-decoration:line-through}
 #chest-list .gone{text-decoration:none}
 /* ---- 操作区：地图区域右下角（物品栏左侧），出口指路文字在它正上方 ---- */
+/* 小窗精简版（?mini=1，webwin.py 用）：只留地图，顶栏、两侧栏、快捷键表都不要；鼠标移上去才露出缩放 / 跟随那几个按钮 */
+.mini #top,.mini #left,.mini #right,.mini #keys,.mini #b-full,.mini #b-hist{display:none!important}
+.mini #laywarn{top:6px;max-width:92vw;padding:4px 10px;font-size:12px!important}.mini #laywarn small{display:none}
+.mini #btns{opacity:0;transition:opacity .15s}.mini:hover #btns{opacity:1}
 #btns{position:fixed;right:var(--gap);bottom:var(--gap);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:3;
   max-width:calc(100vw - var(--lw) - var(--gap)*3)}
 body.noR #btns,body.noR #h-exit{right:var(--gap)}
@@ -3163,6 +3167,8 @@ addEventListener('keydown', e => {
 // URL 参数：?floor=B3（或楼层下标）固定看某层并关闭自动跟随层；?follow=1 进页面就跟随；?z=0.8 初始缩放；?flt=gold,purple,white（或 金,紫,白）初始勾选颜色（all=全部；旧的数字阈值 5000/10000… 已废弃，按“全部”处理）；?demo=1 注入压在分界线上的演示物品
 // ?view=all 进页面就是全层总览（默认单层；不记到 localStorage）
 const QS = new URLSearchParams(location.search), DEMO = !!QS.get('demo');
+const MINI = QS.has('mini'); if (MINI) document.documentElement.classList.add('mini');
+if (MINI) addEventListener('load', () => setTimeout(() => { if (!follow) $('b-follow').click(); }, 1500));      // 小窗默认镜头跟随自己
 WANT_OV = ['all', 'ov', '1'].includes(QS.get('view'));
 resize();
 if (QS.get('z')) { sc = +QS.get('z') || sc; fitMode = false; }

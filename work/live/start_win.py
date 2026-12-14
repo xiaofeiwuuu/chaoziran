@@ -8,7 +8,8 @@
     python work\\live\\start_win.py --size 600x500 --pos 20,20 --alpha 70    置顶小窗的大小 / 位置 / 不透明度（30-100）
     python work\\live\\start_win.py --diag          体检：地图不出来时跑，结果在 logs\\live\\diag.txt
     python work\\live\\start_win.py --no-top        不开置顶小窗，用默认浏览器打开
-默认开一个原生置顶小窗（miniwin.py：自己的窗口自己画，不经过浏览器；滚轮缩放，右键切换 跟随 / 整层）。
+默认开一个原生置顶小窗：装了 pywebview 用 webwin.py（窗口里嵌地图页的精简版，和浏览器里一样的画面），
+没装用 miniwin.py（自己画的简版；滚轮缩放，右键切换 跟随 / 整层）。
 完整地图仍在浏览器里：http://127.0.0.1:8878 。游戏要设成「无边框窗口 / 窗口化」，独占全屏下任何窗口都盖不上去。
 地图服务用普通权限跑，只有抓包那个小脚本要管理员。
 """
@@ -64,10 +65,16 @@ def main():
     if srv.poll() is not None: print('地图服务没起来，看 %s' % log.name); return 3
     print('%s 已启动：%s\n抓包文件：%s\n服务日志：%s\n按 Ctrl+C 全部停止' % (APP_NAME, url, pcap, log.name))
     top = None
-    if not a.no_top:                                                # 原生置顶小窗，单独一个进程：它被关掉不影响抓包和服务
-        top = subprocess.Popen([sys.executable, os.path.join(HERE, 'miniwin.py'), '--url', url, '--size', a.size, '--alpha', str(a.alpha)] + (['--pos', a.pos] if a.pos else []), cwd=ROOT, env=env)
-        time.sleep(2.0)
-        if top.poll() is not None: print('原生小窗没开起来（上面有原因），改用浏览器打开'); top = None
+    if not a.no_top:                                                # 置顶小窗，单独一个进程：它被关掉不影响抓包和服务
+        geo = ['--url', url, '--size', a.size] + (['--pos', a.pos] if a.pos else [])
+        # 先试内嵌地图页的小窗（和浏览器里一样的画面，要 pywebview）；不行再试自己画的简版（只要 Python 自带的 tkinter）
+        for name, extra in (('webwin.py', []), ('miniwin.py', ['--alpha', str(a.alpha)])):
+            top = subprocess.Popen([sys.executable, os.path.join(HERE, name)] + geo + extra, cwd=ROOT, env=env)
+            time.sleep(3.0)
+            if top.poll() is None: print('置顶小窗：%s' % name); break
+            top = None
+        if top is None: print('两种小窗都没开起来（上面有原因），改用浏览器打开')
+        elif name == 'miniwin.py': print('现在是简版小窗。想要和浏览器里一样的画面：\n  "%s" -m pip install pywebview' % sys.executable)
     if top is None: webbrowser.open(url)
     try:
         while srv.poll() is None: time.sleep(1)
