@@ -776,6 +776,7 @@ function setLayout(lay) {
 function setBase(ver, url, f) {
   loadImg(url, im => {
     if (!L || L.ver !== ver) return;
+    if (CLEAR) { try { im = keyOut(im); } catch (e) {} }
     if (f == null) { baseImg = im; baseVer = ver; } else { baseImgs[f] = im; ensureBB(); ovL = null; }      // 底图到了：总览按底图里真正有内容的范围重排
   });
 }
@@ -1394,6 +1395,18 @@ for (const n of ['ui_icon_minimap2_rukou', 'ui_icon_minimap2_baoxiang_opened', '
 const PAIR_COL = ['#f472b6', '#a78bfa', '#34d399', '#fbbf24', '#60a5fa', '#f87171', '#2dd4bf', '#e879f9'];
 const OV_GAP = 22, OV_GAP_COL = 40, OV_HEAD = 30;   // 层间距（“适应窗口”缩放下的屏幕 px。楼梯连线默认不画之后不用再给连线标签留地方，层与层挨着放；竖排要留出层标题）；层标题占的高度
 const FONT = '-apple-system,"PingFang SC",sans-serif';
+// 镂空小窗（?clear=1，webwin.py --clear）：页面和画布都不填底色，底图里的深色背景抠成透明 -> 只有房间、图标、文字挡住后面，其余地方全透明
+const CLEAR = new URLSearchParams(location.search).has('clear');
+function keyOut(im) {          // 底图是 JPEG，房间之间是深色背景（最亮通道约 20，房间内容从 45 起）：把最亮通道 <= 30 的像素变透明。大图先缩到 1600 万像素以内再处理
+  const k = Math.min(1, Math.sqrt(16e6 / (im.width * im.height))), w = Math.round(im.width * k), h = Math.round(im.height * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', {willReadFrequently: true}); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h);
+  for (let y = 0; y < h; y += 512) {      // 分条处理，免得一次申请几百 MB
+    const hh = Math.min(512, h - y), id = g.getImageData(0, y, w, hh), d = id.data;
+    for (let i = 0; i < d.length; i += 4) if (d[i] <= 30 && d[i + 1] <= 30 && d[i + 2] <= 30) d[i + 3] = 0;
+    g.putImageData(id, 0, y);
+  }
+  return c;
+}
 const THEME_BG = '#2b303b', THEME_MAP = '#232832';      // 页面底色 / 地图块底色（和 CSS 的 --bg / --map 一致）
 // 总览里一层可以拆成几块（ovL.parts；小层的房间簇各一块，能塞进主层空白处的就塞进去）。slots[f] = 这层最大的那块（老代码判“这层在不在总览里”用）
 // partOf：世界坐标 (x, z) 落在第 f 层的哪一块（不给坐标 = 最大那块）
@@ -1711,7 +1724,7 @@ function drawOverview(ts, me) {
   ctx.imageSmoothingQuality = 'high';
   for (const s of ovL.parts) {                // 底图：每块只画自己那一片（塞进主层空白处的小块排在主层后面，盖在上面）
     const [x, y, w, h] = R(s), f = s.f, im = baseImgs[f];
-    ctx.fillStyle = s.inset ? '#262b38' : THEME_MAP; ctx.fillRect(x, y, w, h); ctx.globalCompositeOperation = 'lighten';
+    if (!CLEAR) { ctx.fillStyle = s.inset ? '#262b38' : THEME_MAP; ctx.fillRect(x, y, w, h); } ctx.globalCompositeOperation = 'lighten';
     const ib = L.floors[f].ib, bb = s.bbw;
     if (im && ib) { const kx = im.width / (ib[1] - ib[0]), ky = im.height / (ib[3] - ib[2]); ctx.drawImage(im, (bb[0] - ib[0]) * kx, (ib[3] - bb[3]) * ky, (bb[1] - bb[0]) * kx, (bb[3] - bb[2]) * ky, x, y, w, h); }
     else if (im) { const k = im.width / L.W; ctx.drawImage(im, s.sx * k, s.sy * k, s.w * k, s.h * k, x, y, w, h); }
@@ -1996,7 +2009,7 @@ function draw(ts) {
   if (!IDLE_OFF && ts - lastInput > INPUT_HOLD && ts - lastFrame < 1000 / LIVE_FPS - 4) return;
   lastFrame = ts;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  ctx.fillStyle = THEME_BG; ctx.fillRect(0, 0, VW, VH);
+  if (CLEAR) ctx.clearRect(0, 0, VW, VH); else { ctx.fillStyle = THEME_BG; ctx.fillRect(0, 0, VW, VH); }
   updateHud();
   if (!L) return;
   tickFloor(); autoView(); siteChips = [];
@@ -3171,7 +3184,7 @@ addEventListener('keydown', e => {
 // ?view=all 进页面就是全层总览（默认单层；不记到 localStorage）
 const QS = new URLSearchParams(location.search), DEMO = !!QS.get('demo');
 const MINI = QS.has('mini'); if (MINI) document.documentElement.classList.add('mini');
-{ const g = +QS.get('glass'); if (g >= 20 && g < 100) { document.documentElement.classList.add('glass'); document.documentElement.style.setProperty('--glass', g / 100); } }
+{ const g = +QS.get('glass'), on = g >= 20 && g < 100; if (on || CLEAR) { document.documentElement.classList.add('glass'); document.documentElement.style.setProperty('--glass', on ? g / 100 : 1); } }
 if (MINI) addEventListener('load', () => setTimeout(() => { if (!follow) $('b-follow').click(); }, 1500));      // 小窗默认镜头跟随自己
 WANT_OV = ['all', 'ov', '1'].includes(QS.get('view'));
 resize();
