@@ -12,6 +12,7 @@ import argparse, ctypes, datetime, os, subprocess, sys, time, urllib.request, we
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 PORT = 8878
+APP_NAME = 'wuuuyou'
 
 def need(mods=('numpy', 'PIL', 'zstandard')):
     miss = []
@@ -25,7 +26,7 @@ def up(port):
     except Exception: return False
 
 def main():
-    ap = argparse.ArgumentParser(description='实时地图 Windows 启动器')
+    ap = argparse.ArgumentParser(description='%s Windows 启动器' % APP_NAME)
     ap.add_argument('--ip'); ap.add_argument('--uid', type=int); ap.add_argument('--pcap'); ap.add_argument('--port', type=int, default=PORT)
     a = ap.parse_args()
     if os.name != 'nt': print('这是 Windows 的启动器；Mac 用 work/live/start.sh'); return 2
@@ -54,7 +55,7 @@ def main():
         time.sleep(0.5)
     if srv.poll() is not None: print('地图服务没起来，看 %s' % log.name); return 3
     webbrowser.open(url)
-    print('已启动：%s\n抓包文件：%s\n服务日志：%s\n按 Ctrl+C 全部停止' % (url, pcap, log.name))
+    print('%s 已启动：%s\n抓包文件：%s\n服务日志：%s\n按 Ctrl+C 全部停止' % (APP_NAME, url, pcap, log.name))
     try:
         while srv.poll() is None: time.sleep(1)
     except KeyboardInterrupt: pass

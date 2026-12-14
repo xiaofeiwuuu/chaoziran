@@ -52,7 +52,7 @@ def open_sniffer(ip):
     return s
 
 def main():
-    ap = argparse.ArgumentParser(description='Windows 原始套接字抓包 → 经典 pcap')
+    ap = argparse.ArgumentParser(description='wuuuyou Windows 原始套接字抓包 → 经典 pcap')
     ap.add_argument('--out'); ap.add_argument('--ip'); ap.add_argument('--list', action='store_true')
     a = ap.parse_args()
     if a.list:
@@ -71,7 +71,7 @@ def main():
     except OSError: pass
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     n = up = 0; me = socket.inet_aton(ip); last = time.time()
-    print('正在抓 %s 上的 UDP / TCP → %s\n关掉这个窗口或按 Ctrl+C 停止' % (ip, a.out), flush=True)
+    print('wuuuyou 正在抓 %s 上的 UDP / TCP → %s\n关掉这个窗口或按 Ctrl+C 停止' % (ip, a.out), flush=True)
     with open(a.out, 'wb', buffering=0) as f:
         f.write(pcap_header())
         try:
