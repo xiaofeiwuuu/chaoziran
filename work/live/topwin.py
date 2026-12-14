@@ -96,8 +96,11 @@ def run(url, size='480x420', pos=None, alpha=100):
     w, h = (int(v) for v in size.lower().split('x'))
     if pos: x, y = (int(v) for v in pos.split(','))
     else: x, y = ctypes.windll.user32.GetSystemMetrics(0) - w - 16, 16              # 默认贴主屏右上角
-    # 不带 --user-data-dir：用平时的浏览器配置，和"普通网页能显示地图"的环境完全一样
-    p = subprocess.Popen([exe, '--app=' + url, '--window-size=%d,%d' % (w, h), '--window-position=%d,%d' % (x, y)])
+    # 独立配置目录：保证一定新开一个浏览器进程和窗口。不带它时，浏览器已经开着就只是把请求转交过去，
+    # 实测（2026-12-14）转交后小窗根本不出现；带它的第一版小窗是出得来的。认窗口按标题，不受它影响。
+    prof = os.path.join(ROOT, 'logs', 'live', 'topwin_profile')
+    p = subprocess.Popen([exe, '--app=' + url, '--user-data-dir=' + prof, '--no-first-run', '--no-default-browser-check',
+                          '--window-size=%d,%d' % (w, h), '--window-position=%d,%d' % (x, y)])
     say('浏览器 %s  进程 %d' % (exe, p.pid))
     a = max(30, min(100, alpha)) * 255 // 100
     u = _api()[0]
