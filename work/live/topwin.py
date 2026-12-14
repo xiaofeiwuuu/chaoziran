@@ -14,14 +14,25 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 HWND_TOPMOST, SWP_NOSIZE, SWP_NOMOVE, SWP_NOACTIVATE = -1, 0x1, 0x2, 0x10
 GWL_EXSTYLE, WS_EX_LAYERED, WS_EX_TOPMOST, LWA_ALPHA = -20, 0x80000, 0x8, 0x2
 
+def default_is_chrome():
+    """系统默认浏览器是不是 Chrome（读注册表里 http 的关联）。读不到当作不是。"""
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r'Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoice') as k:
+            return winreg.QueryValueEx(k, 'ProgId')[0].lower().startswith('chrome')
+    except Exception: return False
+
 def find_browser():
-    """Edge 优先（Win10 / 11 自带），其次 Chrome。找不到返回 None。"""
-    env = os.environ
+    """优先用系统默认的那个浏览器（它刚才能正常显示地图），否则 Edge，再否则 Chrome。找不到返回 None。"""
+    env = os.environ; found = {}
     for base in (env.get('ProgramFiles(x86)'), env.get('ProgramFiles'), env.get('LOCALAPPDATA')):
         if not base: continue
-        for rel in (r'Microsoft\Edge\Application\msedge.exe', r'Google\Chrome\Application\chrome.exe'):
+        for name, rel in (('edge', r'Microsoft\Edge\Application\msedge.exe'), ('chrome', r'Google\Chrome\Application\chrome.exe')):
             p = os.path.join(base, rel)
-            if os.path.exists(p): return p
+            if os.path.exists(p): found.setdefault(name, p)
+    order = ('chrome', 'edge') if default_is_chrome() else ('edge', 'chrome')
+    for n in order:
+        if n in found: return found[n]
     return None
 
 def _api():
@@ -77,10 +88,9 @@ def run(url, size='480x420', pos=None, alpha=100):
     w, h = (int(v) for v in size.lower().split('x'))
     if pos: x, y = (int(v) for v in pos.split(','))
     else: x, y = ctypes.windll.user32.GetSystemMetrics(0) - w - 16, 16              # 默认贴主屏右上角
-    prof = os.path.join(ROOT, 'logs', 'live', 'topwin_profile')                      # 独立配置目录：不和平时用的浏览器窗口混在一起
     before = set(chrome_windows())
-    p = subprocess.Popen([exe, '--app=' + url, '--user-data-dir=' + prof, '--no-first-run', '--no-default-browser-check',
-                          '--window-size=%d,%d' % (w, h), '--window-position=%d,%d' % (x, y)])
+    # 不带 --user-data-dir：用平时的浏览器配置，和"普通网页能显示地图"的环境完全一样（独立配置目录下实测小窗是空的，2026-12-14）
+    p = subprocess.Popen([exe, '--app=' + url, '--window-size=%d,%d' % (w, h), '--window-position=%d,%d' % (x, y)])
     say('浏览器 %s  进程 %d  启动前已有 %d 个同类窗口' % (exe, p.pid, len(before)))
     a = max(30, min(100, alpha)) * 255 // 100
     mine = {}
