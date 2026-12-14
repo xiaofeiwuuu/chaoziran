@@ -5,6 +5,9 @@
     python work\\live\\start_win.py --ip 10.0.0.5   指定抓哪块网卡（开加速器 / VPN 时用；wincap.py --list 可列出）
     python work\\live\\start_win.py --uid 12345     自己的内部 uid（一般不用给，会自动认）
     python work\\live\\start_win.py --pcap x.pcap   不抓包，只跟读一个别的工具正在写的经典 pcap（比如 dumpcap -P）
+    python work\\live\\start_win.py --size 600x500 --pos 20,20 --alpha 70    置顶小窗的大小 / 位置 / 不透明度
+    python work\\live\\start_win.py --no-top        不开置顶小窗，用默认浏览器打开
+地图默认开成一个固定在最上层的小窗（topwin.py）；游戏要设成「无边框窗口」，独占全屏盖不住。
 地图服务用普通权限跑，只有抓包那个小脚本要管理员。
 """
 import argparse, ctypes, datetime, os, subprocess, sys, time, urllib.request, webbrowser
@@ -28,6 +31,7 @@ def up(port):
 def main():
     ap = argparse.ArgumentParser(description='%s Windows 启动器' % APP_NAME)
     ap.add_argument('--ip'); ap.add_argument('--uid', type=int); ap.add_argument('--pcap'); ap.add_argument('--port', type=int, default=PORT)
+    ap.add_argument('--no-top', action='store_true'); ap.add_argument('--size', default='480x420'); ap.add_argument('--pos'); ap.add_argument('--alpha', type=int, default=90)
     a = ap.parse_args()
     if os.name != 'nt': print('这是 Windows 的启动器；Mac 用 work/live/start.sh'); return 2
     miss = need()
@@ -54,14 +58,20 @@ def main():
         if up(a.port) or srv.poll() is not None: break
         time.sleep(0.5)
     if srv.poll() is not None: print('地图服务没起来，看 %s' % log.name); return 3
-    webbrowser.open(url)
     print('%s 已启动：%s\n抓包文件：%s\n服务日志：%s\n按 Ctrl+C 全部停止' % (APP_NAME, url, pcap, log.name))
+    top = None
+    if not a.no_top:                                                # 置顶小窗单独一个进程：它被关掉不影响抓包和服务
+        top = subprocess.Popen([sys.executable, os.path.join(HERE, 'topwin.py'), '--url', url, '--size', a.size, '--alpha', str(a.alpha)] + (['--pos', a.pos] if a.pos else []), cwd=ROOT, env=env)
+        time.sleep(1.5)
+        if top.poll() is not None: top = None                       # 没有 Edge / Chrome 之类：退回普通浏览器
+    if top is None: webbrowser.open(url)
     try:
         while srv.poll() is None: time.sleep(1)
     except KeyboardInterrupt: pass
     finally:
         if not a.pcap: open(pcap + '.stop', 'w').close()          # 让提权的抓包脚本自己退出
         if srv.poll() is None: srv.terminate()
+        if top and top.poll() is None: top.terminate()
     print('已停止')
     return 0
 
