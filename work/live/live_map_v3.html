@@ -1831,6 +1831,7 @@ function connect() {
     if (L && L.ver === d.ver && d.f != null && L.floors && L.floors[d.f]) L.floors[d.f].base = d.url;
     setBase(d.ver, d.url, d.f);
   });
+  on('hd', d => { heading = d; if (pos) pos.hd = d; });
   on('pos', d => { for (const pt of d.pts) addPoint(pt); pos = d.p; if (pos && pos.hd != null) heading = pos.hd; if (pos) setMyFloor(pos.f); });
   on('items', setItems);
   on('mates', d => { mates = d || []; });
@@ -2406,8 +2407,11 @@ function drawLayer0(ts, me) {
     }
     if (heading != null) {
       ctx.save(); ctx.translate(sx, sy); ctx.rotate(heading);
-      ctx.fillStyle = 'rgba(90,235,150,.22)'; ctx.beginPath(); ctx.moveTo(0, 0);
-      ctx.arc(0, 0, 46, -Math.PI / 2 - 0.45, -Math.PI / 2 + 0.45); ctx.closePath(); ctx.fill(); ctx.restore();
+      ctx.fillStyle = 'rgba(90,235,150,.28)'; ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 46, -Math.PI / 2 - 0.45, -Math.PI / 2 + 0.45); ctx.closePath(); ctx.fill();
+      // 实心箭头：扇形在亮色房间上、半透明小窗里看不清，箭头尖指向面朝的方向
+      ctx.fillStyle = col; ctx.strokeStyle = '#04301a'; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(0, -27); ctx.lineTo(8.5, -11); ctx.lineTo(-8.5, -11); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
     }
     ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(sx - 20, sy); ctx.lineTo(sx + 20, sy); ctx.moveTo(sx, sy - 20); ctx.lineTo(sx, sy + 20); ctx.stroke();

@@ -129,6 +129,9 @@ class Game:
         self.pos = None               # dict x,y,z,hd,w(服务器墙钟 ms),ts(抓包时间)
         self.trail = []               # [[x,z,w], ...]，None = 断开（传送/换层）
         self.pending = []             # 尚未推送的轨迹点
+        self.hd = None                # 自己的朝向（弧度，atan2(x, z)）：优先用上行 851 的视线方向，没有才用下行属性 16
+        self.hd_up = -1e9             # 最近一次从上行 851 拿到朝向的抓包时间
+        self.hd_dirty = False         # 朝向变了但还没推给页面（原地转身时没有位置包可以捎带）
         self.my_rid = None
         self.mates = {}               # 队友（只限大厅队伍名单里的人）：运行期 id -> {u, x, y, z, f, w}
         self.mates_dirty = False
@@ -913,7 +916,9 @@ def set_layout(msg, raw=None, src='live'):
 FLOWS = NC.UdpFlows()
 def udp_payload(key, pay):
     """任意 UDP 包 -> 完整的 cmd 852 消息体（不是则 None）。不按端口过滤：对局服端口每局都变。"""
-    if pay[14:19] == _UID_MAGIC and pay[1] & 0x1f == 4: _own_uid(pay)
+    if pay[1:2] and pay[1] & 0x1f == 4:
+        if pay[14:19] == _UID_MAGIC: _own_uid(pay)
+        elif pay[14:18] == _LOOK_MAGIC: _own_look(pay)
     body = FLOWS.payload(key, pay)
     if not body or body[:4] != b'\x00\x03\x03\x54': return None
     return body
@@ -941,6 +946,40 @@ def _own_uid(pay):
 def saved_uid():
     try: return int(open(UID_FILE).read().strip())
     except (OSError, ValueError): return None
+
+# ---------------------------------------------------------------- 自己的朝向：上行 cmd 851（UGCMove）的视线方向
+# 下行属性 16 只在走动时才更新，原地转身地图上的朝向不动。自己设备发出去的 851 每秒约 30 条，站着转视角也发：
+# 字段 1 = 移动方向（站着时为空），字段 3 = 当前视线方向，字段 4 = 上一条的视线方向。向量是 3 个分量，
+# 标签 0x0d / 0x15 / 0x1d 后面跟 zigzag varint，÷100 = 单位向量。和下行朝向对比：中位差 3°（2026-12-13_2155.pcap，2271 个样本）。
+# 只读自己发出去的包，不发任何东西。
+_LOOK_MAGIC = b'\x00\x03\x03\x53'
+def _look_vec(b):
+    """851 的消息体 -> 字段 3 的 (x, y, z)，解不出来返回 None"""
+    i, n = 0, len(b)
+    while i + 1 < n:
+        tag, ln = b[i], b[i + 1]; i += 2
+        if tag & 7 != 2 or ln & 0x80 or i + ln > n: return None      # 顶层只有短的子消息
+        if tag == 0x1a:
+            v = [0, 0, 0]; j, e = i, i + ln
+            while j < e:
+                k = b[j]; j += 1; x = sh = 0
+                while j < e:
+                    c = b[j]; j += 1; x |= (c & 0x7f) << sh; sh += 7
+                    if not c & 0x80: break
+                if k not in (0x0d, 0x15, 0x1d): return None
+                v[(k >> 3) - 1] = ((x >> 1) ^ -(x & 1)) / 100.0
+            return v
+        i += ln
+    return None
+def _own_look(pay):
+    v = _look_vec(pay[18:])
+    if not v or v[0] * v[0] + v[2] * v[2] < 0.03: return          # 几乎垂直看天 / 看地：水平方向不可信
+    hd = round(math.atan2(v[0], v[2]), 3)
+    with LOCK:
+        g = GAME; g.hd_up = STAT.get('last_pkt_ts') or 0
+        if g.hd is not None and abs((hd - g.hd + math.pi) % (2 * math.pi) - math.pi) < 0.02: return
+        g.hd = hd; g.hd_dirty = True
+        if g.pos: g.pos['hd'] = hd
 
 # ---------------------------------------------------------------- cmd 852 -> 状态
 def _vals(a):
@@ -1029,8 +1068,9 @@ def _apply_actor(g, rid, lid, attrs, ts, now_ms):
             if p: _own_pos(g, p[0], p[1], p[2], ts, now_ms)
         elif k == A_MOVE:
             v = _vals(a)               # [移动方向 xyz, 视线方向 xyz] ×10000
-            if len(v) >= 6 and (v[3] or v[5]) and g.pos:
-                g.pos['hd'] = round(math.atan2(v[3], v[5]), 3)
+            if len(v) >= 6 and (v[3] or v[5]) and ts - g.hd_up > 1.0:      # 上行 851 有朝向时用上行的（更快，原地转身也有）
+                g.hd = round(math.atan2(v[3], v[5]), 3)
+                if g.pos: g.pos['hd'] = g.hd
 
 def _apply_item(g, rid, lid, attrs, ts):
     """运行期物件（MoveItem / Item）：位置、价值、拾取 / 入柜、宝箱开启、土堆挖掘、灯、面具台 …"""
@@ -1372,7 +1412,7 @@ def _own_pos(g, x, y, z, ts, now_ms):
     if g.pos is not None:
         dx, dz, dy = x - g.pos['x'], z - g.pos['z'], y - g.pos['y']
         brk = dx * dx + dz * dz > 40 * 40 or abs(dy) > 60       # 传送 / 上下层切换
-    hd = g.pos.get('hd') if g.pos else None
+    hd = g.hd
     g.pos = {'x': round(x, 3), 'y': round(y, 2), 'z': round(z, 3), 'w': round(now_ms, 1), 'ts': ts, 'hd': hd}
     pt = [g.pos['x'], g.pos['z'], g.pos['w']]
     if g.floors:                                   # 多层关卡：坐标和轨迹点带楼层下标
@@ -1475,13 +1515,16 @@ def pump():
             if NET['pump_fail'] in DECODE_WARN_AT: print('[pump] 第 %d 次推送失败: %r' % (NET['pump_fail'], e), flush=True); traceback.print_exc()
 
 _MATES_AT = [0.0]
+_HD_AT = [0.0]
 def _pump_once(last_items, last_stat, last_fog, last_chest):
     if True:
         now = time.time(); evs = []
         with LOCK:
             g = GAME
             if g.pending:
-                evs.append(('pos', {'p': g.pos, 'pts': g.pending})); g.pending = []
+                evs.append(('pos', {'p': g.pos, 'pts': g.pending})); g.pending = []; g.hd_dirty = False
+            elif g.hd_dirty and now - _HD_AT[0] > 0.06:             # 原地转身：没有位置包，单独推朝向（限 15Hz）
+                _HD_AT[0] = now; g.hd_dirty = False; evs.append(('hd', g.hd))
             if g.items_dirty and now - last_items > 0.2:
                 last_items = now; evs.append(('items', items_snapshot(g))); g.items_dirty = False
             if (g.chest_dirty or g.nuo_dirty) and now - last_chest > 0.2:      # 和物品一样限 5Hz：宝箱怪追人 / 有人背着傩面走时每个包都置脏，以前是 30Hz 全量重算
